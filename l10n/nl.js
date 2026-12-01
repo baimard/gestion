@@ -27,6 +27,7 @@ OC.L10N.register(
     "Legal notice" : "Juridische bepalingen",
     "Search contacts" : "Zoek contacten",
     "Cancel" : "Annuleren",
+    "Saving…" : "Opslaan…",
     "Choose work folder" : "Kies werkmap",
     "Choose" : "Kies",
     "Modification saved" : "Wijziging opgeslagen",

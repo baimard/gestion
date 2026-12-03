@@ -3,7 +3,6 @@ import { showSuccess } from "@nextcloud/dialogs";
 import { translate as t } from '@nextcloud/l10n'
 import { configuration, getStats, isconfig, updateEditable } from "./ajaxRequest.js";
 import { generateUrl } from "@nextcloud/router";
-import { csrfHeaders } from "./csrf.js";
 export var baseUrl = generateUrl('/apps/gestion');
 export var cur = new Intl.NumberFormat('en', {style: 'currency', currency: 'EUR'});
 export var unitCurrency = cur;

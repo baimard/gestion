@@ -53,7 +53,12 @@ class DataService {
 		return $this->myDb->getClientbyiddevis($id, $this->currentCompany());
 	}
 
-	public function getConfiguration() {
+	public function getConfiguration(?object $document = null) {
+        if (!empty($document->issuer_snapshot) && !empty($document->locked)) {
+            $current = json_decode($this->myDb->getConfiguration($this->currentCompany()), true, 512, JSON_THROW_ON_ERROR);
+            $snapshot = json_decode($document->issuer_snapshot, true, 512, JSON_THROW_ON_ERROR);
+            return json_encode([array_replace($current[0], $snapshot)], JSON_THROW_ON_ERROR);
+        }
 		return $this->myDb->getConfiguration($this->currentCompany());
 	}
 

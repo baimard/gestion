@@ -89,7 +89,7 @@ class TemplateService {
 		$produits = $this->dataService->getProduitsById($numdevis);
 
 		return new TemplateResponse('gestion', 'devisshow', array_merge([
-			'configuration' => $this->dataService->getConfiguration(),
+			'configuration' => $this->dataService->getConfiguration($devis[0] ?? null),
 			'devis' => $devis,
 			'produit' => json_decode($produits),
 			'documentTemplate' => $this->documentTemplateService->forDocument('quote'),
@@ -100,7 +100,7 @@ class TemplateService {
 		$facture = json_decode($this->dataService->getOneFacture($numfacture));
 
 		return new TemplateResponse('gestion', 'factureshow', array_merge([
-			'configuration' => $this->dataService->getConfiguration(),
+			'configuration' => $this->dataService->getConfiguration($facture[0] ?? null),
 			'facture' => $facture,
 			'documentTemplate' => $this->documentTemplateService->forDocument('invoice'),
 		], $this->documentSender($facture[0]->sender_profile ?? '', false), $this->baseParams()));

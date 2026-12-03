@@ -480,8 +480,8 @@ export function getProduitsById() {
         return response.json();
     })
     .then(async data => {
-        const configurationResponse = await fetch(baseUrl + '/getConfiguration', {method: 'PROPFIND', headers: csrfHeaders()});
-        getCurrency(await configurationResponse.json());
+        const config = document.querySelector('[data-document-settings]').dataset.documentSettings;
+        getCurrency([JSON.parse(config)]);
         const produitsBody = document.querySelector('#produits tbody');
         produitsBody.innerHTML = '';
         let totalHTGlobal = 0;

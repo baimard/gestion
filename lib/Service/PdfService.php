@@ -237,7 +237,7 @@ class PdfService {
 			$this->dataService->getOneFacture($factureId)
 		);
 		$configRows = json_decode(
-			$this->dataService->getConfiguration()
+			$this->dataService->getConfiguration($factureRows[0] ?? null)
 		);
 
 		if (empty($factureRows) || empty($configRows)) {

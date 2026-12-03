@@ -206,7 +206,7 @@ class Bdd {
     }
 
     public function getOneFacture($numfacture, $idNextcloud){
-        $sql = "SELECT ".$this->tableprefix."facture.id," . $this->tableprefix . "facture.locked," . $this->tableprefix . "facture.version," . $this->tableprefix . "facture.num, ".$this->tableprefix."facture.date, ".$this->tableprefix."devis.num as dnum, ".$this->tableprefix."devis.sender_profile, comment, date_paiement, type_paiement, id_devis, nom, prenom, entreprise, legal_one, mail, telephone, adresse, zip_code, city_name, country_code, company_identification, vat_number FROM (".$this->tableprefix."facture LEFT JOIN ".$this->tableprefix."devis on ".$this->tableprefix."facture.id_devis = ".$this->tableprefix."devis.id AND ".$this->tableprefix."facture.id_configuration = ".$this->tableprefix."devis.id_configuration) LEFT JOIN ".$this->tableprefix."client on ".$this->tableprefix."devis.id_client = ".$this->tableprefix."client.id AND ".$this->tableprefix."devis.id_configuration = ".$this->tableprefix."client.id_configuration WHERE ".$this->tableprefix."facture.id = ? AND ".$this->tableprefix."facture.id_configuration = ?";
+        $sql = "SELECT ".$this->tableprefix."facture.id," . $this->tableprefix . "facture.issuer_snapshot," . $this->tableprefix . "facture.locked," . $this->tableprefix . "facture.version," . $this->tableprefix . "facture.num, ".$this->tableprefix."facture.date, ".$this->tableprefix."devis.num as dnum, ".$this->tableprefix."devis.sender_profile, comment, date_paiement, type_paiement, id_devis, nom, prenom, entreprise, legal_one, mail, telephone, adresse, zip_code, city_name, country_code, company_identification, vat_number FROM (".$this->tableprefix."facture LEFT JOIN ".$this->tableprefix."devis on ".$this->tableprefix."facture.id_devis = ".$this->tableprefix."devis.id AND ".$this->tableprefix."facture.id_configuration = ".$this->tableprefix."devis.id_configuration) LEFT JOIN ".$this->tableprefix."client on ".$this->tableprefix."devis.id_client = ".$this->tableprefix."client.id AND ".$this->tableprefix."devis.id_configuration = ".$this->tableprefix."client.id_configuration WHERE ".$this->tableprefix."facture.id = ? AND ".$this->tableprefix."facture.id_configuration = ?";
         return $this->execSQL($sql, array($numfacture, $idNextcloud));
     }
 
@@ -216,7 +216,7 @@ class Bdd {
     }
 
     public function getOneDevis($numdevis,$idNextcloud){
-        $sql = "SELECT ".$this->tableprefix."devis.id as devisid, ".$this->tableprefix."devis.sender_profile, ".$this->quoteLockExpression($this->tableprefix . 'devis')." AS locked, ".$this->tableprefix."devis.version, ".$this->tableprefix."devis.comment, date, num, id_client, ".$this->tableprefix."client.id as clientid, nom, prenom, legal_one, entreprise, telephone, mail, adresse, zip_code, city_name, country_code, company_identification, vat_number, delay FROM ".$this->tableprefix."devis left join ".$this->tableprefix."client on id_client = ".$this->tableprefix."client.id WHERE ".$this->tableprefix."devis.id = ? AND ".$this->tableprefix."devis.id_configuration = ?";
+        $sql = "SELECT ".$this->tableprefix."devis.id as devisid, ".$this->tableprefix."devis.issuer_snapshot, ".$this->tableprefix."devis.sender_profile, ".$this->quoteLockExpression($this->tableprefix . 'devis')." AS locked, ".$this->tableprefix."devis.version, ".$this->tableprefix."devis.comment, date, num, id_client, ".$this->tableprefix."client.id as clientid, nom, prenom, legal_one, entreprise, telephone, mail, adresse, zip_code, city_name, country_code, company_identification, vat_number, delay FROM ".$this->tableprefix."devis left join ".$this->tableprefix."client on id_client = ".$this->tableprefix."client.id WHERE ".$this->tableprefix."devis.id = ? AND ".$this->tableprefix."devis.id_configuration = ?";
         return $this->execSQL($sql, array($numdevis,$idNextcloud));
     }
 
@@ -506,7 +506,7 @@ class Bdd {
             return false;
         }
 
-        $this->guardCompanyConfiguration((int)$idConfiguration, $column);
+        $this->freezeLegacyIssuers((int)$idConfiguration);
         $safeData = $this->normalizeColumnData($column, htmlentities(rtrim($data)));
         $sql = "UPDATE ".$this->tableprefix."configuration SET $column = ? WHERE id = ?";
         $this->execSQLNoData($sql, array($safeData, $idConfiguration));
@@ -564,6 +564,7 @@ class Bdd {
             $sql .= ")".$sql2.")";
 
             unset($res[0]['id']);
+            if ($table === 'devis') $res[0]['issuer_snapshot'] = null;
             if (isset($res[0]['locked'])) $res[0]['locked'] = 0;
             $res[0]['user_id'] = $this->lastinsertid($table, $CurrentCompany) + 1;
 
@@ -858,6 +859,11 @@ class Bdd {
                             }
                         } elseif ($table === 'configuration' && $field === 'sender_profiles') {
                             $row[$field] = json_encode(SenderProfile::decode($value), JSON_THROW_ON_ERROR);
+                        } elseif ($field === 'issuer_snapshot' && $value !== null) {
+                            $snapshot = json_decode($value, true, 32, JSON_THROW_ON_ERROR);
+                            $snapshot = array_intersect_key($snapshot, array_flip(self::ISSUER_FIELDS));
+                            foreach ($snapshot as $item) if (!is_scalar($item) && $item !== null) throw new \InvalidArgumentException('Invalid issuer snapshot.');
+                            $row[$field] = json_encode($snapshot, JSON_THROW_ON_ERROR);
                         } elseif (is_string($value)) {
                             $row[$field] = strip_tags(html_entity_decode($value, ENT_QUOTES, 'UTF-8'));
                         }
@@ -913,6 +919,10 @@ class Bdd {
         $this->db->beginTransaction();
         try {
             $row = $this->requireRecord($table, $id, $company);
+            $issuer = $this->issuerSnapshot($company);
+            foreach (['facture' => $id, 'devis' => $row['id_devis']] as $document => $documentId) {
+                $this->db->executeStatement('UPDATE ' . $this->tableprefix . $document . ' SET issuer_snapshot = ? WHERE id = ? AND id_configuration = ? AND issuer_snapshot IS NULL', [$issuer, $documentId, $company]);
+            }
             if ((int)$row['locked'] === 0) {
                 $paymentMeans = (string)$row['type_paiement'];
                 $normalized = InvoicePaymentMeans::normalizeTransfer($paymentMeans);
@@ -932,11 +942,22 @@ class Bdd {
         } catch (\Throwable $e) { $this->db->rollBack(); throw $e; }
     }
 
-    private function guardCompanyConfiguration(int $company, string $column): void {
-        if (in_array($column, ['path','price_decimals','quantity_decimals','changelog'], true)) return;
-        if ($this->execSQLNoJsonReturn('SELECT id FROM ' . $this->tableprefix . 'facture WHERE id_configuration = ? AND locked = 1', [$company])) {
-            throw new \DomainException('Company details are used by a locked document. Create a separate company configuration for new details.');
-        }
+    private function issuerSnapshot(int $company): string {
+        $row = $this->requireRecord('configuration', $company, $company);
+        return json_encode(array_intersect_key($row, array_flip(self::ISSUER_FIELDS)), JSON_THROW_ON_ERROR);
+    }
+
+    private const ISSUER_FIELDS = ['entreprise', 'nom', 'prenom', 'legal_one', 'legal_two', 'mail', 'telephone',
+        'adresse', 'zip_code', 'city_name', 'country_code', 'pays', 'vat_number', 'iban', 'mentions_default',
+        'devise', 'format', 'price_decimals', 'quantity_decimals', 'logo_width', 'logo_height',
+        'logo_header_width', 'logo_header_height', 'logo_footer_width', 'logo_footer_height'];
+
+    // Older invoices have no snapshot. Preserve the previous values before the first company edit.
+    private function freezeLegacyIssuers(int $company): void {
+        $issuer = $this->issuerSnapshot($company);
+        $invoices = $this->tableprefix . 'facture';
+        $this->db->executeStatement('UPDATE ' . $invoices . ' SET issuer_snapshot = ? WHERE id_configuration = ? AND locked = 1 AND issuer_snapshot IS NULL', [$issuer, $company]);
+        $this->db->executeStatement('UPDATE ' . $this->tableprefix . 'devis SET issuer_snapshot = ? WHERE id_configuration = ? AND issuer_snapshot IS NULL AND id IN (SELECT id_devis FROM ' . $invoices . ' WHERE id_configuration = ? AND locked = 1)', [$issuer, $company, $company]);
     }
 
     private function guardDocument(string $table, int $id, int $company): void {

@@ -3,7 +3,6 @@ import { showSuccess } from "@nextcloud/dialogs";
 import { translate as t } from '@nextcloud/l10n'
 import { configuration, getStats, isconfig, updateEditable } from "./ajaxRequest.js";
 import { generateUrl } from "@nextcloud/router";
-import { csrfHeaders } from "./csrf.js";
 export var baseUrl = generateUrl('/apps/gestion');
 export var cur = new Intl.NumberFormat('en', {style: 'currency', currency: 'EUR'});
 export var unitCurrency = cur;
@@ -173,29 +172,12 @@ export function getCurrency(response) {
  * @param {*} total 
  */
 export function getGlobal() {
-const url = baseUrl + '/getConfiguration';
-const options = {
-    method: 'PROPFIND',
-    headers: csrfHeaders({
-        'Content-Type': 'application/json'
-    })
-};
-
-
-return fetch(url, options)
-    .then(response => response.json())
-    .then(data => {
-        const myresp = JSON.parse(data)[0];
-
-        const mentions = document.getElementById('mentions_default');
-        if (mentions) {
-            mentions.textContent = plainText(myresp.mentions_default);
-            mentions.style.whiteSpace = 'pre-line';
-        }
-    })
-    .catch(error => {
-        console.error('Error fetching data:', error);
-    });
+    const settings = document.querySelector('[data-document-settings]');
+    const mentions = document.getElementById('mentions_default');
+    if (mentions && settings) {
+        mentions.textContent = plainText(JSON.parse(settings.dataset.documentSettings).mentions_default);
+        mentions.style.whiteSpace = 'pre-line';
+    }
 }
 
 /**

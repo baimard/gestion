@@ -149,17 +149,27 @@ class WorkspaceTest extends TestCase {
         }
     }
 
-    public function testLockedInvoiceAndQuoteKeepTheirIssuerAfterCompanyEdit(): void {
+    /** @dataProvider issuerSnapshotCases */
+    public function testLockedInvoiceAndQuoteKeepTheirIssuerAfterCompanyEdit(bool $legacy): void {
         $f = $this->fixture();
         $this->db->gestion_updateConfiguration('entreprise', 'Original', $this->company);
         $invoice = $this->db->insertFacture($this->company, $f['quote']);
         $this->db->lockDocument('facture', $invoice['id'], $this->company);
+        if ($legacy) {
+            foreach (['facture' => $invoice['id'], 'devis' => $f['quote']] as $table => $id) {
+                $this->connection->executeStatement('UPDATE *PREFIX*gestion_' . $table . ' SET issuer_snapshot = NULL WHERE id = ?', [$id]);
+            }
+        }
         $this->db->gestion_updateConfiguration('entreprise', 'Updated', $this->company);
         foreach (['facture' => $invoice['id'], 'devis' => $f['quote']] as $table => $id) {
             $row = $this->db->requireRecord($table, $id, $this->company);
             self::assertSame('Original', json_decode($row['issuer_snapshot'], true)['entreprise']);
         }
         self::assertSame('Updated', json_decode($this->db->getConfiguration($this->company), true)[0]['entreprise']);
+    }
+
+    public function issuerSnapshotCases(): array {
+        return ['newly locked' => [false], 'locked before upgrade' => [true]];
     }
 
     public function testLockedDocumentStatusesRemainEditableWithinTheCompany(): void {

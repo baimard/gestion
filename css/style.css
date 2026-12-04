@@ -1543,7 +1543,7 @@ button.electronic-invoice-help:focus-visible {
 .gestion-legal-link .gestion-section-icon { grid-column: 1 / -1; margin-block-end: 8px; }
 .gestion-legal-link h2 { grid-column: 1; margin: 0; font-size: 20px; }
 .gestion-legal-link p { grid-column: 1 / -1; margin: 0; color: var(--color-text-maxcontrast); }
-.gestion-legal-link > span:last-child { grid-column: 2; grid-row: 2; color: var(--color-primary-element-text-dark, var(--color-main-text)); }
+.gestion-legal-link > span:last-child { grid-column: 2; grid-row: 2; color: var(--color-text-maxcontrast); }
 .gestion-legal-link:is(:hover, :focus-visible) { background: var(--color-background-hover); }
 .gestion-legal-footnote { margin-block-start: 28px; padding-block-start: 16px; border-block-start: 1px solid var(--color-border); }
 .gestion-legal :is(p, li) { line-height: 1.65; overflow-wrap: anywhere; }
@@ -1552,7 +1552,10 @@ button.electronic-invoice-help:focus-visible {
 .gestion-legal-nav { margin-block: 4px 24px; }
 .gestion-legal-detail article { max-width: 76ch; margin-inline: auto; }
 .gestion-legal-detail header { padding-block-end: 12px; border-block-end: 1px solid var(--color-border); }
-.gestion-legal-detail header h1 { margin: 0; }
+.gestion-legal-detail header h1 { margin: 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.25; font-weight: 650; }
+.gestion-legal-detail h2, .gestion-legal-footnote h2 { font-size: 20px; }
+.gestion-legal-detail h3 { font-size: 18px; }
+#app .gestion-legal .material-symbols-outlined:not([data-local-icon]) { font-size: 0; }
 .gestion-legal-detail :is(section, footer) { margin-block-start: 24px; }
 .gestion-legal-detail :is(h2, h3, h4) { margin-block: 1.3em 0.4em; line-height: 1.4; }
 .gestion-legal-detail :is(p, ul) { margin-block: 0.6em; }

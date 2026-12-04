@@ -63,6 +63,14 @@ const assert = require('node:assert/strict');
             assert.equal(new URL(page.url()).pathname, new URL(url, base).pathname);
             await ready();
             await assertClosed();
+            const content = page.locator('.gestion-project-page');
+            if (suffix === '/support') {
+                assert.equal(await content.locator('a[href="https://github.com/OursSansPlus"]').count(), 1);
+            } else if (suffix === '/help') {
+                assert.equal(await content.locator('a[href*="/issues/new"]').count(), 1);
+            } else if (suffix === '/release-notes') {
+                assert.match(await content.innerText(), /Qonto/);
+            }
         }
         await open();
         await navigation.locator('#about').tap();
@@ -81,6 +89,7 @@ const assert = require('node:assert/strict');
         await toggle.click();
         assert.equal(await navigation.isVisible(), true);
         await page.setViewportSize({ width: 390, height: 844 });
+        await page.locator('.gestion-navigation-toggle[aria-expanded="false"]').waitFor();
         await assertClosed();
         assert.deepEqual(errors, []);
         console.log('Navigation passed: visible panel, touch links, scrolling, close button, backdrop, Escape/focus, background isolation, five mobile sizes and desktop transitions.');

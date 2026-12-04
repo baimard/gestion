@@ -774,6 +774,9 @@ msgstr ""
 msgid "Egyptian Pound"
 msgstr ""
 
+msgid "Electronic invoice"
+msgstr ""
+
 msgid "Electronic invoice VAT category"
 msgstr ""
 
@@ -787,9 +790,6 @@ msgid "Electronic invoicing is only for businesses in France. If your business i
 msgstr ""
 
 msgid "Electronic invoicing platform"
-msgstr ""
-
-msgid "Electroning invoice"
 msgstr ""
 
 msgid "Email"
@@ -1287,7 +1287,7 @@ msgstr ""
 msgid "Invoice number"
 msgstr ""
 
-msgid "Invoice prefixe"
+msgid "Invoice prefix"
 msgstr ""
 
 msgid "Invoice sent to Iopole! Identifier: "

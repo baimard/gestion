@@ -2583,7 +2583,7 @@ msgstr "Informations légales — ligne 2"
 msgid "Use “SIRET:” in Legal One and “SIREN:” in Legal Two for these identifiers to be included in the electronic invoice."
 msgstr "Utilisez « SIRET: » dans « Informations légales — ligne 1 » et « SIREN: » dans « Informations légales — ligne 2 » pour que ces identifiants soient inclus dans la facture électronique."
 
-msgid "Electroning invoice"
+msgid "Electronic invoice"
 msgstr "Facturation électronique"
 
 #: /app/templates/modal/configuration_modal.php:43
@@ -2604,7 +2604,7 @@ msgstr "IBAN"
 msgid "VAT Default"
 msgstr "TVA par défaut"
 
-msgid "Invoice prefixe"
+msgid "Invoice prefix"
 msgstr "Préfixe de facture"
 
 #: /app/templates/modal/configuration_modal.php:67

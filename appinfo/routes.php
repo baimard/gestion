@@ -15,6 +15,7 @@ return [
         ['name' => 'view#support', 'url' => '/support', 'verb' => 'GET'],
         ['name' => 'view#releaseNotes', 'url' => '/release-notes', 'verb' => 'GET'],
         ['name' => 'view#help', 'url' => '/help', 'verb' => 'GET'],
+        ['name' => 'view#billingGuide', 'url' => '/legalnotice/modes/{mode}', 'verb' => 'GET', 'requirements' => ['mode' => 'global|france|canada']],
         ['name' => 'view#france', 'url' => '/legalnotice/france', 'verb' => 'GET'],
 
         ['name' => 'client#getClients', 'url' => '/getClients', 'verb' => 'PROPFIND'],

@@ -57,8 +57,8 @@ class TemplateService {
         return new TemplateResponse('gestion', $template, $params);
 	}
 
-	public function information(string $page): TemplateResponse {
-		return new TemplateResponse('gestion', 'information', array_merge(['page' => $page], $this->baseParams()));
+	public function information(string $page, array $params = []): TemplateResponse {
+		return new TemplateResponse('gestion', 'information', array_merge(['page' => $page], $this->baseParams(), $params));
 	}
 
 	public function config(): TemplateResponse {

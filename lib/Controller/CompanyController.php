@@ -34,7 +34,7 @@ class CompanyController extends Controller {
 	#[UseSession]
 	public function createCompany(string $mode = 'global') {
         try {
-            $this->companyService->createCompany($mode);
+            return new \OCP\AppFramework\Http\DataResponse(['id' => $this->companyService->createCompany($mode)]);
         } catch (\InvalidArgumentException $e) {
             return new \OCP\AppFramework\Http\DataResponse(['message' => $e->getMessage()], 400);
         }

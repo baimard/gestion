@@ -9,6 +9,7 @@
             <li><?php p($l->t('Companies migrated from version 3 use France to keep their electronic invoicing settings. New companies start in Global mode.')); ?></li>
             <li><?php p($l->t('Canada mode shows GST and QST separately on ordinary Québec invoices. Quotes and invoices keep their original tax rules when the company changes mode.')); ?></li>
             <li><?php p($l->t('A guided tour takes you from setting up your company to issuing your first invoice.')); ?></li>
+            <li><?php p($l->t('Creating a company opens its details form. The Legal notice page has a guide for each billing mode.')); ?></li>
         </ul>
     </section>
     <details>

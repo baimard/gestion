@@ -43,9 +43,15 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     document.getElementById('newCompany').addEventListener('click', () => createDialog.showModal());
     document.getElementById('cancel-create-company').addEventListener('click', () => createDialog.close());
-    document.getElementById('confirm-create-company').addEventListener('click', () => {
-        createCompany(document.getElementById('new-company-mode').value);
-        createDialog.close();
+    const createButton = document.getElementById('confirm-create-company');
+    createButton.addEventListener('click', async () => {
+        createButton.disabled = true;
+        try {
+            await createCompany(modePicker.value);
+        } catch {
+            createButton.disabled = false;
+            showError(t('gestion', 'Could not create the company. Please try again.'));
+        }
     });
     document.getElementById('apply-billing-mode')?.addEventListener('click', async () => {
         const mode = document.getElementById('company-mode');
@@ -63,17 +69,30 @@ document.addEventListener('DOMContentLoaded', function() {
         } catch (error) { showError(error.message); }
     });
 
-    var openModalButton = document.getElementById('open_configuration_modal');
-    if (openModalButton) {
-        openModalButton.addEventListener('click', function() {
-            var modal = document.getElementById("configuration_modal");
-            if (modal) {
-                modal.style.display = "block";
-            }
-
+    const detailsButton = document.getElementById('open_configuration_modal');
+    if (detailsButton) {
+        const modal = document.getElementById('configuration_modal');
+        const openDetails = () => {
+            modal.style.display = 'block';
             configuration(loadConfigurationDT);
             if (providerSelect) loadElectronicInvoiceProvider();
+            document.getElementById('entreprise').focus();
+        };
+        detailsButton.addEventListener('click', openDetails);
+        const url = new URL(window.location.href);
+        const setupCompany = url.searchParams.get('setupCompany');
+        if (setupCompany !== null) {
+            url.searchParams.delete('setupCompany');
+            history.replaceState(history.state, '', url);
+            if (setupCompany === document.getElementById('CurrentCompany-select').value) {
+                openDetails();
+                document.getElementById('entreprise').select();
+            }
+        }
+        modal.addEventListener('keydown', event => {
+            if (event.key === 'Escape') modal.querySelector('.modalClose').click();
         });
+        modal.querySelector('.modalClose').addEventListener('click', () => detailsButton.focus());
     }
 
     var submitEmail = document.getElementById("submitEmail");

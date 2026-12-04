@@ -82,25 +82,15 @@ export function updateDBConfiguration(table, column, data, id) {
 /**
  * Create a new company
  */
-export function createCompany(mode) {
-    fetch(baseUrl + '/createCompany', {
+export async function createCompany(mode) {
+    const response = await fetch(baseUrl + '/createCompany', {
         method: 'PUT',
         body: JSON.stringify({mode}),
-        headers: csrfHeaders({
-            'Content-Type': 'application/json'
-        })
-    })
-    .then(response => {
-        if (response.ok) {
-            showSuccess(t('gestion', 'New company created'));
-            location.reload();
-        } else {
-            showError(t('gestion', 'There is an error.'));
-        }
-    })
-    .catch(() => {
-        showError(t('gestion', 'There is an error.'));
+        headers: csrfHeaders({'Content-Type': 'application/json'}),
     });
+    if (!response.ok) throw new Error('Company creation failed');
+    const {id} = await response.json();
+    window.location.assign(baseUrl + '/config?setupCompany=' + encodeURIComponent(id));
 }
 
 /**

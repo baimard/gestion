@@ -46,9 +46,10 @@ class CompanyService {
 		$this->session->set('CurrentCompany', $companyID);
 	}
 
-	public function createCompany(string $mode = 'global'): void {
+	public function createCompany(string $mode = 'global'): int {
 		$id = $this->myDb->createCompany($this->userId, $mode);
         $this->setCurrentCompany($id);
+        return (int)$id;
 	}
 
     public function setBillingMode(int $company, string $mode, string $tax): void {

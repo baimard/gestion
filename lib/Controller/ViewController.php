@@ -77,6 +77,12 @@ class ViewController extends Controller {
 	}
 
 	#[NoAdminRequired, NoCSRFRequired, UseSession]
+	public function billingGuide(string $mode) {
+		\OCA\Gestion\Service\BillingMode::check($mode);
+		return $this->templateService->information('legalnotice/guide', ['guideMode' => $mode]);
+	}
+
+	#[NoAdminRequired, NoCSRFRequired, UseSession]
 	public function support() {
 		return $this->templateService->information('content/support');
 	}

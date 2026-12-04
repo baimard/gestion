@@ -27,6 +27,11 @@
     <?php if (!empty($_['CurrentCompany'])): ?>
     <div class="gestion-management-grid">
         <section class="gestion-card">
+            <div class="gestion-card-heading"><span class="gestion-section-icon material-symbols-outlined" aria-hidden="true">store</span><h2><?php p($l->t('Company details')); ?></h2></div>
+            <p><?php p($l->t('Manage your identity, billing information, electronic invoicing and document appearance.')); ?></p>
+            <button type="button" class="primary" id="open_configuration_modal"><?php p($l->t('Edit company details')); ?></button>
+        </section>
+        <section class="gestion-card">
             <h2><?php p($l->t('Billing mode')); ?></h2>
             <p><?php p($l->t('This choice applies to new quotes. Existing quotes and their invoices keep their original tax rules.')); ?></p>
             <label><?php p($l->t('Company mode')); ?>
@@ -45,11 +50,6 @@
         <?php if ($_['canManageSenderProfiles'] ?? false): ?>
             <?php print_unescaped($this->inc('content/sender_profiles')); ?>
         <?php endif; ?>
-        <section class="gestion-card">
-            <div class="gestion-card-heading"><span class="gestion-section-icon material-symbols-outlined" aria-hidden="true">store</span><h2><?php p($l->t('Company details')); ?></h2></div>
-            <p><?php p($l->t('Manage your identity, billing information, electronic invoicing and document appearance.')); ?></p>
-            <button type="button" class="primary" id="open_configuration_modal"><?php p($l->t('Edit company details')); ?></button>
-        </section>
         <section class="gestion-card">
             <div class="gestion-card-heading"><span class="gestion-section-icon material-symbols-outlined" aria-hidden="true">person_add</span><h2><?php p($l->t('Access and sharing')); ?></h2></div>
             <p><?php p($l->t('Give another Nextcloud user access to this company.')); ?></p>

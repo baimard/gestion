@@ -310,6 +310,9 @@ msgstr ""
 msgid "Barbados Dollar"
 msgstr ""
 
+msgid "Before issuing an invoice"
+msgstr ""
+
 msgid "Belarusian Ruble"
 msgstr ""
 
@@ -425,6 +428,9 @@ msgstr ""
 msgid "Cambodian Riel"
 msgstr ""
 
+msgid "Canada mode covers ordinary Québec invoices. Enter your GST and QST registration numbers in the two legal information fields if you are registered. Set the default tax treatment and check it for each sale."
+msgstr ""
+
 msgid "Canada mode shows GST and QST separately on ordinary Québec invoices. Quotes and invoices keep their original tax rules when the company changes mode."
 msgstr ""
 
@@ -470,7 +476,13 @@ msgstr ""
 msgid "Changes for the current company. Recording starts with this update."
 msgstr ""
 
+msgid "Check the customer details, invoice date and number, payment terms, and the tax applied to each line. Include any wording required by your local tax authority in the document."
+msgstr ""
+
 msgid "Check the profile name, contact details, logo requirements and the maximum of 12 profiles."
+msgstr ""
+
+msgid "Check the seller and buyer identities, invoice and supply dates, amounts, VAT treatment and payment terms. Assign each invoice a unique number in a continuous chronological sequence."
 msgstr ""
 
 msgid "Check your company details, add a customer and create your first quote. The guided tour walks you through these steps."
@@ -488,17 +500,14 @@ msgstr ""
 msgid "Choose"
 msgstr ""
 
-msgid "Choose Canada for ordinary Québec invoices. Select the applicable GST and QST on each sale and enter your registration numbers in the two legal information fields. Restaurants and taxis subject to mandatory billing require a certified sales recording system."
-msgstr ""
-
-msgid "Choose France for French VAT and Factur-X. For transactions covered by the French mandate, transmission requires an approved platform."
-msgstr ""
-
 #, php-format
 msgid "Choose S for VAT at 5.5%%, 10%% or 20%%; E for a VAT-exempt supply, then verify its exemption reason in Actions; Z for a legally zero-rated taxable supply; O for an operation outside the scope of VAT; AE for reverse charge; G for export outside the EU; or K for an intra-Community supply."
 msgstr ""
 
 msgid "Choose a backup to restore"
+msgstr ""
+
+msgid "Choose a billing mode to see how to set up your company and what to check on an invoice."
 msgstr ""
 
 msgid "Choose a logo"
@@ -618,6 +627,9 @@ msgstr ""
 msgid "Costa Rican Colon"
 msgstr ""
 
+msgid "Could not create the company. Please try again."
+msgstr ""
+
 msgid "Country code"
 msgstr ""
 
@@ -637,6 +649,9 @@ msgid "Create or select a company before configuring document templates."
 msgstr ""
 
 msgid "Create or select your company, check its billing mode and enter your registration numbers in Company details."
+msgstr ""
+
+msgid "Creating a company opens its details form. The Legal notice page has a guide for each billing mode."
 msgstr ""
 
 msgid "Creation in progress …"
@@ -786,6 +801,9 @@ msgstr ""
 msgid "Electronic invoicing"
 msgstr ""
 
+msgid "Electronic invoicing and approved platforms · DGFiP"
+msgstr ""
+
 msgid "Electronic invoicing is only for businesses in France. If your business is not based in France, you can still generate and download simple PDF invoices."
 msgstr ""
 
@@ -865,6 +883,9 @@ msgid "Enter the internal document revision. Do not reuse or alter the legal num
 msgstr ""
 
 msgid "Enter the invoice number. In France, it is mandatory and must be unique within a chronological, continuous and gap-free sequence."
+msgstr ""
+
+msgid "Enter the legal business name, address and VAT number where applicable. In the two legal information fields, enter “SIRET:” followed by the SIRET and “SIREN:” followed by the SIREN for inclusion in the electronic invoice."
 msgstr ""
 
 msgid "Enter the payment due date. French business invoices must state the due date or applicable payment terms."
@@ -1005,10 +1026,17 @@ msgstr ""
 msgid "For a customer outside the EU, use “TVA non applicable – articles 259 et s. du CGI”."
 msgstr ""
 
+#, php-format
+msgid "For a sale subject to both taxes, Gestion calculates GST at 5%% and QST at 9.975%% on the price before tax. A taxable sale of CAD 1,000.00 gives CAD 50.00 in GST, CAD 99.75 in QST and a total of CAD 1,149.75."
+msgstr ""
+
 msgid "For accounting purposes, keep invoices for 10 years after the financial year closes."
 msgstr ""
 
 msgid "For category E, use this column to select the VAT exemption reason. You can also delete the product or service from the catalogue."
+msgstr ""
+
+msgid "For customers claiming input tax credits or refunds, Revenu Québec lists the information required by total sale amount, including tax. Identify the supplier, date and total. For QST, include a description of the goods or services and the applicable tax even below CAD 100."
 msgstr ""
 
 msgid "For intra-EU sales and services, both the supplier’s and the customer’s intra-EU VAT numbers must appear on the invoice for reverse charging."
@@ -1032,10 +1060,22 @@ msgstr ""
 msgid "France"
 msgstr ""
 
+msgid "France mode can generate a Factur-X PDF with embedded invoice data. If a transaction is covered by the electronic invoicing mandate, send it through an approved platform. Emailing the PDF alone does not fulfil that requirement."
+msgstr ""
+
 msgid "Free text printed on your documents. Enter the GST and QST registration numbers here."
 msgstr ""
 
+msgid "French VAT and Factur-X electronic invoices"
+msgstr ""
+
+msgid "French legal reference"
+msgstr ""
+
 msgid "From"
+msgstr ""
+
+msgid "From CAD 100, include the applicable tax amounts and supplier registration numbers. From CAD 500, also identify the buyer and state the payment terms. Consult the official table for GST and QST requirements at each threshold."
 msgstr ""
 
 msgid "GST"
@@ -1096,6 +1136,9 @@ msgid "Global currency for the application."
 msgstr ""
 
 msgid "Global default Currency"
+msgstr ""
+
+msgid "Global leaves tax decisions to you. If the French electronic invoicing mandate covers a sale, review the France guide before issuing that invoice."
 msgstr ""
 
 msgid "Global uses manual taxes. France enables Factur-X. Canada supports ordinary Québec invoices."
@@ -1386,9 +1429,6 @@ msgstr ""
 msgid "Last updated on 16 May 2022"
 msgstr ""
 
-msgid "Law firm website"
-msgstr ""
-
 msgid "Leave me a comment, but only if you like this application :)"
 msgstr ""
 
@@ -1494,6 +1534,15 @@ msgstr ""
 msgid "Manage your identity, billing information, electronic invoicing and document appearance."
 msgstr ""
 
+msgid "Mandatory billing in specific sectors"
+msgstr ""
+
+msgid "Mandatory invoice information · Entreprendre Service Public"
+msgstr ""
+
+msgid "Manual taxes and PDF invoices"
+msgstr ""
+
 msgid "March"
 msgstr ""
 
@@ -1590,9 +1639,6 @@ msgstr ""
 msgid "New companies will be created. Your existing data will not be replaced. Sharing permissions and provider credentials are not restored."
 msgstr ""
 
-msgid "New company created"
-msgstr ""
-
 msgid "Next"
 msgstr ""
 
@@ -1653,6 +1699,9 @@ msgstr ""
 msgid "Offer valid for 1 month from: "
 msgstr ""
 
+msgid "Official sources"
+msgstr ""
+
 msgid "Omani Rial"
 msgstr ""
 
@@ -1684,6 +1733,9 @@ msgid "Open navigation"
 msgstr ""
 
 msgid "Open this section"
+msgstr ""
+
+msgid "Ordinary Québec invoices with GST and QST"
 msgstr ""
 
 msgid "Others questions?"
@@ -1765,6 +1817,9 @@ msgid "Pound Sterling"
 msgstr ""
 
 msgid "Prepare paper invoices in duplicate."
+msgstr ""
+
+msgid "Preparing invoices · Revenu Québec"
 msgstr ""
 
 msgid "Preparing the email…"
@@ -1870,6 +1925,9 @@ msgid "Remove profile logo"
 msgstr ""
 
 msgid "Required"
+msgstr ""
+
+msgid "Restaurants and taxi businesses subject to mandatory billing must use the sales recording system required by Revenu Québec. This mode produces ordinary invoices."
 msgstr ""
 
 msgid "Restore a backup"
@@ -2056,6 +2114,9 @@ msgid "Set the width used for each logo in quotes, invoices and generated PDFs."
 msgstr ""
 
 msgid "Set up different contacts and logos for this company. Choose a profile on a quote to use it on the quote and its invoices."
+msgstr ""
+
+msgid "Set up your company"
 msgstr ""
 
 msgid "Settlement date"
@@ -2320,6 +2381,9 @@ msgstr ""
 msgid "The quote or sender profile could not be found in this company."
 msgstr ""
 
+msgid "The selected company changed. Reopen My company before editing its details."
+msgstr ""
+
 msgid "The template could not be saved."
 msgstr ""
 
@@ -2375,9 +2439,6 @@ msgid "This line is exempt from VAT. Check that the selected exemption reason ma
 msgstr ""
 
 msgid "This quote is locked because a linked invoice has been finalized. You can still update its status from the quotes list and download the PDF."
-msgstr ""
-
-msgid "This section provides information pertaining to the use of this application under the legal framework applicable in various countries."
 msgstr ""
 
 msgid "To"
@@ -2515,6 +2576,9 @@ msgstr ""
 msgid "Use Excel or another spreadsheet as the digital equivalent of the paper book. Record each payment received and retain the supporting documents. You can import or paste bank statement data from OFX or CSV files."
 msgstr ""
 
+msgid "Use Global when you issue ordinary PDFs and enter your own tax rates. Set the currency and default tax in My company, then enter your business name, address and the identifiers required where you trade."
+msgstr ""
+
 msgid "Use a paper book. Stationers sell ruled or preprinted receipts books in which you can enter all information by hand."
 msgstr ""
 
@@ -2627,6 +2691,9 @@ msgid "Want to talk with the community?"
 msgstr ""
 
 msgid "Welcome to GESTION"
+msgstr ""
+
+msgid "What to show on a Québec invoice"
 msgstr ""
 
 msgid "When filing the annual income tax return, sole traders must complete supplementary form 2042 C Pro to declare their self-employment income."

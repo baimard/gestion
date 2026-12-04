@@ -1,7 +1,7 @@
 <?php $french = \OCA\Gestion\Service\BillingMode::allowsFacturX($_['companyMode'] ?? null); ?>
 <div style="display: none;" id="configuration_modal" class="modal">
 	<div class="modal-content configuration-modal-content">
-		<span class="modalClose">&times;</span>
+		<button type="button" class="modalClose" aria-label="<?php p($l->t('Close')); ?>">&times;</button>
 		<h2 class="configuration-modal-title"><?php p($l->t('Company settings'));?></h2>
 		<div class="configuration-modal-layout">
 			<nav class="configuration-section-navigation" aria-label="<?php p($l->t('Company settings sections'));?>">
@@ -23,7 +23,9 @@
 					<div class="configuration-global"><label class="configuration" for="city_name"><?php p($l->t('City name'));?></label><input type="text" id="city_name" class="configuration-content editableConfiguration" data-table="configuration" data-column="city_name" data-id="" /></div>
 					<div class="configuration-global"><label class="configuration" for="legal_one"><?php p($l->t('Legal One'));?></label><input type="text" id="legal_one" class="configuration-content editableConfiguration" data-table="configuration" data-column="legal_one" data-id="" /></div>
 					<div class="configuration-global"><label class="configuration" for="legal_two"><?php p($l->t('Legal Two'));?></label><input type="text" id="legal_two" class="configuration-content editableConfiguration" data-table="configuration" data-column="legal_two" data-id="" /></div>
+                <?php if ($_['companyMode'] === 'canada'): ?>
                     <p><?php p($l->t('Free text printed on your documents. Enter the GST and QST registration numbers here.')); ?></p>
+                <?php endif; ?>
                 <?php if ($french): ?>
 					<button type="button" class="electronic-invoice-help" title="<?php p($l->t('Use “SIRET:” in Legal One and “SIREN:” in Legal Two for these identifiers to be included in the electronic invoice.')); ?>"><?php p($l->t('Electronic invoice')); ?></button>
                 <?php endif; ?>

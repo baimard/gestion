@@ -188,12 +188,13 @@ class DataService {
 		return $this->myDb->gestion_update($table, $column, $data, $id, $this->currentCompany());
 	}
 
-	public function updateConfiguration($column, $data) {
-		return $this->myDb->gestion_updateConfiguration(
-			$column,
-			$data,
-			$this->currentCompany()
-		);
+	public function updateConfiguration($column, $data, ?int $expectedCompany = null) {
+		$company = (int)$this->currentCompany();
+		if ($expectedCompany !== null && $expectedCompany !== $company) {
+			$l = \OCP\Util::getL10N('gestion');
+			throw new \DomainException($l->t('The selected company changed. Reopen My company before editing its details.'));
+		}
+		return $this->myDb->gestion_updateConfiguration($column, $data, $company);
 	}
 
 	public function duplicate($table, $id, ?string $targetMode = null): DataResponse {

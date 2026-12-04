@@ -21,6 +21,14 @@ class NavigationService {
 			"isConfig" => $this->urlGenerator->linkToRouteAbsolute("gestion.configuration.isConfig"),
 			"statistique" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.statistique"),
 			"legalnotice" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.legalnotice"),
+			"support" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.support"),
+			"releaseNotes" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.releaseNotes"),
+			"help" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.help"),
+			"billingGuides" => [
+				"global" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.billingGuide", ["mode" => "global"]),
+				"france" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.billingGuide", ["mode" => "france"]),
+				"canada" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.billingGuide", ["mode" => "canada"]),
+			],
 			"france" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.france"),
 		];
 	}

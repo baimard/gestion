@@ -37,6 +37,65 @@ class WorkspaceTest extends TestCase {
         return compact('client', 'product', 'quote', 'line');
     }
 
+    public function testOwnerCanSwitchBetweenAllCompanyModes(): void {
+        $this->assertSame('global', $this->db->requireRecord('configuration', $this->company, $this->company)['billing_mode']);
+        foreach (['france', 'canada', 'global'] as $mode) {
+            $this->db->setBillingMode($this->company, $this->owner, $mode, 'both');
+            $this->assertSame($mode, $this->db->requireRecord('configuration', $this->company, $this->company)['billing_mode']);
+        }
+    }
+
+    /** @dataProvider historicalCompanyModes */
+    public function testRestoredCompanyDefaultsDoNotChangeHistoricalQuotes(?string $oldMode, string $companyMode): void {
+        $this->fixture();
+        $backup = $this->db->exportBackup($this->owner);
+        foreach (['configuration', 'devis'] as $table) {
+            if ($oldMode === null) {
+                unset($backup['tables'][$table][0]['billing_mode']);
+            } else {
+                $backup['tables'][$table][0]['billing_mode'] = $oldMode;
+            }
+        }
+        $restored = $this->db->restoreBackup(BackupFormat::decode(json_encode($backup)), $this->owner)[0];
+        $this->assertSame($companyMode, $this->db->requireRecord('configuration', $restored, $restored)['billing_mode']);
+        $this->assertSame($oldMode ?? 'legacy', json_decode($this->db->getDevis($restored), true)[0]['billing_mode']);
+    }
+
+    public function historicalCompanyModes(): array {
+        return [[null, 'france'], ['legacy', 'france'], ['global', 'global'], ['canada', 'canada']];
+    }
+
+    public function testCanadianInvoiceKeepsItsTaxesThroughModeChangesAndRestore(): void {
+        $this->assertSame('global', $this->db->requireRecord('configuration', $this->company, $this->company)['billing_mode']);
+        $this->db->setBillingMode($this->company, $this->owner, 'canada', 'both');
+        $f = $this->fixture();
+        $this->db->gestion_update('produit', 'prix_unitaire', '1000', $f['product'], $this->company);
+        $invoice = $this->db->insertFacture($this->company, $f['quote']);
+        $this->db->setBillingMode($this->company, $this->owner, 'france', 'both');
+        $this->db->lockDocument('facture', $invoice['id'], $this->company);
+        $this->assertSame('canada', json_decode($this->db->getOneFacture($invoice['id'], $this->company), true)[0]['billing_mode']);
+        $detail = json_decode($this->db->getListProduit($f['quote'], $this->company), true)[0]['tax_detail'];
+        $this->assertSame(100000, $detail['net']);
+        $this->assertSame([5000, 9975], array_column($detail['taxes'], 'cents'));
+        $restored = $this->db->restoreBackup(BackupFormat::decode(json_encode($this->db->exportBackup($this->owner))), $this->owner)[0];
+        $quote = json_decode($this->db->getDevis($restored), true)[0]['id'];
+        $this->assertSame($detail, json_decode($this->db->getListProduit($quote, $restored), true)[0]['tax_detail']);
+    }
+
+    public function testQuebecDefaultAndLineOverridesUseSeparateTaxes(): void {
+        $this->db->setBillingMode($this->company, $this->owner, 'canada', 'both');
+        $f = $this->fixture();
+        $this->db->gestion_update('produit', 'prix_unitaire', '100', $f['product'], $this->company);
+        $read = fn () => json_decode($this->db->getListProduit($f['quote'], $this->company), true)[0]['tax_detail'];
+        $this->assertSame([500, 998], array_column($read()['taxes'], 'cents'));
+        $this->db->gestion_update('devis', 'quebec_tax', 'gst', $f['quote'], $this->company);
+        $this->assertSame(['GST'], array_column($read()['taxes'], 'name'));
+        $this->db->gestion_update('produit', 'quebec_tax', 'qst', $f['product'], $this->company);
+        $this->assertSame(['QST'], array_column($read()['taxes'], 'name'));
+        $this->db->gestion_update('produit_devis', 'quebec_tax', 'zero', $f['line'], $this->company);
+        $this->assertSame(['treatment'=>'zero', 'net'=>10000, 'taxes'=>[]], $read());
+    }
+
     public function testLogoDimensionsPersistAndSurviveBackupRestoration(): void {
         foreach (['logo_height', 'logo_header_height', 'logo_footer_height'] as $field) {
             $this->assertSame(0, (int)json_decode($this->db->getConfiguration($this->company), true)[0][$field]);

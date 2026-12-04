@@ -1,3 +1,4 @@
+import { showError } from '@nextcloud/dialogs';
 import { initializeSenderProfiles } from './modules/senderProfiles.js';
 import { initializeCompanyLogoUpload } from './modules/logoUpload.js';
 import "../css/mycss.less";
@@ -13,7 +14,7 @@ const providerUrl = () => OC.generateUrl('/apps/gestion/einvoice/provider');
 document.addEventListener('DOMContentLoaded', function() {
     initializeSenderProfiles();
     initializeCompanyLogoUpload();
-    globalConfiguration(false);
+    if (document.getElementById('company-mode')) globalConfiguration(false);
     initializeConfigurationSectionNavigation();
 
     const providerSelect = document.getElementById('einvoice_provider');
@@ -33,17 +34,65 @@ document.addEventListener('DOMContentLoaded', function() {
         modal.style.display = "block";
     });
 
-    var openModalButton = document.getElementById('open_configuration_modal');
-    if (openModalButton) {
-        openModalButton.addEventListener('click', function() {
-            var modal = document.getElementById("configuration_modal");
-            if (modal) {
-                modal.style.display = "block";
-            }
+    const createDialog = document.getElementById('company-create-dialog');
+    const modePicker = document.getElementById('new-company-mode');
+    modePicker.addEventListener('change', () => {
+        for (const example of createDialog.querySelectorAll('[data-example-mode]')) {
+            example.hidden = example.dataset.exampleMode !== modePicker.value;
+        }
+    });
+    document.getElementById('newCompany').addEventListener('click', () => createDialog.showModal());
+    document.getElementById('cancel-create-company').addEventListener('click', () => createDialog.close());
+    const createButton = document.getElementById('confirm-create-company');
+    createButton.addEventListener('click', async () => {
+        createButton.disabled = true;
+        try {
+            await createCompany(modePicker.value);
+        } catch {
+            createButton.disabled = false;
+            showError(t('gestion', 'Could not create the company. Please try again.'));
+        }
+    });
+    document.getElementById('apply-billing-mode')?.addEventListener('click', async () => {
+        const mode = document.getElementById('company-mode');
+        const tax = document.getElementById('company-default-tax');
+        if (mode.value !== mode.querySelector('[selected]')?.value &&
+            !window.confirm(t('gestion', 'Apply this mode to new quotes? Existing documents keep their tax rules.'))) return;
+        try {
+            const response = await fetch(OC.generateUrl('/apps/gestion/company/billing-mode'), {
+                method: 'POST', headers: csrfHeaders({'Content-Type': 'application/json'}),
+                body: JSON.stringify({mode: mode.value, tax: mode.value === 'canada' ? tax?.value || 'both' : 'both',
+                    company: Number(document.getElementById('CurrentCompany-select').value)}),
+            });
+            if (!response.ok) throw new Error(t('gestion', 'Unable to save this change.'));
+            location.reload();
+        } catch (error) { showError(error.message); }
+    });
 
+    const detailsButton = document.getElementById('open_configuration_modal');
+    if (detailsButton) {
+        const modal = document.getElementById('configuration_modal');
+        const openDetails = () => {
+            modal.style.display = 'block';
             configuration(loadConfigurationDT);
-            loadElectronicInvoiceProvider();
+            if (providerSelect) loadElectronicInvoiceProvider();
+            document.getElementById('entreprise').focus();
+        };
+        detailsButton.addEventListener('click', openDetails);
+        const url = new URL(window.location.href);
+        const setupCompany = url.searchParams.get('setupCompany');
+        if (setupCompany !== null) {
+            url.searchParams.delete('setupCompany');
+            history.replaceState(history.state, '', url);
+            if (setupCompany === document.getElementById('CurrentCompany-select').value) {
+                openDetails();
+                document.getElementById('entreprise').select();
+            }
+        }
+        modal.addEventListener('keydown', event => {
+            if (event.key === 'Escape') modal.querySelector('.modalClose').click();
         });
+        modal.querySelector('.modalClose').addEventListener('click', () => detailsButton.focus());
     }
 
     var submitEmail = document.getElementById("submitEmail");
@@ -58,11 +107,6 @@ document.addEventListener('DOMContentLoaded', function() {
             delShareUser(this.getAttribute('data-uid'));
         });
     });
-
-    var newCompany = document.getElementById("newCompany");
-    if (newCompany) {
-        newCompany.addEventListener("click", function() { createCompany(); });
-    }
 
     var deleteCompanyButton = document.getElementById("deleteCompany");
     if (deleteCompanyButton) {

@@ -1,4 +1,5 @@
 import { renderTurnover } from "./statistics.js";
+import { taxLabel, taxOptions } from './quebecTaxes.js';
 import { escapeHtml } from "./text.js";
 import { lineTotal } from './commercialMath.js';
 import { showMessage, showSuccess, showError } from "@nextcloud/dialogs";
@@ -81,24 +82,15 @@ export function updateDBConfiguration(table, column, data, id) {
 /**
  * Create a new company
  */
-export function createCompany() {
-    fetch(baseUrl + '/createCompany', {
+export async function createCompany(mode) {
+    const response = await fetch(baseUrl + '/createCompany', {
         method: 'PUT',
-        headers: csrfHeaders({
-            'Content-Type': 'application/json'
-        })
-    })
-    .then(response => {
-        if (response.ok) {
-            showSuccess(t('gestion', 'New company created'));
-            location.reload();
-        } else {
-            showError(t('gestion', 'There is an error.'));
-        }
-    })
-    .catch(() => {
-        showError(t('gestion', 'There is an error.'));
+        body: JSON.stringify({mode}),
+        headers: csrfHeaders({'Content-Type': 'application/json'}),
     });
+    if (!response.ok) throw new Error('Company creation failed');
+    const {id} = await response.json();
+    window.location.assign(baseUrl + '/config?setupCompany=' + encodeURIComponent(id));
 }
 
 /**
@@ -166,12 +158,28 @@ export function updateCurrentCompany(companyID) {
  * @param table
  * @param id 
  */
-export function duplicateDB(table, id, callback=null, modifier=null) {
+export async function duplicateDB(table, id, callback=null, modifier=null, targetMode=null) {
     var myData = {
         table: table,
         id: id,
+        targetMode,
     };
-    if (window.confirm(t('gestion', 'Are you sure you want to duplicate?'))) {
+    let message = t('gestion', 'Are you sure you want to duplicate?');
+    if (targetMode) {
+        try {
+            const response = await fetch(baseUrl + '/quotes/copy-preview', {
+                method: 'POST', headers: csrfHeaders({'Content-Type': 'application/json'}),
+                body: JSON.stringify({id, targetMode}),
+            });
+            if (!response.ok) return showResponseError(response);
+            const {original, copy, originalCurrency, currency} = await response.json();
+            const money = (amount, code) => new Intl.NumberFormat(cur.resolvedOptions().locale, {style: 'currency', currency: code}).format(amount);
+            message = t('gestion', 'Create a draft in the current mode? Review its taxes and total before invoicing.')
+                + '\n' + money(original, originalCurrency) + ' → ' + money(copy, currency);
+            if (currency === originalCurrency) message += ' (' + money(copy - original, currency) + ')';
+        } catch { return showError(t('gestion', 'Unable to save this change.')); }
+    }
+    if (window.confirm(message)) {
         fetch(baseUrl + '/duplicate', {
             method: 'PUT',
             headers: csrfHeaders({
@@ -489,6 +497,8 @@ export function getProduitsById() {
         let totalTTCGlobal = 0;
 
         const vatGroups = {};
+        const taxGroups = new Map();
+        const taxRate = new Intl.NumberFormat(cur.resolvedOptions().locale, {maximumFractionDigits: 3});
         const isInvoice = document.getElementById('produits').dataset.type === 'facture';
         const readOnly = isInvoice || document.querySelector('[data-document-lock]')?.dataset.locked === '1';
         var res = JSON.parse(data);
@@ -496,6 +506,25 @@ export function getProduitsById() {
         res.forEach(myresp => {
             for (const field of ['reference', 'description', 'comment']) myresp[field] = escapeHtml(myresp[field]);
             const vat = parseFloat(myresp.vat || 0);
+            const detail = myresp.tax_detail;
+            let taxes = vat + ' %';
+            let lineGross = lineTotal(myresp) * (1 + vat / 100);
+            if (detail) {
+                const amounts = detail.taxes.map(tax => {
+                    const label = taxLabel(tax.name.toLowerCase()) + ' ' + taxRate.format(tax.rate / 1000) + ' %';
+                    const group = taxGroups.get(label) || {quantity: 0, net: 0, cents: 0};
+                    group.quantity += Number(myresp.quantite);
+                    group.net += detail.net;
+                    group.cents += tax.cents;
+                    taxGroups.set(label, group);
+                    return escapeHtml(label);
+                });
+                taxes = amounts.join('<br>') || escapeHtml(taxLabel(detail.treatment));
+                if (!readOnly) {
+                    taxes += `<select data-html2canvas-ignore class="quebec-line-tax" data-id="${myresp.pdid}" aria-label="${t('gestion', 'Line taxes')}">${taxOptions(myresp.quebec_tax)}</select>`;
+                }
+                lineGross = (detail.net + detail.taxes.reduce((sum, tax) => sum + tax.cents, 0)) / 100;
+            }
             const reference = readOnly
                 ? `<span>${myresp.reference}</span>`
                 : `<button type="button" data-val="${myresp.pid}" data-id="${myresp.pdid}" class="product-reference-selector" title="${t('gestion', 'Click here to change the product')}"><span>${myresp.reference}</span></button>`;
@@ -540,12 +569,14 @@ export function getProduitsById() {
                     <td class="document-amount">${unitCurrency.format(myresp.prix_unitaire)}</td>
                     <td class="document-amount"><span class="${readOnly ? '' : 'editableNumber getProduitsById'}" data-modifier="getProduitsById" data-table="produit_devis" data-column="discount" data-id="${myresp.pdid}">${Number(myresp.discount || 0)}</span> %</td>
                     <td class="document-amount">${cur.format(lineTotal(myresp))}</td>
-                    <td class="document-amount">${vat} %</td>
-                    <td class="document-amount">${cur.format((lineTotal(myresp)) * (1 + vat / 100))}</td>
+                    <td class="document-amount">${taxes}</td>
+                    <td class="document-amount">${cur.format(lineGross)}</td>
                 </tr>`;
 
                 const quantity = Number(myresp.quantite);
                 const totalHT = lineTotal(myresp);
+                totalHTGlobal += totalHT;
+                if (detail) return;
                 const totalTVA = totalHT * (vat / 100);
                 const totalTTC = totalHT + totalTVA;
 
@@ -564,9 +595,7 @@ export function getProduitsById() {
                 vatGroups[vat].totalTVA += totalTVA;
                 vatGroups[vat].totalTTC += totalTTC;
 
-                totalHTGlobal += totalHT;
-                totalTVAGlobal += totalTVA;
-                totalTTCGlobal += totalTTC;
+
             }
         }); 
 
@@ -580,10 +609,18 @@ export function getProduitsById() {
             group.totalTTC = group.totalHT + group.totalTVA;
             totalTVAGlobal += group.totalTVA;
         });
+        for (const group of taxGroups.values()) totalTVAGlobal += group.cents / 100;
         totalTTCGlobal = totalHTGlobal + totalTVAGlobal;
         const totalBody = document.getElementById('totaldevis')?.querySelector('tbody');
         if (totalBody) totalBody.innerHTML = '';
 
+        for (const [label, group] of taxGroups) {
+            const row = totalBody?.insertRow();
+            if (!row) continue;
+            for (const value of [group.quantity, cur.format(group.net / 100), label, cur.format(group.cents / 100)]) {
+                row.insertCell().textContent = value;
+            }
+        }
         Object.keys(vatGroups).forEach(vat => {
             const row = `
                 <tr>

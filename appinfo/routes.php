@@ -12,6 +12,10 @@ return [
         ['name' => 'announcement#acknowledge', 'url' => '/announcements/acknowledge', 'verb' => 'POST'],
         ['name' => 'view#statistique', 'url' => '/statistique', 'verb' => 'GET'],
         ['name' => 'view#legalnotice', 'url' => '/legalnotice', 'verb' => 'GET'],
+        ['name' => 'view#support', 'url' => '/support', 'verb' => 'GET'],
+        ['name' => 'view#releaseNotes', 'url' => '/release-notes', 'verb' => 'GET'],
+        ['name' => 'view#help', 'url' => '/help', 'verb' => 'GET'],
+        ['name' => 'view#billingGuide', 'url' => '/legalnotice/modes/{mode}', 'verb' => 'GET', 'requirements' => ['mode' => 'global|france|canada']],
         ['name' => 'view#france', 'url' => '/legalnotice/france', 'verb' => 'GET'],
 
         ['name' => 'client#getClients', 'url' => '/getClients', 'verb' => 'PROPFIND'],
@@ -60,6 +64,8 @@ return [
         ['name' => 'crud#lockDocument', 'url' => '/documents/lock', 'verb' => 'POST'],
         ['name' => 'crud#history', 'url' => '/history', 'verb' => 'GET'],
 
+        ['name' => 'crud#previewQuoteCopy', 'url' => '/quotes/copy-preview', 'verb' => 'POST'],
+        ['name' => 'company#billingMode', 'url' => '/company/billing-mode', 'verb' => 'POST'],
         ['name' => 'company#createCompany', 'url' => '/createCompany', 'verb' => 'PUT'],
         ['name' => 'company#deleteCompany', 'url' => '/deleteCompany', 'verb' => 'DELETE'],
         ['name' => 'company#setCurrentCompany', 'url' => '/updateSession', 'verb' => 'POST'],

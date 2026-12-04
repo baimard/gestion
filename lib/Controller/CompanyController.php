@@ -7,7 +7,20 @@ use OCP\AppFramework\Http\Attribute\UseSession;
 use OCP\IRequest;
 
 class CompanyController extends Controller {
-	private CompanyService $companyService;
+    #[\OCP\AppFramework\Http\Attribute\NoAdminRequired]
+    #[UseSession]
+    public function billingMode(int $company, string $mode, string $tax = 'both'): \OCP\AppFramework\Http\DataResponse {
+        try {
+            $this->companyService->setBillingMode($company, $mode, $tax);
+            return new \OCP\AppFramework\Http\DataResponse(['saved' => true]);
+        } catch (\DomainException $e) {
+            return new \OCP\AppFramework\Http\DataResponse(['message' => $e->getMessage()], 409);
+        } catch (\InvalidArgumentException $e) {
+            return new \OCP\AppFramework\Http\DataResponse(['message' => $e->getMessage()], 400);
+        }
+    }
+
+    private CompanyService $companyService;
 
 	public function __construct($AppName, IRequest $request, CompanyService $companyService) {
 		parent::__construct($AppName, $request);
@@ -19,8 +32,12 @@ class CompanyController extends Controller {
 	 * @UseSession
 	 */
 	#[UseSession]
-	public function createCompany() {
-		$this->companyService->createCompany();
+	public function createCompany(string $mode = 'global') {
+        try {
+            return new \OCP\AppFramework\Http\DataResponse(['id' => $this->companyService->createCompany($mode)]);
+        } catch (\InvalidArgumentException $e) {
+            return new \OCP\AppFramework\Http\DataResponse(['message' => $e->getMessage()], 400);
+        }
 	}
 
 	/**

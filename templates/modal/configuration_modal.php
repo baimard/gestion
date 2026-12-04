@@ -1,12 +1,15 @@
+<?php $french = \OCA\Gestion\Service\BillingMode::allowsFacturX($_['companyMode'] ?? null); ?>
 <div style="display: none;" id="configuration_modal" class="modal">
 	<div class="modal-content configuration-modal-content">
-		<span class="modalClose">&times;</span>
+		<button type="button" class="modalClose" aria-label="<?php p($l->t('Close')); ?>">&times;</button>
 		<h2 class="configuration-modal-title"><?php p($l->t('Company settings'));?></h2>
 		<div class="configuration-modal-layout">
 			<nav class="configuration-section-navigation" aria-label="<?php p($l->t('Company settings sections'));?>">
 				<a class="configuration-section-link active" href="#configuration-general"><?php p($l->t('General'));?></a>
 				<a class="configuration-section-link" href="#configuration-invoicing"><?php p($l->t('Invoicing'));?></a>
+                <?php if ($french): ?>
 				<a class="configuration-section-link" href="#configuration-electronic-invoicing"><?php p($l->t('Electronic invoicing'));?></a>
+                <?php endif; ?>
 				<a class="configuration-section-link" href="#configuration-logos"><?php p($l->t('Logos'));?></a>
 			</nav>
 			<div class="configuration-sections">
@@ -20,7 +23,12 @@
 					<div class="configuration-global"><label class="configuration" for="city_name"><?php p($l->t('City name'));?></label><input type="text" id="city_name" class="configuration-content editableConfiguration" data-table="configuration" data-column="city_name" data-id="" /></div>
 					<div class="configuration-global"><label class="configuration" for="legal_one"><?php p($l->t('Legal One'));?></label><input type="text" id="legal_one" class="configuration-content editableConfiguration" data-table="configuration" data-column="legal_one" data-id="" /></div>
 					<div class="configuration-global"><label class="configuration" for="legal_two"><?php p($l->t('Legal Two'));?></label><input type="text" id="legal_two" class="configuration-content editableConfiguration" data-table="configuration" data-column="legal_two" data-id="" /></div>
+                <?php if ($_['companyMode'] === 'canada'): ?>
+                    <p><?php p($l->t('Free text printed on your documents. Enter the GST and QST registration numbers here.')); ?></p>
+                <?php endif; ?>
+                <?php if ($french): ?>
 					<button type="button" class="electronic-invoice-help" title="<?php p($l->t('Use “SIRET:” in Legal One and “SIREN:” in Legal Two for these identifiers to be included in the electronic invoice.')); ?>"><?php p($l->t('Electronic invoice')); ?></button>
+                <?php endif; ?>
 					<div class="configuration-global"><label class="configuration" for="telephone"><?php p($l->t('Cellphone'));?></label><input type="text" id="telephone" class="configuration-content editableConfiguration" data-table="configuration" data-column="telephone" data-id="" /></div>
 					<div class="configuration-global"><label class="configuration" for="mail"><?php p($l->t('Mail'));?></label><input type="text" id="mail" class="configuration-content editableConfiguration" data-table="configuration" data-column="mail" data-id="" /></div>
 					<div class="configuration-global"><label class="configuration" for="vat_number"><?php p($l->t('VAT number'));?></label><input type="text" id="vat_number" class="configuration-content editableConfiguration" data-table="configuration" data-column="vat_number" data-id="" /></div>
@@ -28,12 +36,15 @@
 				</section>
 				<section id="configuration-invoicing" class="configuration-section" tabindex="-1">
 					<h2><?php p($l->t('Invoicing'));?></h2>
+                <?php if ($_['companyMode'] !== 'canada'): ?>
 					<div class="configuration-global"><label class="configuration" for="tva_default"><?php p($l->t('VAT Default'));?></label><input type="number" id="tva_default" class="configuration-content editableConfiguration" data-table="configuration" data-column="tva_default" data-id="" /> %</div>
+                <?php endif; ?>
 					<div class="configuration-global"><label class="configuration" for="facture_prefixe"><?php p($l->t('Invoice prefix'));?></label><input type="text" id="facture_prefixe" class="configuration-content editableConfiguration" data-table="configuration" data-column="facture_prefixe" data-id="" /></div>
 					<div class="configuration-global"><label class="configuration" for="currency"><?php p($l->t('Currency Select'));?></label><select id="currency" class="configuration-content editableConfigurationSelect" data-table="configuration" data-column="devise" data-id=""></select></div>
 					<div class="configuration-global"><label class="configuration" for="format"><?php p($l->t('Format Select'));?></label><select id="format" class="configuration-content editableConfigurationSelect" data-table="configuration" data-column="format" data-id=""></select></div>
 					<div class="configuration-global"><label class="configuration" for="mentions_default"><?php p($l->t('Mentions Default'));?></label><textarea id="mentions_default" class="configuration-content editableConfiguration" data-table="configuration" data-column="mentions_default" data-id="" rows="5"></textarea></div>
 				</section>
+                <?php if ($french): ?>
 				<section id="configuration-electronic-invoicing" class="configuration-section" tabindex="-1">
 					<h2><?php p($l->t('Electronic invoicing platform'));?></h2>
 					<p><?php p($l->t('Electronic invoicing is only for businesses in France. If your business is not based in France, you can still generate and download simple PDF invoices.'));?></p>
@@ -48,6 +59,7 @@
 					</div>
 					<p><button type="button" id="save_einvoice_provider"><?php p($l->t('Save electronic invoicing platform'));?></button> <span id="einvoice_provider_status"></span></p>
 				</section>
+                <?php endif; ?>
 				<section id="configuration-logos" class="configuration-section" tabindex="-1">
 					<h2><?php p($l->t('Logos'));?></h2>
 					<p><?php p($l->t('Set the width used for each logo in quotes, invoices and generated PDFs.'));?></p>

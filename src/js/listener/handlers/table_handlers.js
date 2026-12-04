@@ -31,7 +31,8 @@ export function handleNewItemClick(target) {
 }
 
 export function duplicateItem(target) {
-    duplicateDB(target.dataset.table, target.dataset.id, reloadDataTable, target.dataset.modifier);
+    duplicateDB(target.dataset.table, target.dataset.id, reloadDataTable, target.dataset.modifier,
+        target.dataset.copyMode ? document.querySelector('.gestion-nav').dataset.companyMode : null);
 }
 
 export function deleteItem(target) {

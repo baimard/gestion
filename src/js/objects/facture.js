@@ -37,6 +37,7 @@ export class Facture {
    */
   constructor(myresp) {
     this.id = myresp.id;
+    this.facturX = ['france', 'legacy'].includes(myresp.billing_mode);
     this.locked = Number(myresp.locked) === 1;
     this.user_id = myresp.user_id;
     this.date = ((myresp.date == null || myresp.date.length === 0) ? '-' : myresp.date);
@@ -78,8 +79,8 @@ export class Facture {
           ${this.locked ? '' : `<button type="button" data-lock-invoice="${this.id}" data-document-label="${this.num}" class="document-action"><span class="material-symbols">lock</span><span>${t('gestion', 'Finalize and lock')}</span></button>`}
           <button type="button" data-url="${this.baseUrl}" class="document-action downloadDocumentPdf"><span class="material-symbols">download</span><span>${t('gestion', 'Download PDF')}</span></button>
           <button type="button" data-url="${this.baseUrl}" class="document-action sendDocumentMail"><span class="material-symbols">mail</span><span>${t('gestion', 'Send by email')}</span></button>
-          <button type="button" data-url="${this.baseUrl}" class="document-action downloadFacturX"><span class="material-symbols">receipt_long</span><span>${t('gestion', 'Factur-X PDF + XML')}</span></button>
-          <button type="button" data-url="${this.baseUrl}" class="document-action downloadFacturXml"><span class="material-symbols">data_object</span><span>${t('gestion', 'Factur-X XML')}</span></button>
+          ${this.facturX ? `<button type="button" data-url="${this.baseUrl}" class="document-action downloadFacturX"><span class="material-symbols">receipt_long</span><span>${t('gestion', 'Factur-X PDF + XML')}</span></button>
+          <button type="button" data-url="${this.baseUrl}" class="document-action downloadFacturXml"><span class="material-symbols">data_object</span><span>${t('gestion', 'Factur-X XML')}</span></button>` : ''}
           <button type="button" data-modifier="facture" data-id="${this.id}" data-table="facture" class="document-action deleteItem"><span class="material-symbols">delete</span><span>${t('gestion', 'Delete')}</span></button>
         </div>
       </details>`

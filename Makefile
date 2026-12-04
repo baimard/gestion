@@ -205,12 +205,27 @@ validate-facturx:
 testPanther:
 	php tests/Unit/Panther/IhmTest.php
 
-translate:
-	./translationtool.phar convert-po-files
+# Use the same extractor and PO conversion as Nextcloud's Transifex sync.
+translation_tool ?= $(build_tools_directory)/translationtool.phar
+translation_tool_revision = 1fffc186f720519e2c70d957020070180286dfdc
+translation_tool_sha256 = 762fc2843d03276db1f6c405240740e6d5f4f91893ee721dc08dd1a0e14cd3f4
+translation_pot = translationfiles/templates/gestion.pot
 
-.PHONY: translationtool.phar
-translationtool.phar: install-composer-deps
-	php -d phar.readonly=off vendor/bin/phar-composer build src
+$(translation_tool):
+	mkdir -p "$(dir $@)"
+	curl -fsSL "https://raw.githubusercontent.com/nextcloud/docker-ci/$(translation_tool_revision)/translations/translationtool/translationtool.phar" -o "$@.tmp"
+	printf '%s  %s\n' "$(translation_tool_sha256)" "$@.tmp" | sha256sum --check
+	mv "$@.tmp" "$@"
+
+.PHONY: translation-source translate
+translation-source: $(translation_tool)
+	php "$(translation_tool)" create-pot-files
+	LC_ALL=C msgcat --sort-output --no-wrap --no-location "$(translation_pot)" -o "$(translation_pot).tmp"
+	sed '/^"POT-Creation-Date:/d' "$(translation_pot).tmp" > "$(translation_pot)"
+	rm "$(translation_pot).tmp"
+
+translate: $(translation_tool)
+	php "$(translation_tool)" convert-po-files
 
 install-composer-deps: composer.phar
 	composer update

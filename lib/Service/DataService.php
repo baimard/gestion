@@ -26,6 +26,38 @@ class DataService {
         $this->myDb->lockDocument($table, $id, (int)$this->currentCompany());
     }
 
+    public function previewQuoteCopy(int $id, string $targetMode): array {
+        BillingMode::check($targetMode);
+        $quote = json_decode($this->getOneDevis($id))[0] ?? null;
+        if (!$quote) throw new \InvalidArgumentException('Quote not found.');
+        $company = json_decode($this->getConfiguration())[0];
+        if ($company->billing_mode !== $targetMode) throw new \DomainException('The company mode changed.');
+        $lines = json_decode($this->getProduitsById($id), true, 512, JSON_THROW_ON_ERROR);
+        $current = $this->quoteGross($lines, $quote->billing_mode, null);
+        $copy = $this->quoteGross($lines, $targetMode, $company->quebec_tax);
+        $issuer = json_decode($this->getConfiguration($quote))[0];
+        return ['original' => $current, 'copy' => $copy, 'originalCurrency' => FacturXService::currency($issuer), 'currency' => FacturXService::currency($company)];
+    }
+
+    private function quoteGross(array $lines, string $mode, ?string $copyDefault): float {
+        if ($mode !== 'canada') {
+            $products = array_map(static fn (array $row) => (object)$row, $lines);
+            return (new FacturXService())->calculateTotals($products)['totalTTC'];
+        }
+        $cents = 0;
+        foreach ($lines as $row) {
+            if ($row['header']) continue;
+            $detail = $row['tax_detail'] ?? null;
+            if ($copyDefault !== null) {
+                $row['quebec_tax'] = 'inherit';
+                $row['document_tax'] = $copyDefault;
+                $detail = QuebecTaxes::forLine($row);
+            }
+            $cents += $detail['net'] + array_sum(array_column($detail['taxes'], 'cents'));
+        }
+        return $cents / 100;
+    }
+
     public function prepareDocumentForSending(string $table, int $id): bool {
         if (!in_array($table, ['devis', 'facture'], true)) throw new \InvalidArgumentException('Invalid document type.');
         $company = (int)$this->currentCompany();
@@ -156,19 +188,20 @@ class DataService {
 		return $this->myDb->gestion_update($table, $column, $data, $id, $this->currentCompany());
 	}
 
-	public function updateConfiguration($column, $data) {
-		return $this->myDb->gestion_updateConfiguration(
-			$column,
-			$data,
-			$this->currentCompany()
-		);
+	public function updateConfiguration($column, $data, ?int $expectedCompany = null) {
+		$company = (int)$this->currentCompany();
+		if ($expectedCompany !== null && $expectedCompany !== $company) {
+			$l = \OCP\Util::getL10N('gestion');
+			throw new \DomainException($l->t('The selected company changed. Reopen My company before editing its details.'));
+		}
+		return $this->myDb->gestion_updateConfiguration($column, $data, $company);
 	}
 
-	public function duplicate($table, $id): DataResponse {
+	public function duplicate($table, $id, ?string $targetMode = null): DataResponse {
 		if ($table === 'facture') {
 			return new DataResponse('', 403, ['Content-Type' => 'application/json']);
 		}
-		if ($this->myDb->gestion_duplicate($table, $id, $this->currentCompany())) {
+		if ($this->myDb->gestion_duplicate($table, $id, $this->currentCompany(), $targetMode)) {
 			return new DataResponse("", 200, ['Content-Type' => 'application/json']);
 		}
 

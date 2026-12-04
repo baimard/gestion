@@ -25,7 +25,7 @@ use Smalot\PdfParser\Parser;
 class FacturXDeliveryTest extends TestCase {
     /** @dataProvider deliveryModes */
     public function testSavedInvoiceAppearsInThePdfAndEmbeddedXml(bool $send): void {
-        $invoice = ['id' => 17, 'id_devis' => 9, 'num' => 'INV-17', 'dnum' => 'Q-9', 'version' => '1',
+        $invoice = ['billing_mode' => 'france', 'id' => 17, 'id_devis' => 9, 'num' => 'INV-17', 'dnum' => 'Q-9', 'version' => '1',
             'entreprise' => 'Customer Test', 'date' => '2026-11-21', 'date_paiement' => '2026-12-21',
             'type_paiement' => '58', 'comment' => 'Invoice comment'];
         $company = ['entreprise' => 'Seller Test', 'devise' => 'USD', 'format' => 'en-US', 'adresse' => '123 Test St',

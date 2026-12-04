@@ -1469,3 +1469,94 @@ button.electronic-invoice-help:focus-visible {
     .gestion-template-block-list label, .gestion-template-required { grid-row: 2; }
     .gestion-template-sheet { min-height: 360px; }
 }
+
+#gestion-guide {
+    box-sizing: border-box;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    position: fixed;
+    inset-inline-end: 1rem;
+    bottom: 1rem;
+    z-index: 2100;
+    width: min(24rem, calc(100vw - 2rem));
+    background: var(--color-main-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-large);
+    box-shadow: 0 4px 20px var(--color-box-shadow);
+    padding: 1rem;
+}
+#gestion-guide p { margin: .5rem 0 1rem; }
+#company-create-dialog:not([open]) { display: none; }
+#company-create-dialog { max-width: min(32rem, 90vw); padding: 1.5rem; border-radius: var(--border-radius-large); }
+#company-create-dialog p { margin: 1rem 0; }
+
+#app-content #contentTable.gestion-project-page {
+    max-width: 860px;
+    box-sizing: border-box;
+    line-height: 1.6;
+}
+.gestion-project-page section + section { margin-block-start: 28px; }
+.gestion-project-page :is(h1, h2, h3) { line-height: 1.3; }
+.gestion-project-page :is(h2, h3) { margin-block: 20px 8px; }
+.gestion-project-page p { margin-block: 10px; }
+.gestion-project-page ul { list-style: disc; padding-inline-start: 24px; }
+.gestion-project-page li { margin-block: 6px; }
+.gestion-project-page a:not(.button) { text-decoration: underline; }
+.gestion-project-page .button { display: inline-block; white-space: normal; }
+
+#modalConfig .gestion-author-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-block-start: 20px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-large, 12px);
+    color: var(--color-main-text);
+    text-decoration: none;
+}
+#modalConfig .gestion-author-link:hover { background-color: var(--color-background-hover); }
+.gestion-author-link img { flex: none; border-radius: 12px; background: #191815; }
+.gestion-author-link strong, .gestion-author-link small { display: block; }
+.gestion-author-link small { color: var(--color-text-maxcontrast); }
+.gestion-author-link .material-symbols-outlined { margin-inline-start: auto; font-size: 18px; }
+
+#app-content #contentTable.gestion-legal {
+    box-sizing: border-box;
+    max-width: 1160px;
+}
+.gestion-legal .gestion-page-heading { margin-block-end: 28px; }
+.gestion-legal-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
+}
+.gestion-legal .gestion-legal-link {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    gap: 8px 12px;
+    padding: 22px;
+    color: var(--color-main-text);
+    text-decoration: none;
+}
+.gestion-legal-link .gestion-section-icon { grid-column: 1 / -1; margin-block-end: 8px; }
+.gestion-legal-link h2 { grid-column: 1; margin: 0; font-size: 20px; }
+.gestion-legal-link p { grid-column: 1 / -1; margin: 0; color: var(--color-text-maxcontrast); }
+.gestion-legal-link > span:last-child { grid-column: 2; grid-row: 2; color: var(--color-text-maxcontrast); }
+.gestion-legal-link:is(:hover, :focus-visible) { background: var(--color-background-hover); }
+.gestion-legal-footnote { margin-block-start: 28px; padding-block-start: 16px; border-block-start: 1px solid var(--color-border); }
+.gestion-legal :is(p, li) { line-height: 1.65; overflow-wrap: anywhere; }
+.gestion-legal a:not(.gestion-legal-link, .button) { text-decoration: underline; }
+.gestion-legal-nav, .gestion-legal-back { display: flex; align-items: center; gap: 10px; }
+.gestion-legal-nav { margin-block: 4px 24px; }
+.gestion-legal-detail article { max-width: 76ch; margin-inline: auto; }
+.gestion-legal-detail header { padding-block-end: 12px; border-block-end: 1px solid var(--color-border); }
+.gestion-legal-detail header h1 { margin: 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.25; font-weight: 650; }
+.gestion-legal-detail h2, .gestion-legal-footnote h2 { font-size: 20px; }
+.gestion-legal-detail h3 { font-size: 18px; }
+#app .gestion-legal .material-symbols-outlined:not([data-local-icon]) { font-size: 0; }
+.gestion-legal-detail :is(section, footer) { margin-block-start: 24px; }
+.gestion-legal-detail :is(h2, h3, h4) { margin-block: 1.3em 0.4em; line-height: 1.4; }
+.gestion-legal-detail :is(p, ul) { margin-block: 0.6em; }
+.gestion-legal-detail ul { padding-inline-start: 1.5em; list-style: disc; }

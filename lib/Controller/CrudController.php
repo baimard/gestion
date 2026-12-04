@@ -18,6 +18,12 @@ class CrudController extends Controller {
 
     #[NoAdminRequired]
     #[UseSession]
+    public function previewQuoteCopy(int $id, string $targetMode): DataResponse {
+        return $this->result(fn () => new DataResponse($this->dataService->previewQuoteCopy($id, $targetMode)));
+    }
+
+    #[NoAdminRequired]
+    #[UseSession]
     public function lockDocument(string $table, int $id): DataResponse {
         return $this->result(function () use ($table, $id) { $this->dataService->lockDocument($table, $id); return new DataResponse(['locked' => true]); });
     }
@@ -54,8 +60,8 @@ class CrudController extends Controller {
 	 * @UseSession
 	 */
 	#[UseSession]
-	public function duplicate($table, $id) {
-		return $this->dataService->duplicate($table, $id);
+	public function duplicate($table, $id, ?string $targetMode = null) {
+		return $this->result(fn () => $this->dataService->duplicate($table, $id, $targetMode));
 	}
 
 	/**

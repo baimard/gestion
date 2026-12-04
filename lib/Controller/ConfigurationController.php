@@ -57,8 +57,8 @@ class ConfigurationController extends Controller {
 	 * @UseSession
 	 */
 	#[UseSession]
-	public function updateConfiguration($column, $data) {
-		try { return $this->dataService->updateConfiguration($column, $data); }
+	public function updateConfiguration($column, $data, ?int $id = null) {
+		try { return $this->dataService->updateConfiguration($column, $data, $id); }
         catch (\DomainException $e) { return new \OCP\AppFramework\Http\DataResponse(['message' => $e->getMessage()], 409); }
         catch (\InvalidArgumentException $e) { return new \OCP\AppFramework\Http\DataResponse(['message' => $e->getMessage()], 400); }
 	}

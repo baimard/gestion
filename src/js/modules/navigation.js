@@ -4,7 +4,7 @@ const MOBILE_NAVIGATION_QUERY = '(max-width: 1023px)';
 function setButtonState(button, isOpen) {
     button.setAttribute('aria-expanded', String(isOpen));
 
-    const label = t('gestion', isOpen ? 'Close navigation' : 'Open navigation');
+    const label = isOpen ? t('gestion', 'Close navigation') : t('gestion', 'Open navigation');
     button.setAttribute('aria-label', label);
     button.setAttribute('title', label);
 }
@@ -71,7 +71,7 @@ export function initializeNavigationToggle() {
     closeButton?.addEventListener('click', () => setMobileOpen(false, true));
     backdrop.addEventListener('click', () => setMobileOpen(false, true));
     navigation.addEventListener('click', event => {
-        if (mobileQuery.matches && event.target.closest('a[href], #about, #theFolder')) {
+        if (mobileQuery.matches && event.target.closest('a[href], #about, #theFolder, [data-start-guide]')) {
             setMobileOpen(false);
         }
     });

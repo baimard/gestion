@@ -1,6 +1,7 @@
 // Opt-in on a disposable Nextcloud instance, with two ordinary test accounts.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const version = require('../../package.json').version;
 const french = require('../../l10n/fr.json').translations;
 
 (async () => {
@@ -38,16 +39,17 @@ const french = require('../../l10n/fr.json').translations;
         assert.equal(b.overflow,false);
     };
     try {
-        const aContext = await browser.newContext({viewport:{width:1440,height:900}});
+        const aContext = await browser.newContext({locale:'en-US',viewport:{width:1440,height:900}});
         const a = await login(aContext, alice);
         await a.locator('#modalConfig').waitFor();
-        assert.match(await a.locator('#gestion-announcement').innerText(), /Qonto/);
-        assert.match(await a.locator('#gestion-announcement').innerText(), /France/);
-        assert.equal(await a.locator('dialog#gestion-announcement').count(),0);
-        assert.equal(await a.locator('#modalConfig #gestion-announcement').count(),1);
-        assert.match(await a.locator('#modalConfig h2').first().innerText(), /GESTION.*3\.4\.8/);
-        assert.ok((await a.locator('#gestion-announcement').innerText()).includes(french['Beta testing is open only to users based in France.']));
-        assert.match(await a.locator('#gestion-announcement a').getAttribute('href'), /^mailto:contact@cybercorp\.fr\?/);
+        assert.equal(await a.locator('#gestion-release-title').innerText(), french['Welcome to GESTION'] + ' ' + version);
+        assert.equal(await a.locator('#gestion-v4-title').innerText(), french['Billing in Gestion 4']);
+        assert.equal(await a.locator('#gestion-first-login').innerText(), french['Getting started']);
+        assert.equal(await a.locator('#modalConfig #gestion-announcement').count(), 0);
+        assert.equal(await a.locator('#modalConfig a[href="https://aimard.pro"]').count(), 1);
+        const logo = a.locator('#modalConfig a[href="https://aimard.pro"] img');
+        await logo.evaluate(img => img.decode());
+        assert.ok(await logo.evaluate(img => img.naturalWidth > 0 && new URL(img.src).origin === location.origin));
         await modalFits(a);
         await a.locator('#modalConfig .modalClose').focus();
         await a.keyboard.press('Shift+Tab');
@@ -62,7 +64,11 @@ const french = require('../../l10n/fr.json').translations;
         await a.locator('#modalConfig').waitFor();
         if (process.env.NEXTCLOUD_TEST_SCREENSHOT) await a.screenshot({path:process.env.NEXTCLOUD_TEST_SCREENSHOT});
         assert.equal((await api(a, '/announcements/acknowledge', {version:'3.4.9'})).status,400);
-        assert.equal((await api(a, '/announcements/acknowledge', {version:'3.4.8'},false)).status,412);
+        assert.equal((await api(a, '/announcements/acknowledge', {version},false)).status,412);
+        if (!await a.locator('#CurrentCompany-select option').count()) {
+            assert.equal((await api(a, '/createCompany', {}, true, 'PUT')).status, 200);
+            await a.reload();
+        }
         const company = await a.locator('#CurrentCompany-select').inputValue();
         const share = await api(a, '/addShareUser', {email:bobEmail});
         assert.equal(share.data.status,'success',JSON.stringify(share));
@@ -78,7 +84,7 @@ const french = require('../../l10n/fr.json').translations;
         await a.setViewportSize({width:1440,height:900});
         await a.locator('#about').click();
         await a.locator('#modalConfig').waitFor({state:'visible'});
-        assert.match(await a.locator('#gestion-announcement').innerText(), /France/);
+        assert.match(await a.locator('#modalConfig').innerText(), /France/);
         assert.equal(await a.locator('#modalConfig').getAttribute('data-announcement-version'),'');
         await a.keyboard.press('Escape');
         await a.locator('#modalConfig').waitFor({state:'hidden'});
@@ -86,10 +92,12 @@ const french = require('../../l10n/fr.json').translations;
         await a.locator('#ConfigurationHelp').waitFor({state:'visible'});
         await a.locator('#ConfigurationHelp .modalClose').click();
         await a.locator('#ConfigurationHelp').waitFor({state:'hidden'});
-        const bContext = await browser.newContext({viewport:{width:390,height:844}});
+        const bContext = await browser.newContext({locale:'fr-FR',viewport:{width:390,height:844}});
         const b = await login(bContext,bob);
         await b.locator('#modalConfig').waitFor();
-        assert.match(await b.locator('#gestion-announcement').innerText(), /Beta testing is open only to users based in France\./);
+        assert.equal(await b.locator('#gestion-release-title').innerText(), 'Welcome to GESTION ' + version);
+        assert.equal(await b.locator('#gestion-v4-title').innerText(), 'Billing in Gestion 4');
+        assert.equal(await b.locator('#gestion-first-login').innerText(), 'Getting started');
         assert.equal((await api(b,'/updateSession',{companyID:String(company)})).status,200);
         await b.reload();
         await b.locator('#modalConfig').waitFor();
@@ -102,10 +110,10 @@ const french = require('../../l10n/fr.json').translations;
         const again = await login(fresh,alice);
         assert.equal(await again.locator('#modalConfig').isVisible(),false,'Acknowledgement survives a new browser session');
         const anonymous = await browser.newContext();
-        const unauthenticated = await anonymous.request.post(base+'/index.php/apps/gestion/announcements/acknowledge',{data:{version:'3.4.8'},maxRedirects:0});
+        const unauthenticated = await anonymous.request.post(base+'/index.php/apps/gestion/announcements/acknowledge',{data:{version},maxRedirects:0});
         assert.ok([303,401,412].includes(unauthenticated.status()),String(unauthenticated.status()));
         assert.equal((await api(a,'/deleteCompany',{},true,'DELETE')).status,200);
         assert.deepEqual(errors,[]);
-        console.log('Announcement checks passed: two ordinary users sharing a company, independent acknowledgement, reload without dismissal, persistence, invalid version, CSRF/login required, retry after failure, Close/Escape, same release modal, France notice, About reopening, desktop/mobile layout. No email sent.');
+        console.log('Announcement checks passed: two ordinary users sharing a company, independent acknowledgement, reload without dismissal, persistence, invalid version, CSRF/login required, retry after failure, Close/Escape, same release modal, France migration notice, About reopening, desktop/mobile layout. No email sent.');
     } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

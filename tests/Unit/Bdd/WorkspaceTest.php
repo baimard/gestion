@@ -54,6 +54,20 @@ class WorkspaceTest extends TestCase {
         $this->assertSame($detail, json_decode($this->db->getListProduit($quote, $restored), true)[0]['tax_detail']);
     }
 
+    public function testQuebecDefaultAndLineOverridesUseSeparateTaxes(): void {
+        $this->db->setBillingMode($this->company, $this->owner, 'canada', 'both');
+        $f = $this->fixture();
+        $this->db->gestion_update('produit', 'prix_unitaire', '100', $f['product'], $this->company);
+        $read = fn () => json_decode($this->db->getListProduit($f['quote'], $this->company), true)[0]['tax_detail'];
+        $this->assertSame([500, 998], array_column($read()['taxes'], 'cents'));
+        $this->db->gestion_update('devis', 'quebec_tax', 'gst', $f['quote'], $this->company);
+        $this->assertSame(['GST'], array_column($read()['taxes'], 'name'));
+        $this->db->gestion_update('produit', 'quebec_tax', 'qst', $f['product'], $this->company);
+        $this->assertSame(['QST'], array_column($read()['taxes'], 'name'));
+        $this->db->gestion_update('produit_devis', 'quebec_tax', 'zero', $f['line'], $this->company);
+        $this->assertSame(['treatment'=>'zero', 'net'=>10000, 'taxes'=>[]], $read());
+    }
+
     public function testLogoDimensionsPersistAndSurviveBackupRestoration(): void {
         foreach (['logo_height', 'logo_header_height', 'logo_footer_height'] as $field) {
             $this->assertSame(0, (int)json_decode($this->db->getConfiguration($this->company), true)[0][$field]);

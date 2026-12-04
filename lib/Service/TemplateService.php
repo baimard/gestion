@@ -52,7 +52,9 @@ class TemplateService {
 	}
 
 	public function page($template): TemplateResponse {
-		return new TemplateResponse('gestion', $template, $this->baseParams());
+		$params = $this->baseParams();
+        if (empty($params['CurrentCompany'])) return $this->config();
+        return new TemplateResponse('gestion', $template, $params);
 	}
 
 	public function legalnotice($page): TemplateResponse {
@@ -60,7 +62,6 @@ class TemplateService {
 	}
 
 	public function config(): TemplateResponse {
-		$this->companyService->ensureConfigExists();
         $params = $this->baseParams();
         $company = (int)$params['CurrentCompany'];
         $canManageProfiles = $company > 0 && $this->companyService->ownsCompany($company);
@@ -80,9 +81,10 @@ class TemplateService {
 	}
 
 	public function documentTemplates(): TemplateResponse {
-		$this->companyService->ensureConfigExists();
+        $params = $this->baseParams();
+        if (empty($params['CurrentCompany'])) return $this->config();
 		$response = new TemplateResponse('gestion', 'document_templates', array_merge(
-			$this->baseParams(),
+			$params,
 			$this->documentTemplateService->pageData()
 		));
 		$response->setContentSecurityPolicy($this->csp);

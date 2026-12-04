@@ -85,13 +85,6 @@ class CompanyService {
 		return $shareUsers;
 	}
 
-	public function ensureConfigExists(): void {
-		$res = $this->myDb->checkConfig($this->session->get('CurrentCompany'), $this->userId);
-		if ($res < 1) {
-			$this->session->set('CurrentCompany', '');
-		}
-	}
-
 	public function addShareUser($email): DataResponse {
 		$found = false;
 		$ownedCompanies = $this->myDb->getCompaniesOwner($this->userId);

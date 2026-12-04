@@ -714,12 +714,6 @@ class Bdd {
         return false;
     }
 
-    public function checkConfig($idConfiguration, $idNextcloud){
-        $sql = "SELECT count(*) as res FROM ".$this->tableprefix."configuration WHERE id_nextcloud = ?";
-        $res = json_decode($this->execSQL($sql, array($idNextcloud)))[0]->res;
-        return $res;
-    }
-
     public function setBillingMode(int $company, string $owner, string $mode, string $tax): void {
         BillingMode::check($mode);
         BillingMode::checkQuebecTax($tax, false);
@@ -734,7 +728,7 @@ class Bdd {
 
     public function createCompany($idNextcloud, string $mode = 'global'){
         BillingMode::check($mode);
-        $sql = "INSERT INTO ".$this->tableprefix."configuration (entreprise, nom, prenom, legal_one, legal_two, mail, telephone, adresse, path, id_nextcloud,mentions_default,tva_default,devise,facture_prefixe, vat_number, city_name, zip_code, billing_mode, format) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, '0',?,?,?,?,?,?,?);";
+        $sql = "INSERT INTO ".$this->tableprefix."configuration (entreprise, nom, prenom, legal_one, legal_two, mail, telephone, adresse, path, id_nextcloud,mentions_default,tva_default,devise,facture_prefixe, vat_number, city_name, zip_code, billing_mode, format, changelog) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, '0',?,?,?,?,?,?,?,30200);";
         $id = $this->execSQLNoData($sql, array( $this->l->t('Your company name'),
                                          $this->l->t('Your company contact last name'),
                                          $this->l->t('Your company contact first name'),

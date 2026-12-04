@@ -1,0 +1,42 @@
+name: Gestion nightly
+
+on:
+  push:
+    branches: [codex/issue-732]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: gestion
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: shivammathur/setup-php@cf4cade2721270509d5b1c766ab3549210a39a2a
+        with:
+          php-version: '8.3'
+          extensions: gd, intl, mbstring, zip
+          coverage: none
+      - name: Build development package
+        working-directory: gestion
+        run: |
+          composer install --no-dev --prefer-dist --no-interaction
+          npm ci
+          make verify-js-production prepare-appstore verify-appstore-template-scripts
+          tar -czf gestion-v4-nightly.tar.gz -C build/artifacts/appstore gestion
+          sha256sum gestion-v4-nightly.tar.gz > gestion-v4-nightly.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gestion-v4-nightly
+          path: |
+            gestion/gestion-v4-nightly.tar.gz
+            gestion/gestion-v4-nightly.sha256
+          retention-days: 30
+          if-no-files-found: error

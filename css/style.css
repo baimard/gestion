@@ -1469,3 +1469,19 @@ button.electronic-invoice-help:focus-visible {
     .gestion-template-block-list label, .gestion-template-required { grid-row: 2; }
     .gestion-template-sheet { min-height: 360px; }
 }
+
+#gestion-guide:not([hidden]) {
+    position: fixed;
+    inset-inline-end: 1rem;
+    bottom: 1rem;
+    z-index: 2100;
+    width: min(24rem, calc(100vw - 2rem));
+    background: var(--color-main-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-large);
+    box-shadow: 0 4px 20px var(--color-box-shadow);
+    padding: 1rem;
+}
+#gestion-guide p { margin: .5rem 0 1rem; }
+#company-create-dialog { max-width: min(32rem, 90vw); padding: 1.5rem; border-radius: var(--border-radius-large); }
+#company-create-dialog p { margin: 1rem 0; }

@@ -1,4 +1,4 @@
-<nav class="gestion-nav" aria-label="<?php p($l->t('Gestion')); ?>">
+<nav data-company-mode="<?php p($_['companyMode'] ?? 'global'); ?>" class="gestion-nav" aria-label="<?php p($l->t('Gestion')); ?>">
     <div class="gestion-mobile-navigation-controls">
         <span>Gestion</span>
         <button type="button" class="gestion-navigation-close" aria-label="<?php p($l->t('Close navigation')); ?>" title="<?php p($l->t('Close navigation')); ?>">
@@ -58,7 +58,16 @@
             <?php p($l->t('Templates')); ?>
             <span class="gestion-beta-badge"><?php p($l->t('Beta')); ?></span>
         </a>
+        <button class="gestion-nav-link" type="button" data-start-guide><?php p($l->t('Guided tour')); ?></button>
         <button class="gestion-nav-link" type="button" id="about"><?php p($l->t('About')); ?></button>
     </div>
     <p class="gestion-version"><?php p($l->t('Gestion version')); ?> <?php p($_['appVersion']); ?></p>
 </nav>
+<aside id="gestion-guide" hidden aria-labelledby="guide-title" aria-live="polite">
+    <h2 id="guide-title" tabindex="-1"></h2>
+    <p data-guide-text></p>
+    <a class="button" data-guide-open><?php p($l->t('Open this section')); ?></a>
+    <button type="button" data-guide-back><?php p($l->t('Back')); ?></button>
+    <button type="button" class="primary" data-guide-next><?php p($l->t('Next')); ?></button>
+    <button type="button" data-guide-end><?php p($l->t('End tour')); ?></button>
+</aside>

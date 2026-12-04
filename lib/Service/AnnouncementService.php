@@ -6,7 +6,7 @@ use OCP\IConfig;
 
 class AnnouncementService {
     // Change this version only when a new announcement must be shown to everyone.
-    public const VERSION = '3.4.8';
+    public const VERSION = '4.0.0-alpha.20261204.1';
     private const SEEN_KEY = 'announcement_seen';
 
     public function __construct(private IConfig $config, private IAppManager $appManager, private $UserId) {

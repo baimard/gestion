@@ -37,6 +37,23 @@ class WorkspaceTest extends TestCase {
         return compact('client', 'product', 'quote', 'line');
     }
 
+    public function testCanadianInvoiceKeepsItsTaxesThroughModeChangesAndRestore(): void {
+        $this->assertSame('global', $this->db->requireRecord('configuration', $this->company, $this->company)['billing_mode']);
+        $this->db->setBillingMode($this->company, $this->owner, 'canada', 'both');
+        $f = $this->fixture();
+        $this->db->gestion_update('produit', 'prix_unitaire', '1000', $f['product'], $this->company);
+        $invoice = $this->db->insertFacture($this->company, $f['quote']);
+        $this->db->setBillingMode($this->company, $this->owner, 'france', 'both');
+        $this->db->lockDocument('facture', $invoice['id'], $this->company);
+        $this->assertSame('canada', json_decode($this->db->getOneFacture($invoice['id'], $this->company), true)[0]['billing_mode']);
+        $detail = json_decode($this->db->getListProduit($f['quote'], $this->company), true)[0]['tax_detail'];
+        $this->assertSame(100000, $detail['net']);
+        $this->assertSame([5000, 9975], array_column($detail['taxes'], 'cents'));
+        $restored = $this->db->restoreBackup(BackupFormat::decode(json_encode($this->db->exportBackup($this->owner))), $this->owner)[0];
+        $quote = json_decode($this->db->getDevis($restored), true)[0]['id'];
+        $this->assertSame($detail, json_decode($this->db->getListProduit($quote, $restored), true)[0]['tax_detail']);
+    }
+
     public function testLogoDimensionsPersistAndSurviveBackupRestoration(): void {
         foreach (['logo_height', 'logo_header_height', 'logo_footer_height'] as $field) {
             $this->assertSame(0, (int)json_decode($this->db->getConfiguration($this->company), true)[0][$field]);

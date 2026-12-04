@@ -11,6 +11,11 @@
     <table id="client" class="display tabledt" style="font-size:11px;">
         <thead>
             <tr>
+                <?php if (!\OCA\Gestion\Service\BillingMode::allowsFacturX($_['companyMode'] ?? null)): ?>
+                <?php foreach (['Company','First name','Last name','Legal information','Business identifier','Tax registration number','Phone number','Email','Address','Zip code','City name','Country code','Actions'] as $heading): ?>
+                    <th><?php p($l->t($heading)); ?></th>
+                <?php endforeach; ?>
+                <?php else: ?>
                 <th class="help-heading" title="<?php p($l->t('Enter the customer company or legal business name. In France, the buyer identity must appear on invoices.'));?>"><?php p($l->t('Company'));?></th>
                 <th class="help-heading" title="<?php p($l->t('Enter the customer first name. Use it with the last name for an individual customer or contact.'));?>"><?php p($l->t('First name'));?></th>
                 <th class="help-heading" title="<?php p($l->t('Enter the customer last name. In France, an individual buyer must be identified by name on the invoice.'));?>"><?php p($l->t('Last name'));?></th>
@@ -24,6 +29,7 @@
                 <th class="help-heading" title="<?php p($l->t('Enter the city or locality of the customer address. It forms part of the mandatory buyer address on French invoices.'));?>"><?php p($l->t('City name'));?></th>
                 <th class="help-heading" title="<?php p($l->t('Enter the customer country using its ISO 3166-1 alpha-2 code, for example FR for France. Country information is required for structured electronic invoice addresses.'));?>"><?php p($l->t('Country code'));?></th>
                 <th class="help-heading" title="<?php p($l->t('Use this column to delete the customer record. Deletion cannot be used to replace legally required invoice retention.'));?>"><?php p($l->t('Actions'));?></th>
+                <?php endif; ?>
             </tr>
         </thead>
         <tbody>

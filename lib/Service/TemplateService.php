@@ -37,13 +37,17 @@ class TemplateService {
 	}
 
 	private function baseParams(): array {
-		return [
+		$companies = $this->companyService->getCompaniesList();
+        $current = $this->companyService->getCurrentCompany();
+        $company = array_column($companies, null, 'id')[$current] ?? [];
+        return [
+            'companyMode' => $company['billing_mode'] ?? 'global',
 			'path' => $this->userId,
 			'appVersion' => $this->appManager->getAppVersion('gestion'),
             'announcementVersion' => $this->announcementService->pendingVersion(),
 			'url' => $this->navigationService->getNavigationLink(),
-			'CompaniesList' => $this->companyService->getCompaniesList(),
-			'CurrentCompany' => $this->companyService->getCurrentCompany(),
+			'CompaniesList' => $companies,
+			'CurrentCompany' => $current,
 		];
 	}
 
@@ -65,6 +69,7 @@ class TemplateService {
 			$params,
 			[
                 'shareUsers' => $this->companyService->getShareUsers(),
+                'quebecDefault' => $company ? $this->db->requireRecord('configuration', $company, $company)['quebec_tax'] : 'both',
                 'canManageSenderProfiles' => $canManageProfiles,
                 'senderProfiles' => $canManageProfiles ? $this->db->getSenderProfiles($company) : [],
             ]
@@ -89,7 +94,8 @@ class TemplateService {
 		$produits = $this->dataService->getProduitsById($numdevis);
 
 		return new TemplateResponse('gestion', 'devisshow', array_merge([
-			'configuration' => $this->dataService->getConfiguration($devis[0] ?? null),
+			'documentMode' => $devis[0]->billing_mode ?? 'global',
+            'configuration' => $this->dataService->getConfiguration($devis[0] ?? null),
 			'devis' => $devis,
 			'produit' => json_decode($produits),
 			'documentTemplate' => $this->documentTemplateService->forDocument('quote'),
@@ -100,7 +106,8 @@ class TemplateService {
 		$facture = json_decode($this->dataService->getOneFacture($numfacture));
 
 		return new TemplateResponse('gestion', 'factureshow', array_merge([
-			'configuration' => $this->dataService->getConfiguration($facture[0] ?? null),
+			'documentMode' => $facture[0]->billing_mode ?? 'global',
+            'configuration' => $this->dataService->getConfiguration($facture[0] ?? null),
 			'facture' => $facture,
 			'documentTemplate' => $this->documentTemplateService->forDocument('invoice'),
 		], $this->documentSender($facture[0]->sender_profile ?? '', false), $this->baseParams()));

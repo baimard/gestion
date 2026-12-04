@@ -2,7 +2,9 @@ import { translate as t } from '@nextcloud/l10n'
 
 var format_List = {
     "en-EN": "en-EN",
-    "fr-FR": "fr-FR"
+    "fr-FR": "fr-FR",
+    "fr-CA": "fr-CA",
+    "en-CA": "en-CA"
 }
 
 var currency_list = {

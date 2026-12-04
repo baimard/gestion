@@ -3,6 +3,12 @@
 	<span class="modalClose" role="button" tabindex="0" aria-label="<?php p($l->t('Close')); ?>">&times;</span>
 	<h2 id="gestion-release-title"><?php p($l->t('Welcome to GESTION')); ?> <?php p($_['appVersion']); ?></h2>
 
+    <section aria-labelledby="gestion-v4-title">
+        <h3 id="gestion-v4-title"><?php p($l->t('Discover Gestion 4')); ?></h3>
+        <p><?php p($l->t('Choose a billing mode for each company and follow a quote through to its invoice.')); ?></p>
+        <button type="button" class="primary" data-start-guide><?php p($l->t('Guided tour')); ?></button>
+        <button type="button" data-dismiss-guide><?php p($l->t('Skip tour')); ?></button>
+    </section>
     <section id="gestion-announcement" aria-labelledby="gestion-announcement-title" style="font-size:14px;margin-bottom:20px;">
         <h3 id="gestion-announcement-title"><?php p($l->t('Qonto application: beta testers wanted')); ?></h3>
         <p><?php p($l->t('I am looking for beta testers for the Qonto application, with the aim of fully integrating it with Gestion.')); ?></p>

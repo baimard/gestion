@@ -46,9 +46,15 @@ class CompanyService {
 		$this->session->set('CurrentCompany', $companyID);
 	}
 
-	public function createCompany(): void {
-		$this->myDb->createCompany($this->userId);
+	public function createCompany(string $mode = 'global'): void {
+		$id = $this->myDb->createCompany($this->userId, $mode);
+        $this->setCurrentCompany($id);
 	}
+
+    public function setBillingMode(int $company, string $mode, string $tax): void {
+        if ($company !== (int)$this->getCurrentCompany()) throw new \DomainException('The selected company changed.');
+        $this->myDb->setBillingMode($company, (string)$this->userId, $mode, $tax);
+    }
 
     public function ownsCompany(int $company): bool {
         return $this->userId && in_array($company, array_map('intval', array_column($this->myDb->getCompaniesOwner($this->userId), 'id')), true);

@@ -248,6 +248,9 @@ class PdfService {
 		}
 
 		$invoice = $factureRows[0];
+        if (!BillingMode::allowsFacturX($invoice->billing_mode ?? null)) {
+            return new DataResponse(['message' => 'Factur-X is unavailable for this document mode.'], 409);
+        }
 		$products = json_decode(
 			$this->dataService->getProduitsById($invoice->id_devis), false, 512, JSON_THROW_ON_ERROR
 		);

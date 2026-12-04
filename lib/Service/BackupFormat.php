@@ -17,6 +17,16 @@ final class BackupFormat {
             $ids = [];
             foreach ($data['tables'][$table] as $row) {
                 if (!is_array($row) || !isset($row['id']) || !ctype_digit((string)$row['id']) || (int)$row['id'] < 1 || isset($ids[$row['id']])) throw new \InvalidArgumentException('Invalid or duplicate record identifier.');
+                if (isset($row['tax_snapshot'])) {
+                    $detail = json_decode((string)$row['tax_snapshot'], true, 16, JSON_THROW_ON_ERROR);
+                    BillingMode::checkQuebecTax($detail['treatment'] ?? '', false);
+                    if (!is_int($detail['net'] ?? null) || !is_array($detail['taxes'] ?? null)) throw new \InvalidArgumentException('Invalid tax snapshot.');
+                    foreach ($detail['taxes'] as $tax) {
+                        if (!in_array($tax['name'] ?? '', ['GST','QST'], true) || !is_int($tax['rate'] ?? null) || !is_int($tax['cents'] ?? null)) throw new \InvalidArgumentException('Invalid tax snapshot.');
+                    }
+                }
+                if (isset($row['billing_mode']) && $row['billing_mode'] !== 'legacy') BillingMode::check((string)$row['billing_mode']);
+                if (isset($row['quebec_tax'])) BillingMode::checkQuebecTax((string)$row['quebec_tax'], in_array($table, ['produit', 'produit_devis'], true));
                 foreach ($row as $value) if (!is_scalar($value) && $value !== null) throw new \InvalidArgumentException('Invalid backup value.');
                 $ids[$row['id']] = true;
             }

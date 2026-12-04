@@ -1,6 +1,7 @@
 // Opt-in on a disposable Nextcloud instance, with two ordinary test accounts.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const version = require('../../package.json').version;
 const french = require('../../l10n/fr.json').translations;
 
 (async () => {
@@ -45,7 +46,7 @@ const french = require('../../l10n/fr.json').translations;
         assert.match(await a.locator('#gestion-announcement').innerText(), /France/);
         assert.equal(await a.locator('dialog#gestion-announcement').count(),0);
         assert.equal(await a.locator('#modalConfig #gestion-announcement').count(),1);
-        assert.match(await a.locator('#modalConfig h2').first().innerText(), /GESTION.*3\.4\.8/);
+        assert.ok((await a.locator('#modalConfig h2').first().innerText()).includes(version));
         assert.ok((await a.locator('#gestion-announcement').innerText()).includes(french['Beta testing is open only to users based in France.']));
         assert.match(await a.locator('#gestion-announcement a').getAttribute('href'), /^mailto:contact@cybercorp\.fr\?/);
         await modalFits(a);
@@ -62,7 +63,11 @@ const french = require('../../l10n/fr.json').translations;
         await a.locator('#modalConfig').waitFor();
         if (process.env.NEXTCLOUD_TEST_SCREENSHOT) await a.screenshot({path:process.env.NEXTCLOUD_TEST_SCREENSHOT});
         assert.equal((await api(a, '/announcements/acknowledge', {version:'3.4.9'})).status,400);
-        assert.equal((await api(a, '/announcements/acknowledge', {version:'3.4.8'},false)).status,412);
+        assert.equal((await api(a, '/announcements/acknowledge', {version},false)).status,412);
+        if (!await a.locator('#CurrentCompany-select option').count()) {
+            assert.equal((await api(a, '/createCompany', {mode: 'global'}, true, 'PUT')).status, 200);
+            await a.reload();
+        }
         const company = await a.locator('#CurrentCompany-select').inputValue();
         const share = await api(a, '/addShareUser', {email:bobEmail});
         assert.equal(share.data.status,'success',JSON.stringify(share));
@@ -102,7 +107,7 @@ const french = require('../../l10n/fr.json').translations;
         const again = await login(fresh,alice);
         assert.equal(await again.locator('#modalConfig').isVisible(),false,'Acknowledgement survives a new browser session');
         const anonymous = await browser.newContext();
-        const unauthenticated = await anonymous.request.post(base+'/index.php/apps/gestion/announcements/acknowledge',{data:{version:'3.4.8'},maxRedirects:0});
+        const unauthenticated = await anonymous.request.post(base+'/index.php/apps/gestion/announcements/acknowledge',{data:{version},maxRedirects:0});
         assert.ok([303,401,412].includes(unauthenticated.status()),String(unauthenticated.status()));
         assert.equal((await api(a,'/deleteCompany',{},true,'DELETE')).status,200);
         assert.deepEqual(errors,[]);

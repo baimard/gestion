@@ -67,6 +67,9 @@ class ElectronicInvoiceProviderService {
     public function saveCurrentConfiguration(string $provider, array $credentials): array {
         $companyId = $this->currentCompany();
         if (!$this->canConfigure($companyId)) throw new \DomainException('Only the company owner can configure the electronic invoice platform.');
+        if ($provider !== '' && !BillingMode::allowsFacturX($this->myDb->requireRecord('configuration', $companyId, $companyId)['billing_mode'])) {
+            throw new \DomainException('This billing mode does not support an electronic invoicing platform.');
+        }
         $provider = strtolower(trim($provider));
         if ($provider !== '' && !isset(self::PROVIDERS[$provider])) throw new \InvalidArgumentException('Unsupported electronic invoice provider.');
         $previous = $this->readConfiguration($companyId);

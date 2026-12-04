@@ -13,6 +13,7 @@ export class Devis {
    */
   constructor(myresp) {
     this.id = myresp.id;
+    this.mode = myresp.billing_mode;
     this.locked = Number(myresp.locked) === 1;
     this.user_id = myresp.user_id;
     this.date = ((myresp.date == null || myresp.date.length === 0) ? '-' : myresp.date);
@@ -48,6 +49,8 @@ export class Devis {
           <button type="button" data-url="${this.baseUrl}" class="document-action sendDocumentMail"><span class="material-symbols">mail</span><span>${t('gestion', 'Send by email')}</span></button>
           <button type="button" data-devis-id="${this.id}" class="document-action createInvoiceFromQuote"><span class="material-symbols">receipt_long</span><span>${t('gestion', 'Create invoice')}</span></button>
           <button type="button" data-modifier="devis" data-id="${this.id}" data-table="devis" class="document-action duplicateItem"><span class="material-symbols">content_copy</span><span>${t('gestion', 'Duplicate')}</span></button>
+          ${this.mode !== document.querySelector('.gestion-nav')?.dataset.companyMode ?
+            `<button type="button" data-table="devis" data-modifier="devis" data-id="${this.id}" data-copy-mode="true" class="document-action duplicateItem">${t('gestion', 'Copy in current billing mode')}</button>` : ''}
           <button type="button" data-modifier="devis" data-id="${this.id}" data-table="devis" class="document-action deleteItem"><span class="material-symbols">delete</span><span>${t('gestion', 'Delete')}</span></button>
         </div>
       </details>`

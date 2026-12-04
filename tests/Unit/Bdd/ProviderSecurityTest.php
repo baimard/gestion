@@ -24,7 +24,7 @@ class ProviderSecurityTest extends TestCase {
         $l = $this->createMock(IL10N::class);
         $this->owner = 'security-test-'.bin2hex(random_bytes(6));
         $this->db = new Bdd($this->connection, $l, $this->owner);
-        $this->db->createCompany($this->owner);
+        $this->db->createCompany($this->owner, 'france');
         $this->company = (int)$this->db->getCompaniesOwner($this->owner)[0]['id'];
     }
     protected function tearDown(): void { $this->connection->rollBack(); }

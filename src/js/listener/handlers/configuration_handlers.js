@@ -58,7 +58,7 @@ export function initializeReleaseAnnouncement() {
             else if (!event.shiftKey && event.target === last) { event.preventDefault(); first?.focus(); }
         }
     });
-    if (modal.dataset.announcementVersion) openAboutModal();
+    if (modal.dataset.announcementVersion && window.self === window.top) openAboutModal();
 }
 
 export function openFolderPicker() {

@@ -60,6 +60,8 @@ return [
         ['name' => 'crud#lockDocument', 'url' => '/documents/lock', 'verb' => 'POST'],
         ['name' => 'crud#history', 'url' => '/history', 'verb' => 'GET'],
 
+        ['name' => 'crud#previewQuoteCopy', 'url' => '/quotes/copy-preview', 'verb' => 'POST'],
+        ['name' => 'company#billingMode', 'url' => '/company/billing-mode', 'verb' => 'POST'],
         ['name' => 'company#createCompany', 'url' => '/createCompany', 'verb' => 'PUT'],
         ['name' => 'company#deleteCompany', 'url' => '/deleteCompany', 'verb' => 'DELETE'],
         ['name' => 'company#setCurrentCompany', 'url' => '/updateSession', 'verb' => 'POST'],

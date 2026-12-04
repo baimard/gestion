@@ -19,6 +19,11 @@
     </section>
     <hr/>
     <ul style="margin-left:30px;">
-        <li>🇫🇷 <a href="<?php echo $_['url']['france']; ?>" title="Cliquer ici pour voir la notice" style="font-size:20px;">France</a> par <b>Timo RAINIO</b> Avocat <a title="Droit des affaires et de l’entreprise – Droit du travail – Droit du numérique. Vous pouvez retrouver nos domaines d’intervention sur notre site internet" style="text-decoration:underline" href="https://www.avocat-rainio.com">Cabinet d’Avocats Rainio</a> - mise à jour 16 mai 2022</li>
+        <li>
+            🇫🇷 <a href="<?php p($_['url']['france']); ?>" title="<?php p($l->t('Read the legal notice for France')); ?>"><?php p($l->t('France')); ?></a>
+            <?php p($l->t('By %s, lawyer', ['Timo RAINIO'])); ?>
+            (<a href="https://www.avocat-rainio.com" title="<?php p($l->t('Law firm website')); ?>">Cabinet d’Avocats Rainio</a>)
+            · <?php p($l->t('Last updated on 16 May 2022')); ?>
+        </li>
     </ul>
 </div>

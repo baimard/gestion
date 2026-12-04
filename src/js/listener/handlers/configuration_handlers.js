@@ -72,7 +72,7 @@ export function openFolderPicker() {
         .build()
         .pick()
         .catch(error => {
-            console.error("Erreur lors de l'ouverture du sélecteur :", error);
+            console.error('Could not open the folder picker', error);
         });
 }
 

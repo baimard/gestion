@@ -767,6 +767,10 @@
     "Use default" : "Standard verwenden",
     "Version 3 settings" : "Einstellungen aus Version 3",
     "When opening a ticket, include your Gestion and Nextcloud versions, the steps to reproduce the problem, and what you expected to happen." : "Geben Sie beim Erstellen eines Tickets Ihre Gestion- und Nextcloud-Versionen an. Beschreiben Sie die Schritte, mit denen sich das Problem auslösen lässt, und das erwartete Ergebnis.",
-    "Zero-rated" : "Steuersatz 0 %"
+    "Zero-rated" : "Steuersatz 0 %",
+    "By %s, lawyer" : "Von %s, Rechtsanwalt",
+    "Read the legal notice for France" : "Rechtliche Hinweise für Frankreich lesen",
+    "Law firm website" : "Website der Kanzlei",
+    "Last updated on 16 May 2022" : "Zuletzt aktualisiert am 16. Mai 2022"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

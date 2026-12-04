@@ -2766,6 +2766,18 @@ msgstr "Geben Sie beim Erstellen eines Tickets Ihre Gestion- und Nextcloud-Versi
 msgid "Zero-rated"
 msgstr "Steuersatz 0 %"
 
+msgid "By %s, lawyer"
+msgstr "Von %s, Rechtsanwalt"
+
+msgid "Read the legal notice for France"
+msgstr "Rechtliche Hinweise für Frankreich lesen"
+
+msgid "Law firm website"
+msgstr "Website der Kanzlei"
+
+msgid "Last updated on 16 May 2022"
+msgstr "Zuletzt aktualisiert am 16. Mai 2022"
+
 #~ msgid "Text free"
 #~ msgstr "Textfrei"
 

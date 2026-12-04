@@ -2768,6 +2768,378 @@ msgstr "Dans « Mon entreprise », vous pouvez choisir Global pour régler les t
 msgid "Open navigation"
 msgstr "Ouvrir la navigation"
 
+msgid "Invoicing rules and the main legal and accounting obligations for micro-entrepreneurs, sole traders and self-employed professionals working in France."
+msgstr "Rappels concernant les règles de facturation et les principales obligations juridiques comptables du micro-entrepreneur, de l’entrepreneur individuel et/ou du professionnel libéral exerçant son activité en France."
+
+msgid "Micro-entrepreneurs, sole traders and self-employed professionals working in France must follow the rules for preparing and issuing invoices (section 1)."
+msgstr "Le micro-entrepreneur, l’entrepreneur individuel et/ou le professionnel libéralexerçant son activité en France doit respecter certaines obligations en matière de facturation et d’édition de factures (1.);"
+
+msgid "They must keep an expense book and a purchases register (section 2)."
+msgstr "Il doit tenir un livre des dépenses et un registre des achats (2.) ;"
+
+msgid "They must file declarations with the French authorities according to their circumstances and the goods and services they supply (section 3)."
+msgstr "Il doit procéder à certaines déclarations aux administrations françaises selon sa situation et selon les prestations et ventes de biens délivrées à ses clients (3.)."
+
+msgid "1. Invoicing rules"
+msgstr "1. Les règles de facturation :"
+
+msgid "Micro-entrepreneurs, sole traders and self-employed professionals operating as sole proprietors in France must include certain information on their invoices."
+msgstr "Le micro-entrepreneur, l’entrepreneur individuel et/ou le professionnel libéral(entreprise individuelle) exerçant son activité en France doit obligatoirement apposer certaines mentions sur ses factures."
+
+msgid "1.1. Business details required in the invoice header or footer"
+msgstr "1.1. Les mentions et informations obligatoires en tête et/ou en bas de la facture concernant l’entreprise :"
+
+msgid "Invoices must include the following details about the service provider or seller."
+msgstr "Les informations suivantes concernant le prestataire ou le vendeur de biensdoivent obligatoirement figurer sur la facture :"
+
+msgid "If you operate as an individual, whether as a micro-entrepreneur, sole trader or self-employed professional, include the following details."
+msgstr "Si vous exercez votre activité à titre individuel (micro entreprise, entrepreneur individuel ou en tant que professionnel libéral):"
+
+msgid "Your given names and surname, followed by “micro-entreprise”, “entreprise individuelle” or “EI”, and your trading name if you have one."
+msgstr "Vos Prénoms et NOM suivi des termes «micro-entreprise», ou «Entreprise individuelle» ou «EI», et éventuellement votre nom commercial si vous en disposez d’un;"
+
+msgid "Since 15 May 2022, sole traders and self-employed professionals must use a business name that includes their surname or customary name, immediately preceded or followed by “entrepreneur individuel” or “EI” (Decree No. 2022-725 of 28 April 2022 implementing the Act of 14 February 2022 on self-employment)."
+msgstr "Depuis le 15 mai 2022, si vous exercez votre activité en ‘entreprise individuelle’ ou en tant que ‘profession libérale’, vous devez alors utiliser une dénomination incorporant votre nom ou nom d’usage et la faire précéder ou suivre immédiatement de la mention«entrepreneur individuel» ou des initiales «EI» (Décret n° 2022-725 du 28 avril 2022, pris pour l’application de la loi en faveur de l’activité professionnelle indépendante du 14 février 2022);"
+
+msgid "If you operate a micro-enterprise, the wording “micro entreprise” is recommended."
+msgstr "Si vous exercez votre activité en micro entreprise: la mention de «micro entreprise» est recommandée;"
+
+msgid "Your business address (French General Tax Code, Annex II, Article 242 nonies A, 1° and Commercial Code, Article L.441-3)."
+msgstr "L’adresse de votre entreprise (Article 242 nonies A, 1° de l’annexe II au CGI, art.L.441-3 du Code de commerce);"
+
+msgid "Including your SIRET number, although optional, is strongly recommended (Commercial Code, Article R.123-237)."
+msgstr "La mention du numéro SIRET, bien que non obligatoire, celle-ci est vivement recommandée (Art.R.123-237 du Code de commerce);"
+
+msgid "If you are liable for VAT or carry out intra-EU transactions, your intra-EU VAT number (General Tax Code, Annex II, Article 242 nonies A, 2°)."
+msgstr "Si vous êtes redevable de la TVA ou si vous effectuez des opérations intracommunautaires: votre numéro de TVA intracommunautaire (Article 242 nonies A, 2° de l’annexe II au Code général des impôts);"
+
+msgid "If you subscribed to the Visa Fiscal scheme through an approved accountant or management association, state your membership and whether you accept payment by cheque or bank card (General Tax Code, Annex II, Article 371 Y). This provision no longer applies from 2023."
+msgstr "Si vous avez adhéré au Visa Fiscal d’un expert-comptable conventionné ou d’une Association de Gestion Agrée (non applicable à partir de 2023), la mention de cette adhésion et l’acceptation des règlements par chèque ET/OU par carte bancaire (Article 371 Y de l’annexe II au Code général des impôts)."
+
+msgid "1.2. Customer details required at the top right of the invoice"
+msgstr "1.2. Les mentions obligatoires en haut à droite de la facture concernant le client:"
+
+msgid "Invoices must include the following customer details."
+msgstr "Les informations suivantes concernant le clientdoivent obligatoirement figurer sur la facture :"
+
+msgid "The customer’s name and address (General Tax Code, Annex II, Article 242 nonies A, 1° and Commercial Code, Article L.441-3)."
+msgstr "La dénomination et l’adresse du client (Article 242 nonies A, 1° de l’annexe II au CGI, art.L.441-3 du Code de commerce);"
+
+msgid "The customer’s intra-EU VAT number if they are a taxable person established in another EU Member State (General Tax Code, Annex II, Article 242 nonies A, 2°)."
+msgstr "Le numéro de TVA intracommunautaire du client s’il s’agit d’un assujetti établi dans un autre État membre de l’Union Européenne (Article 242 nonies A, 2° de l’annexe II au Code général des impôts);"
+
+msgid "1.3. Information required in the body of the invoice about the goods or services supplied"
+msgstr "1.3. Les mentions obligatoires dans le corps de la facture concernant la prestation ou la livraisonde bien(s) :"
+
+msgid "Invoices must include the following details about the goods or services supplied."
+msgstr "Les informations suivantes concernant la prestation ou la livraison de bien(s) doivent obligatoirement figurer sur la facture :"
+
+msgid "The invoice date (General Tax Code, Annex II, Article 242 nonies A, 6°). In principle, issue the invoice on the day the service is completed (Commercial Code, Article L.441-9)."
+msgstr "La date de la facture (Article 242 nonies A, 6° de l’annexe II du Code général des impôts). La facture doit en principe être émise le jour de l’achèvement de la prestation (Art.L.441-9 du Code de commerce);"
+
+msgid "The invoice number. Number invoices in a continuous chronological sequence (General Tax Code, Annex II, Article 242 nonies A, 7°)."
+msgstr "Le numéro de facture(attention, la numérotation des factures doit respecter une séquence chronologique et continue) (Article 242 nonies A, 7° de l’annexe II au Code général des impôts);"
+
+msgid "A precise description of the services supplied and their quantity (General Tax Code, Annex II, Article 242 nonies A, 8°)."
+msgstr "La désignation précise des services fournis, ainsi que leur quantité (Article 242 nonies A, 8° de l’annexe II au Code général des impôts) ;"
+
+msgid "The unit price before tax."
+msgstr "Le prix unitaire hors taxe ;"
+
+msgid "Any price reduction earned by the date of the service and directly related to it (General Tax Code, Annex II, Article 242 nonies A, 9° and Commercial Code, Article L.441-3)."
+msgstr "Toute réduction de prix acquise à la date de la prestation de services et directement liée à celle-ci (Article 242 nonies A, 9° de l’annexe II au CGI et L.441-3 du Code de commerce) ;"
+
+msgid "If VAT applies, the applicable rate (usually 20%%), VAT payable, amounts outside the scope of VAT such as disbursements, and the total including tax (net amount payable). See General Tax Code, Annex II, Article 242 nonies A, 11°."
+msgstr "Si la prestation est soumise à la TVA : le taux de TVA applicable (en général 20,00%%), le montant de TVA à payer, le montant non soumis à TVA (débours) et le montant TTC (Net à payer) (Article 242 nonies A, 11° de l’annexe II au Code général des impôts) ;"
+
+msgid "Certain transactions require specific VAT wording (General Tax Code, Annex II, Article 242 nonies A, 12° and 13°)."
+msgstr "Dans certains cas, des mentions particulières relatives à la TVA (Article 242 nonies A, 12° et 13°de l’annexe II au Code général des impôts);"
+
+msgid "If you qualify for the French VAT exemption, use “TVA non applicable – article 293 B du CGI”."
+msgstr "si vous bénéficiez de la franchise de TVA: «TVA non applicable – article 293 B du CGI»;"
+
+msgid "If your customer is a taxable person established in the EU, use “Autoliquidation” (reverse charge)."
+msgstr "si votre client est un assujetti établi dans l’Union européenne: «Autoliquidation»;"
+
+msgid "If your customer is established outside the EU, use “TVA non applicable – articles 259 et s. du CGI”."
+msgstr "si votre client est établi hors de l’Union européenne: «TVA non applicable – articles 259 et s. du CGI»;"
+
+msgid "The payment due date (Commercial Code, Articles L.441-9 and L.441-10). This guidance describes “payable à réception” as payment within 30 days. The parties may agree a longer term of 45 days from month-end or 60 calendar days from the invoice date."
+msgstr "La date de règlement (Article L.441-9 et L.441-10 du Code de commerce). La mention « payable à réception » signifie que la facture est à régler sous 30 jours). Un délai supplémentaire peut être négocié entre les parties (45 jours fin de mois ou 60 jours calendaires à compter de la date d’émission de la facture) ;"
+
+msgid "The payment terms, including whether an early-payment discount applies (Commercial Code, Article L.441-9)."
+msgstr "Les conditions de règlement : avec ou sans escompte (Article L.441-9 du Code de commerce.);"
+
+msgid "The penalties for late payment (Commercial Code, Article L.441-10)."
+msgstr "Les pénalités applicables en cas de retard de paiement (Article L.441-10 du Code de commerce);"
+
+msgid "The late-payment penalty rate cannot be lower than three times the statutory interest rate. The order of 15 June 2020 set the statutory rate for the second half of 2020 at 0.84%%."
+msgstr "Le taux des pénalités de retard dues en cas de paiement tardif d’une facture ne peut être en aucun cas inférieur à 3 fois celui de l’intérêt légal ; pour le deuxième semestre 2020, celui-ci a été fixé à 0,84%% par l’arrêté du 15 juin 2020;"
+
+msgid "The fixed sum payable to the creditor for recovery costs in the event of late payment is €40 (Act No. 2012-387 of 22 March 2012, Article 121 II, and Commercial Code, Article D.441-5). This charge does not apply to consumer customers. See Article 121 of that Act on simplifying the law and reducing administrative formalities, and Decree No. 2012-1115 of 2 October 2012 on the fixed recovery charge for commercial transactions under Article L.441-6 of the Commercial Code."
+msgstr "Le montant de l’indemnité forfaitaire pour frais de recouvrement due au créancier en cas de retard de paiement (Article 121, II de la loi n° 2012-387 du 22 mars 2012). Ce montant de cette indemnité a été fixé à 40 € (Article.D.441-5 du Code de commerce). Attention cette indemnité de 40 € n’est pas applicable à l’égard de vos clients ayant la qualité de consommateur (Article 121 de la loi n° 2012-387 du 22 mars 2012 relative à la simplification du droit et à l'allégement des démarches administratives, Décret n° 2012-1115 du 2 octobre 2012 fixant le montant de l'indemnité forfaitaire pour frais de recouvrement dans les transactions commerciales prévue à l'article L. 441-6 du Code de commerce)."
+
+msgid "1.4. Issuing the invoice"
+msgstr "1.4. Les modalités d’émissionde la facture :"
+
+msgid "Prepare paper invoices in duplicate."
+msgstr "La facture émise sous forme papier doit être rédigée en deux exemplaires."
+
+msgid "Invoices may be digitised or issued electronically. The service provider or seller must be able to prove that they issued the invoice, and both the customer and the tax authority must be able to read it easily."
+msgstr "Il est possible d’émettre des factures «dématérialisées» ou strictement «électroniques»; le cas échéant, le prestataire ou le vendeur de biens doit pouvoir apporter la preuve qu’il a lui-même émis la facture et les factures doivent pouvoir être lues sans difficulté par le client et par l’administration fiscale."
+
+msgid "1.5. How long to keep invoices"
+msgstr "1.5. La durée de conservation de la facture :"
+
+msgid "For accounting purposes, keep invoices for 10 years after the financial year closes."
+msgstr "En matière comptable, les factures doivent être conservées 10 ans à compter de la clôture de l’exercice."
+
+msgid "For tax purposes, keep books, registers, documents and supporting records subject to the authorities’ rights of access, investigation and inspection for six years. In the case of concealed activity, the right of access extends to 10 years."
+msgstr "En matière fiscale, les pièces (livres, registres, documents ou pièces sur lesquels peuvent s’exercer les droits de communication, d’enquête et de contrôle de l’administration) doivent être conservées6 ans. Le droit de communication de l’administration étant porté à 10 ans en cas d’activité occulte"
+
+msgid "The guidance therefore recommends keeping invoices for at least 10 years after the financial year closes."
+msgstr "Ainsi,il est recommandé de conserver vos factures pendant au moins 10 ans à partir de la clôture d’un exercice."
+
+msgid "1.6. Penalties for missing mandatory invoice details"
+msgstr "1.6. Les sanctions en cas de non-respect des mentions obligatoires sur la facture :"
+
+msgid "Breaches of invoicing rules can have three consequences."
+msgstr "Les infractions aux règles de facturation peuvent entraîner trois sanctions :"
+
+msgid "An administrative fine of €75,000 for an individual or €375,000 for a legal entity (Commercial Code, Article L.441-9)."
+msgstr "une amende administrative de 75 000 € pour une personne physiqueou de 375 000 € pour une personne morale (Article L.441-9 du Code de commerce);"
+
+msgid "A tax fine of €15 for each omission or inaccuracy on an invoice or equivalent document. The total fine for one invoice cannot exceed one quarter of the amount invoiced or that should have been invoiced (General Tax Code, Article 1737 II)."
+msgstr "uneamende fiscale de 15 € par omission ou inexactitudeconstatée sur une facture ou document en tenant lieu, le montant total des amendes dues au titre d'une même facture ne pouvant toutefois excéder le quart du montant facturé ou qui aurait dû être facturé (Article 1737, II du Code général des impôts) ;"
+
+msgid "The customer’s right to deduct VAT may be challenged. In practice, this is often the most serious consequence for customers."
+msgstr "une remise en cause du droit à déduction de la TVA de votre client. En pratique, il s’agit de la sanction la plus problématique vis-à-vis de vos clients..."
+
+msgid "2. Keeping a receipts book and purchases register"
+msgstr "2. La tenue d’un livre des recettes et d’un registre des achats :"
+
+msgid "2.1. The receipts book"
+msgstr "2.1. La tenue d’un livre des recettes:"
+
+msgid "Micro-entrepreneurs, other business owners and self-employed professionals taxed under the BIC or BNC regimes must keep receipts and purchases books available for a tax inspection. The receipts book records all payments received in chronological order. Receipts recorded for a calendar year must not be changed or deleted. The tax authority must be able to verify actual receipts and detect concealed income or VAT fraud. Keep invoices and supporting documents for at least 10 years. All receipts entered in the book must also have been recorded in a bank account dedicated to the micro-entrepreneur’s business."
+msgstr "La tenue du livre des recettes et du livre des achats est une obligation pour les micro-entrepreneurs, entrepreneurs et professionnels libéraux (imposition aux BIC et/ou BNC). Ces documents doivent être tenus à la disposition de l’administration fiscale en cas de contrôle. Le livre des recettes est un document comptable qui permet de regrouper de manière chronologique tous les encaissements de l’entrepreneur. Les encaissements sur l’année civile qui y seront insérés ne devront pas être modifiés ou supprimés. L’administration doit pouvoir contrôler les recettes réelles du professionnel et éviter les éventuelles dissimulations de recettes ou de fraude à la TVA. La tenue d’un livre des recettes oblige l’entrepreneur à conserver ses factures et pièces justificatives pendant une durée de 10 ans minimum. De même, les encaissements qui y seront retranscrits devront tous avoir été enregistrés sur uncompte bancaire dédié à l’activité professionnelle du micro-entrepreneur."
+
+msgid "Record receipts in chronological order and include the following details."
+msgstr "Le livre des recettes doit être organisé de façon chronologique et préciser les informations suivantes :"
+
+msgid "The amount and source of each receipt, including the name of the customer or commissioning company."
+msgstr "Le montant et l’origine des recettes (le nom du client ou de la société mandataire);"
+
+msgid "The payment method, such as cash, cheque, bank card, a payment gateway such as Stripe®, or bank transfer."
+msgstr "Le mode de règlement de l’encaissement : espèces, chèque bancaire, carte bancaire, paiement via une passerelle de paiement de type Stripe®, virement bancaire, ...etc.;"
+
+msgid "A reference to the supporting document, such as the invoice number, expense claim or till receipt."
+msgstr "La référence des pièces justificatives : numérotation des factures, notes de frais, ticketsde caisse ;"
+
+msgid "Cash payments from an individual to a business or between businesses are permitted up to €1,000 (Monetary and Financial Code, Articles D112-3 and R112-5). The limit rises to €15,000 for a personal purchase, such as a vehicle for private use, if the buyer is tax-resident abroad. The limit does not apply to people with no other means of payment or no bank account. A cash receipt above the limit may attract the tax authority’s attention."
+msgstr "Attention, le paiement en espèces d'un particulier à un professionnel ou entre professionnels est autorisé jusqu'à 1 000 € (Articles D112-3 et R112-5 du code monétaire et financier). Ce plafond est relevé à 15 000 € si le domicile fiscal de la personne qui effectue l'achat est à l'étranger et qu'elle règle une dépense personnelle (par exemple, achat d'un véhicule à usage privé). Ce plafond ne s'applique pas aux personnes qui n'ont pas d'autre moyen de paiement ou pas de compte bancaire. Un encaissement en espèces dépassant cette somme dans le livre des recettes pourrait donc alerter l’administration fiscale."
+
+msgid "Business owners can choose how to keep the receipts book, using one of the following methods."
+msgstr "La façon d’organiser le livre des recettes est libre pour chaque entrepreneur. A cette fin, l’entrepreneur peut tenir un livre des recettes :"
+
+msgid "Ask a bookkeeper or chartered accountant to prepare the book from your statements and bank transactions. You remain responsible for keeping all supporting documents."
+msgstr "En confiant cette tâche à son Comptable ou son Expert-Comptable : l'entrepreneur transmet tous ses relevés et mouvements bancaires auprès de son comptable afin qu’il établisse le livre des recettes. Attention cette méthode ne dédouane pas le professionnel de la conservation de l’ensemble de ses justificatifs."
+
+msgid "Use a paper book. Stationers sell ruled or preprinted receipts books in which you can enter all information by hand."
+msgstr "sous format papier : des livres de recettes lignés ou spécialement préconçus pour cela peuvent être achetés dans les papeteries. Ils permettent aux entrepreneurs de consigner l’ensemble de leurs informations de façon manuscrite."
+
+msgid "Use Excel or another spreadsheet as the digital equivalent of the paper book. Record each payment received and retain the supporting documents. You can import or paste bank statement data from OFX or CSV files."
+msgstr "via un fichier Excel ou tableur : il s’agit d’une version numérique du livre de recettes sur papier. L’entrepreneur reporte l’ensemble de ses encaissements sur un fichier numérique en prenant garde à conserver ses justificatifs. Une solution peut être de reprendre les données des relevés bancaires sous format .ofx ou .csv et de les reporter ou coller sur le fichier Excel ou tableur."
+
+msgid "Use a script or dedicated software. Some accounting and business applications generate the book by importing and classifying bank transactions automatically."
+msgstr "via un fichier automatisé (script) ou un logiciel dédié : le livre des recettespeut être généré par certains logiciels comptables ou des logiciels de gestion à partir des transactions bancaires. Les informations sont automatiquement récupérées et classées dans un fichier informatique."
+
+msgid "2.2. The purchases register"
+msgstr "2.2. La tenue d’un registre des achats:"
+
+msgid "The purchases register records all business expenditure, the payment method for each purchase and the supporting documents. Micro-entrepreneurs must keep it if they sell accommodation, merchandise, supplies or food for consumption on the premises or to take away."
+msgstr "Le registre des achats est un document comptable permet detracer l’ensemble des dépenses engagéespar l’entrepreneur dans le cadre de son activité. Il devra contenir le mode de règlement des achats ainsi que leurs pièces justificatives. Le livre des achats est obligatoire quand l’activité du micro-entrepreneur consiste à vendre des prestations d’hébergement, des marchandises, des fournitures, ou des denrées à consommer sur place ou à emporter."
+
+msgid "3. Other obligations of micro-entrepreneurs, sole traders and self-employed professionals"
+msgstr "3. Les autres obligations des micro entrepreneurs, entrepreneurs individuels et professions libérales"
+
+msgid "3.1. Reporting micro-enterprise receipts at autoentrepreneur.urssaf.fr"
+msgstr "3.1. Obligation pour les micro entrepreneursde déclarer leurs recettes sur le site internet autoentrepreneur.urssaf.fr :"
+
+msgid "Individuals under the micro-enterprise tax regime must declare their turnover quarterly. The declaration can be made by post or online through the official micro-entrepreneur portal."
+msgstr "Tous les trimestres, la personne exerçant son activité sous le régime fiscal de la «micro-entreprise» doit déclarer son chiffre d’affaires. Cette déclaration peut se faire par courrier ou en ligne, sur le portail officiel des micro-entrepreneurs:"
+
+msgid "Urssaf micro-entrepreneur portal"
+msgstr "Portail de l’Urssaf pour les micro-entrepreneurs"
+
+msgid "How to declare and pay contributions"
+msgstr "Comment déclarer et payer ses cotisations"
+
+msgid "Online filing is compulsory once turnover exceeds half the statutory ceiling (€72,600 before tax for services and €176,200 before tax for commercial activities). Micro-entrepreneurs must also pay social contributions. The guidance describes quarterly payment when declaring turnover or annual payment for those who have opted for the final income tax payment scheme. The ACRE scheme can exempt micro-entrepreneurs from social contributions."
+msgstr "La déclaration en ligne est obligatoire dès lors que le chiffre d’affaires du micro-entrepreneur est supérieur à la moitié du plafond légal. (72600 € HT pour les prestations de service et 176200 € HT pour les activités commerciales). Ainsi, le micro-entrepreneur devra également s’acquitter du paiement des cotisations sociales. Ces charges peuvent se payer trimestriellement lors de la déclaration du chiffre d’affaires ou annuellement si le micro-entrepreneur a opté pour le versement libératoire de l’impôt. Le dispositif de l’ACRE permet aux micro-entrepreneurs (ou micro-entrepreneurs) de s’exonérer du paiement des cotisations sociales."
+
+msgid "The micro-enterprise regime applies while annual turnover before tax, based on sums actually received from 1 January to 31 December, stays within the following thresholds."
+msgstr "Rappel des seuils pour l’application du régime fiscal de la micro-entreprise, le régime de la micro-entreprise s'applique tant que le Chiffre d'affaires hors taxe annuel (chiffre d'affaires effectivement encaissé au cours de l'année civile du 1er janvier au 31 décembre) ne dépasse pas les seuils suivants :"
+
+msgid "For trade and accommodation, including hotels, guest rooms, rural holiday lets classified as furnished tourist accommodation, and furnished tourist accommodation, the threshold is €176,200."
+msgstr "Pour les activités de commerce et de fourniture de logement (hôtels, chambres d'hôtes, gîtes ruraux classés en meublés de tourisme, meublés de tourisme), le seuil est de 176 200 €."
+
+msgid "For service providers and self-employed professionals, the threshold is €72,600."
+msgstr "Pour les activités de prestations de services et si vous exercez une profession libérale, le seuil est de 72 600 €."
+
+msgid "For a business started during the year, adjust the thresholds in proportion to the operating period, except for seasonal businesses. Above these thresholds, the micro-enterprise regime is unavailable."
+msgstr "Si l'activité est créée en cours d'année, les seuils doivent être ajustés au prorata temporis d'exploitation, sauf s'il s'agit d'entreprises saisonnières. Si votre chiffre d'affaires réalisé dépasse ces seuils, il ne vous est pas possible de bénéficier du régime de la micro-entreprise."
+
+msgid "3.2. Reporting sole-trader income on the supplementary income tax form"
+msgstr "3.2. Obligation de déclaration d’impôt (IR) concernant l’activité d’entrepreneur individuel sur un formulaire spécifique :"
+
+msgid "When filing the annual income tax return, sole traders must complete supplementary form 2042 C Pro to declare their self-employment income."
+msgstr "Lors de la déclaration annuelle des impôts sur le revenu (IR), l’entrepreneur doit compléter un formulaire complémentaire (le formulaire «2042 C Pro») afin de déclarer ses revenus en tant que travailleur indépendant."
+
+msgid "3.3. VAT declarations for certain sales and services within and outside the EU"
+msgstr "3.3. Obligation de déclaration de TVA pour certaines prestations et ventes intra-communautaires et/ou extra communautaires:"
+
+msgid "A sole trader or self-employed professional has an intra-EU VAT number."
+msgstr "Un entrepreneur individuel ou un professionnel libéral dispose d’un numéro de TVA intracommunautaire"
+
+msgid "Micro-entrepreneurs covered by the VAT exemption generally have no VAT reporting obligations. They must, however, request an intra-EU VAT number from their business tax office if they supply or buy the following."
+msgstr "Les micro-entrepreneurs n'ont aucune obligation déclarative en matière de TVA car ils relèvent du régime de la franchise en base de TVA. Cependant, ils doivent demander au Service des Impôts des Entreprises l’attribution d’un tel numéro s’il fournissent ou achètent :"
+
+msgid "Intra-EU goods from a taxable person established in another EU Member State, for more than €10,000 a year."
+msgstr "des marchandises intracommunautaires, c'est-à-dire auprès d’un assujetti établi dans un autre État membre de l’Union Européenne, pour un montant excédant 10 000 € par an ;"
+
+msgid "Intra-EU services of any value."
+msgstr "des prestations de services intracommunautaires quel qu’en soit le montant,"
+
+msgid "In this situation, an invoice for goods or services supplied to a business in an EU Member State must include the wording “Exonération de TVA, article ter 262 du CGI”."
+msgstr "Dans cette hypothèse, en cas de facturation d’une vente ou d’une prestation de services à un opérateur établi dans un État membre de l’Union européenne, il conviendra d’indiquer la mention : «Exonération de TVA, article ter 262 du CGI»."
+
+msgid "A micro-entrepreneur becomes liable for VAT in three situations."
+msgstr "Le micro-entrepreneur sera redevable de la TVA dans 3 cas :"
+
+msgid "They may waive the VAT exemption while keeping micro-entrepreneur status and opt into VAT from the start of trading to retain the right to deduct input VAT. The option may be exercised at any time and takes effect on the first day of that month. It is valid for two years and renews automatically for another two years."
+msgstr "le micro-entrepreneur peut renoncer au bénéfice de la franchise en base (tout en conservant le statut de micro-entrepreneur) en optant pour l’application de la TVA dès le début de son activité, afin de préserver son droit à déduction. Cette option peut être effectuée à tout moment et prend effet le premier jour du mois au cours duquel elle est formulée. Valable pour 2 ans, elle est reconduite de plein droit pour une nouvelle période de 2 ans."
+
+msgid "They may give up both the simplified micro-enterprise tax regime and the VAT exemption and choose the simplified or standard actual-profit regime. They can then charge VAT and deduct VAT billed by suppliers. Send a letter stating the option to the business tax office responsible for the business."
+msgstr "le micro-entrepreneur peut choisir de renoncer en même temps au régime fiscal simplifié de la micro-entreprise et à la franchise en base de TVA. Il optera alors pour le régime du bénéfice réel simplifié ou pour le régime du bénéfice réel normal. Dès lors, il pourra facturer la TVA à ses clients et sera autorisé à déduire la TVA qui lui sera facturée par ses fournisseurs. Pour mettre en place ce dispositif, il convient d'adresser une lettre d'option (sur papier libre) au service des impôts des entreprises (SIE) gestionnaire."
+
+msgid "They may lose micro-entrepreneur status by exceeding the turnover thresholds."
+msgstr "s’il perd le statut de micro-entrepreneur du fait du dépassement des plafonds de chiffre d’affaires."
+
+msgid "3.3.1. Reporting sales and services within the EU"
+msgstr "3.3.1 Obligations déclaratives pour les prestations et ventes intra-communautaires:"
+
+msgid "For intra-EU sales and services, both the supplier’s and the customer’s intra-EU VAT numbers must appear on the invoice for reverse charging."
+msgstr "Concernant les prestations et ventes intra-communautaires, le numéro de TVA intracommunautaire de l’entreprise et du client doivent obligatoirement apparaître sur la facture, afin de pouvoir émettre celle-ci en «autoliquidation»."
+
+msgid "If VAT applies, include the rate, VAT payable, amounts outside the scope of VAT such as disbursements, and the total including tax (net amount payable). See General Tax Code, Annex II, Article 242 nonies A, 11°."
+msgstr "Si la prestation est soumise à la TVA : le taux de TVA applicable, le montant de TVA à payer, le montant non soumis à TVA (débours) et le montant TTC (Net à payer) (Article 242 nonies A, 11° de l’annexe II au Code général des impôts) ;"
+
+msgid "For a customer outside the EU, use “TVA non applicable – articles 259 et s. du CGI”."
+msgstr "si votre client est établi hors de l’Union européenne: «TVA non applicable – articles 259 et s. du CGI»."
+
+msgid "File a European Declaration of Services (DES) on the French customs website (https://www.douane.gouv.fr/professionnels) before the tenth day of the month following the invoice. Failure to file may result in substantial penalties."
+msgstr "Vous devez également établir avant le 10 du mois suivant la facture, une déclaration d’échange de services (DES) à partir du site des douanes françaises (https://www.douane.gouv.fr/professionnels). L’absence de déclaration peut entraîner des pénalités importantes."
+
+msgid "Visit this website"
+msgstr "Consulter le site internet:"
+
+msgid "3.3.2. Reporting certain services supplied outside the EU"
+msgstr "3.3.2. Obligations déclaratives concernant certaines prestations de service extra-communautaires:"
+
+msgid "For sales and services to customers outside the EU, the invoice should not show VAT. However, the business, including a micro-enterprise, may have to declare VAT on services supplied outside the EU on the French customs website (https://www.douane.gouv.fr/professionnels). This depends on whether the customer is a business or a private individual, and on the place and type of service."
+msgstr "Concernant les prestations et vente extra-communautaires, si le client se situe donc en dehors de l’Union Européenne, la TVA ne doit pas être indiquée sur la facture. Toutefois, dans le cadre de ce type d’opération, l’entrepreneur (ou le micro-entrepreneur) pourra être amené à déclarer, sur le site internet des Douanes (https://www.douane.gouv.fr/professionnels), la TVA de prestation de service extra communautaire selon si la transaction se déroule entre une entreprise et une autre entreprise ou entre une entreprise et un particulier et/ou selon le lieu et le type de prestation délivrée."
+
+msgid "The application of French VAT depends on the activity, the place of supply and the type of service provided by the business established in France."
+msgstr "Il existe des règles spécifiques d’application de TVA française selon l’activité, le lieu de délivrance et la prestation de service délivrée par l’entrepreneur exerçant son activité en France :"
+
+msgid "Cultural, artistic, sporting, scientific, educational and entertainment services outside the EU: if the service takes place in France, French VAT applies to admission fees. The other services are subject to VAT in the buyer’s country."
+msgstr "TVA de prestation de service extra communautaire pour des prestations à caractère culturel, artistique, sportif, scientifique, éducatif, de divertissement: Si la prestation de service extra communautaire se déroule en France, les droits d’accès seront soumis à la TVA française. L’ensemble des autres prestations, sera soumis à la TVA du pays duquel provient l’acheteur."
+
+msgid "Passenger transport outside the EU: apply VAT in the country where the greatest part of the journey took place. If more than half of the distance was travelled in France, French VAT applies."
+msgstr "TVA de prestation de service extra communautaire pour du transport de personnes: on applique la TVA du pays dans lequel il a été parcouru la plus grande partie du trajet. Si plus de la moitié de la distance a été réalisée en France, la TVA française s’applique."
+
+msgid "Services relating to real estate outside the EU: if the property is in France, French VAT applies."
+msgstr "TVA de prestation de service extra communautaire sur un immeuble: Si l’immeuble se situe en France, la TVA française s’applique."
+
+msgid "Short-term hire of a means of transport outside the EU: if the vehicle is made available in France at the start of the hire, French VAT applies."
+msgstr "TVA de prestation de service extra communautaire pour de la location de moyen de transport de courte durée: Si le moyen de transport est mis à disposition au départ de la France, la TVA française s’applique."
+
+msgid "Food and drink for consumption on the premises outside the EU: the applicable VAT depends on the country where the sale actually takes place."
+msgstr "TVA de prestation de service extra communautaire pour des ventes à consommer sur place: la TVA s’applique en fonction du pays dans lesquels les ventes sont exécutées de manière effective."
+
+msgid "Work on movable tangible property outside the EU: the applicable VAT depends on where the property is located. If it is in France, French VAT applies."
+msgstr "TVA de prestation de service extra communautaire pour des travaux réalisés sur des biens meubles corporels: la TVA s’applique en fonction du pays dans lequel est situé le bien. Si ce dernier se situe en France, la TVA française s’applique."
+
+msgid "3.4. Other legal and accounting obligations of micro-entrepreneurs and business owners"
+msgstr "3.4. Rappels concernant les autres obligations juridiques et comptables des micro-entrepreneurs et des entrepreneurs:"
+
+msgid "3.4.1. Cash register software"
+msgstr "3.4.1. Logiciel de caisse:"
+
+msgid "Article 286-I-3° bis of the General Tax Code requires a person liable for VAT who uses cash register software or a till system to meet requirements for inalterability, security, retention and archiving so the tax authority can carry out checks. Compliance with all four requirements may be demonstrated by a certificate from an accredited body or an individual attestation from the software publisher. This obligation applies to individuals and legal entities liable for VAT, in any sector, who use cash register software or a till system to supply goods or services to private customers without issuing invoices."
+msgstr "Pour rappel, l'article 286-I-3° bis du Code Général des Impôts (CGI) présente l'obligation pour une personne assujettie à la TVA d'utiliser un logiciel ou un système de caisse qui respecte des conditions d'inaliénabilité, de sécurisation, de conservation et d'archivage des données en vue du contrôle de l'administration fiscale. Le respect des quatre conditions précitées (inaliénabilité, sécurisation, conservation et archivage) peut être justifié par un certificat délivré par un organisme accrédité ou par une attestation individuelle de l'éditeur du logiciel. Sont soumis à cette obligation, les assujettis à la TVA, personnes physiques ou morales, quel que soit le secteur d'activité, qui effectuent des livraisons de biens et des prestations de services ne donnant pas lieu à facturation et à destination de clients particuliers, dès lors qu'ils utilisent un logiciel ou un système de caisse."
+
+msgid "The following are exempt from the obligation to use cash register software."
+msgstr "Ne sont pas soumis à cette obligation d’utiliser un logiciel de caisse :"
+
+msgid "Taxable persons whose transactions are exclusively with other businesses (B2B), where invoicing is compulsory."
+msgstr "les assujettis qui réalisent l'intégralité de leurs opérations avec un ou des professionnels (B to B), dans la mesure où elles font obligatoirement l'objet d'une facturation ;"
+
+msgid "Taxable persons covered by the basic VAT exemption in Article 293 B of the General Tax Code, including qualifying micro-entrepreneurs."
+msgstr "les assujettis à la TVA bénéficiant du régime de la franchise en base mentionnée à l'article 293 B du CGI, comme par exemple les micro-entrepreneurs ;"
+
+msgid "Taxable persons under the flat-rate agricultural VAT refund scheme in Articles 298 quater and 298 quinquies of the General Tax Code."
+msgstr "les assujettis soumis au régime du remboursement forfaitaire de TVA agricole prévu aux articles 298 quater du CGI et 298 quinquies du CGI ;"
+
+msgid "Taxable persons whose transactions are exclusively exempt from VAT, whether within or outside the EU."
+msgstr "les assujettis effectuant exclusivement des opérations exonérées de TVA (opération intra-communautaire ou extra-communautaire)."
+
+msgid "The French government provides an online tool to help determine whether your business must use cash register software."
+msgstr "Un site internet a été mis en ligne par le Gouvernement français pour vous aider à répondre à cette question de la nécessité ou non d’utiliser un logiciel de caisse."
+
+msgid "Cash register decision tree"
+msgstr "Arbre décisionnel logiciel de caisse:"
+
+msgid "Visit the government website"
+msgstr "Consulter le site internet du Gouvernement:"
+
+msgid "3.4.2. Insurance"
+msgstr "3.4.2. Assurance:"
+
+msgid "Business owners, including micro-entrepreneurs, must also take out professional liability insurance against damage such as loss of customer data or technical failure. For craft and construction activities, they must also take out ten-year liability insurance against damage arising within ten years after delivery of the work. Depending on the sector, other professional insurance may be compulsory or optional."
+msgstr "Les entrepreneurs ou micro-entrepreneurs doivent également souscrire une assurance de responsabilité civile professionnelle en cas de dommage (perte de données de la société cliente, dysfonctionnement technique). Pour les activités artisanales et dans le bâtiment, les entrepreneurs ou micro-entrepreneurs doivent également souscrire une assurance «décennale» pour les dommages survenus après livraison des travaux pendant une durée maximale de 10 ans. Selon le secteur d’activité, la souscription à une assurance professionnelle spécifique peut également être obligatoire ou facultative."
+
+msgid "3.4.3. Dedicated bank account"
+msgstr "3.4.3. Compte bancaire dédié:"
+
+msgid "Micro-entrepreneurs whose annual turnover exceeds €10,000 for two consecutive calendar years must open a bank account dedicated to their business."
+msgstr "Les micro-entrepreneurs dont le chiffre d’affaires annuel dépasse 10 000 € sur deux années civiles consécutives doivent ouvrir un compte bancaire dédié à leur activité."
+
+msgid "Last updated on 16 May 2022"
+msgstr "Date de mise à jour: 16 mai 2022"
+
+msgid "Business and company law, employment law and digital law"
+msgstr "Droit des affaires et de l’entreprise – Droit du travail – Droit du numérique"
+
+msgid "Our practice areas are listed on our website"
+msgstr "Vous pouvez retrouver nos domaines d’intervention sur notre site internet :"
+
+msgid "Licence: AGPL v3"
+msgstr "Licence: AGPL V3"
+
+msgid "By %s, lawyer"
+msgstr "Par %s, avocat"
+
+msgid "Read the legal notice for France"
+msgstr "Consulter la notice pour la France"
+
+msgid "Law firm website"
+msgstr "Site du cabinet d’avocats"
+
+msgid "The Gestion application is not cash register software certified by the French state or eligible for a security attestation from the publisher."
+msgstr "L’application « Gestion » n’est pas un logiciel de caisse certifié par l’Etat français ou pouvant bénéficier une attestation de sécurisation par l’éditeur."
+
 #~ msgid "Text free"
 #~ msgstr "Texte libre"
 

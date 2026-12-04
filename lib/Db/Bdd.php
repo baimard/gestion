@@ -726,7 +726,7 @@ class Bdd {
         });
     }
 
-    public function createCompany($idNextcloud, string $mode = 'france'){
+    public function createCompany($idNextcloud, string $mode = 'global'){
         BillingMode::check($mode);
         $sql = "INSERT INTO ".$this->tableprefix."configuration (entreprise, nom, prenom, legal_one, legal_two, mail, telephone, adresse, path, id_nextcloud,mentions_default,tva_default,devise,facture_prefixe, vat_number, city_name, zip_code, billing_mode, format, changelog) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, '0',?,?,?,?,?,?,?,30200);";
         $id = $this->execSQLNoData($sql, array( $this->l->t('Your company name'),
@@ -920,7 +920,9 @@ class Bdd {
                     }
                     if ($table === 'configuration') {
                         $row['id_nextcloud'] = $owner;
-                        $row['billing_mode'] = ($row['billing_mode'] ?? null) === 'canada' ? 'canada' : 'france';
+                        if (!isset($row['billing_mode']) || $row['billing_mode'] === 'legacy') {
+                            $row['billing_mode'] = 'france';
+                        }
                         $row['einvoice_provider'] = '';
                         $row['einvoice_provider_config'] = '';
                         $row['entreprise'] = mb_substr(($row['entreprise'] ?? '') . ' (restored)', 0, 250);

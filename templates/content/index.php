@@ -12,9 +12,19 @@
         <thead>
             <tr>
                 <?php if (!\OCA\Gestion\Service\BillingMode::allowsFacturX($_['companyMode'] ?? null)): ?>
-                <?php foreach (['Company','First name','Last name','Legal information','Business identifier','Tax registration number','Phone number','Email','Address','Zip code','City name','Country code','Actions'] as $heading): ?>
-                    <th><?php p($l->t($heading)); ?></th>
-                <?php endforeach; ?>
+                <th><?php p($l->t('Company')); ?></th>
+                <th><?php p($l->t('First name')); ?></th>
+                <th><?php p($l->t('Last name')); ?></th>
+                <th><?php p($l->t('Legal information')); ?></th>
+                <th><?php p($l->t('Business identifier')); ?></th>
+                <th><?php p($l->t('Tax registration number')); ?></th>
+                <th><?php p($l->t('Phone number')); ?></th>
+                <th><?php p($l->t('Email')); ?></th>
+                <th><?php p($l->t('Address')); ?></th>
+                <th><?php p($l->t('Zip code')); ?></th>
+                <th><?php p($l->t('City name')); ?></th>
+                <th><?php p($l->t('Country code')); ?></th>
+                <th><?php p($l->t('Actions')); ?></th>
                 <?php else: ?>
                 <th class="help-heading" title="<?php p($l->t('Enter the customer company or legal business name. In France, the buyer identity must appear on invoices.'));?>"><?php p($l->t('Company'));?></th>
                 <th class="help-heading" title="<?php p($l->t('Enter the customer first name. Use it with the last name for an individual customer or contact.'));?>"><?php p($l->t('First name'));?></th>

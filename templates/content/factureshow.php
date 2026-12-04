@@ -6,7 +6,7 @@
     <div class="gestion-document-toolbar" data-html2canvas-ignore data-document-lock data-table="facture" data-id="<?php p($_['facture'][0]->id); ?>" data-locked="<?php p((int)($_['facture'][0]->locked ?? 0)); ?>">
         <div class="gestion-document-actions">
             <?php print_unescaped($this->inc('navigation/toggle')); ?>
-            <span class="gestion-status"><?php p($l->t(['france'=>'France', 'canada'=>'Canada — Québec', 'legacy'=>'Version 3 settings', 'global'=>'Global'][$_['documentMode'] ?? 'global'])); ?></span>
+            <?php print_unescaped($this->inc('content/document_mode')); ?>
             <span class="gestion-status"><?php p($l->t('Draft')); ?></span>
             <button id="pdf" type="button" class="btn btn-outline-success" data-html2canvas-ignore data-name=""><?php p($l->t('Save PDF')); ?></button>
             <?php if (\OCA\Gestion\Service\BillingMode::allowsFacturX($_['facture'][0]->billing_mode ?? null)): ?>

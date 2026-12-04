@@ -6,7 +6,7 @@
     <section>
         <h2>Gestion <?php p($_['appVersion']); ?></h2>
         <ul>
-            <li><?php p($l->t('France is the default billing mode for new companies and companies migrated from version 3. Factur-X is available in this mode.')); ?></li>
+            <li><?php p($l->t('Companies migrated from version 3 use France to keep their electronic invoicing settings. New companies start in Global mode.')); ?></li>
             <li><?php p($l->t('Canada mode shows GST and QST separately on ordinary Québec invoices. Quotes and invoices keep their original tax rules when the company changes mode.')); ?></li>
             <li><?php p($l->t('A guided tour takes you from setting up your company to issuing your first invoice.')); ?></li>
         </ul>

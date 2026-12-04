@@ -2,7 +2,7 @@
     <div class="gestion-document-toolbar" data-html2canvas-ignore data-document-lock data-table="devis" data-id="<?php p($_['devis'][0]->devisid); ?>" data-locked="<?php p((int)($_['devis'][0]->locked ?? 0)); ?>">
         <div class="gestion-document-actions">
             <?php print_unescaped($this->inc('navigation/toggle')); ?>
-            <span class="gestion-status"><?php p($l->t(['france'=>'France', 'canada'=>'Canada — Québec', 'legacy'=>'Version 3 settings', 'global'=>'Global'][$_['documentMode'] ?? 'global'])); ?></span>
+            <?php print_unescaped($this->inc('content/document_mode')); ?>
             <?php if ($_['documentMode'] === 'canada' && !($_['devis'][0]->locked ?? false)): ?>
             <label><?php p($l->t('Default taxes')); ?><select class="quebec-document-tax" data-id="<?php p($_['devis'][0]->devisid); ?>">
                 <?php print_unescaped($this->inc('content/quebec_options', ['selected' => $_['devis'][0]->quebec_tax])); ?>

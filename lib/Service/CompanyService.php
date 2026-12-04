@@ -46,7 +46,7 @@ class CompanyService {
 		$this->session->set('CurrentCompany', $companyID);
 	}
 
-	public function createCompany(string $mode = 'france'): void {
+	public function createCompany(string $mode = 'global'): void {
 		$id = $this->myDb->createCompany($this->userId, $mode);
         $this->setCurrentCompany($id);
 	}

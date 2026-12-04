@@ -37,15 +37,12 @@ class WorkspaceTest extends TestCase {
         return compact('client', 'product', 'quote', 'line');
     }
 
-    public function testGlobalCannotBeSelectedForACompany(): void {
-        try {
-            $this->db->createCompany($this->owner, 'global');
-            $this->fail('Global must not be selectable at creation.');
-        } catch (\InvalidArgumentException $expected) {
-            $this->assertCount(1, $this->db->getCompaniesOwner($this->owner));
+    public function testOwnerCanSwitchBetweenAllCompanyModes(): void {
+        $this->assertSame('global', $this->db->requireRecord('configuration', $this->company, $this->company)['billing_mode']);
+        foreach (['france', 'canada', 'global'] as $mode) {
+            $this->db->setBillingMode($this->company, $this->owner, $mode, 'both');
+            $this->assertSame($mode, $this->db->requireRecord('configuration', $this->company, $this->company)['billing_mode']);
         }
-        $this->expectException(\InvalidArgumentException::class);
-        $this->db->setBillingMode($this->company, $this->owner, 'global', 'both');
     }
 
     /** @dataProvider historicalCompanyModes */
@@ -65,11 +62,11 @@ class WorkspaceTest extends TestCase {
     }
 
     public function historicalCompanyModes(): array {
-        return [[null, 'france'], ['legacy', 'france'], ['global', 'france'], ['canada', 'canada']];
+        return [[null, 'france'], ['legacy', 'france'], ['global', 'global'], ['canada', 'canada']];
     }
 
     public function testCanadianInvoiceKeepsItsTaxesThroughModeChangesAndRestore(): void {
-        $this->assertSame('france', $this->db->requireRecord('configuration', $this->company, $this->company)['billing_mode']);
+        $this->assertSame('global', $this->db->requireRecord('configuration', $this->company, $this->company)['billing_mode']);
         $this->db->setBillingMode($this->company, $this->owner, 'canada', 'both');
         $f = $this->fixture();
         $this->db->gestion_update('produit', 'prix_unitaire', '1000', $f['product'], $this->company);

@@ -5,16 +5,20 @@
 
     <section aria-labelledby="gestion-v4-title">
         <h3 id="gestion-v4-title"><?php p($l->t('Billing in Gestion 4')); ?></h3>
-        <p><?php p($l->t('France is the default billing mode for new companies and companies migrated from version 3. Factur-X is available in this mode.')); ?></p>
-        <p><?php p($l->t('A future release will let you choose Global mode if you do not need electronic invoicing.')); ?></p>
+        <p><?php p($l->t('Companies migrated from version 3 use France to keep their electronic invoicing settings. New companies start in Global mode.')); ?></p>
+        <p><?php p($l->t('In My company, you can switch between Global for manual taxes, Canada for Québec GST and QST, and France for Factur-X. Existing documents keep their original tax rules.')); ?></p>
     </section>
     <section aria-labelledby="gestion-first-login">
         <h3 id="gestion-first-login"><?php p($l->t('Getting started')); ?></h3>
-        <p><?php p($l->t('Open My company, create or select your company and check its details and billing mode. For ordinary Québec invoices, choose Canada. Then add a customer and create your first quote.')); ?></p>
+        <p><?php p($l->t('Check your company details, add a customer and create your first quote. The guided tour walks you through these steps.')); ?></p>
         <button type="button" class="primary" data-start-guide><?php p($l->t('Guided tour')); ?></button>
         <button type="button" data-dismiss-guide><?php p($l->t('Close')); ?></button>
     </section>
-    <p><a href="https://aimard.pro" target="_blank" rel="noopener noreferrer"><?php p($l->t('Personal website of Benjamin AIMARD')); ?></a></p>
+    <a class="gestion-author-link" href="https://aimard.pro" target="_blank" rel="noopener noreferrer">
+        <img src="<?php p(image_path('gestion', 'benjamin-aimard.png')); ?>" width="60" height="60" alt="">
+        <span><strong><?php p($l->t('Personal website of Benjamin AIMARD')); ?></strong><small>aimard.pro</small></span>
+        <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+    </a>
 
 </div>
 

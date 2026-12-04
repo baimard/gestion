@@ -21,11 +21,11 @@ class Version40000Date20261204010000 extends SimpleMigrationStep {
     }
 
     public function postSchemaChange(IOutput $output, Closure $schemaClosure, array $options): void {
-        // V3 had no country choice. Global was the default in the first v4 nightly.
+        // Only companies migrated from v3 lack a country choice.
         $query = $this->connection->getQueryBuilder();
         $query->update('gestion_configuration')
             ->set('billing_mode', $query->createNamedParameter('france'))
-            ->where($query->expr()->in('billing_mode', $query->createNamedParameter(['legacy', 'global'], \OCP\DB\QueryBuilder\IQueryBuilder::PARAM_STR_ARRAY)))
+            ->where($query->expr()->eq('billing_mode', $query->createNamedParameter('legacy')))
             ->executeStatement();
     }
 }

@@ -24,6 +24,17 @@ jobs:
           php-version: '8.3'
           extensions: gd, intl, mbstring, zip
           coverage: none
+      - name: Verify the Transifex source and Nextcloud translations
+        working-directory: gestion
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y gettext
+          pot=translationfiles/templates/gestion.pot
+          cp "$pot" "$RUNNER_TEMP/gestion.pot"
+          make translation-source translate
+          msgcmp --no-fuzzy-matching --use-untranslated "$pot" "$RUNNER_TEMP/gestion.pot"
+          msgcmp --no-fuzzy-matching --use-untranslated "$RUNNER_TEMP/gestion.pot" "$pot"
+          git diff --exit-code -- l10n
       - name: Build development package
         working-directory: gestion
         run: |

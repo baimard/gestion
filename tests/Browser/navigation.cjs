@@ -72,6 +72,32 @@ const assert = require('node:assert/strict');
                 assert.match(await content.innerText(), /Qonto/);
             }
         }
+        for (const width of [390, 1440]) {
+            await page.setViewportSize({width, height: 844});
+            const guide = page.locator('#gestion-guide');
+            const create = page.locator('#company-create-dialog');
+            assert.equal(await guide.count(), 0);
+            assert.equal(await create.isVisible(), false);
+            if (width < 1024) await open();
+            await navigation.locator('[data-start-guide]').click();
+            await guide.waitFor();
+            for (let step = 0; step < 4; step++) {
+                await guide.locator('[data-guide-next]').click();
+            }
+            assert.equal(await guide.locator('[data-guide-next]').isVisible(), false);
+            await guide.locator('[data-guide-end]').click();
+            await guide.waitFor({state: 'detached'});
+            assert.equal(await page.evaluate(() => sessionStorage.getItem('gestion.billingTour.v4')), null);
+            await page.reload();
+            await ready();
+            assert.equal(await guide.count(), 0);
+            await page.locator('#newCompany').click();
+            assert.equal(await create.evaluate(el => el.matches(':modal')), true);
+            await create.locator('#cancel-create-company').click();
+            assert.equal(await create.isVisible(), false);
+        }
+        await page.setViewportSize({width: 390, height: 844});
+        await page.locator('.gestion-navigation-toggle[aria-expanded="false"]').waitFor();
         await open();
         await navigation.locator('#about').tap();
         await page.locator('dialog[open], .modal[style*="display: block"]').first().waitFor();

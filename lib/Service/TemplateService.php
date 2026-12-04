@@ -41,7 +41,7 @@ class TemplateService {
         $current = $this->companyService->getCurrentCompany();
         $company = array_column($companies, null, 'id')[$current] ?? [];
         return [
-            'companyMode' => $company['billing_mode'] ?? 'france',
+            'companyMode' => $company['billing_mode'] ?? 'global',
 			'path' => $this->userId,
 			'appVersion' => $this->appManager->getAppVersion('gestion'),
             'announcementVersion' => $this->announcementService->pendingVersion(),

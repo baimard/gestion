@@ -2,7 +2,7 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the Nextcloud package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
+#
 # Translators:
 # antemyste, 2021
 # Arnaud Wallon <arnaud@netbeat.be>, 2022
@@ -20,7 +20,7 @@
 # Jérôme HERBINET, 2025
 # Florian DANIEL aka Facyla <i.daniel.florian@gmail.com>, 2025
 # Ldm Public <ldmpub@gmail.com>, 2025
-# 
+#
 #, fuzzy
 msgid ""
 msgstr ""
@@ -30,25 +30,200 @@ msgstr ""
 "PO-Revision-Date: 2021-08-03 03:27+0000\n"
 "Last-Translator: Ldm Public <ldmpub@gmail.com>, 2025\n"
 "Language-Team: French (https://app.transifex.com/nextcloud/teams/64236/fr/)\n"
+"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: fr\n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
-#: /app/lib/Db/Bdd.php:113 /app/templates/content/index.php:14
-#: /app/templates/modal/configuration_modal.php:19
+msgid "Use default"
+msgstr "Utiliser la valeur par défaut"
+
+msgid "GST and QST"
+msgstr "TPS et TVQ"
+
+msgid "GST"
+msgstr "TPS"
+
+msgid "QST"
+msgstr "TVQ"
+
+msgid "Zero-rated"
+msgstr "Détaxé"
+
+msgid "Exempt"
+msgstr "Exonéré"
+
+msgid "Line taxes"
+msgstr "Taxes de la ligne"
+
+msgid "Québec taxes"
+msgstr "Taxes du Québec"
+
+msgid "Region"
+msgstr "Région"
+
+msgid "Default taxes"
+msgstr "Taxes par défaut"
+
+msgid "Billing mode"
+msgstr "Mode de facturation"
+
+msgid "Company mode"
+msgstr "Mode de l’entreprise"
+
+msgid "Global"
+msgstr "Global"
+
+msgid "France"
+msgstr "France"
+
+msgid "Canada — Québec"
+msgstr "Canada — Québec"
+
+msgid "Version 3 settings"
+msgstr "Réglages de la v3"
+
+msgid "Global uses manual taxes. France enables Factur-X. Canada supports ordinary Québec invoices."
+msgstr "En mode Global, vous réglez les taxes manuellement. Le mode France propose Factur-X. Le mode Canada couvre la facturation ordinaire au Québec."
+
+msgid "This choice applies to new quotes. Existing quotes and their invoices keep their original tax rules."
+msgstr "Ce choix s’applique aux nouveaux devis. Les devis existants et les factures qui en découlent conservent leurs règles fiscales."
+
+msgid "Apply mode"
+msgstr "Appliquer le mode"
+
+msgid "Choosing a billing mode"
+msgstr "Choisir son mode de facturation"
+
+msgid "Apply this mode to new quotes? Existing documents keep their tax rules."
+msgstr "Appliquer ce mode aux nouveaux devis ? Les documents existants conserveront leurs règles fiscales."
+
+msgid "Free text printed on your documents. Enter the GST and QST registration numbers here."
+msgstr "Ces deux lignes libres figurent sur vos documents. Vous pouvez y indiquer vos numéros d’inscription à la TPS et à la TVQ."
+
+msgid "Unit price before tax"
+msgstr "Prix unitaire hors taxes"
+
+msgid "Subtotal"
+msgstr "Sous-total hors taxes"
+
+msgid "Total with taxes"
+msgstr "Total taxes comprises"
+
+msgid "Tax"
+msgstr "Taxe"
+
+msgid "Taxes"
+msgstr "Taxes"
+
+msgid "Tax breakdown"
+msgstr "Détail des taxes"
+
+msgid "Business identifier"
+msgstr "Identifiant de l’entreprise"
+
+msgid "Tax registration number"
+msgstr "Numéro d’inscription fiscale"
+
+msgid "Tax rate"
+msgstr "Taux de taxe"
+
+msgid "Category"
+msgstr "Catégorie"
+
+msgid "Copy in current billing mode"
+msgstr "Copier dans le mode actuel"
+
+msgid "Create a draft in the current mode? Review its taxes and total before invoicing."
+msgstr "Créer un brouillon dans le mode actuel ? Vérifiez ses taxes et son total avant de le facturer."
+
+msgid "Choose France for French VAT and Factur-X. For transactions covered by the French mandate, transmission requires an approved platform."
+msgstr "Choisissez France pour utiliser la TVA française et Factur-X. Les opérations soumises à l’obligation française de facturation électronique doivent être transmises par une plateforme agréée."
+
+msgid "Choose Canada for ordinary Québec invoices. Select the applicable GST and QST on each sale and enter your registration numbers in the two legal information fields. Restaurants and taxis subject to mandatory billing require a certified sales recording system."
+msgstr "Choisissez Canada pour la facturation ordinaire au Québec. Sélectionnez les taxes applicables à la vente et renseignez vos numéros de TPS et de TVQ dans les deux lignes d’informations légales. Les restaurants et taxis visés par la facturation obligatoire doivent utiliser un système d’enregistrement des ventes certifié."
+
+msgid "Guided tour"
+msgstr "Visite guidée"
+
+msgid "Open this section"
+msgstr "Ouvrir cette rubrique"
+
+msgid "End tour"
+msgstr "Terminer la visite"
+
+msgid "Back"
+msgstr "Précédent"
+
+msgid "Add the customer who will receive your quote and invoice."
+msgstr "Ajoutez le client qui recevra votre devis et votre facture."
+
+msgid "Set a price and the applicable taxes for each product or service."
+msgstr "Indiquez le prix et les taxes applicables à chaque produit ou service."
+
+msgid "Select a customer, add products and review the taxes and total before creating the invoice."
+msgstr "Sélectionnez un client, ajoutez des produits et vérifiez les taxes et le total avant de créer la facture."
+
+msgid "Review the invoice and download its PDF. French-mode invoices also offer Factur-X."
+msgstr "Vérifiez la facture et téléchargez son PDF. Les factures en mode France proposent aussi Factur-X."
+
+msgid "Example invoice"
+msgstr "Exemple de facture"
+
+msgid "Subtotal 100.00 · Manual tax 0.00 · Total 100.00"
+msgstr "Sous-total 100,00 · Taxe manuelle 0,00 · Total 100,00"
+
+msgid "Subtotal €100.00 · VAT €20.00 · Total €120.00"
+msgstr "Sous-total 100,00 € · TVA 20,00 € · Total 120,00 €"
+
+msgid "Subtotal $1,000.00 · GST $50.00 · QST $99.75 · Total $1,149.75 CAD"
+msgstr "Sous-total 1 000,00 $ · TPS 50,00 $ · TVQ 99,75 $ · Total 1 149,75 $ CA"
+
+msgid "Only the company owner can manage company logos."
+msgstr "Seul le propriétaire de l'entreprise peut gérer les logos de l'entreprise."
+
+msgid "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing."
+msgstr "Choisissez une image PNG ou JPEG valide ne dépassant pas 5 Mio et 20 mégapixels. Après redimensionnement, le côté le plus long doit mesurer au moins 64 pixels et le plus court au moins 16 pixels."
+
+msgid "Unable to save the logo in your .gestion folder."
+msgstr "Impossible d'enregistrer le logo dans votre dossier .gestion."
+
+msgid "Only the company owner can manage document templates."
+msgstr "Seul le propriétaire de l'entreprise peut gérer les modèles de document."
+
+msgid "The template could not be saved. Check the block order and use only the allowed CSS selectors and properties."
+msgstr "Le modèle n'a pas pu être enregistré. Vérifiez l'ordre des blocs et n'utilisez que les propriétés et les sélecteurs CSS autorisés."
+
+msgid "Only the company owner can manage sender profiles."
+msgstr "Seul le propriétaire de l'entreprise peut configurer des profils d'expéditeur."
+
+msgid "A quote uses this profile. Keep it for existing documents or create another profile."
+msgstr "Un devis utilise ce profil. Gardez-le pour les documents existants ou créez un autre profil."
+
+msgid "Check the profile name, contact details, logo requirements and the maximum of 12 profiles."
+msgstr "Vérifiez le nom du profil, les coordonnées, les exigences relatives au logo et la limite de 12 profils."
+
+msgid "Select the company that owns this quote."
+msgstr "Sélectionnez l’entreprise à laquelle appartient ce devis."
+
+msgid "The quote cannot be edited. Check company access and document status."
+msgstr "Le devis ne peut pas être modifié. Vérifiez l'accès à l'entreprise et le statut du document."
+
+msgid "The quote or sender profile could not be found in this company."
+msgstr "Le devis ou le profil de l'expéditeur n'a pas pu être trouvé dans cette entreprise."
+
+#: /app/lib/Db/Bdd.php:113 /app/templates/content/index.php:14 /app/templates/modal/configuration_modal.php:19
 msgid "Last name"
 msgstr "Nom"
 
-#: /app/lib/Db/Bdd.php:114 /app/templates/content/index.php:13
-#: /app/templates/modal/configuration_modal.php:13
+#: /app/lib/Db/Bdd.php:114 /app/templates/content/index.php:13 /app/templates/modal/configuration_modal.php:13
 msgid "First name"
 msgstr "Prénom"
 
 #: /app/lib/Db/Bdd.php:115
 msgid "Limited company"
-msgstr "Siret"
+msgstr "Société à responsabilité limitée"
 
 #: /app/lib/Db/Bdd.php:116 /app/templates/content/index.php:12
 msgid "Company"
@@ -62,10 +237,15 @@ msgstr "Téléphone"
 msgid "Email"
 msgstr "E-mail"
 
-#: /app/lib/Db/Bdd.php:119 /app/templates/content/index.php:18
-#: /app/templates/modal/configuration_modal.php:25
+#: /app/lib/Db/Bdd.php:119 /app/templates/content/index.php:18 /app/templates/modal/configuration_modal.php:25
 msgid "Address"
 msgstr "Adresse"
+
+msgid "zip_code"
+msgstr "Code postal"
+
+msgid "city_name"
+msgstr "Ville"
 
 #: /app/lib/Db/Bdd.php:143 /app/templates/content/devis.php:14
 msgid "Quote number"
@@ -75,33 +255,19 @@ msgstr "Numéro de devis"
 msgid "New"
 msgstr "Nouveau"
 
-#: /app/lib/Db/Bdd.php:143 /app/templates/content/devisshow.php:74
-#: /app/templates/content/factureshow.php:74
+#: /app/lib/Db/Bdd.php:143 /app/templates/content/devisshow.php:74 /app/templates/content/factureshow.php:74
 msgid "Comment"
 msgstr "Commentaire"
 
 #: /app/lib/Db/Bdd.php:143 /app/templates/content/devisshow.php:57
 msgid "Offer valid for 1 month from: "
-msgstr "Offre valable 1 mois à compter du :"
+msgstr "Offre valable pendant 1 mois à compter du : "
 
-#: /app/lib/Db/Bdd.php:158
-msgid "Text free"
-msgstr "Texte libre"
-
-#: /app/lib/Db/Bdd.php:158 /app/templates/content/facture.php:16
-#: /app/templates/content/factureshow.php:59
-msgid "Means of payment"
-msgstr "Moyen de paiement"
-
-#: /app/lib/Db/Bdd.php:165 /app/templates/content/devisshow.php:72
-#: /app/templates/content/factureshow.php:72
-#: /app/templates/content/produit.php:12
+#: /app/lib/Db/Bdd.php:165 /app/templates/content/devisshow.php:72 /app/templates/content/factureshow.php:72 /app/templates/content/produit.php:12
 msgid "Reference"
 msgstr "Référence"
 
-#: /app/lib/Db/Bdd.php:165 /app/templates/content/devisshow.php:73
-#: /app/templates/content/factureshow.php:73
-#: /app/templates/content/produit.php:13
+#: /app/lib/Db/Bdd.php:165 /app/templates/content/devisshow.php:73 /app/templates/content/factureshow.php:73 /app/templates/content/produit.php:13
 msgid "Designation"
 msgstr "Désignation"
 
@@ -119,11 +285,11 @@ msgstr "Prénom du contact de votre entreprise"
 
 #: /app/lib/Db/Bdd.php:330 /app/templates/content/changelog.php:87
 msgid "Company legal information line one"
-msgstr "Information légale d'entreprise ligne une"
+msgstr "Informations légales de l’entreprise — première ligne"
 
 #: /app/lib/Db/Bdd.php:331 /app/templates/content/changelog.php:89
 msgid "Company legal information line two"
-msgstr "Information légale d'entreprise ligne deux"
+msgstr "Informations légales de l’entreprise — deuxième ligne"
 
 #: /app/lib/Db/Bdd.php:332 /app/templates/content/changelog.php:95
 msgid "Your company email"
@@ -138,12 +304,8 @@ msgid "Your company address"
 msgstr "Adresse de votre entreprise"
 
 #: /app/lib/Db/Bdd.php:336
-msgid ""
-"All Legal mentions, disclaimer or everything you want to place in the "
-"footer."
-msgstr ""
-"Toutes les mentions légales, conditions ou tout ce que vous souhaitez mettre"
-" dans le pied de page."
+msgid "All Legal mentions, disclaimer or everything you want to place in the footer."
+msgstr "Mentions légales, clause de non-responsabilité ou tout autre texte à afficher dans le pied de page."
 
 #: /app/lib/Db/Bdd.php:337
 msgid "EUR"
@@ -153,80 +315,221 @@ msgstr "EUR"
 msgid "INVOICE"
 msgstr "FACTURE"
 
-#: /app/lib/Sections/GestionAdmin.php:56
-#: /app/specialAppInfoFakeDummyForL10nScript.php:2
+msgid "Your company vat number"
+msgstr "Numéro de TVA de l'entreprise"
+
+msgid "Your company city name"
+msgstr "Nom de la ville de votre entreprise"
+
+#: /app/lib/Sections/GestionAdmin.php:56 /app/specialAppInfoFakeDummyForL10nScript.php:2
 msgid "Gestion"
 msgstr "Gestion"
 
-#: /app/specialAppInfoFakeDummyForL10nScript.php:3
-msgid "Simplified invoice management application"
-msgstr "Application de gestion de facturation simplifiée"
+msgid "Header logo"
+msgstr "Logo d'en-tête"
 
-#: /app/specialAppInfoFakeDummyForL10nScript.php:4
+msgid "Issuer and recipient"
+msgstr "Émetteur et destinataire"
+
+msgid "Main logo between issuer and recipient"
+msgstr "Logo principal entre l'émetteur et le destinataire"
+
+msgid "Document details"
+msgstr "Détails du document"
+
+#: /app/templates/navigation/index.php:41
+msgid "Products"
+msgstr "Produits"
+
+msgid "VAT totals"
+msgstr "Totaux de TVA"
+
+msgid "Grand totals"
+msgstr "Total général"
+
+#: /app/templates/content/legalnotice.php:5 /app/templates/content/legalnotice.php:7 /app/templates/navigation/index.php:53
+msgid "Legal notice"
+msgstr "Mentions légales"
+
+msgid "Footer logo"
+msgstr "Logo de pied de page"
+
+msgid "Issuer legal details"
+msgstr "Informations légales de l’émetteur"
+
+msgid "Approval and signature"
+msgstr "Approbation et signature"
+
+msgid "Simplified invoicing and electronic billing for small businesses"
+msgstr "Facturation simplifiée et facturation électronique pour les petites entreprises"
+
 msgid ""
-"# Company Management with Gestion\n"
-"Gestion is a Nextcloud application designed to simplify invoicing for freelancers and micro-enterprises.\n"
+"# Run your business with Gestion\n"
+"Gestion is a Nextcloud application designed to make invoicing simple, secure, and efficient for freelancers, micro-enterprises, and small businesses.\n"
 "\n"
 "Key Features:\n"
 "* Add and manage customer profiles\n"
 "* Create and customize product entries\n"
-"* Generate quotes and invoices in PDF format\n"
-"* Send PDFs directly via email from the application\n"
+"* Generate professional quotes and invoices in PDF format\n"
+"* Choose a sender profile with its own contact details and logo, under the same legal company\n"
+"* Generate electronic invoices in the Factur-X format\n"
+"* Send PDFs directly by email from the application\n"
 "* Store generated documents securely within your Nextcloud instance\n"
-"* Track your business activities efficiently\n"
+"* Track your business activities more efficiently\n"
 "\n"
-"✨ The PDF generation system has been recently redesigned to improve layout, styling, and compatibility.\n"
+"✨ Electronic invoicing is supported in France. Gestion can generate Factur-X invoices that combine a human-readable PDF with structured electronic invoice data.\n"
 "\n"
-"This application is tailored to meet the invoicing needs of small businesses, particularly within the French market. It offers a user-friendly interface and integrates seamlessly with Nextcloud's ecosystem.\n"
+"Factur-X files can always be generated and downloaded without using an external platform. Each company can also select and configure a compatible approved electronic invoicing platform.\n"
 "\n"
-"A presentation video is available in the user documentation to guide you through the application's features.\n"
+"The PDF generation system has also been redesigned to improve document layout, styling, and compatibility.\n"
 "\n"
-"If you require adaptations of this application to comply with your country's regulations, please open an issue on the GitHub repository.\n"
+"Gestion integrates seamlessly with the Nextcloud ecosystem and keeps your business data under your control.\n"
+"\n"
+"If you require adaptations to comply with your country's regulations, please open an issue on the GitHub repository.\n"
 "\n"
 "[![Donate](https://img.shields.io/badge/Donate-Buy%20me%20a%20coffee-yellow.svg)](https://www.buymeacoffee.com/benjaminaimard)"
 msgstr ""
+"# Gérez votre entreprise avec Gestion\n"
+"Gestion est une application Nextcloud conçue pour rendre la facturation simple, sécurisée et efficace pour les indépendants, les micro-entreprises et les petites entreprises.\n"
+"\n"
+"Fonctionnalités principales :\n"
+"* Ajouter et gérer les fiches clients\n"
+"* Créer et personnaliser les fiches produits\n"
+"* Générer des devis et des factures professionnels au format PDF\n"
+"* Choisir un profil d’expéditeur avec ses propres coordonnées et son logo, au sein de la même entité juridique\n"
+"* Générer des factures électroniques au format Factur-X\n"
+"* Envoyer les PDF directement par e-mail depuis l’application\n"
+"* Stocker les documents générés en toute sécurité dans votre instance Nextcloud\n"
+"* Suivre plus efficacement l’activité de votre entreprise\n"
+"\n"
+"✨ La facturation électronique est prise en charge en France. Gestion peut générer des factures Factur-X combinant un PDF lisible par l’utilisateur et des données structurées de facturation électronique.\n"
+"\n"
+"Les fichiers Factur-X peuvent toujours être générés et téléchargés sans utiliser de plateforme externe. Chaque entreprise peut également sélectionner et configurer une plateforme de facturation électronique agréée compatible.\n"
+"\n"
+"Le système de génération des PDF a également été repensé pour améliorer la mise en page, le style et la compatibilité des documents.\n"
+"\n"
+"Gestion s’intègre parfaitement à l’écosystème Nextcloud et vous permet de conserver la maîtrise de vos données d’entreprise.\n"
+"\n"
+"Si vous avez besoin d’adaptations pour respecter la réglementation de votre pays, veuillez signaler un problème sur le dépôt GitHub.\n"
+"\n"
+"[![Faire un don](https://img.shields.io/badge/Donate-Buy%20me%20a%20coffee-yellow.svg)](https://www.buymeacoffee.com/benjaminaimard)"
+
+msgid "Unable to load Nextcloud contacts."
+msgstr "Impossible de charger les contacts Nextcloud."
+
+msgid "No Nextcloud contact is available."
+msgstr "Aucun contact Nextcloud disponible."
+
+msgid "Import a Nextcloud contact"
+msgstr "Importer un contact Nextcloud"
+
+msgid "Search contacts"
+msgstr "Rechercher des contacts"
+
+#: /app/src/js/modules/ajaxRequest.js:419 /app/src/js/objects/client.js:168 /app/src/js/objects/devis.js:126
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Import customer"
+msgstr "Importer le client"
+
+msgid "Select a contact to import."
+msgstr "Sélectionnez un contact à importer."
+
+msgid "Importing…"
+msgstr "Importation en cours…"
+
+msgid "Unable to import this contact."
+msgstr "Impossible d'importer ce contact."
+
+msgid "Contact imported as a customer."
+msgstr "Contact importé en tant que client."
+
+msgid "Secret stored — leave empty to keep it"
+msgstr "Secret enregistré — laissez ce champ vide pour le conserver"
+
+msgid "Only the company owner can configure the electronic invoice platform."
+msgstr "Seul le propriétaire de l'entreprise peut configurer la plateforme de facturation électronique."
+
+msgid "Platform configured"
+msgstr "Plateforme configurée"
+
+msgid "Unable to load platform configuration"
+msgstr "Impossible de charger la configuration de la plateforme"
+
+msgid "Saving…"
+msgstr "Enregistrement…"
+
+msgid "Saved"
+msgstr "Enregistré"
+
+msgid "Some required fields are missing"
+msgstr "Certains champs obligatoires sont manquants"
+
+msgid "The template could not be saved."
+msgstr "Le modèle n'a pas pu être enregistré."
+
+msgid "Template saved."
+msgstr "Modèle enregistré."
 
 #: /app/src/js/listener/main_listener.js:10
 msgid "Choose work folder"
 msgstr "Choisir le dossier de travail"
 
+msgid "The operation could not be completed."
+msgstr "L’opération n’a pas pu être effectuée."
+
 #: /app/src/js/listener/main_listener.js:27
 msgid "Choose"
 msgstr "Choisir"
 
-#: /app/src/js/listener/main_listener.js:148
-msgid "Please create a new product"
-msgstr "Il faut créer un nouveau produit."
-
-#: /app/src/js/modules/ajaxRequest.js:30 /app/src/js/modules/ajaxRequest.js:65
-#: /app/src/js/modules/ajaxRequest.js:147
-#: /app/src/js/modules/ajaxRequest.js:218
+#: /app/src/js/modules/ajaxRequest.js:30 /app/src/js/modules/ajaxRequest.js:65 /app/src/js/modules/ajaxRequest.js:147 /app/src/js/modules/ajaxRequest.js:218
 msgid "Modification saved"
 msgstr "Modification enregistrée"
 
-#: /app/src/js/modules/ajaxRequest.js:32 /app/src/js/modules/ajaxRequest.js:35
-#: /app/src/js/modules/ajaxRequest.js:67 /app/src/js/modules/ajaxRequest.js:71
-#: /app/src/js/modules/ajaxRequest.js:151
-#: /app/src/js/modules/ajaxRequest.js:156
+#: /app/src/js/modules/ajaxRequest.js:32 /app/src/js/modules/ajaxRequest.js:35 /app/src/js/modules/ajaxRequest.js:67 /app/src/js/modules/ajaxRequest.js:71 /app/src/js/modules/ajaxRequest.js:151 /app/src/js/modules/ajaxRequest.js:156
 msgid "There is an error with the format, please check the documentation"
-msgstr ""
-"Il y a une erreur dans le format, pourriez vous vérifier à l'aide de la "
-"documentation ?"
+msgstr "Le format est incorrect. Veuillez consulter la documentation."
+
+msgid "Unable to create the invoice."
+msgstr "Impossible de créer la facture."
+
+msgid "Invoice created from the quote."
+msgstr "Facture créée à partir du devis."
+
+msgid "Unable to load quotes."
+msgstr "Impossible de charger les devis."
+
+msgid "Unable to add a product."
+msgstr "Impossible d'ajouter un produit."
+
+#: /app/src/js/listener/main_listener.js:148
+msgid "Please create a new product"
+msgstr "Veuillez créer un nouveau produit"
+
+msgid "Unable to load products."
+msgstr "Impossible de charger les produits."
+
+msgid "Unable to load VAT exemption reasons"
+msgstr "Impossible de charger les motifs d'exonération de TVA"
+
+msgid "Unable to save VAT exemption reason"
+msgstr "Impossible d'enregistrer le motif d'exonération de TVA"
+
+msgid "Unable to save this change."
+msgstr "Impossible d'enregistrer cette modification."
 
 #: /app/src/js/modules/ajaxRequest.js:88
 msgid "New company created"
 msgstr "Nouvelle société créée"
 
-#: /app/src/js/modules/ajaxRequest.js:91 /app/src/js/modules/ajaxRequest.js:95
-#: /app/src/js/modules/ajaxRequest.js:117
-#: /app/src/js/modules/ajaxRequest.js:121
+#: /app/src/js/modules/ajaxRequest.js:91 /app/src/js/modules/ajaxRequest.js:95 /app/src/js/modules/ajaxRequest.js:117 /app/src/js/modules/ajaxRequest.js:121
 msgid "There is an error."
-msgstr "Il y a une erreur."
+msgstr "Une erreur est survenue."
 
 #: /app/src/js/modules/ajaxRequest.js:103
 msgid "Are you sure you want to delete? (All data will be lost)"
-msgstr ""
-"Êtes-vous sûr de vouloir supprimer ? (Toutes les données seront perdues)"
+msgstr "Voulez-vous vraiment supprimer ? Toutes les données seront perdues."
 
 #: /app/src/js/modules/ajaxRequest.js:114
 msgid "Company deleted"
@@ -234,43 +537,73 @@ msgstr "Société supprimée"
 
 #: /app/src/js/modules/ajaxRequest.js:171
 msgid "Are you sure you want to duplicate?"
-msgstr "Êtes-vous sûr de vouloir dupliquer ?"
+msgstr "Voulez-vous vraiment dupliquer ?"
 
 #: /app/src/js/modules/ajaxRequest.js:182
 msgid "Duplicated"
 msgstr "Dupliqué"
 
-#: /app/src/js/modules/ajaxRequest.js:192
-#: /app/src/js/modules/ajaxRequest.js:228
+#: /app/src/js/modules/ajaxRequest.js:192 /app/src/js/modules/ajaxRequest.js:228
 msgid "Nothing changed"
 msgstr "Rien n'a été modifié"
 
 #: /app/src/js/modules/ajaxRequest.js:207
 msgid "Are you sure you want to delete?"
-msgstr "Êtes vous sûr de vouloir supprimer ?"
+msgstr "Voulez-vous vraiment supprimer ?"
 
-#: /app/src/js/modules/ajaxRequest.js:419 /app/src/js/objects/client.js:168
-#: /app/src/js/objects/devis.js:126
-msgid "Cancel"
-msgstr "Annuler"
+msgid "Unable to save the product order."
+msgstr "Impossible d’enregistrer l’ordre des produits."
 
-#: /app/src/js/modules/ajaxRequest.js:540
-#: /app/src/js/modules/ajaxRequest.js:576
+msgid "Product order saved."
+msgstr "Ordre des produits enregistré."
+
+msgid "Unable to load statistics."
+msgstr "Impossible de charger les statistiques."
+
+msgid "Click here to change the product"
+msgstr "Cliquez ici pour modifier le produit"
+
+msgid "Drag to reorder"
+msgstr "Glisser pour réorganiser"
+
+#: /app/src/js/modules/ajaxRequest.js:540 /app/src/js/modules/ajaxRequest.js:576
 msgid "Save in"
-msgstr "Sauvegarder dans"
+msgstr "Enregistrer dans"
 
 #: /app/src/js/modules/ajaxRequest.js:546
 msgid "There is an error"
-msgstr "Il y a une erreur"
+msgstr "Une erreur est survenue"
 
-#: /app/src/js/modules/ajaxRequest.js:576
-msgid "(do not forget to show hidden folders)"
-msgstr "(N'oubliez pas d'afficher les dossiers cachés)"
+msgid "Factur-X XML file generated and saved."
+msgstr "Fichier XML Factur-X généré et enregistré."
 
-#: /app/src/js/modules/ajaxRequest.js:605
-#: /app/src/js/modules/ajaxRequest.js:631
+msgid "Error generating the XML: "
+msgstr "Erreur lors de la génération du fichier XML : "
+
+#: /app/src/js/modules/ajaxRequest.js:605 /app/src/js/modules/ajaxRequest.js:631
 msgid "Information : "
-msgstr "Information :"
+msgstr "Information : "
+
+msgid "The operation could not be completed. Check whether the document or its linked data is locked."
+msgstr "L’opération n’a pas pu être effectuée. Vérifiez si le document ou les données qui lui sont liées sont verrouillés."
+
+msgid "Finalizing permanently locks this invoice and its linked quote. Document contents and linked customer, product and company details are protected. You can still update the tracking statuses from the lists and download the PDFs."
+msgstr "La finalisation verrouille définitivement cette facture et le devis associé. Le contenu des documents ainsi que les informations du client, des produits et de l’entreprise qui leur sont liées sont protégés. Vous pouvez toujours mettre à jour les statuts de suivi depuis les listes et télécharger les PDF."
+
+msgid "Sending finalizes and permanently locks the invoice and its linked quote before the delivery attempt. If delivery fails, they remain locked and you can retry sending. Canceling does not lock or send anything."
+msgstr "L’envoi finalise et verrouille définitivement la facture et le devis associé avant la tentative d’envoi. Si l’envoi échoue, ils restent verrouillés et vous pouvez réessayer de les envoyer. L’annulation ne verrouille et n’envoie rien."
+
+msgid "Sending a quote does not lock it. It remains editable unless a linked invoice is finalized. Canceling does not send anything."
+msgstr "L’envoi d’un devis ne le verrouille pas. Il reste modifiable tant qu’aucune facture associée n’est finalisée. L’annulation n’envoie rien."
+
+msgid "This invoice and its linked quote are locked. You can still update the payment status from the invoices list and download the PDF."
+msgstr "Cette facture et le devis associé sont verrouillés. Vous pouvez quand même actualiser le statut du paiement à partir de la liste des factures et télécharger le PDF."
+
+msgid "This quote is locked because a linked invoice has been finalized. You can still update its status from the quotes list and download the PDF."
+msgstr "Ce devis est verrouillé car une facture associée a été finalisée. Vous pouvez quand même actualiser son statut à partir de la liste des devis et télécharger le PDF."
+
+msgid "The document is locked. If delivery failed, you can retry sending it. Reload the page to see its status."
+msgstr "Le document est verrouillé. Si l’envoi a échoué, vous pouvez réessayer de l’envoyer. Rechargez la page pour consulter son état."
 
 #: /app/src/js/modules/list.js:9
 msgid "United Arab Emirates Dirham"
@@ -278,11 +611,11 @@ msgstr "Dirham des Émirats arabes unis"
 
 #: /app/src/js/modules/list.js:10
 msgid "Afghan Afghani"
-msgstr "Afghanistan Afghani"
+msgstr "Afghani afghan"
 
 #: /app/src/js/modules/list.js:11
 msgid "Albanian Lek"
-msgstr "Albanie Lek"
+msgstr "Lek albanais"
 
 #: /app/src/js/modules/list.js:12
 msgid "Armenian Dram"
@@ -382,7 +715,7 @@ msgstr "Franc burundais"
 
 #: /app/src/js/modules/list.js:36
 msgid "Bermudian Dollar"
-msgstr "Dollar des bermudes"
+msgstr "Dollar des Bermudes"
 
 #: /app/src/js/modules/list.js:38
 msgid "Boliviano"
@@ -410,11 +743,11 @@ msgstr "Franc congolais"
 
 #: /app/src/js/modules/list.js:48
 msgid "WIR Euro"
-msgstr "WIR euros"
+msgstr "Euro WIR"
 
 #: /app/src/js/modules/list.js:49
 msgid "Swiss Franc"
-msgstr "Franc Swiss"
+msgstr "Franc suisse"
 
 #: /app/src/js/modules/list.js:50
 msgid "WIR Franc"
@@ -422,7 +755,7 @@ msgstr "Franc WIR"
 
 #: /app/src/js/modules/list.js:51
 msgid "Unidad de Fomento"
-msgstr "Unité de Fomento"
+msgstr "Unidad de Fomento"
 
 #: /app/src/js/modules/list.js:52
 msgid "Chilean Peso"
@@ -430,7 +763,7 @@ msgstr "Peso chilien"
 
 #: /app/src/js/modules/list.js:53
 msgid "Chinese Yuan"
-msgstr "Chinois Yuan"
+msgstr "Yuan chinois"
 
 #: /app/src/js/modules/list.js:54
 msgid "Colombian Peso"
@@ -438,7 +771,7 @@ msgstr "Peso colombien"
 
 #: /app/src/js/modules/list.js:55
 msgid "Unidad de Valor Real"
-msgstr "Unité de valeur Real"
+msgstr "Unidad de Valor Real"
 
 #: /app/src/js/modules/list.js:56
 msgid "Costa Rican Colon"
@@ -470,7 +803,7 @@ msgstr "Peso dominicain"
 
 #: /app/src/js/modules/list.js:63
 msgid "Algerian Dinar"
-msgstr "Algérie Dinar"
+msgstr "Dinar algérien"
 
 #: /app/src/js/modules/list.js:64
 msgid "Egyptian Pound"
@@ -514,7 +847,7 @@ msgstr "Livre de Gibraltar"
 
 #: /app/src/js/modules/list.js:74
 msgid "Gambian Dalasi"
-msgstr "Gambian Dalasi"
+msgstr "Dalasi gambien"
 
 #: /app/src/js/modules/list.js:75
 msgid "Guinean Franc"
@@ -526,7 +859,7 @@ msgstr "Quetzal guatémaltèque"
 
 #: /app/src/js/modules/list.js:77
 msgid "Guyanese Dollar"
-msgstr "Dollar Guyane"
+msgstr "Dollar guyanien"
 
 #: /app/src/js/modules/list.js:78
 msgid "Hong Kong Dollar"
@@ -554,7 +887,7 @@ msgstr "Roupie indonésienne"
 
 #: /app/src/js/modules/list.js:84
 msgid "Israeli New Shekel"
-msgstr "Nouveau Shekel israélien"
+msgstr "Nouveau shekel israélien"
 
 #: /app/src/js/modules/list.js:85
 msgid "Indian Rupee"
@@ -582,7 +915,7 @@ msgstr "Dinar jordanien"
 
 #: /app/src/js/modules/list.js:91
 msgid "Japanese Yen"
-msgstr "Japonais Yen"
+msgstr "Yen japonais"
 
 #: /app/src/js/modules/list.js:92
 msgid "Kenyan Shilling"
@@ -630,7 +963,7 @@ msgstr "Livre libanaise"
 
 #: /app/src/js/modules/list.js:103
 msgid "Sri Lankan Rupee"
-msgstr "Roupie sri lankaise"
+msgstr "Roupie sri-lankaise"
 
 #: /app/src/js/modules/list.js:104
 msgid "Liberian Dollar"
@@ -678,7 +1011,7 @@ msgstr "Ouguiya mauritanien"
 
 #: /app/src/js/modules/list.js:115
 msgid "Mauritian Rupee"
-msgstr "roupie mauricienne"
+msgstr "Roupie mauricienne"
 
 #: /app/src/js/modules/list.js:116
 msgid "Maldivian Rufiyaa"
@@ -694,11 +1027,11 @@ msgstr "Peso mexicain"
 
 #: /app/src/js/modules/list.js:119
 msgid "Mexican Unidad de Inversion"
-msgstr "Unité mexicaine d'inversion"
+msgstr "Unidad de Inversión mexicaine"
 
 #: /app/src/js/modules/list.js:120
 msgid "Malaysian Ringgit"
-msgstr "Cloche malaisienne"
+msgstr "Ringgit malaisien"
 
 #: /app/src/js/modules/list.js:121
 msgid "Mozambican Metical"
@@ -714,7 +1047,7 @@ msgstr "Naira nigérian"
 
 #: /app/src/js/modules/list.js:124
 msgid "Nicaraguan Córdoba"
-msgstr "Nicaraguan Córdoba"
+msgstr "Córdoba nicaraguayen"
 
 #: /app/src/js/modules/list.js:125
 msgid "Norwegian Krone"
@@ -766,7 +1099,7 @@ msgstr "Rial qatari"
 
 #: /app/src/js/modules/list.js:137
 msgid "Romanian Leu"
-msgstr "Leu Roumanie"
+msgstr "Leu roumain"
 
 #: /app/src/js/modules/list.js:138
 msgid "Serbian Dinar"
@@ -774,7 +1107,7 @@ msgstr "Dinar serbe"
 
 #: /app/src/js/modules/list.js:139
 msgid "Russian Ruble"
-msgstr "Rouble Russe"
+msgstr "Rouble russe"
 
 #: /app/src/js/modules/list.js:140
 msgid "Rwandan Franc"
@@ -830,7 +1163,7 @@ msgstr "Livre sud-soudanaise"
 
 #: /app/src/js/modules/list.js:153
 msgid "São Tomé and Príncipe Dobra"
-msgstr "Sao Tomé et Principe Dobra"
+msgstr "Dobra de São Tomé-et-Príncipe"
 
 #: /app/src/js/modules/list.js:154
 msgid "Salvadoran Colon"
@@ -842,7 +1175,7 @@ msgstr "Livre syrienne"
 
 #: /app/src/js/modules/list.js:156
 msgid "Swazi Lilangeni"
-msgstr "Swazi Lilangeni"
+msgstr "Lilangeni swazi"
 
 #: /app/src/js/modules/list.js:157
 msgid "Thai Baht"
@@ -862,7 +1195,7 @@ msgstr "Dinar tunisien"
 
 #: /app/src/js/modules/list.js:161
 msgid "Tongan Paʻanga"
-msgstr "Tonga Paʻanga"
+msgstr "Paʻanga tongan"
 
 #: /app/src/js/modules/list.js:162
 msgid "Turkish Lira"
@@ -894,7 +1227,7 @@ msgstr "Dollar des États-Unis"
 
 #: /app/src/js/modules/list.js:170
 msgid "Uruguay Peso en Unidades Indexadas"
-msgstr "Peso uruguayen en Unidades Indexadas"
+msgstr "Peso uruguayen en unités indexées"
 
 #: /app/src/js/modules/list.js:171
 msgid "Uruguayan Peso"
@@ -902,19 +1235,19 @@ msgstr "Peso uruguayen"
 
 #: /app/src/js/modules/list.js:172
 msgid "Unidad Previsional"
-msgstr "Unidad prévisionnel"
+msgstr "Unidad Previsional"
 
 #: /app/src/js/modules/list.js:173
 msgid "Uzbekistan Som"
-msgstr "Ouzbékistan Som"
+msgstr "Som ouzbek"
 
 #: /app/src/js/modules/list.js:174
 msgid "Venezuelan Bolívar Digital"
-msgstr "Bolivar vénézuélien numérique"
+msgstr "Bolívar numérique vénézuélien"
 
 #: /app/src/js/modules/list.js:175
 msgid "Venezuelan Bolívar Soberano"
-msgstr "Bolívar Soberano vénézuélien"
+msgstr "Bolívar souverain vénézuélien"
 
 #: /app/src/js/modules/list.js:176
 msgid "Vietnamese Dồng"
@@ -922,7 +1255,7 @@ msgstr "Dong vietnamien"
 
 #: /app/src/js/modules/list.js:177
 msgid "Vanuatu Vatu"
-msgstr "Vanuatu Vatu"
+msgstr "Vatu vanuatais"
 
 #: /app/src/js/modules/list.js:178
 msgid "Samoan Tala"
@@ -986,7 +1319,7 @@ msgstr "Système unique de compensation régionale de paiements"
 
 #: /app/src/js/modules/list.js:193
 msgid "ADB Unit of Account"
-msgstr "Unité de compte BAD"
+msgstr "Unité de compte de la BAD"
 
 #: /app/src/js/modules/list.js:194
 msgid "Yemeni Rial"
@@ -1004,13 +1337,20 @@ msgstr "Kwacha zambien"
 msgid "Zimbabwean Dollar"
 msgstr "Dollar zimbabwéen"
 
-#: /app/src/js/modules/list.js:278 /app/src/js/modules/list.js:280
-msgid "Disable"
-msgstr "Désactiver"
+msgid "Choose a logo file no larger than 5 MiB."
+msgstr "Choisissez un logo dont le fichier ne fait pas plus de 5 Mio."
 
-#: /app/src/js/modules/list.js:278 /app/src/js/modules/list.js:280
-msgid "Enable"
-msgstr "Activer"
+msgid "Unable to read the logo file."
+msgstr "Impossible de lire le fichier du logo."
+
+msgid "Unable to save the company logo."
+msgstr "Impossible d'enregistrer le logo de l'entreprise."
+
+msgid "Company logo saved."
+msgstr "Logo de l'entreprise enregistré."
+
+msgid "All"
+msgstr "Tous"
 
 #: /app/src/js/modules/mainFunction.js:16
 msgid "Search"
@@ -1030,15 +1370,15 @@ msgstr "Affichage de 0 à 0 sur 0 entrées"
 
 #: /app/src/js/modules/mainFunction.js:20
 msgid "Loading records …"
-msgstr "Chargement des entrées"
+msgstr "Chargement des entrées…"
 
 #: /app/src/js/modules/mainFunction.js:21
 msgid "Processing …"
-msgstr "Traitement en cours ..."
+msgstr "Traitement en cours…"
 
 #: /app/src/js/modules/mainFunction.js:22
 msgid "{max} entries filtered"
-msgstr "filtrées depuis un total de {max} entrées"
+msgstr "{max} entrées filtrées"
 
 #: /app/src/js/modules/mainFunction.js:23
 msgid "Show {menu} entries"
@@ -1066,27 +1406,184 @@ msgstr "Précédente"
 
 #: /app/src/js/modules/mainFunction.js:53
 msgid "Editable (Click to change)"
-msgstr "Éditable (Cliquer pour modifier)"
-
-#: /app/src/js/modules/mainFunction.js:60
-msgid "Your global Nextcloud mail server need to be configured"
-msgstr "Votre serveur global de messagerie Nextcloud doit être configuré."
+msgstr "Modifiable (cliquer pour modifier)"
 
 #: /app/src/js/modules/mainFunction.js:67
 msgid "Added!"
 msgstr "Ajouté !"
 
-#: /app/src/js/pdf.js:19
-msgid "Email sent"
-msgstr "E-mail envoyé"
+msgid "Close navigation"
+msgstr "Fermer la navigation"
 
-#: /app/src/js/pdf.js:22
-msgid "Is your global mail server configured in Nextcloud?"
-msgstr "Est-ce que le serveur de messagerie est configuré dans Nextcloud ?"
+msgid "Unable to save the sender profile."
+msgstr "Impossible d'enregistrer le profil d'expéditeur."
+
+msgid "Delete this sender profile?"
+msgstr "Supprimer ce profil d'expéditeur ?"
+
+msgid "No turnover to display yet."
+msgstr "Aucun chiffre d’affaires à afficher pour le moment."
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Change history"
+msgstr "Historique des modifications"
+
+msgid "Load older changes"
+msgstr "Charger les modifications plus anciennes"
+
+msgid "No changes have been recorded yet."
+msgstr "Aucune modification n'a encore été enregistrée."
+
+msgid "Changes for the current company. Recording starts with this update."
+msgstr "Modifications de l’entreprise actuelle. L’enregistrement commence à partir de cette mise à jour."
+
+msgid "Backup saved in Nextcloud and downloaded."
+msgstr "Sauvegarde enregistrée dans Nextcloud et téléchargée."
+
+msgid "The backup must be smaller than 20 MB."
+msgstr "La sauvegarde doit faire moins de 20 Mo."
+
+msgid "Restore a backup"
+msgstr "Restaurer une sauvegarde"
+
+msgid "New companies will be created. Your existing data will not be replaced. Sharing permissions and provider credentials are not restored."
+msgstr "De nouvelles entreprises seront créées. Vos données existantes ne seront pas remplacées. Les autorisations de partage et les identifiants d’authentification des prestataires ne sont pas restaurés."
+
+msgid "Companies"
+msgstr "Entreprises"
+
+#: /app/templates/navigation/index.php:17
+msgid "Customers"
+msgstr "Clients"
+
+#: /app/templates/navigation/index.php:25
+msgid "Quotes"
+msgstr "Devis"
+
+#: /app/templates/navigation/index.php:33
+msgid "Invoices"
+msgstr "Factures"
+
+msgid "Restore into new companies"
+msgstr "Restaurer dans de nouvelles entreprises"
+
+msgid "Backup restored. Select a restored company from the company menu."
+msgstr "Sauvegarde restaurée. Sélectionnez une entreprise restaurée dans le menu des entreprises."
+
+msgid "Finalize invoice {number}?"
+msgstr "Finaliser la facture {number} ?"
+
+msgid "Finalize this document?"
+msgstr "Finaliser ce document ?"
+
+msgid "Finalize and lock"
+msgstr "Finaliser et verrouiller"
+
+msgid "Locked document"
+msgstr "Document verrouillé"
+
+msgid "Draft"
+msgstr "Brouillon"
+
+msgid "Read the document locking guide"
+msgstr "Consulter le guide de verrouillage des documents"
+
+msgid "Number formatting saved."
+msgstr "Format des nombres enregistré."
+
+msgid "View quote locked by its invoice"
+msgstr "Voir le devis verrouillé par sa facture"
+
+msgid "View editable quote"
+msgstr "Voir le devis modifiable"
+
+#: /app/templates/content/devis.php:18 /app/templates/content/facture.php:20 /app/templates/content/index.php:19 /app/templates/content/produit.php:16
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Download PDF"
+msgstr "Télécharger le PDF"
+
+#: /app/templates/content/devisshow.php:67 /app/templates/content/factureshow.php:67
+msgid "Send by email"
+msgstr "Envoyer par e-mail"
+
+msgid "Create invoice"
+msgstr "Créer la facture"
+
+msgid "Duplicate"
+msgstr "Dupliquer"
+
+#: /app/templates/content/configuration.php:31
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Cash"
+msgstr "Espèces"
+
+msgid "Cheque"
+msgstr "Chèque"
+
+msgid "Payment card"
+msgstr "Carte de paiement"
+
+msgid "SEPA credit transfer"
+msgstr "Virement SEPA"
+
+msgid "Select a means of payment"
+msgstr "Sélectionner un moyen de paiement"
+
+#: /app/lib/Db/Bdd.php:158 /app/templates/content/facture.php:16 /app/templates/content/factureshow.php:59
+msgid "Means of payment"
+msgstr "Moyen de paiement"
+
+msgid "Factur-X PDF + XML"
+msgstr "PDF + XML Factur-X"
+
+msgid "Factur-X XML"
+msgstr "XML Factur-X"
+
+msgid "Locked"
+msgstr "Verrouillé"
+
+msgid "Subject to VAT"
+msgstr "Assujetti à la TVA"
+
+msgid "VAT exempt"
+msgstr "Exonéré de TVA"
+
+msgid "Taxable at zero rate"
+msgstr "Taxable à taux zéro"
+
+msgid "Outside the scope of VAT"
+msgstr "Hors du champ d'application de la TVA"
+
+msgid "Reverse charge"
+msgstr "Autoliquidation"
+
+msgid "Export outside the EU"
+msgstr "Exportation hors de l'UE"
+
+msgid "Intra-Community supply"
+msgstr "Livraison intracommunautaire"
+
+msgid "Electronic invoice VAT category"
+msgstr "Catégorie de TVA de la facture électronique"
+
+msgid "Use as a header row"
+msgstr "Utiliser comme ligne d’en-tête"
+
+msgid "VAT exemption reason"
+msgstr "Motif de l'exonération de TVA"
 
 #: /app/src/js/pdf.js:27
 msgid "Creation in progress …"
-msgstr "Création en cours"
+msgstr "Création en cours…"
 
 #: /app/src/js/pdf.js:44
 msgid "QUOTE"
@@ -1094,36 +1591,188 @@ msgstr "DEVIS"
 
 #: /app/src/js/pdf.js:72
 msgid "PDF has been created."
-msgstr "Le fichier PDF a été créé"
+msgstr "Le fichier PDF a été créé."
 
 #: /app/src/js/pdf.js:76
 msgid "Error when creating PDF."
-msgstr "Erreur lors de la création du fichier PDF"
+msgstr "Erreur lors de la création du fichier PDF."
+
+msgid "Preparing the email…"
+msgstr "Préparation de l'e-mail…"
+
+#: /app/templates/content/facture.php:5
+msgid "Invoice"
+msgstr "Facture"
+
+#: /app/templates/content/devis.php:5
+msgid "Quote"
+msgstr "Devis"
+
+msgid ""
+"Hello,\n"
+"\n"
+"Please find your document attached.\n"
+"\n"
+"Kind regards."
+msgstr ""
+"Bonjour,\n"
+"\n"
+"Veuillez trouver votre document ci-joint.\n"
+"\n"
+"Cordialement."
+
+msgid "Email sending failed."
+msgstr "L'envoi de l'e-mail a échoué."
+
+msgid "Send document by email"
+msgstr "Envoyer le document par e-mail"
+
+msgid "Sender email"
+msgstr "E-mail de l'expéditeur"
+
+msgid "Recipient email"
+msgstr "E-mail du destinataire"
+
+#: /app/templates/content/changelog.php:62
+msgid "Subject"
+msgstr "Objet"
+
+msgid "Message"
+msgstr "Message"
+
+#: /app/templates/content/changelog.php:72
+msgid "Send"
+msgstr "Envoyer"
+
+msgid "The email was sent successfully."
+msgstr "L'e-mail a été envoyé avec succès."
+
+msgid "Email sending unavailable"
+msgstr "Envoi d'e-mail indisponible"
+
+msgid "To use this function, the Nextcloud Mail application must be installed and enabled. You must also configure a personal default email account and verify that it is connected and able to send messages."
+msgstr "Pour utiliser cette fonction, l'application Nextcloud Mail doit être installée et activée. Vous devez également configurer un compte de messagerie personnel par défaut puis vérifier qu'il est connecté et en mesure d'envoyer des messages."
+
+msgid "Document preparation"
+msgstr "Préparation du document"
+
+msgid "PDF generation"
+msgstr "Génération du PDF"
+
+msgid "Generating the electronic invoice…"
+msgstr "Génération de la facture électronique…"
+
+msgid "Unable to send this invoice."
+msgstr "Impossible d'envoyer cette facture."
+
+msgid "Electronic invoice generated and saved."
+msgstr "Facture électronique générée et enregistrée."
+
+msgid "Error generating the electronic invoice: "
+msgstr "Erreur lors de la génération de la facture électronique : "
+
+msgid "Generating Factur-X XML…"
+msgstr "Génération du XML Factur‑X…"
+
+msgid "Sending the electronic invoice to Iopole"
+msgstr "Envoi de la facture électronique à Iopole"
+
+msgid "Invoice sent to Iopole! Identifier: "
+msgstr "Facture envoyée à Iopole ! Identifiant : "
+
+msgid "Error sending to Iopole: "
+msgstr "Erreur lors de l’envoi à Iopole : "
+
+msgid "Finalize and send to Iopole?"
+msgstr "Finaliser et envoyer à Iopole ?"
+
+msgid "Finalize and send"
+msgstr "Finaliser et envoyer"
+
+msgid "Backups and recovery"
+msgstr "Sauvegardes et restauration"
+
+msgid "Download a backup of companies you own. Restore it into new companies without replacing existing data."
+msgstr "Téléchargez une sauvegarde des entreprises dont vous êtes propriétaire. Restaurez-la dans de nouvelles entreprises sans remplacer les données existantes."
+
+msgid "Download a backup"
+msgstr "Télécharger une sauvegarde"
+
+msgid "Choose a backup to restore"
+msgstr "Choisir une sauvegarde à restaurer"
+
+msgid "JSON format, up to 20 MB. Files, sharing permissions and provider credentials are not included. Legacy text backups cannot be restored safely."
+msgstr "Format JSON, jusqu’à 20 Mo. Les fichiers, les autorisations de partage et les identifiants d’authentification des prestataires ne sont pas inclus. Les anciennes sauvegardes au format texte ne peuvent pas être restaurées de manière sûre."
+
+msgid "Support the project"
+msgstr "Soutenir"
+
+msgid "Support Gestion"
+msgstr "Soutenir Gestion"
+
+msgid "Browse existing tickets"
+msgstr "Consulter les tickets existants"
+
+msgid "When opening a ticket, include your Gestion and Nextcloud versions, the steps to reproduce the problem, and what you expected to happen."
+msgstr "À l’ouverture du ticket, indiquez vos versions de Gestion et de Nextcloud, les étapes qui déclenchent le problème et le résultat que vous attendiez."
+
+msgid "Open a ticket"
+msgstr "Ouvrir un ticket"
+
+msgid "Reviewing tickets takes time. If you can, a coffee helps the developer set aside time to investigate your report."
+msgstr "L’analyse des tickets prend du temps. Si vous le souhaitez, vous pouvez offrir un café au développeur pour l’aider à consacrer du temps à votre signalement."
+
+msgid "Buy a coffee"
+msgstr "Offrir un café"
+
+msgid "Release notes"
+msgstr "Notes de version"
+
+msgid "Previous releases on GitHub"
+msgstr "Versions précédentes sur GitHub"
+
+msgid "Billing in Gestion 4"
+msgstr "La facturation dans Gestion 4"
+
+msgid "Getting started"
+msgstr "À la première connexion"
+
+msgid "Personal website of Benjamin AIMARD"
+msgstr "Site personnel de Benjamin AIMARD"
+
+msgid "Canada mode shows GST and QST separately on ordinary Québec invoices. Quotes and invoices keep their original tax rules when the company changes mode."
+msgstr "Le mode Canada détaille la TPS et la TVQ sur les factures ordinaires du Québec. Les devis et factures conservent leurs règles fiscales d’origine si l’entreprise change de mode."
+
+msgid "A guided tour takes you from setting up your company to issuing your first invoice."
+msgstr "Une visite guidée vous accompagne de la configuration de votre entreprise à l’émission de votre première facture."
+
+msgid "Create or select your company, check its billing mode and enter your registration numbers in Company details."
+msgstr "Créez ou sélectionnez votre entreprise, vérifiez son mode de facturation, puis saisissez ses numéros d’inscription dans les coordonnées de l’entreprise."
 
 #: /app/templates/content/changelog.php:4
 msgid "Welcome to GESTION"
 msgstr "Bienvenue dans GESTION"
 
-#: /app/templates/content/changelog.php:7
-msgid ""
-"To start with this application you need to configure your company "
-"information, follow this link"
-msgstr ""
-"Pour commencer avec cette application, vous devez configurer les "
-"informations de votre entreprise, suivez ce lien"
+msgid "Qonto application: beta testers wanted"
+msgstr "Application Qonto : recherche de bêta-testeurs"
 
-#: /app/templates/content/changelog.php:8
-#: /app/templates/navigation/index.php:62
-msgid "My company"
-msgstr "Mon entreprise"
+msgid "I am looking for beta testers for the Qonto application, with the aim of fully integrating it with Gestion."
+msgstr "Je suis à la recherche de bêta-testeurs pour l'application Qonto, avec pour objectif son intégration complète dans Gestion."
 
-#: /app/templates/content/changelog.php:12
-msgid "If you like my work you can:"
-msgstr "Si vous aimez mon travail vous pouvez :"
+msgid "Beta testing is open only to users based in France."
+msgstr "Le bêta-test n'est ouvert qu'aux utilisateurs situés en France."
 
-#: /app/templates/content/changelog.php:13
-msgid "buy me a coffee"
-msgstr "m'acheter un café"
+msgid "Your feedback will help shape the integration and test real-world workflows. If you would like to take part, contact me and tell me how you use Qonto and Gestion."
+msgstr "Vos retours contribueront à orienter l’intégration et à tester des cas d’utilisation concrets. Si vous souhaitez participer, contactez-moi et expliquez-moi comment vous utilisez Qonto et Gestion."
+
+msgid "Join the beta testing"
+msgstr "Rejoindre le bêta-test"
+
+msgid "Gestion is developed and maintained by its author in his free time. Your support helps keep the project active, improve the application and answer users. If Gestion is useful to you, you can support the project by buying the author a coffee. Even a €1 contribution is a meaningful gesture and helps the project move forward."
+msgstr "Gestion est développé et maintenu par son auteur sur son temps libre. Votre soutien contribue à garder le projet actif, améliorer l'application et répondre aux utilisateurs. Si Gestion vous est utile, vous pouvez soutenir le projet en achetant un café à l'auteur. Même une contribution de 1 € est un geste important et aide le projet à avancer."
+
+msgid "Support Gestion by buying a coffee"
+msgstr "Soutenez Gestion en achetant un café"
 
 #: /app/templates/content/changelog.php:16
 msgid "If you need documentation, follow this link"
@@ -1143,19 +1792,17 @@ msgstr "Contact"
 
 #: /app/templates/content/changelog.php:20
 msgid "Leave me a comment, but only if you like this application :)"
-msgstr ""
-"Laissez moi un commentaire, mais seulement si vous aimez l'application :)"
+msgstr "Laissez-moi un commentaire, mais seulement si vous aimez cette application :)"
 
 #: /app/templates/content/changelog.php:21
 msgid "Nextcloud apps"
-msgstr "Application Nextcloud"
+msgstr "Applications Nextcloud"
 
 #: /app/templates/content/changelog.php:22
 msgid "Want to talk with the community?"
 msgstr "Envie de parler avec la communauté ?"
 
-#: /app/templates/content/changelog.php:23
-#: /app/templates/content/changelog.php:25
+#: /app/templates/content/changelog.php:23 /app/templates/content/changelog.php:25
 msgid "Git discussion"
 msgstr "Discussion Git"
 
@@ -1167,20 +1814,34 @@ msgstr "Vous avez un problème ?"
 msgid "Newsletter"
 msgstr "Bulletin d'information"
 
-#: /app/templates/content/changelog.php:30
-msgid "Version 2.7.0 You can now share a company with others users!"
-msgstr ""
+msgid "This version adds data recovery, document protection and a refreshed Nextcloud workspace."
+msgstr "Cette version ajoute la restauration des données, la protection des documents et un espace de travail Nextcloud repensé."
 
-#: /app/templates/content/changelog.php:31
-msgid ""
-"Version 2.8.0 introduces a complete overhaul of the PDF generation system, "
-"bringing improved design, layout consistency and compatibility with more "
-"readers."
-msgstr ""
+msgid "Back up your companies and restore them safely into new companies."
+msgstr "Sauvegardez vos entreprises et restaurez-les en toute sécurité dans de nouvelles entreprises."
+
+msgid "Finalize documents and protect linked customer, product and company data."
+msgstr "Finalisez les documents et protégez les données des clients, des produits et de l’entreprise qui leur sont liées."
+
+msgid "Apply commercial discounts per line, including in PDF and Factur-X calculations."
+msgstr "Appliquez des remises commerciales par ligne, y compris dans les calculs des PDF et des factures Factur-X."
+
+msgid "Choose the display precision for prices and quantities without truncating stored values."
+msgstr "Choisissez la précision d’affichage des prix et des quantités sans tronquer les valeurs enregistrées."
+
+msgid "Review changes by date and author in the company history."
+msgstr "Consultez les modifications par date et par auteur dans l’historique de l’entreprise."
+
+msgid "Import customers from accessible Nextcloud address books and detect duplicates."
+msgstr "Importez des clients depuis les carnets d’adresses Nextcloud accessibles et détectez les doublons."
 
 #: /app/templates/content/changelog.php:34
 msgid "Changelog"
 msgstr "Journal des modifications"
+
+#: /app/templates/content/devis.php:16 /app/templates/content/devisshow.php:54 /app/templates/content/facture.php:18 /app/templates/content/factureshow.php:53
+msgid "Version"
+msgstr "Version"
 
 #: /app/templates/content/changelog.php:35
 msgid "Releases"
@@ -1188,20 +1849,21 @@ msgstr "Versions"
 
 #: /app/templates/content/changelog.php:38
 msgid "Special thanks to:"
-msgstr "Remerciements spéciaux à :"
+msgstr "Remerciements particuliers à :"
 
 #: /app/templates/content/changelog.php:40
 msgid "for the big work on legal notice for France"
-msgstr "pour le gros travail sur les mentions légales pour la France"
+msgstr "pour le travail considérable sur les mentions légales pour la France"
 
-#: /app/templates/content/changelog.php:41
-#: /app/templates/content/changelog.php:42
-#: /app/templates/content/changelog.php:43
-#: /app/templates/content/changelog.php:44
-#: /app/templates/content/changelog.php:45
-#: /app/templates/content/changelog.php:46
+msgid "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year"
+msgstr "La promotion MIAGE de l’Université de Bordeaux, pour son travail remarquable sur l’application cette année"
+
+#: /app/templates/content/changelog.php:41 /app/templates/content/changelog.php:42 /app/templates/content/changelog.php:43 /app/templates/content/changelog.php:44 /app/templates/content/changelog.php:45 /app/templates/content/changelog.php:46
 msgid "for the coffee ;)"
 msgstr "pour le café ;)"
+
+msgid "GitHub contributors"
+msgstr "Contributeurs GitHub"
 
 #: /app/templates/content/changelog.php:55
 msgid "Send an email"
@@ -1225,11 +1887,7 @@ msgstr "Copie à"
 
 #: /app/templates/content/changelog.php:61
 msgid "Empty if not used"
-msgstr "Vide si non utilisé"
-
-#: /app/templates/content/changelog.php:62
-msgid "Subject"
-msgstr "Sujet"
+msgstr "Laisser vide si non utilisé"
 
 #: /app/templates/content/changelog.php:63
 msgid "Your invoice/quote"
@@ -1241,7 +1899,7 @@ msgstr "Corps"
 
 #: /app/templates/content/changelog.php:66
 msgid "Dear,"
-msgstr "Cher,"
+msgstr "Madame, Monsieur,"
 
 #: /app/templates/content/changelog.php:68
 msgid "Attached to this email you will find a new document."
@@ -1251,131 +1909,108 @@ msgstr "Vous trouverez en pièce jointe de cet e-mail un nouveau document."
 msgid "Best regards,"
 msgstr "Meilleures salutations,"
 
-#: /app/templates/content/changelog.php:72
-msgid "Send"
-msgstr "Envoyer"
-
 #: /app/templates/content/changelog.php:79
 msgid "Configuration help"
 msgstr "Aide à la configuration"
 
-#: /app/templates/content/changelog.php:81
-#: /app/templates/modal/configuration_modal.php:7
+#: /app/templates/content/changelog.php:81 /app/templates/modal/configuration_modal.php:7
 msgid "Company name"
 msgstr "Nom de votre entreprise"
 
 #: /app/templates/content/changelog.php:82
-msgid ""
-"This is the name of the company that will appear in the footer of your quote"
-" and invoice. For example, you can set: \"Company: Cybercorp\" or just "
-"\"Cybercorp\"."
-msgstr ""
-"Il s’agit du nom de l’entreprise qui va apparaître dans le pied de page de "
-"votre devis ou facture. Par exemple, vous pouvez mettre : « Entreprise : "
-"Cybercorp » ou simplement « Cybercorp »."
+msgid "This is the name of the company that will appear in the footer of your quote and invoice. For example, you can set: \"Company: Cybercorp\" or just \"Cybercorp\"."
+msgstr "Il s’agit du nom de l’entreprise qui va apparaître dans le pied de page de votre devis ou facture. Par exemple, vous pouvez mettre : « Entreprise : Cybercorp » ou simplement « Cybercorp »."
 
 #: /app/templates/content/changelog.php:84
 msgid "First name appears in the Quote/Invoice header as a contact."
-msgstr "Prénom qui apparaît dans l'entête des Devis/Facture comme contact."
+msgstr "Le prénom apparaît dans l’en-tête du devis ou de la facture comme contact."
 
 #: /app/templates/content/changelog.php:86
 msgid "Last name appears in the Quote/Invoice header as a contact."
-msgstr "Nom qui apparaît dans l'entête des Devis/Facture comme contact."
+msgstr "Le nom apparaît dans l’en-tête du devis ou de la facture comme contact."
 
 #: /app/templates/content/changelog.php:88
-msgid ""
-"This is the first line in the footer of your Quote/Invoice with all legal "
-"information you need."
-msgstr ""
-"Il s'agit de la première ligne du pied de page de votre Devis/Facture qui "
-"contient les informations légales dont vous avez besoin."
+msgid "This is the first line in the footer of your Quote/Invoice with all legal information you need."
+msgstr "Première ligne du pied de page du devis ou de la facture, contenant les informations légales nécessaires."
 
 #: /app/templates/content/changelog.php:90
-msgid ""
-"This is the second line in the footer of your Quote/Invoice with all legal "
-"information you need."
-msgstr ""
-"Il s'agit de la deuxième ligne du pied de page de votre Devis/Facture qui "
-"contient les informations légales dont vous avez besoin."
+msgid "This is the second line in the footer of your Quote/Invoice with all legal information you need."
+msgstr "Deuxième ligne du pied de page du devis ou de la facture, contenant les informations légales nécessaires."
 
 #: /app/templates/content/changelog.php:92
 msgid "Show company address in the Quote/Invoice header."
-msgstr "Adresse de l'entreprise qui apparaît dans l'entête des Devis/Facture."
+msgstr "Afficher l’adresse de l’entreprise dans l’en-tête du devis ou de la facture."
 
 #: /app/templates/content/changelog.php:94
 msgid "Show phone number in the Quote/Invoice header."
-msgstr ""
-"Numéro de téléphone de l'entreprise qui apparaît dans l'entête des "
-"Devis/Facture."
+msgstr "Afficher le numéro de téléphone dans l’en-tête du devis ou de la facture."
 
 #: /app/templates/content/changelog.php:96
 msgid "E-mail address which appears in the header of the Quote/Invoice."
-msgstr ""
-"Adresse e-mail de l’entreprise qui apparaît dans l’entête des "
-"Devis/Factures."
+msgstr "Adresse e-mail figurant dans l’en-tête du devis ou de la facture."
 
 #: /app/templates/content/changelog.php:97
 msgid "Your company VAT rate"
 msgstr "Le taux de TVA de votre entreprise"
 
-#: /app/templates/content/changelog.php:98
-#: /app/templates/modal/configuration_modal.php:54
-msgid ""
-"Global Default VAT rate apply to your Quote/Invoice (globally), to change "
-"it, just insert VAT rate amount without the percent sign."
-msgstr ""
-"Taux de TVA par défaut global appliqué à votre Devis/Facture (globalement), "
-"pour le modifier, simplement insérer le taux de TVA sans le signe "
-"pourcentage."
+#: /app/templates/content/changelog.php:98 /app/templates/modal/configuration_modal.php:54
+msgid "Global Default VAT rate apply to your Quote/Invoice (globally), to change it, just insert VAT rate amount without the percent sign."
+msgstr "Taux de TVA par défaut appliqué à l’ensemble de vos devis et factures. Pour le modifier, saisissez le taux sans le signe pourcentage."
 
 #: /app/templates/content/changelog.php:99
 msgid "Automatically generated invoice number"
 msgstr "Numéro de facture généré automatiquement"
 
-#: /app/templates/content/changelog.php:100
-msgid ""
-"If you want to automatically generated an invoice number, set to enable. If "
-"you want to be free, set disable. You can enable and disable when you want."
-msgstr ""
-"Si vous souhaitez générer automatiquement vos numéros de facture, activer ce"
-" paramètre. Si vous souhaitez définir librement, désactivez-le. Vous pouvez "
-"en tout temps l'activer ou le désactiver."
+msgid "Activate this option for an automatically generated invoice number. To enter your own invoice number, deactivate this option. The option can be activated and deactivated at any time."
+msgstr "Activez cette option pour obtenir un numéro de facture généré automatiquement. Pour saisir votre propre numéro de facture, désactivez cette option. L'option peut être activée et désactivée à tout moment."
 
 #: /app/templates/content/changelog.php:101
 msgid "Global default Currency"
-msgstr "Devis par défaut globale"
+msgstr "Devise par défaut"
 
 #: /app/templates/content/changelog.php:102
 msgid "Global currency for the application."
-msgstr "Devise globale pour toute l'application"
+msgstr "Devise utilisée pour l’ensemble de l’application."
 
 #: /app/templates/content/changelog.php:103
 msgid "Legal disclaimer/mentions"
-msgstr "Avis de non-responsabilité/mentions"
+msgstr "Clause de non-responsabilité et mentions légales"
 
 #: /app/templates/content/changelog.php:104
-msgid ""
-"Legal disclaimer/mentions you need in your footer - before company "
-"information."
-msgstr ""
-"Mentions légales/Information importante que vous avez besoin d'afficher dans"
-" votre pied de page, avant les information de l'entreprise."
+msgid "Legal disclaimer/mentions you need in your footer - before company information."
+msgstr "Clause de non-responsabilité et mentions légales à afficher dans le pied de page, avant les informations de l’entreprise."
 
-#: /app/templates/content/configuration.php:5
-msgid "Configuration"
-msgstr "Configuration"
+#: /app/templates/content/changelog.php:8 /app/templates/navigation/index.php:62
+msgid "My company"
+msgstr "Mon entreprise"
+
+msgid "Manage your company, documents and data in one place."
+msgstr "Gérez votre entreprise, vos documents et vos données au même endroit."
+
+msgid "Help"
+msgstr "Aide"
 
 #: /app/templates/content/configuration.php:7
 msgid "Create new company"
 msgstr "Créer une nouvelle société"
 
-#: /app/templates/content/configuration.php:15
-msgid "Modify current company information"
-msgstr "Modifier les informations de la société actuelle"
+msgid "Company details"
+msgstr "Détails de l'entreprise"
 
-#: /app/templates/content/configuration.php:20
-msgid "Share with ..."
-msgstr "Partager avec..."
+msgid "Manage your identity, billing information, electronic invoicing and document appearance."
+msgstr "Gérez vos informations d’identité et de facturation, la facturation électronique et l’apparence des documents."
+
+msgid "Edit company details"
+msgstr "Modifier les détails de l'entreprise"
+
+msgid "Access and sharing"
+msgstr "Accès et partage"
+
+msgid "Give another Nextcloud user access to this company."
+msgstr "Accordez à un autre utilisateur Nextcloud l’accès à cette entreprise."
+
+msgid "Enter email"
+msgstr "Saisir une adresse e-mail"
 
 #: /app/templates/content/configuration.php:24
 msgid "Add"
@@ -1385,168 +2020,156 @@ msgstr "Ajouter"
 msgid "User Display Name"
 msgstr "Nom d'affichage de l'utilisateur"
 
-#: /app/templates/content/configuration.php:31
-msgid "Delete"
+msgid "Remove access"
+msgstr "Retirer l’accès"
+
+msgid "Remove"
 msgstr "Supprimer"
 
-#: /app/templates/content/configuration.php:48
-msgid "Delete Company"
-msgstr "Supprime la société"
+msgid "This company is not shared with anyone yet."
+msgstr "Cette entreprise n'est encore partagée avec personne."
 
-#: /app/templates/content/devis.php:5
-msgid "Quote"
-msgstr "Devis"
+msgid "Number formatting"
+msgstr "Format des nombres"
+
+msgid "Set the display precision for unit prices and quantities. Monetary totals remain rounded to two decimal places. Stored values are preserved."
+msgstr "Définissez la précision d’affichage des prix unitaires et des quantités. Les totaux monétaires restent arrondis à deux décimales. Les valeurs enregistrées sont conservées."
+
+msgid "Unit price decimal places"
+msgstr "Nombre de décimales des prix unitaires"
+
+msgid "Quantity decimal places"
+msgstr "Nombre de décimales des quantités"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Review the latest changes to the current company and its documents."
+msgstr "Consultez les dernières modifications de l’entreprise actuelle et de ses documents."
+
+msgid "View change history"
+msgstr "Consulter l’historique des modifications"
+
+msgid "Delete company"
+msgstr "Supprimer l'entreprise"
+
+msgid "Deletion is permanent. Companies with finalized documents are protected. Download a backup before deleting a company."
+msgstr "La suppression est définitive. Les entreprises avec des documents finalisés sont protégées. Téléchargez une sauvegarde avant de supprimer une entreprise."
 
 #: /app/templates/content/devis.php:7
 msgid "Add quote"
 msgstr "Ajouter un devis"
 
+msgid "Internal identifier of the Nextcloud user associated with the quote. It is generated by the application and is not a legal quote number."
+msgstr "Identifiant interne de l'utilisateur Nextcloud associé au devis. Il est généré par l'application et ne constitue pas un numéro légal de devis."
+
 #: /app/templates/content/devis.php:12 /app/templates/content/facture.php:12
 msgid "ID"
 msgstr "ID"
+
+msgid "Enter the date on which the quote is issued. In France, the issue date is mandatory when a quote is legally required."
+msgstr "Saisissez la date d'émission du devis. En France, la date d'émission est obligatoire lorsqu'un devis est légalement requis."
 
 #: /app/templates/content/devis.php:13
 msgid "Quote date"
 msgstr "Date du devis"
 
+msgid "Enter a clear and unique business reference for the quote so it can be identified and linked to an invoice."
+msgstr "Saisissez une référence commerciale claire et unique pour le devis afin de pouvoir l'identifier et le rattacher à une facture."
+
+msgid "Select the customer receiving the quote. For French mandatory quotes, the customer name and address must be stated."
+msgstr "Sélectionnez le client destinataire du devis. Pour les devis obligatoires en France, le nom et l'adresse du client doivent être indiqués."
+
 #: /app/templates/content/devis.php:15
 msgid "Customer quote"
 msgstr "Client du devis"
 
-#: /app/templates/content/devis.php:16 /app/templates/content/devisshow.php:54
-#: /app/templates/content/facture.php:18
-#: /app/templates/content/factureshow.php:53
-msgid "Version"
-msgstr "Version"
+msgid "Enter the revision number of the quote, for example 1.0 or 2.0. Increase it when issuing a materially revised quote."
+msgstr "Saisissez le numéro de révision du devis, par exemple 1.0 ou 2.0. Incrémentez-le lors de l'émission d'une version substantiellement révisée du devis."
+
+msgid "Enter the current quote status, for example Draft, Sent, Accepted, Rejected or Expired. An accepted quote can become binding evidence of the agreement."
+msgstr "Saisissez le statut actuel du devis, par exemple Brouillon, Envoyé, Accepté, Refusé ou Expiré. Un devis accepté peut constituer une preuve contraignante de l'accord."
 
 #: /app/templates/content/devis.php:17 /app/templates/content/facture.php:19
 msgid "Status"
 msgstr "État"
 
-#: /app/templates/content/devis.php:18 /app/templates/content/facture.php:20
-#: /app/templates/content/index.php:19 /app/templates/content/produit.php:16
-msgid "Actions"
-msgstr "Actions"
+msgid "Use the actions menu to open, download, duplicate or delete the quote. Keep accepted quotes for the retention period applicable to your business."
+msgstr "Utilisez le menu des actions pour ouvrir, télécharger, dupliquer ou supprimer le devis. Conservez les devis acceptés pendant la durée de conservation applicable à votre activité."
 
-#: /app/templates/content/devisshow.php:6
-#: /app/templates/content/devisshow.php:31
-#: /app/templates/content/factureshow.php:6
-#: /app/templates/content/factureshow.php:31
-msgid "Company logo"
-msgstr "logo de votre entreprise"
-
-#: /app/templates/content/devisshow.php:8
-#: /app/templates/content/devisshow.php:33
-#: /app/templates/content/factureshow.php:8
-#: /app/templates/content/factureshow.php:33
-msgid "You can add your company logo here."
-msgstr "Vous pouvez ajouter le logo de votre entreprise ici."
-
-#: /app/templates/content/devisshow.php:8
-#: /app/templates/content/factureshow.php:8
-msgid ""
-"To add a logo, drop the logo_header.png file in \".gestion\" folder at the "
-"root of your Nextcloud Files app. Remember to set \"Show hidden files\"."
-msgstr ""
-"Pour ajouter un logo, déposez le fichier logo_header.png dans le dossier "
-"\".gestion\" à la racine de votre application Fichiers Nextcloud. N'oubliez "
-"pas d'activer l'option \"Afficher les fichiers cachés\"."
-
-#: /app/templates/content/devisshow.php:8
-#: /app/templates/content/devisshow.php:33
-#: /app/templates/content/devisshow.php:108
-#: /app/templates/content/factureshow.php:8
-#: /app/templates/content/factureshow.php:33
-msgid "This message will not appear on generated PDF."
-msgstr "Ce message n’apparaîtra pas dans le PDF généré."
-
-#: /app/templates/content/devisshow.php:18
-#: /app/templates/content/factureshow.php:18
-msgid "FROM"
-msgstr "PAR"
-
-#: /app/templates/content/devisshow.php:33
-#: /app/templates/content/factureshow.php:33
-msgid ""
-"To add a logo, drop the logo.png file in \".gestion\" folder at the root of "
-"your Nextcloud Files app. Remember to set \"Show hidden files\"."
-msgstr ""
-"Pour ajouter votre logo, glissez votre fichier logo.png dans le dossier "
-"« .gestion » à la racine de l’application Fichiers de Nextcloud. N’oubliez "
-"pas de cocher le paramètre « Voir les fichiers cachés »."
-
-#: /app/templates/content/devisshow.php:39
-#: /app/templates/content/factureshow.php:39
-msgid "TO"
-msgstr "POUR"
-
-#: /app/templates/content/devisshow.php:65
-#: /app/templates/content/factureshow.php:65
-#: /app/templates/content/produit.php:7
+#: /app/templates/content/devisshow.php:65 /app/templates/content/factureshow.php:65 /app/templates/content/produit.php:7
 msgid "Add product"
-msgstr "Ajouter produit"
+msgstr "Ajouter un produit"
 
-#: /app/templates/content/devisshow.php:66
-#: /app/templates/content/factureshow.php:66
-msgid "Save in Nextcloud"
-msgstr "Sauvegarder dans nextcloud"
+msgid "Save PDF"
+msgstr "Enregistrer le PDF"
 
-#: /app/templates/content/devisshow.php:67
-#: /app/templates/content/factureshow.php:67
-msgid "Send by email"
-msgstr "Envoyer par e-mail"
+msgid "Sender profile"
+msgstr "Profil d'expéditeur"
 
-#: /app/templates/content/devisshow.php:75
-#: /app/templates/content/factureshow.php:75
-msgid "Quantity"
-msgstr "Quantité"
+msgid "Company defaults"
+msgstr "Valeurs par défaut de l’entreprise"
 
-#: /app/templates/content/devisshow.php:76
-#: /app/templates/content/factureshow.php:76
-#: /app/templates/content/produit.php:14
-msgid "Unit price without VAT"
-msgstr "PU HT"
-
-#: /app/templates/content/devisshow.php:77
-#: /app/templates/content/devisshow.php:88
-#: /app/templates/content/factureshow.php:77
-#: /app/templates/content/factureshow.php:88
-msgid "Total without VAT"
-msgstr "Total HT"
-
-#: /app/templates/content/devisshow.php:89
-#: /app/templates/content/factureshow.php:89
-msgid "VAT Rate"
-msgstr "Taux TVA"
-
-#: /app/templates/content/devisshow.php:90
-#: /app/templates/content/factureshow.php:90
-msgid "Total VAT"
-msgstr "Total TVA"
-
-#: /app/templates/content/devisshow.php:91
-#: /app/templates/content/factureshow.php:91
-msgid "Total Price"
-msgstr "Total TTC"
-
-#: /app/templates/content/devisshow.php:99
-#: /app/templates/content/factureshow.php:99
-msgid "Please set in global configuration"
-msgstr "Merci de le renseigner dans la zone de configuration globale"
+msgid "Apply"
+msgstr "Appliquer"
 
 #: /app/templates/content/devisshow.php:106
 msgid "footer image"
 msgstr "image du pied de page"
 
-#: /app/templates/content/devisshow.php:108
-msgid "You can add your footer logo here."
-msgstr ""
+#: /app/templates/content/devisshow.php:6 /app/templates/content/devisshow.php:31 /app/templates/content/factureshow.php:6 /app/templates/content/factureshow.php:31
+msgid "Company logo"
+msgstr "Logo de l’entreprise"
 
-#: /app/templates/content/devisshow.php:108
-msgid ""
-"To add a logo, drop the logo_footer.png file in \".gestion\" folder at the "
-"root of your Nextcloud Files app. Remember to set \"Show hidden files\"."
-msgstr ""
+msgid "Credit transfer"
+msgstr "Virement"
+
+#: /app/templates/content/factureshow.php:56
+msgid "Settlement date"
+msgstr "Date de règlement"
+
+#: /app/templates/content/facture.php:14 /app/templates/content/factureshow.php:57
+msgid "Date of service"
+msgstr "Date de réalisation"
+
+#: /app/templates/content/facture.php:17 /app/templates/content/factureshow.php:58
+msgid "Associated quote"
+msgstr "Devis associé"
+
+msgid "Total price"
+msgstr "Prix total"
+
+#: /app/templates/content/devisshow.php:77 /app/templates/content/devisshow.php:88 /app/templates/content/factureshow.php:77 /app/templates/content/factureshow.php:88
+msgid "Total without VAT"
+msgstr "Total HT"
+
+#: /app/templates/content/devisshow.php:90 /app/templates/content/factureshow.php:90
+msgid "Total VAT"
+msgstr "Total de la TVA"
+
+msgid "Total including VAT"
+msgstr "Total TTC"
+
+#: /app/templates/content/devisshow.php:99 /app/templates/content/factureshow.php:99
+msgid "Please set in global configuration"
+msgstr "Merci de le renseigner dans la zone de configuration globale"
+
+msgid "Product order"
+msgstr "Ordre des produits"
+
+#: /app/templates/content/devisshow.php:75 /app/templates/content/factureshow.php:75
+msgid "Quantity"
+msgstr "Quantité"
+
+#: /app/templates/content/devisshow.php:76 /app/templates/content/factureshow.php:76 /app/templates/content/produit.php:14
+msgid "Unit price without VAT"
+msgstr "PU HT"
+
+msgid "Discount"
+msgstr "Remise"
+
+msgid "VAT"
+msgstr "TVA"
 
 #: /app/templates/content/devisshow.php:123
 msgid "Approved for Agreement"
@@ -1560,35 +2183,139 @@ msgstr "Date :"
 msgid "Signature:"
 msgstr "Signature :"
 
-#: /app/templates/content/facture.php:5
-msgid "Invoice"
-msgstr "Facture"
+msgid "VAT price per percentage"
+msgstr "Montant de la TVA"
+
+msgid "Number of products"
+msgstr "Nombre de produits"
+
+#: /app/templates/content/devisshow.php:89 /app/templates/content/factureshow.php:89
+msgid "VAT Rate"
+msgstr "Taux de TVA"
+
+msgid "Correspondence address"
+msgstr "Adresse de correspondance"
+
+msgid "Issuer"
+msgstr "Émetteur"
+
+msgid "Recipient"
+msgstr "Destinataire"
+
+#: /app/templates/content/devisshow.php:8 /app/templates/content/devisshow.php:33 /app/templates/content/factureshow.php:8 /app/templates/content/factureshow.php:33
+msgid "You can add your company logo here."
+msgstr "Vous pouvez ajouter le logo de votre entreprise ici."
+
+msgid "To add the main logo, open My company, edit the company details and select Logos."
+msgstr "Pour ajouter le logo principal, ouvrez Mon entreprise, modifiez les détails de l'entreprise et sélectionnez Logos."
+
+msgid "Quote template"
+msgstr "Modèle de devis"
+
+msgid "Invoice template"
+msgstr "Modèle de facture"
+
+msgid "Document templates"
+msgstr "Modèles de document"
+
+msgid "Arrange the approved blocks and customize the visual style of quotes and invoices."
+msgstr "Organiser les blocs approuvés et personnaliser le style visuel des devis et factures."
+
+msgid "Secure by design"
+msgstr "Sécurisé dès la conception"
+
+msgid "Templates never execute HTML, JavaScript or PHP. CSS is limited to approved selectors, visual properties and local document content. External resources are forbidden."
+msgstr "Les modèles n'exécutent jamais de code HTML, JavaScript ou PHP. Le CSS est limité aux sélecteurs approuvés, aux propriétés visuelles et au contenu du document local. Les ressources externes sont interdites."
+
+msgid "Create or select a company before configuring document templates."
+msgstr "Créez ou sélectionnez une entreprise avant de configurer des modèles de document."
+
+msgid "Only the company owner can change document templates. Shared users can view the current configuration."
+msgstr "Seul le propriétaire de l’entreprise peut modifier les modèles de documents. Les utilisateurs ayant un accès partagé peuvent consulter la configuration actuelle."
+
+msgid "The preview shows the reading order used in the screen view and generated PDF."
+msgstr "La prévisualisation montre l'ordre de lecture utilisé à l'écran et dans le PDF généré."
+
+msgid "Blocks"
+msgstr "Blocs"
+
+msgid "Required"
+msgstr "Obligatoire"
+
+msgid "Inside address block"
+msgstr "À l’intérieur du bloc d’adresses"
+
+msgid "Visible"
+msgstr "Visible"
+
+msgid "Move up"
+msgstr "Monter"
+
+msgid "Move down"
+msgstr "Descendre"
+
+msgid "Page preview"
+msgstr "Prévisualisation de la page"
+
+msgid "Custom document CSS"
+msgstr "CSS personnalisé des documents"
+
+msgid "Use only the selectors shown below. The CSS applies only inside quotes or invoices of this company."
+msgstr "N'utilisez que les sélecteurs indiqués ci-dessous. Les CSS ne s'appliquent qu'aux devis et factures de cette entreprise."
+
+msgid "Allowed CSS selectors and properties"
+msgstr "Propriétés et sélecteurs CSS autorisés"
+
+msgid "A selector may target table, thead, tbody, tfoot, tr, th, td, p, span, div or img below one of these blocks. Visual properties such as colors, borders, spacing, typography and dimensions are accepted."
+msgstr "Un sélecteur peut cibler table, thead, tbody, tfoot, tr, th, td, p, span, div ou img en dessous d'un de ces blocs. Les propriétés visuelles telles que les couleurs, bordures, espacement, typographie et dimensions sont acceptées."
+
+msgid "Restore default"
+msgstr "Rétablir les paramètres par défaut"
+
+msgid "Save template"
+msgstr "Enregistrer le modèle"
 
 #: /app/templates/content/facture.php:7
 msgid "Add invoice"
 msgstr "Ajouter une facture"
 
+msgid "Internal identifier of the Nextcloud user associated with the invoice. It is generated by the application and is not the legal invoice number."
+msgstr "Identifiant interne de l'utilisateur Nextcloud associé à la facture. Il est généré par l'application et ne constitue pas le numéro légal de la facture."
+
+msgid "Enter the invoice number. In France, it is mandatory and must be unique within a chronological, continuous and gap-free sequence."
+msgstr "Saisissez le numéro de facture. En France, il est obligatoire et doit être unique au sein d'une séquence chronologique, continue et sans rupture."
+
 #: /app/templates/content/facture.php:13
 msgid "Invoice number"
 msgstr "Numéro de facture"
 
-#: /app/templates/content/facture.php:14
-#: /app/templates/content/factureshow.php:57
-msgid "Date of service"
-msgstr "Date de réalisation"
+msgid "Enter the actual delivery date or the date on which the service was completed. This date is mandatory on French invoices."
+msgstr "Entrez la date de livraison effective ou la date à laquelle le service a été rendu. Cette date est obligatoire sur les factures françaises."
+
+msgid "Enter the payment due date. French business invoices must state the due date or applicable payment terms."
+msgstr "Saisissez la date d'échéance du paiement. Les factures entre professionnels en France doivent indiquer la date d'échéance ou les conditions de paiement applicables."
 
 #: /app/templates/content/facture.php:15
 msgid "Payment date"
 msgstr "Date de paiement"
 
-#: /app/templates/content/facture.php:17
-#: /app/templates/content/factureshow.php:58
-msgid "Associated quote"
-msgstr "Devis associé"
+msgid "Select the expected payment method: cash, cheque, payment card or SEPA credit transfer."
+msgstr "Sélectionnez le mode de paiement prévu : espèces, chèque, carte de paiement ou virement SEPA."
 
-#: /app/templates/content/factureshow.php:56
-msgid "Settlement date"
-msgstr "Date de règlement"
+msgid "Select the quote from which this invoice is created. This links the invoice to its accepted commercial terms and customer."
+msgstr "Sélectionnez le devis à partir duquel cette facture est créée. Cela permet de rattacher la facture aux conditions commerciales acceptées et au client."
+
+msgid "Enter the internal document revision. Do not reuse or alter the legal number of an issued French invoice; issue a corrective document when required."
+msgstr "Saisissez la révision interne du document. Ne réutilisez pas et ne modifiez pas le numéro légal d'une facture française déjà émise ; émettez un document rectificatif lorsque cela est nécessaire."
+
+msgid "Enter the payment status, for example Pending, Paid, Partially paid, Overdue or Cancelled. Keep it consistent with the payment due date."
+msgstr "Saisissez le statut du paiement, par exemple En attente, Payée, Partiellement payée, En retard ou Annulée. Veillez à ce qu'il soit cohérent avec la date d'échéance du paiement."
+
+msgid "Use the actions menu to open, download, duplicate or delete the invoice. In France, issued invoices are accounting records and must be retained; do not delete them to correct an error."
+msgstr "Utilisez le menu des actions pour ouvrir, télécharger, dupliquer ou supprimer la facture. En France, les factures émises sont des pièces comptables et doivent être conservées ; ne les supprimez pas pour corriger une erreur."
+
+msgid "Send to Iopole"
+msgstr "Envoyer à Iopole"
 
 #: /app/templates/content/index.php:5
 msgid "Customer"
@@ -1596,47 +2323,173 @@ msgstr "Client"
 
 #: /app/templates/content/index.php:7
 msgid "Add customer"
-msgstr "Ajouter client"
+msgstr "Ajouter un client"
+
+msgid "Import from Contacts"
+msgstr "Importer depuis Contacts"
+
+msgid "Enter the customer company or legal business name. In France, the buyer identity must appear on invoices."
+msgstr "Saisissez la raison sociale ou le nom commercial du client. En France, l'identité de l'acheteur doit figurer sur les factures."
+
+msgid "Enter the customer first name. Use it with the last name for an individual customer or contact."
+msgstr "Saisissez le prénom du client. Utilisez-le avec le nom de famille pour un client particulier ou un contact."
+
+msgid "Enter the customer last name. In France, an individual buyer must be identified by name on the invoice."
+msgstr "Saisissez le nom de famille du client. En France, un acheteur particulier doit être identifié par son nom sur la facture."
+
+msgid "Enter additional legal information to display on customer documents, such as legal form, registration details or a specific legal notice."
+msgstr "Saisissez les informations légales complémentaires à afficher sur les documents du client, telles que la forme juridique, les informations d'immatriculation ou une mention légale spécifique."
 
 #: /app/templates/content/index.php:15
 msgid "Legal information"
-msgstr "Information légale"
+msgstr "Informations légales"
 
-#: /app/templates/content/legalnotice.php:5
-#: /app/templates/content/legalnotice.php:7
-#: /app/templates/navigation/index.php:53
-msgid "Legal notice"
-msgstr "Notice légale"
+msgid "Enter the business identifier. For a French business customer, use the 9-digit SIREN. The customer SIREN is required for French electronic invoicing where applicable from 1 September 2026."
+msgstr "Saisissez l'identifiant de l'entreprise. Pour une entreprise cliente française, utilisez le SIREN à 9 chiffres. Le SIREN du client est requis pour la facturation électronique française, lorsqu'il est applicable, à compter du 1er septembre 2026."
+
+msgid "Company identification/Siren"
+msgstr "SIREN/Identification de la société"
+
+msgid "Enter the customer intra-Community VAT number when applicable. A French VAT number contains FR, a 2-digit key and the 9-digit SIREN. It is required on French invoices in particular when the business customer is liable for VAT, including reverse charge cases."
+msgstr "Saisissez le numéro de TVA intracommunautaire du client lorsqu'il est applicable. Un numéro de TVA français contient FR, une clé à 2 chiffres et le SIREN à 9 chiffres. Il est notamment requis sur les factures françaises lorsque le client professionnel est redevable de la TVA, y compris dans les cas d'autoliquidation."
+
+msgid "Intra-community VAT"
+msgstr "TVA intracommunautaire"
+
+msgid "Enter a customer contact phone number, preferably with its international country prefix. This is contact information and is not a general mandatory invoice field in France."
+msgstr "Saisissez un numéro de téléphone de contact du client, de préférence avec son indicatif international. Il s'agit d'une information de contact qui n'est pas, de manière générale, une mention obligatoire sur les factures en France."
+
+msgid "Enter a valid customer email address used for contact and document delivery. This is not a general mandatory invoice field in France."
+msgstr "Saisissez une adresse e-mail valide du client utilisée pour les contacts et l'envoi des documents. Il ne s'agit pas, de manière générale, d'une mention obligatoire sur les factures en France."
+
+msgid "Enter the street and number of the customer address. In France, the buyer address and any distinct billing address must appear on invoices."
+msgstr "Saisissez la voie et le numéro de l'adresse du client. En France, l'adresse de l'acheteur ainsi que toute adresse de facturation distincte doivent figurer sur les factures."
+
+msgid "Enter the postal code for the customer address. Use the 5-digit postal code for a standard French address."
+msgstr "Entrez le code postal de l'adresse du client. Utilisez le code postal à 5 chiffres pour une adresse française standard."
+
+msgid "Zip code"
+msgstr "Code postal"
+
+msgid "Enter the city or locality of the customer address. It forms part of the mandatory buyer address on French invoices."
+msgstr "Entrez la ville ou la localité de l'adresse du client. Elle constitue une partie de l'adresse de l'acheteur, laquelle est obligatoire sur les factures françaises."
+
+msgid "City name"
+msgstr "Nom de la ville"
+
+msgid "Enter the customer country using its ISO 3166-1 alpha-2 code, for example FR for France. Country information is required for structured electronic invoice addresses."
+msgstr "Saisissez le pays du client à l'aide de son code ISO 3166-1 alpha-2, par exemple FR pour la France. Le pays est requis dans les adresses structurées des factures électroniques."
+
+msgid "Country code"
+msgstr "Code pays"
+
+msgid "Use this column to delete the customer record. Deletion cannot be used to replace legally required invoice retention."
+msgstr "Utilisez cette colonne pour supprimer la fiche client. La suppression ne peut pas se substituer aux obligations légales de conservation des factures."
 
 #: /app/templates/content/legalnotice.php:8
-msgid ""
-"This section provides information pertaining to the use of this application "
-"under the legal framework applicable in various countries."
-msgstr ""
-"Cette section fourni des informations sur l'application des lois et leur "
-"cadre dans différents pays."
+msgid "This section provides information pertaining to the use of this application under the legal framework applicable in various countries."
+msgstr "Cette section fournit des informations sur l’utilisation de cette application dans le cadre juridique applicable dans différents pays."
 
 #: /app/templates/content/legalnotice.php:9
 msgid "If you want to contribute to this section just contact me by mail"
-msgstr ""
-"Si vous souhaitez contribuer à cette rubrique, contactez-moi par e-mail"
+msgstr "Si vous souhaitez contribuer à cette rubrique, contactez-moi par e-mail"
+
+msgid "PNG or JPEG up to 5 MiB and 20 megapixels. The image is reduced automatically with its proportions preserved. Minimum size: 64 pixels on the longest side and 16 on the shortest."
+msgstr "Image PNG ou JPEG ne dépassant pas 5 Mio et 20 mégapixels. L’image est réduite automatiquement en conservant ses proportions. Taille minimale : 64 pixels pour le côté le plus long et 16 pour le plus court."
 
 #: /app/templates/content/produit.php:5
 msgid "Product"
 msgstr "Produit"
 
+msgid "Enter a unique internal reference or SKU used to identify the product or service consistently."
+msgstr "Saisissez une référence interne unique ou un SKU permettant d'identifier de manière cohérente le produit ou le service."
+
+msgid "Enter a precise description of the supplied product or service. A clear designation is mandatory on French invoices."
+msgstr "Saisissez une description précise du produit ou du service fourni. Une désignation claire est obligatoire sur les factures françaises."
+
+msgid "Enter the unit price before VAT in the configured invoice currency. The unit price excluding VAT is mandatory on French invoices when line details are required."
+msgstr "Saisissez le prix unitaire hors TVA dans la devise configurée pour la facture. Le prix unitaire hors TVA est obligatoire sur les factures françaises lorsque le détail des lignes est requis."
+
+msgid "Enter the applicable VAT rate as a number, for example 20 for 20 percent. French invoices must distinguish the applicable VAT rate and related tax amount when VAT applies."
+msgstr "Saisissez le taux de TVA applicable sous forme numérique, par exemple 20 pour 20 pour cent. Les factures françaises doivent distinguer le taux de TVA applicable et le montant de taxe correspondant lorsque la TVA s'applique."
+
+msgid "VAT percentage"
+msgstr "Pourcentage de TVA"
+
+msgid "Choose S for VAT at 5.5%%, 10%% or 20%%; E for a VAT-exempt supply, then verify its exemption reason in Actions; Z for a legally zero-rated taxable supply; O for an operation outside the scope of VAT; AE for reverse charge; G for export outside the EU; or K for an intra-Community supply."
+msgstr "Choisissez S pour une TVA à 5,5 %%, 10 %% ou 20 %% ; E pour une opération exonérée de TVA, puis vérifiez le motif d'exonération dans Actions ; Z pour une opération taxable légalement soumise à un taux zéro ; O pour une opération hors du champ d'application de la TVA ; AE pour l'autoliquidation ; G pour une exportation hors de l'UE ; ou K pour une livraison intracommunautaire."
+
+msgid "VAT category (France only)"
+msgstr "Catégorie de TVA (France uniquement)"
+
+msgid "Use this button to turn the product into a description row in a quote."
+msgstr "Utilisez ce bouton pour transformer le produit en ligne de description dans un devis."
+
 #: /app/templates/content/produit.php:15
 msgid "Header"
 msgstr "En-tête"
 
-#: /app/templates/content/statistique.php:5
-#: /app/templates/navigation/index.php:52
+msgid "For category E, use this column to select the VAT exemption reason. You can also delete the product or service from the catalogue."
+msgstr "Pour la catégorie E, utilisez cette colonne pour sélectionner le motif d'exonération de TVA. Vous pouvez également supprimer le produit ou le service du catalogue."
+
+msgid "Sender profiles"
+msgstr "Profils d'expéditeur"
+
+msgid "Set up different contacts and logos for this company. Choose a profile on a quote to use it on the quote and its invoices."
+msgstr "Configurez différents contacts et logos pour cette entreprise. Choisissez un profil sur un devis pour l'utiliser sur le devis et ses factures."
+
+msgid "A finalized document protects its profile. Create another profile when your details change."
+msgstr "Un document finalisé assure la protection du profil qu'il utilise. Créez un autre profil lorsque vos détails sont changés."
+
+msgid "Add a sender profile"
+msgstr "Ajouter un profil d'expéditeur"
+
+msgid "Custom logo"
+msgstr "Logo personnalisé"
+
+msgid "No logo"
+msgstr "Aucun logo"
+
+msgid "Company logos"
+msgstr "Logos de l’entreprise"
+
+msgid "Profile name"
+msgstr "Nom du profil"
+
+msgid "Contact name"
+msgstr "Nom du contact"
+
+msgid "Sender profile logo"
+msgstr "Logo du profil d'expéditeur"
+
+msgid "Saved profile logo"
+msgstr "Logo du profil enregistré"
+
+msgid "Remove profile logo"
+msgstr "Supprimer le logo du profil"
+
+msgid "Hide company logos when this profile has no logo"
+msgstr "Masquer les logos de l'entreprise quand ce profil n'a pas de logo"
+
+msgid "Blank contact fields use company defaults."
+msgstr "Les champs de contact vides utilisent les valeurs par défaut de l'entreprise."
+
+#: /app/templates/content/statistique.php:5 /app/templates/navigation/index.php:52
 msgid "Statistics"
 msgstr "Statistiques"
+
+msgid "Follow your monthly turnover and annual totals."
+msgstr "Suivez votre chiffre d’affaires mensuel et vos totaux annuels."
 
 #: /app/templates/content/statistique.php:7
 msgid "Monthly turnover without VAT"
 msgstr "Chiffre d'affaires mensuel HT"
+
+msgid "Amounts excluding VAT, grouped by settlement month."
+msgstr "Montants hors TVA, regroupés par mois de règlement."
+
+msgid "Loading statistics…"
+msgstr "Chargement des statistiques…"
 
 #: /app/templates/content/statistique.php:11
 msgid "Year"
@@ -1694,142 +2547,189 @@ msgstr "Décembre"
 msgid "Total"
 msgstr "Total"
 
-#: /app/templates/modal/configuration_modal.php:6
-msgid ""
-"Name of the company that will appear in the footer of your quote and "
-"invoice. For example, you can set: \"Company: Cybercorp\" or just "
-"\"Cybercorp\"."
-msgstr ""
-"Nom de l’entreprise qui va apparaître dans le pied de page de votre devis ou"
-" facture. Par exemple, vous pouvez mettre : « Entreprise : Cybercorp » ou "
-"simplement « Cybercorp »."
+msgid "Company settings"
+msgstr "Paramètres de la société"
 
-#: /app/templates/modal/configuration_modal.php:8
-#: /app/templates/modal/configuration_modal.php:14
-#: /app/templates/modal/configuration_modal.php:20
-#: /app/templates/modal/configuration_modal.php:26
-#: /app/templates/modal/configuration_modal.php:32
-#: /app/templates/modal/configuration_modal.php:38
-#: /app/templates/modal/configuration_modal.php:44
-#: /app/templates/modal/configuration_modal.php:50
-#: /app/templates/modal/configuration_modal.php:56
-#: /app/templates/modal/configuration_modal.php:62
-#: /app/templates/modal/configuration_modal.php:81
+msgid "Company settings sections"
+msgstr "Rubriques des paramètres de l’entreprise"
+
+msgid "General"
+msgstr "Général"
+
+msgid "Invoicing"
+msgstr "Facturation"
+
+msgid "Electronic invoicing"
+msgstr "Facturation électronique"
+
+msgid "Logos"
+msgstr "Logos"
+
+msgid "Name of the company that will appear in the footer of your quote and invoice."
+msgstr "Nom de la société qui va apparaître dans le pied de page de votre devis ou facture."
+
+#: /app/templates/modal/configuration_modal.php:8 /app/templates/modal/configuration_modal.php:14 /app/templates/modal/configuration_modal.php:20 /app/templates/modal/configuration_modal.php:26 /app/templates/modal/configuration_modal.php:32 /app/templates/modal/configuration_modal.php:38 /app/templates/modal/configuration_modal.php:44 /app/templates/modal/configuration_modal.php:50 /app/templates/modal/configuration_modal.php:56 /app/templates/modal/configuration_modal.php:62 /app/templates/modal/configuration_modal.php:81
 msgid "Loading …"
-msgstr "Chargement …"
-
-#: /app/templates/modal/configuration_modal.php:12
-msgid "First name appears in the Quote/Invoice header as a contact"
-msgstr ""
-"Le prénom apparaît dans l'entête de votre Devis/Facture comme le contact"
-
-#: /app/templates/modal/configuration_modal.php:18
-msgid "Last name appears in the Quote/Invoice header as a contact"
-msgstr "Le nom apparaît dans l'entête de votre Devis/Facture comme le contact"
-
-#: /app/templates/modal/configuration_modal.php:24
-msgid "Show company address in the Quote/Invoice header"
-msgstr "Adresse de l'entreprise affichée dans l'entête de vos Devis/Facture"
-
-#: /app/templates/modal/configuration_modal.php:30
-msgid ""
-"First line in the footer of your Quote/Invoice with all legal information "
-"you need"
-msgstr ""
-"Première ligne du pied de page pour votre devis/facture avec les "
-"informations ou mentions légales dont vous avez besoin"
+msgstr "Chargement…"
 
 #: /app/templates/modal/configuration_modal.php:31
 msgid "Legal One"
-msgstr "Legal One"
-
-#: /app/templates/modal/configuration_modal.php:36
-msgid ""
-"Second line in the footer of your Quote/Invoice with all legal information "
-"you need"
-msgstr ""
-"Seconde ligne du pied de page pour votre devis/facture avec les informations"
-" ou mentions légales dont vous avez besoin"
+msgstr "Informations légales — ligne 1"
 
 #: /app/templates/modal/configuration_modal.php:37
 msgid "Legal Two"
-msgstr "Legal Two"
+msgstr "Informations légales — ligne 2"
 
-#: /app/templates/modal/configuration_modal.php:42
-msgid "Show phone number in the Quote/Invoice header"
-msgstr "Afficher le numéro de téléphone dans l'entête de votre Devis/Facture"
+msgid "Use “SIRET:” in Legal One and “SIREN:” in Legal Two for these identifiers to be included in the electronic invoice."
+msgstr "Utilisez « SIRET: » dans « Informations légales — ligne 1 » et « SIREN: » dans « Informations légales — ligne 2 » pour que ces identifiants soient inclus dans la facture électronique."
+
+msgid "Electroning invoice"
+msgstr "Facturation électronique"
 
 #: /app/templates/modal/configuration_modal.php:43
 msgid "Cellphone"
 msgstr "Téléphone portable"
 
-#: /app/templates/modal/configuration_modal.php:48
-msgid "E-mail address which appears in the header of the Quote/Invoice"
-msgstr "Afficher l’adresse e-mail dans l’entête de votre Devis/Facture"
-
 #: /app/templates/modal/configuration_modal.php:49
 msgid "Mail"
 msgstr "E-mail"
+
+msgid "VAT number"
+msgstr "Numéro de TVA"
+
+msgid "IBAN"
+msgstr "IBAN"
 
 #: /app/templates/modal/configuration_modal.php:55
 msgid "VAT Default"
 msgstr "TVA par défaut"
 
-#: /app/templates/modal/configuration_modal.php:60
-msgid "Set prefix for generated invoice"
-msgstr "Configurer le préfixe des factures générées"
-
-#: /app/templates/modal/configuration_modal.php:61
-msgid "Facture Prefixe"
-msgstr "Préfixe Facture"
-
-#: /app/templates/modal/configuration_modal.php:66
-msgid "Global currency for the application"
-msgstr "Devise globale de votre application"
+msgid "Invoice prefixe"
+msgstr "Préfixe de facture"
 
 #: /app/templates/modal/configuration_modal.php:67
 msgid "Currency Select"
-msgstr "Devise sélectionner"
-
-#: /app/templates/modal/configuration_modal.php:72
-msgid "Global monetary format for the application"
-msgstr "Format monétaire global de l'application"
+msgstr "Sélection de la devise"
 
 #: /app/templates/modal/configuration_modal.php:73
 msgid "Format Select"
-msgstr "Format sélectionner"
-
-#: /app/templates/modal/configuration_modal.php:78
-msgid ""
-"Legal disclaimer/mentions you need in your footer - before company "
-"information"
-msgstr ""
-"Information/Avertissement dont vous avez besoin dans votre pied de page, "
-"avant les informations de l'entreprise"
+msgstr "Sélection du format"
 
 #: /app/templates/modal/configuration_modal.php:79
 msgid "Mentions Default"
 msgstr "Mentions par défaut"
 
+msgid "Electronic invoicing platform"
+msgstr "Plateforme de facturation électronique"
+
+msgid "Electronic invoicing is only for businesses in France. If your business is not based in France, you can still generate and download simple PDF invoices."
+msgstr "La facturation électronique est réservée aux entreprises établies en France. Si votre entreprise n'est pas établie en France, vous pouvez toujours générer et télécharger des factures PDF classiques."
+
+msgid "Factur-X generation and download remain available even when no platform is selected. You can chose your preferred platform."
+msgstr "La génération et le téléchargement des factures Factur-X restent disponibles même si aucune plateforme n’est sélectionnée. Vous pouvez choisir la plateforme de votre choix."
+
+msgid "Approved platform"
+msgstr "Plateforme agréée"
+
+msgid "No platform"
+msgstr "Aucune plateforme"
+
+msgid "Client ID"
+msgstr "Identifiant client"
+
+msgid "Client secret"
+msgstr "Secret client"
+
+msgid "Customer ID"
+msgstr "Identifiant du client"
+
+msgid "API URL"
+msgstr "Adresse de l’API"
+
+msgid "Authentication URL"
+msgstr "URL d'authentification"
+
+msgid "Save electronic invoicing platform"
+msgstr "Enregistrer la plateforme de facturation électronique"
+
+msgid "Set the width used for each logo in quotes, invoices and generated PDFs."
+msgstr "Définissez la largeur utilisée pour chaque logo dans les devis, factures et PDF générés."
+
+msgid "A maximum height of 0 means automatic height. Images are resized to fit both limits without being stretched."
+msgstr "Une hauteur maximale de 0 correspond à une hauteur automatique. Les images sont redimensionnées pour s'adapter aux deux limites sans être étirées."
+
+msgid "The main logo is centered between the issuer and recipient. It fits within 300 × 240 pixels and shrinks further on small screens."
+msgstr "Le logo principal est centré entre l'émetteur et le destinataire. Il s'adapte à 300 × 240 pixels et est réduit davantage sur les petits écrans."
+
+msgid "Logo position"
+msgstr "Position du logo"
+
+msgid "Main logo"
+msgstr "Logo principal"
+
+msgid "Choose a logo"
+msgstr "Choisir un logo"
+
+msgid "Save logo"
+msgstr "Enregistrer le logo"
+
+msgid "Header logo width"
+msgstr "Largeur du logo d’en-tête"
+
+msgid "Header logo maximum height"
+msgstr "Hauteur maximale du logo d’en-tête"
+
+msgid "Main logo width"
+msgstr "Largeur du logo principal"
+
+msgid "Main logo maximum height"
+msgstr "Hauteur maximale du logo principal"
+
+msgid "Footer logo width"
+msgstr "Largeur du logo de pied de page"
+
+msgid "Footer logo maximum height"
+msgstr "Hauteur maximale du logo de pied de page"
+
+msgid "Create an invoice from a quote"
+msgstr "Créer une facture à partir d'un devis"
+
+msgid "Select the quote to associate with the new invoice."
+msgstr "Sélectionnez le devis à associer à la nouvelle facture."
+
+msgid "Search quotes"
+msgstr "Rechercher des devis"
+
+msgid "Quote number or customer"
+msgstr "Numéro de devis ou client"
+
+msgid "Select a product"
+msgstr "Sélectionner un produit"
+
+msgid "Double-click a product to select it."
+msgstr "Double-cliquez sur un produit pour le sélectionner."
+
+msgid "Search products"
+msgstr "Rechercher des produits"
+
+msgid "Reference or designation"
+msgstr "Référence ou désignation"
+
+msgid "This line is exempt from VAT. Check that the selected exemption reason matches your situation."
+msgstr "Cette ligne est exonérée de TVA. Vérifiez que le motif d'exonération sélectionné correspond à votre situation."
+
+msgid "If you benefit from the VAT basic exemption — a common situation for micro-entrepreneurs — “VAT not applicable, art. 293 B of the French General Tax Code” is already selected. You do not need to change anything."
+msgstr "Si vous bénéficiez de la franchise en base de TVA — une situation courante pour les micro-entrepreneurs — « TVA non applicable, art. 293 B du Code général des impôts » est déjà sélectionné. Vous n'avez rien à modifier."
+
+msgid "If your exemption is based on another provision, select the corresponding reason. If in doubt, contact your accountant or the tax authorities."
+msgstr "Si votre exonération repose sur une autre disposition, sélectionnez le motif correspondant. En cas de doute, contactez votre expert-comptable ou l'administration fiscale."
+
+msgid "Exemption reason"
+msgstr "Motif d'exonération"
+
 #: /app/templates/navigation/index.php:2
 msgid "COMPANY"
 msgstr "SOCIÉTÉ"
-
-#: /app/templates/navigation/index.php:17
-msgid "Customers"
-msgstr "Clients"
-
-#: /app/templates/navigation/index.php:25
-msgid "Quotes"
-msgstr "Devis"
-
-#: /app/templates/navigation/index.php:33
-msgid "Invoices"
-msgstr "Factures"
-
-#: /app/templates/navigation/index.php:41
-msgid "Products"
-msgstr "Produits"
 
 #: /app/templates/navigation/index.php:49
 msgid "INFORMATION"
@@ -1843,94 +2743,197 @@ msgstr "Dossier de sauvegarde"
 msgid "Please choose a folder"
 msgstr "Veuillez sélectionner un dossier"
 
+msgid "Templates"
+msgstr "Modèles"
+
+msgid "Beta"
+msgstr "Bêta"
+
 #: /app/templates/navigation/index.php:61
 msgid "About"
 msgstr "À propos"
 
-#: /app/templates/settings/admin.php:6
-msgid "Backup all data"
-msgstr "Sauvegarder toutes les données"
+msgid "Gestion version"
+msgstr "Version de Gestion"
 
-#: /app/templates/settings/admin.php:7
-msgid "You can save all Gestion app data."
-msgstr "Vous pouvez sauvegarder toutes les données de l'application GESTION"
+msgid "Check your company details, add a customer and create your first quote. The guided tour walks you through these steps."
+msgstr "Vérifiez les coordonnées de votre entreprise, ajoutez un client et créez votre premier devis. La visite guidée vous accompagne à chaque étape."
 
-#: /app/templates/settings/admin.php:8
-msgid "Backup now!"
-msgstr "Sauvegarder maintenant !"
+msgid "Companies migrated from version 3 use France to keep their electronic invoicing settings. New companies start in Global mode."
+msgstr "Les entreprises migrées depuis la v3 passent en mode France pour conserver leurs réglages de facturation électronique. Pour les nouvelles entreprises, le mode Global est présélectionné."
 
-#: /app/templates/settings/admin.php:9
-msgid "You can restore a backup file for Gestion (in next release)."
-msgstr ""
-"Vous pouvez restaurer une sauvegarde de fichier pour Gestion (Dans la "
-"prochaine version)."
+msgid "In My company, you can switch between Global for manual taxes, Canada for Québec GST and QST, and France for Factur-X. Existing documents keep their original tax rules."
+msgstr "Dans « Mon entreprise », vous pouvez choisir Global pour régler les taxes manuellement, Canada pour la TPS et la TVQ au Québec, ou France pour Factur-X. Les documents déjà créés conservent leurs règles fiscales."
 
-#: /app/templates/settings/admin.php:10
-msgid "Restore now!"
-msgstr "Restaurer maintenant !"
+msgid "Open navigation"
+msgstr "Ouvrir la navigation"
 
-msgid "Finalize and lock"
-msgstr "Verrouiller la facture"
+#~ msgid "Text free"
+#~ msgstr "Texte libre"
 
-msgid "Finalize invoice {number}?"
-msgstr "Verrouiller la facture {number} ?"
+#~ msgid "Simplified invoice management application"
+#~ msgstr "Application de gestion de facturation simplifiée"
 
-msgid "Finalizing permanently locks this invoice and its linked quote. They can no longer be edited or deleted, including payment fields. Linked customer, product and company details are protected. PDF downloads remain available."
-msgstr "Cette action verrouille définitivement la facture et son devis. Ils ne pourront plus être modifiés ni supprimés, y compris les informations de paiement. Le client, les produits et les coordonnées de l’entreprise sont protégés. Le téléchargement des PDF reste disponible."
+#~ msgid ""
+#~ "# Company Management with Gestion\n"
+#~ "Gestion is a Nextcloud application designed to simplify invoicing for freelancers and micro-enterprises.\n"
+#~ "\n"
+#~ "Key Features:\n"
+#~ "* Add and manage customer profiles\n"
+#~ "* Create and customize product entries\n"
+#~ "* Generate quotes and invoices in PDF format\n"
+#~ "* Send PDFs directly via email from the application\n"
+#~ "* Store generated documents securely within your Nextcloud instance\n"
+#~ "* Track your business activities efficiently\n"
+#~ "\n"
+#~ "✨ The PDF generation system has been recently redesigned to improve layout, styling, and compatibility.\n"
+#~ "\n"
+#~ "This application is tailored to meet the invoicing needs of small businesses, particularly within the French market. It offers a user-friendly interface and integrates seamlessly with Nextcloud's ecosystem.\n"
+#~ "\n"
+#~ "A presentation video is available in the user documentation to guide you through the application's features.\n"
+#~ "\n"
+#~ "If you require adaptations of this application to comply with your country's regulations, please open an issue on the GitHub repository.\n"
+#~ "\n"
+#~ "[![Donate](https://img.shields.io/badge/Donate-Buy%20me%20a%20coffee-yellow.svg)](https://www.buymeacoffee.com/benjaminaimard)"
+#~ msgstr ""
 
-msgid "This invoice and its linked quote are locked and cannot be edited or deleted. PDF downloads remain available."
-msgstr "Cette facture et son devis sont verrouillés : ils ne peuvent plus être modifiés ni supprimés. Le téléchargement des PDF reste disponible."
+#~ msgid "(do not forget to show hidden folders)"
+#~ msgstr "(N'oubliez pas d'afficher les dossiers cachés)"
 
-msgid "This quote is locked because a linked invoice has been finalized. It cannot be edited or deleted. PDF downloads remain available."
-msgstr "Ce devis est verrouillé car une facture associée a été finalisée. Il ne peut plus être modifié ni supprimé. Le téléchargement des PDF reste disponible."
+#~ msgid "Disable"
+#~ msgstr "Désactiver"
 
-msgid "Locked document"
-msgstr "Facture verrouillée"
+#~ msgid "Enable"
+#~ msgstr "Activer"
 
-msgid "Draft"
-msgstr "Brouillon"
+#~ msgid "Your global Nextcloud mail server need to be configured"
+#~ msgstr "Votre serveur global de messagerie Nextcloud doit être configuré."
 
-msgid "Read the document locking guide"
-msgstr "Guide du verrouillage"
+#~ msgid "Email sent"
+#~ msgstr "E-mail envoyé"
 
-msgid "Header logo width"
-msgstr "Largeur du logo d’en-tête"
+#~ msgid "Is your global mail server configured in Nextcloud?"
+#~ msgstr "Est-ce que le serveur de messagerie est configuré dans Nextcloud ?"
 
-msgid "Main logo width"
-msgstr "Largeur du logo principal"
+#~ msgid "To start with this application you need to configure your company information, follow this link"
+#~ msgstr "Pour commencer avec cette application, vous devez configurer les informations de votre entreprise, suivez ce lien"
 
-msgid "Footer logo width"
-msgstr "Largeur du logo de pied de page"
+#~ msgid "If you like my work you can:"
+#~ msgstr "Si vous aimez mon travail vous pouvez :"
 
-msgid "Set the width used for each logo in quotes, invoices and generated PDFs."
-msgstr "Réglez la largeur de chaque logo dans les devis, les factures et les PDF générés."
+#~ msgid "buy me a coffee"
+#~ msgstr "m'acheter un café"
 
-msgid "Header logo maximum height"
-msgstr "Hauteur maximale du logo d’en-tête"
+#~ msgid "Version 2.7.0 You can now share a company with others users!"
+#~ msgstr ""
 
-msgid "Main logo maximum height"
-msgstr "Hauteur maximale du logo principal"
+#~ msgid "Version 2.8.0 introduces a complete overhaul of the PDF generation system, bringing improved design, layout consistency and compatibility with more readers."
+#~ msgstr ""
 
-msgid "Footer logo maximum height"
-msgstr "Hauteur maximale du logo de pied de page"
+#~ msgid "If you want to automatically generated an invoice number, set to enable. If you want to be free, set disable. You can enable and disable when you want."
+#~ msgstr "Si vous souhaitez générer automatiquement vos numéros de facture, activer ce paramètre. Si vous souhaitez définir librement, désactivez-le. Vous pouvez en tout temps l'activer ou le désactiver."
 
-msgid "A maximum height of 0 means automatic height. Images are resized to fit both limits without being stretched."
-msgstr "Une hauteur maximale de 0 signifie une hauteur automatique. Les images sont adaptées aux deux limites sans être déformées."
+#~ msgid "Configuration"
+#~ msgstr "Configuration"
 
-msgid "Logo proportions are preserved. Large main logos appear above the address table. On small screens, logos shrink to fit the available space."
-msgstr "Les proportions des logos sont conservées. Les grands logos principaux apparaissent au-dessus du tableau des coordonnées. Sur petit écran, les logos sont réduits à la place disponible."
+#~ msgid "Modify current company information"
+#~ msgstr "Modifier les informations de la société actuelle"
 
-msgid "Qonto application: beta testers wanted"
-msgstr "Application Qonto : recherche de bêta-testeurs"
+#~ msgid "Share with ..."
+#~ msgstr "Partager avec..."
 
-msgid "I am looking for beta testers for the Qonto application, with the aim of fully integrating it with Gestion."
-msgstr "Je recherche des bêta-testeurs pour l’application Qonto, en vue de son intégration complète avec Gestion."
+#~ msgid "Delete Company"
+#~ msgstr "Supprime la société"
 
-msgid "Your feedback will help shape the integration and test real-world workflows. If you would like to take part, contact me and tell me how you use Qonto and Gestion."
-msgstr "Vos retours aideront à concevoir cette intégration et à la tester en conditions réelles. Pour participer, contactez-moi en précisant votre utilisation de Qonto et de Gestion."
+#~ msgid "To add a logo, drop the logo_header.png file in \".gestion\" folder at the root of your Nextcloud Files app. Remember to set \"Show hidden files\"."
+#~ msgstr "Pour ajouter un logo, déposez le fichier logo_header.png dans le dossier \".gestion\" à la racine de votre application Fichiers Nextcloud. N'oubliez pas d'activer l'option \"Afficher les fichiers cachés\"."
 
-msgid "Join the beta testing"
-msgstr "Participer aux bêta-tests"
+#~ msgid "This message will not appear on generated PDF."
+#~ msgstr "Ce message n’apparaîtra pas dans le PDF généré."
 
-msgid "Beta testing is open only to users based in France."
-msgstr "Les bêta-tests sont réservés aux utilisateurs situés en France."
+#~ msgid "FROM"
+#~ msgstr "PAR"
+
+#~ msgid "To add a logo, drop the logo.png file in \".gestion\" folder at the root of your Nextcloud Files app. Remember to set \"Show hidden files\"."
+#~ msgstr "Pour ajouter votre logo, glissez votre fichier logo.png dans le dossier « .gestion » à la racine de l’application Fichiers de Nextcloud. N’oubliez pas de cocher le paramètre « Voir les fichiers cachés »."
+
+#~ msgid "TO"
+#~ msgstr "POUR"
+
+#~ msgid "Save in Nextcloud"
+#~ msgstr "Sauvegarder dans nextcloud"
+
+#~ msgid "Total Price"
+#~ msgstr "Total TTC"
+
+#~ msgid "You can add your footer logo here."
+#~ msgstr ""
+
+#~ msgid "To add a logo, drop the logo_footer.png file in \".gestion\" folder at the root of your Nextcloud Files app. Remember to set \"Show hidden files\"."
+#~ msgstr ""
+
+#~ msgid "Name of the company that will appear in the footer of your quote and invoice. For example, you can set: \"Company: Cybercorp\" or just \"Cybercorp\"."
+#~ msgstr "Nom de l’entreprise qui va apparaître dans le pied de page de votre devis ou facture. Par exemple, vous pouvez mettre : « Entreprise : Cybercorp » ou simplement « Cybercorp »."
+
+#~ msgid "First name appears in the Quote/Invoice header as a contact"
+#~ msgstr "Le prénom apparaît dans l'entête de votre Devis/Facture comme le contact"
+
+#~ msgid "Last name appears in the Quote/Invoice header as a contact"
+#~ msgstr "Le nom apparaît dans l'entête de votre Devis/Facture comme le contact"
+
+#~ msgid "Show company address in the Quote/Invoice header"
+#~ msgstr "Adresse de l'entreprise affichée dans l'entête de vos Devis/Facture"
+
+#~ msgid "First line in the footer of your Quote/Invoice with all legal information you need"
+#~ msgstr "Première ligne du pied de page pour votre devis/facture avec les informations ou mentions légales dont vous avez besoin"
+
+#~ msgid "Second line in the footer of your Quote/Invoice with all legal information you need"
+#~ msgstr "Seconde ligne du pied de page pour votre devis/facture avec les informations ou mentions légales dont vous avez besoin"
+
+#~ msgid "Show phone number in the Quote/Invoice header"
+#~ msgstr "Afficher le numéro de téléphone dans l'entête de votre Devis/Facture"
+
+#~ msgid "E-mail address which appears in the header of the Quote/Invoice"
+#~ msgstr "Afficher l’adresse e-mail dans l’entête de votre Devis/Facture"
+
+#~ msgid "Set prefix for generated invoice"
+#~ msgstr "Configurer le préfixe des factures générées"
+
+#~ msgid "Facture Prefixe"
+#~ msgstr "Préfixe Facture"
+
+#~ msgid "Global currency for the application"
+#~ msgstr "Devise globale de votre application"
+
+#~ msgid "Global monetary format for the application"
+#~ msgstr "Format monétaire global de l'application"
+
+#~ msgid "Legal disclaimer/mentions you need in your footer - before company information"
+#~ msgstr "Information/Avertissement dont vous avez besoin dans votre pied de page, avant les informations de l'entreprise"
+
+#~ msgid "Backup all data"
+#~ msgstr "Sauvegarder toutes les données"
+
+#~ msgid "You can save all Gestion app data."
+#~ msgstr "Vous pouvez sauvegarder toutes les données de l'application GESTION"
+
+#~ msgid "Backup now!"
+#~ msgstr "Sauvegarder maintenant !"
+
+#~ msgid "You can restore a backup file for Gestion (in next release)."
+#~ msgstr "Vous pouvez restaurer une sauvegarde de fichier pour Gestion (Dans la prochaine version)."
+
+#~ msgid "Restore now!"
+#~ msgstr "Restaurer maintenant !"
+
+#~ msgid "Finalizing permanently locks this invoice and its linked quote. They can no longer be edited or deleted, including payment fields. Linked customer, product and company details are protected. PDF downloads remain available."
+#~ msgstr "Cette action verrouille définitivement la facture et son devis. Ils ne pourront plus être modifiés ni supprimés, y compris les informations de paiement. Le client, les produits et les coordonnées de l’entreprise sont protégés. Le téléchargement des PDF reste disponible."
+
+#~ msgid "This invoice and its linked quote are locked and cannot be edited or deleted. PDF downloads remain available."
+#~ msgstr "Cette facture et son devis sont verrouillés : ils ne peuvent plus être modifiés ni supprimés. Le téléchargement des PDF reste disponible."
+
+#~ msgid "This quote is locked because a linked invoice has been finalized. It cannot be edited or deleted. PDF downloads remain available."
+#~ msgstr "Ce devis est verrouillé car une facture associée a été finalisée. Il ne peut plus être modifié ni supprimé. Le téléchargement des PDF reste disponible."
+
+#~ msgid "Logo proportions are preserved. Large main logos appear above the address table. On small screens, logos shrink to fit the available space."
+#~ msgstr "Les proportions des logos sont conservées. Les grands logos principaux apparaissent au-dessus du tableau des coordonnées. Sur petit écran, les logos sont réduits à la place disponible."

@@ -1,0 +1,2342 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Nextcloud package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Nextcloud 3.14159\n"
+"Report-Msgid-Bugs-To: translations\\@example.com\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid ""
+"# Run your business with Gestion\n"
+"Gestion is a Nextcloud application designed to make invoicing simple, secure, and efficient for freelancers, micro-enterprises, and small businesses.\n"
+"\n"
+"Key Features:\n"
+"* Add and manage customer profiles\n"
+"* Create and customize product entries\n"
+"* Generate professional quotes and invoices in PDF format\n"
+"* Choose a sender profile with its own contact details and logo, under the same legal company\n"
+"* Generate electronic invoices in the Factur-X format\n"
+"* Send PDFs directly by email from the application\n"
+"* Store generated documents securely within your Nextcloud instance\n"
+"* Track your business activities more efficiently\n"
+"\n"
+"✨ Electronic invoicing is supported in France. Gestion can generate Factur-X invoices that combine a human-readable PDF with structured electronic invoice data.\n"
+"\n"
+"Factur-X files can always be generated and downloaded without using an external platform. Each company can also select and configure a compatible approved electronic invoicing platform.\n"
+"\n"
+"The PDF generation system has also been redesigned to improve document layout, styling, and compatibility.\n"
+"\n"
+"Gestion integrates seamlessly with the Nextcloud ecosystem and keeps your business data under your control.\n"
+"\n"
+"If you require adaptations to comply with your country's regulations, please open an issue on the GitHub repository.\n"
+"\n"
+"[![Donate](https://img.shields.io/badge/Donate-Buy%20me%20a%20coffee-yellow.svg)](https://www.buymeacoffee.com/benjaminaimard)"
+msgstr ""
+
+msgid "A finalized document protects its profile. Create another profile when your details change."
+msgstr ""
+
+msgid "A guided tour takes you from setting up your company to issuing your first invoice."
+msgstr ""
+
+msgid "A maximum height of 0 means automatic height. Images are resized to fit both limits without being stretched."
+msgstr ""
+
+msgid "A quote uses this profile. Keep it for existing documents or create another profile."
+msgstr ""
+
+msgid "A selector may target table, thead, tbody, tfoot, tr, th, td, p, span, div or img below one of these blocks. Visual properties such as colors, borders, spacing, typography and dimensions are accepted."
+msgstr ""
+
+msgid "ADB Unit of Account"
+msgstr ""
+
+msgid "API URL"
+msgstr ""
+
+msgid "About"
+msgstr ""
+
+msgid "Access and sharing"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "Activate this option for an automatically generated invoice number. To enter your own invoice number, deactivate this option. The option can be activated and deactivated at any time."
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Add a sender profile"
+msgstr ""
+
+msgid "Add customer"
+msgstr ""
+
+msgid "Add invoice"
+msgstr ""
+
+msgid "Add product"
+msgstr ""
+
+msgid "Add quote"
+msgstr ""
+
+msgid "Add the customer who will receive your quote and invoice."
+msgstr ""
+
+msgid "Added!"
+msgstr ""
+
+msgid "Address"
+msgstr ""
+
+msgid "Afghan Afghani"
+msgstr ""
+
+msgid "Albanian Lek"
+msgstr ""
+
+msgid "Algerian Dinar"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "All Legal mentions, disclaimer or everything you want to place in the footer."
+msgstr ""
+
+msgid "Allowed CSS selectors and properties"
+msgstr ""
+
+msgid "Amounts excluding VAT, grouped by settlement month."
+msgstr ""
+
+msgid "Angolan Kwanza"
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "Apply commercial discounts per line, including in PDF and Factur-X calculations."
+msgstr ""
+
+msgid "Apply mode"
+msgstr ""
+
+msgid "Apply this mode to new quotes? Existing documents keep their tax rules."
+msgstr ""
+
+msgid "Approval and signature"
+msgstr ""
+
+msgid "Approved for Agreement"
+msgstr ""
+
+msgid "Approved platform"
+msgstr ""
+
+msgid "April"
+msgstr ""
+
+msgid "Are you sure you want to delete?"
+msgstr ""
+
+msgid "Are you sure you want to delete? (All data will be lost)"
+msgstr ""
+
+msgid "Are you sure you want to duplicate?"
+msgstr ""
+
+msgid "Argentine Peso"
+msgstr ""
+
+msgid "Armenian Dram"
+msgstr ""
+
+msgid "Arrange the approved blocks and customize the visual style of quotes and invoices."
+msgstr ""
+
+msgid "Aruban Florin"
+msgstr ""
+
+msgid "Associated quote"
+msgstr ""
+
+msgid "Attached to this email you will find a new document."
+msgstr ""
+
+msgid "August"
+msgstr ""
+
+msgid "Australian Dollar"
+msgstr ""
+
+msgid "Authentication URL"
+msgstr ""
+
+msgid "Automatically generated invoice number"
+msgstr ""
+
+msgid "Azerbaijani Manat"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Back up your companies and restore them safely into new companies."
+msgstr ""
+
+msgid "Backup restored. Select a restored company from the company menu."
+msgstr ""
+
+msgid "Backup saved in Nextcloud and downloaded."
+msgstr ""
+
+msgid "Backups and recovery"
+msgstr ""
+
+msgid "Bahamian Dollar"
+msgstr ""
+
+msgid "Bahraini Dinar"
+msgstr ""
+
+msgid "Bangladeshi Taka"
+msgstr ""
+
+msgid "Barbadian Dollar"
+msgstr ""
+
+msgid "Barbados Dollar"
+msgstr ""
+
+msgid "Belarusian Ruble"
+msgstr ""
+
+msgid "Belize Dollar"
+msgstr ""
+
+msgid "Bermudan Dollar"
+msgstr ""
+
+msgid "Bermudian Dollar"
+msgstr ""
+
+msgid "Best regards,"
+msgstr ""
+
+msgid "Beta"
+msgstr ""
+
+msgid "Beta testing is open only to users based in France."
+msgstr ""
+
+msgid "Bhutanese Ngultrum"
+msgstr ""
+
+msgid "Billing in Gestion 4"
+msgstr ""
+
+msgid "Billing mode"
+msgstr ""
+
+msgid "Bitcoin"
+msgstr ""
+
+msgid "Blank contact fields use company defaults."
+msgstr ""
+
+msgid "Blocks"
+msgstr ""
+
+msgid "Body"
+msgstr ""
+
+msgid "Bolivian Boliviano"
+msgstr ""
+
+msgid "Bolivian Mvdol"
+msgstr ""
+
+msgid "Boliviano"
+msgstr ""
+
+msgid "Bosnia and Herzegovina Convertible Mark"
+msgstr ""
+
+msgid "Bosnia-Herzegovina Convertible Mark"
+msgstr ""
+
+msgid "Botswana Pula"
+msgstr ""
+
+msgid "Botswanan Pula"
+msgstr ""
+
+msgid "Brazilian Real"
+msgstr ""
+
+msgid "Browse existing tickets"
+msgstr ""
+
+msgid "Brunei Dollar"
+msgstr ""
+
+msgid "Bulgarian Lev"
+msgstr ""
+
+msgid "Burundian Franc"
+msgstr ""
+
+msgid "Business identifier"
+msgstr ""
+
+msgid "Buy a coffee"
+msgstr ""
+
+msgid "CFA Franc BCEAO"
+msgstr ""
+
+msgid "CFA Franc BEAC"
+msgstr ""
+
+msgid "CFP Franc"
+msgstr ""
+
+msgid "COMPANY"
+msgstr ""
+
+msgid "Cambodian Riel"
+msgstr ""
+
+msgid "Canada mode shows GST and QST separately on ordinary Québec invoices. Quotes and invoices keep their original tax rules when the company changes mode."
+msgstr ""
+
+msgid "Canada — Québec"
+msgstr ""
+
+msgid "Canadian Dollar"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Cape Verdean Escudo"
+msgstr ""
+
+msgid "Cash"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "Cayman Islands Dollar"
+msgstr ""
+
+msgid "Cc"
+msgstr ""
+
+msgid "Cellphone"
+msgstr ""
+
+msgid "Change history"
+msgstr ""
+
+msgid "Changes for the current company. Recording starts with this update."
+msgstr ""
+
+msgid "Check the profile name, contact details, logo requirements and the maximum of 12 profiles."
+msgstr ""
+
+msgid "Check your company details, add a customer and create your first quote. The guided tour walks you through these steps."
+msgstr ""
+
+msgid "Cheque"
+msgstr ""
+
+msgid "Chilean Peso"
+msgstr ""
+
+msgid "Chinese Yuan"
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Choose Canada for ordinary Québec invoices. Select the applicable GST and QST on each sale and enter your registration numbers in the two legal information fields. Restaurants and taxis subject to mandatory billing require a certified sales recording system."
+msgstr ""
+
+msgid "Choose France for French VAT and Factur-X. For transactions covered by the French mandate, transmission requires an approved platform."
+msgstr ""
+
+#, php-format
+msgid "Choose S for VAT at 5.5%%, 10%% or 20%%; E for a VAT-exempt supply, then verify its exemption reason in Actions; Z for a legally zero-rated taxable supply; O for an operation outside the scope of VAT; AE for reverse charge; G for export outside the EU; or K for an intra-Community supply."
+msgstr ""
+
+msgid "Choose a backup to restore"
+msgstr ""
+
+msgid "Choose a logo"
+msgstr ""
+
+msgid "Choose a logo file no larger than 5 MiB."
+msgstr ""
+
+msgid "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing."
+msgstr ""
+
+msgid "Choose the display precision for prices and quantities without truncating stored values."
+msgstr ""
+
+msgid "Choose work folder"
+msgstr ""
+
+msgid "Choosing a billing mode"
+msgstr ""
+
+msgid "City name"
+msgstr ""
+
+msgid "Click here to change the product"
+msgstr ""
+
+msgid "Client ID"
+msgstr ""
+
+msgid "Client secret"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Close navigation"
+msgstr ""
+
+msgid "Colombian Peso"
+msgstr ""
+
+msgid "Comment"
+msgstr ""
+
+msgid "Comoro Franc"
+msgstr ""
+
+msgid "Companies"
+msgstr ""
+
+msgid "Companies migrated from version 3 use France to keep their electronic invoicing settings. New companies start in Global mode."
+msgstr ""
+
+msgid "Company"
+msgstr ""
+
+msgid "Company defaults"
+msgstr ""
+
+msgid "Company deleted"
+msgstr ""
+
+msgid "Company details"
+msgstr ""
+
+msgid "Company identification/Siren"
+msgstr ""
+
+msgid "Company legal information line one"
+msgstr ""
+
+msgid "Company legal information line two"
+msgstr ""
+
+msgid "Company logo"
+msgstr ""
+
+msgid "Company logo saved."
+msgstr ""
+
+msgid "Company logos"
+msgstr ""
+
+msgid "Company mode"
+msgstr ""
+
+msgid "Company name"
+msgstr ""
+
+msgid "Company settings"
+msgstr ""
+
+msgid "Company settings sections"
+msgstr ""
+
+msgid "Configuration help"
+msgstr ""
+
+msgid "Congolese Franc"
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "Contact imported as a customer."
+msgstr ""
+
+msgid "Contact name"
+msgstr ""
+
+msgid "Copy in current billing mode"
+msgstr ""
+
+msgid "Correspondence address"
+msgstr ""
+
+msgid "Costa Rican Colon"
+msgstr ""
+
+msgid "Country code"
+msgstr ""
+
+msgid "Create a draft in the current mode? Review its taxes and total before invoicing."
+msgstr ""
+
+msgid "Create an invoice from a quote"
+msgstr ""
+
+msgid "Create invoice"
+msgstr ""
+
+msgid "Create new company"
+msgstr ""
+
+msgid "Create or select a company before configuring document templates."
+msgstr ""
+
+msgid "Create or select your company, check its billing mode and enter your registration numbers in Company details."
+msgstr ""
+
+msgid "Creation in progress …"
+msgstr ""
+
+msgid "Credit transfer"
+msgstr ""
+
+msgid "Croatian Kuna"
+msgstr ""
+
+msgid "Cuban Peso"
+msgstr ""
+
+msgid "Currency Select"
+msgstr ""
+
+msgid "Custom document CSS"
+msgstr ""
+
+msgid "Custom logo"
+msgstr ""
+
+msgid "Customer"
+msgstr ""
+
+msgid "Customer ID"
+msgstr ""
+
+msgid "Customer quote"
+msgstr ""
+
+msgid "Customers"
+msgstr ""
+
+msgid "Czech Koruna"
+msgstr ""
+
+msgid "Danish Krone"
+msgstr ""
+
+msgid "Date of service"
+msgstr ""
+
+msgid "Date:"
+msgstr ""
+
+msgid "Dear,"
+msgstr ""
+
+msgid "December"
+msgstr ""
+
+msgid "Default taxes"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delete company"
+msgstr ""
+
+msgid "Delete this sender profile?"
+msgstr ""
+
+msgid "Deletion is permanent. Companies with finalized documents are protected. Download a backup before deleting a company."
+msgstr ""
+
+msgid "Designation"
+msgstr ""
+
+msgid "Discount"
+msgstr ""
+
+msgid "Djiboutian Franc"
+msgstr ""
+
+msgid "Document details"
+msgstr ""
+
+msgid "Document preparation"
+msgstr ""
+
+msgid "Document templates"
+msgstr ""
+
+msgid "Documentation"
+msgstr ""
+
+msgid "Dominican Peso"
+msgstr ""
+
+msgid "Double-click a product to select it."
+msgstr ""
+
+msgid "Download PDF"
+msgstr ""
+
+msgid "Download a backup"
+msgstr ""
+
+msgid "Download a backup of companies you own. Restore it into new companies without replacing existing data."
+msgstr ""
+
+msgid "Draft"
+msgstr ""
+
+msgid "Drag to reorder"
+msgstr ""
+
+msgid "Duplicate"
+msgstr ""
+
+msgid "Duplicated"
+msgstr ""
+
+msgid "E-mail address which appears in the header of the Quote/Invoice."
+msgstr ""
+
+msgid "EUR"
+msgstr ""
+
+msgid "East Caribbean Dollar"
+msgstr ""
+
+msgid "Edit company details"
+msgstr ""
+
+msgid "Editable (Click to change)"
+msgstr ""
+
+msgid "Egyptian Pound"
+msgstr ""
+
+msgid "Electronic invoice VAT category"
+msgstr ""
+
+msgid "Electronic invoice generated and saved."
+msgstr ""
+
+msgid "Electronic invoicing"
+msgstr ""
+
+msgid "Electronic invoicing is only for businesses in France. If your business is not based in France, you can still generate and download simple PDF invoices."
+msgstr ""
+
+msgid "Electronic invoicing platform"
+msgstr ""
+
+msgid "Electroning invoice"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "Email sending failed."
+msgstr ""
+
+msgid "Email sending unavailable"
+msgstr ""
+
+msgid "Empty if not used"
+msgstr ""
+
+msgid "End tour"
+msgstr ""
+
+msgid "Enter a clear and unique business reference for the quote so it can be identified and linked to an invoice."
+msgstr ""
+
+msgid "Enter a customer contact phone number, preferably with its international country prefix. This is contact information and is not a general mandatory invoice field in France."
+msgstr ""
+
+msgid "Enter a precise description of the supplied product or service. A clear designation is mandatory on French invoices."
+msgstr ""
+
+msgid "Enter a unique internal reference or SKU used to identify the product or service consistently."
+msgstr ""
+
+msgid "Enter a valid customer email address used for contact and document delivery. This is not a general mandatory invoice field in France."
+msgstr ""
+
+msgid "Enter additional legal information to display on customer documents, such as legal form, registration details or a specific legal notice."
+msgstr ""
+
+msgid "Enter email"
+msgstr ""
+
+msgid "Enter the actual delivery date or the date on which the service was completed. This date is mandatory on French invoices."
+msgstr ""
+
+msgid "Enter the applicable VAT rate as a number, for example 20 for 20 percent. French invoices must distinguish the applicable VAT rate and related tax amount when VAT applies."
+msgstr ""
+
+msgid "Enter the business identifier. For a French business customer, use the 9-digit SIREN. The customer SIREN is required for French electronic invoicing where applicable from 1 September 2026."
+msgstr ""
+
+msgid "Enter the city or locality of the customer address. It forms part of the mandatory buyer address on French invoices."
+msgstr ""
+
+msgid "Enter the current quote status, for example Draft, Sent, Accepted, Rejected or Expired. An accepted quote can become binding evidence of the agreement."
+msgstr ""
+
+msgid "Enter the customer company or legal business name. In France, the buyer identity must appear on invoices."
+msgstr ""
+
+msgid "Enter the customer country using its ISO 3166-1 alpha-2 code, for example FR for France. Country information is required for structured electronic invoice addresses."
+msgstr ""
+
+msgid "Enter the customer first name. Use it with the last name for an individual customer or contact."
+msgstr ""
+
+msgid "Enter the customer intra-Community VAT number when applicable. A French VAT number contains FR, a 2-digit key and the 9-digit SIREN. It is required on French invoices in particular when the business customer is liable for VAT, including reverse charge cases."
+msgstr ""
+
+msgid "Enter the customer last name. In France, an individual buyer must be identified by name on the invoice."
+msgstr ""
+
+msgid "Enter the date on which the quote is issued. In France, the issue date is mandatory when a quote is legally required."
+msgstr ""
+
+msgid "Enter the internal document revision. Do not reuse or alter the legal number of an issued French invoice; issue a corrective document when required."
+msgstr ""
+
+msgid "Enter the invoice number. In France, it is mandatory and must be unique within a chronological, continuous and gap-free sequence."
+msgstr ""
+
+msgid "Enter the payment due date. French business invoices must state the due date or applicable payment terms."
+msgstr ""
+
+msgid "Enter the payment status, for example Pending, Paid, Partially paid, Overdue or Cancelled. Keep it consistent with the payment due date."
+msgstr ""
+
+msgid "Enter the postal code for the customer address. Use the 5-digit postal code for a standard French address."
+msgstr ""
+
+msgid "Enter the revision number of the quote, for example 1.0 or 2.0. Increase it when issuing a materially revised quote."
+msgstr ""
+
+msgid "Enter the street and number of the customer address. In France, the buyer address and any distinct billing address must appear on invoices."
+msgstr ""
+
+msgid "Enter the unit price before VAT in the configured invoice currency. The unit price excluding VAT is mandatory on French invoices when line details are required."
+msgstr ""
+
+msgid "Eritrean Nakfa"
+msgstr ""
+
+msgid "Error generating the XML: "
+msgstr ""
+
+msgid "Error generating the electronic invoice: "
+msgstr ""
+
+msgid "Error sending to Iopole: "
+msgstr ""
+
+msgid "Error when creating PDF."
+msgstr ""
+
+msgid "Ethiopian Birr"
+msgstr ""
+
+msgid "Euro"
+msgstr ""
+
+msgid "European Composite Unit"
+msgstr ""
+
+msgid "European Monetary Unit"
+msgstr ""
+
+msgid "European Unit of Account 17"
+msgstr ""
+
+msgid "European Unit of Account 9"
+msgstr ""
+
+msgid "Example invoice"
+msgstr ""
+
+msgid "Exempt"
+msgstr ""
+
+msgid "Exemption reason"
+msgstr ""
+
+msgid "Export outside the EU"
+msgstr ""
+
+msgid "Factur-X PDF + XML"
+msgstr ""
+
+msgid "Factur-X XML"
+msgstr ""
+
+msgid "Factur-X XML file generated and saved."
+msgstr ""
+
+msgid "Factur-X generation and download remain available even when no platform is selected. You can chose your preferred platform."
+msgstr ""
+
+msgid "Falkland Islands Pound"
+msgstr ""
+
+msgid "February"
+msgstr ""
+
+msgid "Fiji Dollar"
+msgstr ""
+
+msgid "Finalize and lock"
+msgstr ""
+
+msgid "Finalize and send"
+msgstr ""
+
+msgid "Finalize and send to Iopole?"
+msgstr ""
+
+msgid "Finalize documents and protect linked customer, product and company data."
+msgstr ""
+
+msgid "Finalize invoice {number}?"
+msgstr ""
+
+msgid "Finalize this document?"
+msgstr ""
+
+msgid "Finalizing permanently locks this invoice and its linked quote. Document contents and linked customer, product and company details are protected. You can still update the tracking statuses from the lists and download the PDFs."
+msgstr ""
+
+msgid "First"
+msgstr ""
+
+msgid "First name"
+msgstr ""
+
+msgid "First name appears in the Quote/Invoice header as a contact."
+msgstr ""
+
+msgid "Follow your monthly turnover and annual totals."
+msgstr ""
+
+msgid "Footer logo"
+msgstr ""
+
+msgid "Footer logo maximum height"
+msgstr ""
+
+msgid "Footer logo width"
+msgstr ""
+
+msgid "For category E, use this column to select the VAT exemption reason. You can also delete the product or service from the catalogue."
+msgstr ""
+
+msgid "Format Select"
+msgstr ""
+
+msgid "France"
+msgstr ""
+
+msgid "Free text printed on your documents. Enter the GST and QST registration numbers here."
+msgstr ""
+
+msgid "From"
+msgstr ""
+
+msgid "GST"
+msgstr ""
+
+msgid "GST and QST"
+msgstr ""
+
+msgid "Gambian Dalasi"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Generating Factur-X XML…"
+msgstr ""
+
+msgid "Generating the electronic invoice…"
+msgstr ""
+
+msgid "Georgian Lari"
+msgstr ""
+
+msgid "Gestion"
+msgstr ""
+
+msgid "Gestion is developed and maintained by its author in his free time. Your support helps keep the project active, improve the application and answer users. If Gestion is useful to you, you can support the project by buying the author a coffee. Even a €1 contribution is a meaningful gesture and helps the project move forward."
+msgstr ""
+
+msgid "Gestion version"
+msgstr ""
+
+msgid "Getting started"
+msgstr ""
+
+msgid "Ghanaian Cedi"
+msgstr ""
+
+msgid "Gibraltar Pound"
+msgstr ""
+
+msgid "Git discussion"
+msgstr ""
+
+msgid "GitHub contributors"
+msgstr ""
+
+msgid "Give another Nextcloud user access to this company."
+msgstr ""
+
+msgid "Global"
+msgstr ""
+
+msgid "Global Default VAT rate apply to your Quote/Invoice (globally), to change it, just insert VAT rate amount without the percent sign."
+msgstr ""
+
+msgid "Global currency for the application."
+msgstr ""
+
+msgid "Global default Currency"
+msgstr ""
+
+msgid "Global uses manual taxes. France enables Factur-X. Canada supports ordinary Québec invoices."
+msgstr ""
+
+msgid "Gold"
+msgstr ""
+
+msgid "Grand totals"
+msgstr ""
+
+msgid "Guatemalan Quetzal"
+msgstr ""
+
+msgid "Guided tour"
+msgstr ""
+
+msgid "Guinean Franc"
+msgstr ""
+
+msgid "Guyanese Dollar"
+msgstr ""
+
+msgid "Haitian Gourde"
+msgstr ""
+
+msgid "Have an issue?"
+msgstr ""
+
+msgid "Header"
+msgstr ""
+
+msgid "Header logo"
+msgstr ""
+
+msgid "Header logo maximum height"
+msgstr ""
+
+msgid "Header logo width"
+msgstr ""
+
+msgid ""
+"Hello,\n"
+"\n"
+"Please find your document attached.\n"
+"\n"
+"Kind regards."
+msgstr ""
+
+msgid "Help"
+msgstr ""
+
+msgid "Hide company logos when this profile has no logo"
+msgstr ""
+
+msgid "Honduran Lempira"
+msgstr ""
+
+msgid "Hong Kong Dollar"
+msgstr ""
+
+msgid "Hungarian Forint"
+msgstr ""
+
+msgid "I am looking for beta testers for the Qonto application, with the aim of fully integrating it with Gestion."
+msgstr ""
+
+msgid "IBAN"
+msgstr ""
+
+msgid "ID"
+msgstr ""
+
+msgid "INFORMATION"
+msgstr ""
+
+msgid "INVOICE"
+msgstr ""
+
+msgid "Icelandic Króna"
+msgstr ""
+
+msgid "If you benefit from the VAT basic exemption — a common situation for micro-entrepreneurs — “VAT not applicable, art. 293 B of the French General Tax Code” is already selected. You do not need to change anything."
+msgstr ""
+
+msgid "If you need documentation, follow this link"
+msgstr ""
+
+msgid "If you want to contribute to this section just contact me by mail"
+msgstr ""
+
+msgid "If your exemption is based on another provision, select the corresponding reason. If in doubt, contact your accountant or the tax authorities."
+msgstr ""
+
+msgid "Import a Nextcloud contact"
+msgstr ""
+
+msgid "Import customer"
+msgstr ""
+
+msgid "Import customers from accessible Nextcloud address books and detect duplicates."
+msgstr ""
+
+msgid "Import from Contacts"
+msgstr ""
+
+msgid "Importing…"
+msgstr ""
+
+msgid "In My company, you can switch between Global for manual taxes, Canada for Québec GST and QST, and France for Factur-X. Existing documents keep their original tax rules."
+msgstr ""
+
+msgid "Indian Rupee"
+msgstr ""
+
+msgid "Indonesian Rupiah"
+msgstr ""
+
+msgid "Information : "
+msgstr ""
+
+msgid "Inside address block"
+msgstr ""
+
+msgid "Internal identifier of the Nextcloud user associated with the invoice. It is generated by the application and is not the legal invoice number."
+msgstr ""
+
+msgid "Internal identifier of the Nextcloud user associated with the quote. It is generated by the application and is not a legal quote number."
+msgstr ""
+
+msgid "Intra-Community supply"
+msgstr ""
+
+msgid "Intra-community VAT"
+msgstr ""
+
+msgid "Invoice"
+msgstr ""
+
+msgid "Invoice created from the quote."
+msgstr ""
+
+msgid "Invoice number"
+msgstr ""
+
+msgid "Invoice prefixe"
+msgstr ""
+
+msgid "Invoice sent to Iopole! Identifier: "
+msgstr ""
+
+msgid "Invoice template"
+msgstr ""
+
+msgid "Invoices"
+msgstr ""
+
+msgid "Invoicing"
+msgstr ""
+
+msgid "Iranian Rial"
+msgstr ""
+
+msgid "Iraqi Dinar"
+msgstr ""
+
+msgid "Israeli New Shekel"
+msgstr ""
+
+msgid "Issuer"
+msgstr ""
+
+msgid "Issuer and recipient"
+msgstr ""
+
+msgid "Issuer legal details"
+msgstr ""
+
+msgid "JSON format, up to 20 MB. Files, sharing permissions and provider credentials are not included. Legacy text backups cannot be restored safely."
+msgstr ""
+
+msgid "Jamaican Dollar"
+msgstr ""
+
+msgid "January"
+msgstr ""
+
+msgid "Japanese Yen"
+msgstr ""
+
+msgid "Join the beta testing"
+msgstr ""
+
+msgid "Jordanian Dinar"
+msgstr ""
+
+msgid "July"
+msgstr ""
+
+msgid "June"
+msgstr ""
+
+msgid "Kazakhstani Tenge"
+msgstr ""
+
+msgid "Kenyan Shilling"
+msgstr ""
+
+msgid "Kuwaiti Dinar"
+msgstr ""
+
+msgid "Kyrgyzstani Som"
+msgstr ""
+
+msgid "Lao Kip"
+msgstr ""
+
+msgid "Last"
+msgstr ""
+
+msgid "Last name"
+msgstr ""
+
+msgid "Last name appears in the Quote/Invoice header as a contact."
+msgstr ""
+
+msgid "Leave me a comment, but only if you like this application :)"
+msgstr ""
+
+msgid "Lebanese Pound"
+msgstr ""
+
+msgid "Legal One"
+msgstr ""
+
+msgid "Legal Two"
+msgstr ""
+
+msgid "Legal disclaimer/mentions"
+msgstr ""
+
+msgid "Legal disclaimer/mentions you need in your footer - before company information."
+msgstr ""
+
+msgid "Legal information"
+msgstr ""
+
+msgid "Legal notice"
+msgstr ""
+
+msgid "Lesotho Loti"
+msgstr ""
+
+msgid "Liberian Dollar"
+msgstr ""
+
+msgid "Libyan Dinar"
+msgstr ""
+
+msgid "Limited company"
+msgstr ""
+
+msgid "Line taxes"
+msgstr ""
+
+msgid "Load older changes"
+msgstr ""
+
+msgid "Loading records …"
+msgstr ""
+
+msgid "Loading statistics…"
+msgstr ""
+
+msgid "Loading …"
+msgstr ""
+
+msgid "Locked"
+msgstr ""
+
+msgid "Locked document"
+msgstr ""
+
+msgid "Logo position"
+msgstr ""
+
+msgid "Logos"
+msgstr ""
+
+msgid "Macanese Pataca"
+msgstr ""
+
+msgid "Macedonian Denar"
+msgstr ""
+
+msgid "Mail"
+msgstr ""
+
+msgid "Main logo"
+msgstr ""
+
+msgid "Main logo between issuer and recipient"
+msgstr ""
+
+msgid "Main logo maximum height"
+msgstr ""
+
+msgid "Main logo width"
+msgstr ""
+
+msgid "Malagasy Ariary"
+msgstr ""
+
+msgid "Malawian Kwacha"
+msgstr ""
+
+msgid "Malaysian Ringgit"
+msgstr ""
+
+msgid "Maldivian Rufiyaa"
+msgstr ""
+
+msgid "Manage your company, documents and data in one place."
+msgstr ""
+
+msgid "Manage your identity, billing information, electronic invoicing and document appearance."
+msgstr ""
+
+msgid "March"
+msgstr ""
+
+msgid "Mauritanian Ouguiya"
+msgstr ""
+
+msgid "Mauritian Rupee"
+msgstr ""
+
+msgid "May"
+msgstr ""
+
+msgid "Means of payment"
+msgstr ""
+
+msgid "Mentions Default"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Mexican Peso"
+msgstr ""
+
+msgid "Mexican Unidad de Inversion"
+msgstr ""
+
+msgid "Modification saved"
+msgstr ""
+
+msgid "Moldovan Leu"
+msgstr ""
+
+msgid "Mongolian Tögrög"
+msgstr ""
+
+msgid "Monthly turnover without VAT"
+msgstr ""
+
+msgid "Moroccan Dirham"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Mozambican Metical"
+msgstr ""
+
+msgid "My company"
+msgstr ""
+
+msgid "Myanmar Kyat"
+msgstr ""
+
+msgid "Name of the company that will appear in the footer of your quote and invoice."
+msgstr ""
+
+msgid "Namibian Dollar"
+msgstr ""
+
+msgid "Nepalese Rupee"
+msgstr ""
+
+msgid "Netherlands Antillean Guilder"
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "New Taiwan Dollar"
+msgstr ""
+
+msgid "New Zealand Dollar"
+msgstr ""
+
+msgid "New companies will be created. Your existing data will not be replaced. Sharing permissions and provider credentials are not restored."
+msgstr ""
+
+msgid "New company created"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Nextcloud apps"
+msgstr ""
+
+msgid "Nicaraguan Córdoba"
+msgstr ""
+
+msgid "Nigerian Naira"
+msgstr ""
+
+msgid "No Nextcloud contact is available."
+msgstr ""
+
+msgid "No changes have been recorded yet."
+msgstr ""
+
+msgid "No corresponding entry"
+msgstr ""
+
+msgid "No data available in table"
+msgstr ""
+
+msgid "No logo"
+msgstr ""
+
+msgid "No platform"
+msgstr ""
+
+msgid "No turnover to display yet."
+msgstr ""
+
+msgid "North Korean Won"
+msgstr ""
+
+msgid "Norwegian Krone"
+msgstr ""
+
+msgid "Nothing changed"
+msgstr ""
+
+msgid "November"
+msgstr ""
+
+msgid "Number formatting"
+msgstr ""
+
+msgid "Number formatting saved."
+msgstr ""
+
+msgid "Number of products"
+msgstr ""
+
+msgid "October"
+msgstr ""
+
+msgid "Offer valid for 1 month from: "
+msgstr ""
+
+msgid "Omani Rial"
+msgstr ""
+
+msgid "Only the company owner can change document templates. Shared users can view the current configuration."
+msgstr ""
+
+msgid "Only the company owner can configure the electronic invoice platform."
+msgstr ""
+
+msgid "Only the company owner can manage company logos."
+msgstr ""
+
+msgid "Only the company owner can manage document templates."
+msgstr ""
+
+msgid "Only the company owner can manage sender profiles."
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Open a ticket"
+msgstr ""
+
+msgid "Open navigation"
+msgstr ""
+
+msgid "Open this section"
+msgstr ""
+
+msgid "Others questions?"
+msgstr ""
+
+msgid "Outside the scope of VAT"
+msgstr ""
+
+msgid "PDF generation"
+msgstr ""
+
+msgid "PDF has been created."
+msgstr ""
+
+msgid "PNG or JPEG up to 5 MiB and 20 megapixels. The image is reduced automatically with its proportions preserved. Minimum size: 64 pixels on the longest side and 16 on the shortest."
+msgstr ""
+
+msgid "Page preview"
+msgstr ""
+
+msgid "Pakistani Rupee"
+msgstr ""
+
+msgid "Palladium"
+msgstr ""
+
+msgid "Panamanian Balboa"
+msgstr ""
+
+msgid "Papua New Guinean Kina"
+msgstr ""
+
+msgid "Paraguayan Guarani"
+msgstr ""
+
+msgid "Payment card"
+msgstr ""
+
+msgid "Payment date"
+msgstr ""
+
+msgid "Personal website of Benjamin AIMARD"
+msgstr ""
+
+msgid "Peruvian Sol"
+msgstr ""
+
+msgid "Philippine Peso"
+msgstr ""
+
+msgid "Phone number"
+msgstr ""
+
+msgid "Platform configured"
+msgstr ""
+
+msgid "Platinum"
+msgstr ""
+
+msgid "Please choose a folder"
+msgstr ""
+
+msgid "Please create a new product"
+msgstr ""
+
+msgid "Please set in global configuration"
+msgstr ""
+
+msgid "Polish Złoty"
+msgstr ""
+
+msgid "Pound Sterling"
+msgstr ""
+
+msgid "Preparing the email…"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Previous releases on GitHub"
+msgstr ""
+
+msgid "Processing …"
+msgstr ""
+
+msgid "Product"
+msgstr ""
+
+msgid "Product order"
+msgstr ""
+
+msgid "Product order saved."
+msgstr ""
+
+msgid "Products"
+msgstr ""
+
+msgid "Profile name"
+msgstr ""
+
+msgid "QST"
+msgstr ""
+
+msgid "QUOTE"
+msgstr ""
+
+msgid "Qatari Riyal"
+msgstr ""
+
+msgid "Qonto application: beta testers wanted"
+msgstr ""
+
+msgid "Quantity"
+msgstr ""
+
+msgid "Quantity decimal places"
+msgstr ""
+
+msgid "Quote"
+msgstr ""
+
+msgid "Quote date"
+msgstr ""
+
+msgid "Quote number"
+msgstr ""
+
+msgid "Quote number or customer"
+msgstr ""
+
+msgid "Quote template"
+msgstr ""
+
+msgid "Quotes"
+msgstr ""
+
+msgid "Québec taxes"
+msgstr ""
+
+msgid "Read the document locking guide"
+msgstr ""
+
+msgid "Recipient"
+msgstr ""
+
+msgid "Recipient email"
+msgstr ""
+
+msgid "Reference"
+msgstr ""
+
+msgid "Reference or designation"
+msgstr ""
+
+msgid "Region"
+msgstr ""
+
+msgid "Release notes"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Remove access"
+msgstr ""
+
+msgid "Remove profile logo"
+msgstr ""
+
+msgid "Required"
+msgstr ""
+
+msgid "Restore a backup"
+msgstr ""
+
+msgid "Restore default"
+msgstr ""
+
+msgid "Restore into new companies"
+msgstr ""
+
+msgid "Reverse charge"
+msgstr ""
+
+msgid "Review changes by date and author in the company history."
+msgstr ""
+
+msgid "Review the invoice and download its PDF. French-mode invoices also offer Factur-X."
+msgstr ""
+
+msgid "Review the latest changes to the current company and its documents."
+msgstr ""
+
+msgid "Reviewing tickets takes time. If you can, a coffee helps the developer set aside time to investigate your report."
+msgstr ""
+
+msgid "Romanian Leu"
+msgstr ""
+
+msgid "Russian Ruble"
+msgstr ""
+
+msgid "Rwandan Franc"
+msgstr ""
+
+msgid "SEPA credit transfer"
+msgstr ""
+
+msgid "SUCRE"
+msgstr ""
+
+msgid "Saint Helena Pound"
+msgstr ""
+
+msgid "Salvadoran Colon"
+msgstr ""
+
+msgid "Samoan Tala"
+msgstr ""
+
+msgid "Saudi Riyal"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Save PDF"
+msgstr ""
+
+msgid "Save electronic invoicing platform"
+msgstr ""
+
+msgid "Save folder"
+msgstr ""
+
+msgid "Save in"
+msgstr ""
+
+msgid "Save logo"
+msgstr ""
+
+msgid "Save template"
+msgstr ""
+
+msgid "Saved"
+msgstr ""
+
+msgid "Saved profile logo"
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Search contacts"
+msgstr ""
+
+msgid "Search products"
+msgstr ""
+
+msgid "Search quotes"
+msgstr ""
+
+msgid "Secret stored — leave empty to keep it"
+msgstr ""
+
+msgid "Secure by design"
+msgstr ""
+
+msgid "Select a contact to import."
+msgstr ""
+
+msgid "Select a customer, add products and review the taxes and total before creating the invoice."
+msgstr ""
+
+msgid "Select a means of payment"
+msgstr ""
+
+msgid "Select a product"
+msgstr ""
+
+msgid "Select the company that owns this quote."
+msgstr ""
+
+msgid "Select the customer receiving the quote. For French mandatory quotes, the customer name and address must be stated."
+msgstr ""
+
+msgid "Select the expected payment method: cash, cheque, payment card or SEPA credit transfer."
+msgstr ""
+
+msgid "Select the quote from which this invoice is created. This links the invoice to its accepted commercial terms and customer."
+msgstr ""
+
+msgid "Select the quote to associate with the new invoice."
+msgstr ""
+
+msgid "Send"
+msgstr ""
+
+msgid "Send an email"
+msgstr ""
+
+msgid "Send by email"
+msgstr ""
+
+msgid "Send document by email"
+msgstr ""
+
+msgid "Send to Iopole"
+msgstr ""
+
+msgid "Sender email"
+msgstr ""
+
+msgid "Sender profile"
+msgstr ""
+
+msgid "Sender profile logo"
+msgstr ""
+
+msgid "Sender profiles"
+msgstr ""
+
+msgid "Sending a quote does not lock it. It remains editable unless a linked invoice is finalized. Canceling does not send anything."
+msgstr ""
+
+msgid "Sending finalizes and permanently locks the invoice and its linked quote before the delivery attempt. If delivery fails, they remain locked and you can retry sending. Canceling does not lock or send anything."
+msgstr ""
+
+msgid "Sending the electronic invoice to Iopole"
+msgstr ""
+
+msgid "Separate multiple recipients by \";\""
+msgstr ""
+
+msgid "September"
+msgstr ""
+
+msgid "Serbian Dinar"
+msgstr ""
+
+msgid "Set a price and the applicable taxes for each product or service."
+msgstr ""
+
+msgid "Set the display precision for unit prices and quantities. Monetary totals remain rounded to two decimal places. Stored values are preserved."
+msgstr ""
+
+msgid "Set the width used for each logo in quotes, invoices and generated PDFs."
+msgstr ""
+
+msgid "Set up different contacts and logos for this company. Choose a profile on a quote to use it on the quote and its invoices."
+msgstr ""
+
+msgid "Settlement date"
+msgstr ""
+
+msgid "Seychelles Rupee"
+msgstr ""
+
+msgid "Show company address in the Quote/Invoice header."
+msgstr ""
+
+msgid "Show phone number in the Quote/Invoice header."
+msgstr ""
+
+msgid "Show {menu} entries"
+msgstr ""
+
+msgid "Showing 0 to 0 of 0 entries"
+msgstr ""
+
+msgid "Showing {start} to {end} of {total} entries"
+msgstr ""
+
+msgid "Sierra Leonean Leone"
+msgstr ""
+
+msgid "Signature:"
+msgstr ""
+
+msgid "Silver"
+msgstr ""
+
+msgid "Simplified invoicing and electronic billing for small businesses"
+msgstr ""
+
+msgid "Singapore Dollar"
+msgstr ""
+
+msgid "Slovak Koruna"
+msgstr ""
+
+msgid "Solomon Islands Dollar"
+msgstr ""
+
+msgid "Somali Shilling"
+msgstr ""
+
+msgid "Some required fields are missing"
+msgstr ""
+
+msgid "South African Rand"
+msgstr ""
+
+msgid "South Korean Won"
+msgstr ""
+
+msgid "South Sudanese Pound"
+msgstr ""
+
+msgid "Special Drawing Rights"
+msgstr ""
+
+msgid "Special thanks to:"
+msgstr ""
+
+msgid "Sri Lankan Rupee"
+msgstr ""
+
+msgid "Statistics"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Subject"
+msgstr ""
+
+msgid "Subject to VAT"
+msgstr ""
+
+msgid "Subtotal"
+msgstr ""
+
+msgid "Subtotal $1,000.00 · GST $50.00 · QST $99.75 · Total $1,149.75 CAD"
+msgstr ""
+
+msgid "Subtotal 100.00 · Manual tax 0.00 · Total 100.00"
+msgstr ""
+
+msgid "Subtotal €100.00 · VAT €20.00 · Total €120.00"
+msgstr ""
+
+msgid "Sudanese Pound"
+msgstr ""
+
+msgid "Support Gestion"
+msgstr ""
+
+msgid "Support Gestion by buying a coffee"
+msgstr ""
+
+msgid "Support the project"
+msgstr ""
+
+msgid "Surinamese Dollar"
+msgstr ""
+
+msgid "Swazi Lilangeni"
+msgstr ""
+
+msgid "Swedish Krona"
+msgstr ""
+
+msgid "Swiss Franc"
+msgstr ""
+
+msgid "Syrian Pound"
+msgstr ""
+
+msgid "São Tomé and Príncipe Dobra"
+msgstr ""
+
+msgid "Tajikistani Somoni"
+msgstr ""
+
+msgid "Tanzanian Shilling"
+msgstr ""
+
+msgid "Tax"
+msgstr ""
+
+msgid "Tax breakdown"
+msgstr ""
+
+msgid "Tax rate"
+msgstr ""
+
+msgid "Tax registration number"
+msgstr ""
+
+msgid "Taxable at zero rate"
+msgstr ""
+
+msgid "Taxes"
+msgstr ""
+
+msgid "Template saved."
+msgstr ""
+
+msgid "Templates"
+msgstr ""
+
+msgid "Templates never execute HTML, JavaScript or PHP. CSS is limited to approved selectors, visual properties and local document content. External resources are forbidden."
+msgstr ""
+
+msgid "Thai Baht"
+msgstr ""
+
+msgid "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year"
+msgstr ""
+
+msgid "The backup must be smaller than 20 MB."
+msgstr ""
+
+msgid "The document is locked. If delivery failed, you can retry sending it. Reload the page to see its status."
+msgstr ""
+
+msgid "The email was sent successfully."
+msgstr ""
+
+msgid "The main logo is centered between the issuer and recipient. It fits within 300 × 240 pixels and shrinks further on small screens."
+msgstr ""
+
+msgid "The operation could not be completed."
+msgstr ""
+
+msgid "The operation could not be completed. Check whether the document or its linked data is locked."
+msgstr ""
+
+msgid "The preview shows the reading order used in the screen view and generated PDF."
+msgstr ""
+
+msgid "The quote cannot be edited. Check company access and document status."
+msgstr ""
+
+msgid "The quote or sender profile could not be found in this company."
+msgstr ""
+
+msgid "The template could not be saved."
+msgstr ""
+
+msgid "The template could not be saved. Check the block order and use only the allowed CSS selectors and properties."
+msgstr ""
+
+msgid "There is an error"
+msgstr ""
+
+msgid "There is an error with the format, please check the documentation"
+msgstr ""
+
+msgid "There is an error."
+msgstr ""
+
+msgid "This choice applies to new quotes. Existing quotes and their invoices keep their original tax rules."
+msgstr ""
+
+msgid "This company is not shared with anyone yet."
+msgstr ""
+
+msgid "This invoice and its linked quote are locked. You can still update the payment status from the invoices list and download the PDF."
+msgstr ""
+
+msgid "This is the first line in the footer of your Quote/Invoice with all legal information you need."
+msgstr ""
+
+msgid "This is the name of the company that will appear in the footer of your quote and invoice. For example, you can set: \"Company: Cybercorp\" or just \"Cybercorp\"."
+msgstr ""
+
+msgid "This is the second line in the footer of your Quote/Invoice with all legal information you need."
+msgstr ""
+
+msgid "This line is exempt from VAT. Check that the selected exemption reason matches your situation."
+msgstr ""
+
+msgid "This quote is locked because a linked invoice has been finalized. You can still update its status from the quotes list and download the PDF."
+msgstr ""
+
+msgid "This section provides information pertaining to the use of this application under the legal framework applicable in various countries."
+msgstr ""
+
+msgid "To"
+msgstr ""
+
+msgid "To add the main logo, open My company, edit the company details and select Logos."
+msgstr ""
+
+msgid "To use this function, the Nextcloud Mail application must be installed and enabled. You must also configure a personal default email account and verify that it is connected and able to send messages."
+msgstr ""
+
+msgid "Tongan Paʻanga"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Total VAT"
+msgstr ""
+
+msgid "Total including VAT"
+msgstr ""
+
+msgid "Total price"
+msgstr ""
+
+msgid "Total with taxes"
+msgstr ""
+
+msgid "Total without VAT"
+msgstr ""
+
+msgid "Trinidad and Tobago Dollar"
+msgstr ""
+
+msgid "Tunisian Dinar"
+msgstr ""
+
+msgid "Turkish Lira"
+msgstr ""
+
+msgid "Turkmenistan Manat"
+msgstr ""
+
+msgid "Ugandan Shilling"
+msgstr ""
+
+msgid "Ukrainian Hryvnia"
+msgstr ""
+
+msgid "Unable to add a product."
+msgstr ""
+
+msgid "Unable to create the invoice."
+msgstr ""
+
+msgid "Unable to import this contact."
+msgstr ""
+
+msgid "Unable to load Nextcloud contacts."
+msgstr ""
+
+msgid "Unable to load VAT exemption reasons"
+msgstr ""
+
+msgid "Unable to load platform configuration"
+msgstr ""
+
+msgid "Unable to load products."
+msgstr ""
+
+msgid "Unable to load quotes."
+msgstr ""
+
+msgid "Unable to load statistics."
+msgstr ""
+
+msgid "Unable to read the logo file."
+msgstr ""
+
+msgid "Unable to save VAT exemption reason"
+msgstr ""
+
+msgid "Unable to save the company logo."
+msgstr ""
+
+msgid "Unable to save the logo in your .gestion folder."
+msgstr ""
+
+msgid "Unable to save the product order."
+msgstr ""
+
+msgid "Unable to save the sender profile."
+msgstr ""
+
+msgid "Unable to save this change."
+msgstr ""
+
+msgid "Unable to send this invoice."
+msgstr ""
+
+msgid "Unidad Previsional"
+msgstr ""
+
+msgid "Unidad de Fomento"
+msgstr ""
+
+msgid "Unidad de Valor Real"
+msgstr ""
+
+msgid "Unit price before tax"
+msgstr ""
+
+msgid "Unit price decimal places"
+msgstr ""
+
+msgid "Unit price without VAT"
+msgstr ""
+
+msgid "United Arab Emirates Dirham"
+msgstr ""
+
+msgid "United States Dollar"
+msgstr ""
+
+msgid "Uruguay Peso en Unidades Indexadas"
+msgstr ""
+
+msgid "Uruguayan Peso"
+msgstr ""
+
+msgid "Use as a header row"
+msgstr ""
+
+msgid "Use default"
+msgstr ""
+
+msgid "Use only the selectors shown below. The CSS applies only inside quotes or invoices of this company."
+msgstr ""
+
+msgid "Use the actions menu to open, download, duplicate or delete the invoice. In France, issued invoices are accounting records and must be retained; do not delete them to correct an error."
+msgstr ""
+
+msgid "Use the actions menu to open, download, duplicate or delete the quote. Keep accepted quotes for the retention period applicable to your business."
+msgstr ""
+
+msgid "Use this button to turn the product into a description row in a quote."
+msgstr ""
+
+msgid "Use this column to delete the customer record. Deletion cannot be used to replace legally required invoice retention."
+msgstr ""
+
+msgid "Use “SIRET:” in Legal One and “SIREN:” in Legal Two for these identifiers to be included in the electronic invoice."
+msgstr ""
+
+msgid "User Display Name"
+msgstr ""
+
+msgid "Uzbekistan Som"
+msgstr ""
+
+msgid "VAT"
+msgstr ""
+
+msgid "VAT Default"
+msgstr ""
+
+msgid "VAT Rate"
+msgstr ""
+
+msgid "VAT category (France only)"
+msgstr ""
+
+msgid "VAT exempt"
+msgstr ""
+
+msgid "VAT exemption reason"
+msgstr ""
+
+msgid "VAT number"
+msgstr ""
+
+msgid "VAT percentage"
+msgstr ""
+
+msgid "VAT price per percentage"
+msgstr ""
+
+msgid "VAT totals"
+msgstr ""
+
+msgid "Vanuatu Vatu"
+msgstr ""
+
+msgid "Venezuelan Bolívar Digital"
+msgstr ""
+
+msgid "Venezuelan Bolívar Soberano"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "Version 3 settings"
+msgstr ""
+
+msgid "Vietnamese Dồng"
+msgstr ""
+
+msgid "View change history"
+msgstr ""
+
+msgid "View editable quote"
+msgstr ""
+
+msgid "View quote locked by its invoice"
+msgstr ""
+
+msgid "Visible"
+msgstr ""
+
+msgid "WIR Euro"
+msgstr ""
+
+msgid "WIR Franc"
+msgstr ""
+
+msgid "Want to talk with the community?"
+msgstr ""
+
+msgid "Welcome to GESTION"
+msgstr ""
+
+msgid "When opening a ticket, include your Gestion and Nextcloud versions, the steps to reproduce the problem, and what you expected to happen."
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
+msgid "Yemeni Rial"
+msgstr ""
+
+msgid "You can add your company logo here."
+msgstr ""
+
+msgid "Your company VAT rate"
+msgstr ""
+
+msgid "Your company address"
+msgstr ""
+
+msgid "Your company city name"
+msgstr ""
+
+msgid "Your company contact first name"
+msgstr ""
+
+msgid "Your company contact last name"
+msgstr ""
+
+msgid "Your company email"
+msgstr ""
+
+msgid "Your company name"
+msgstr ""
+
+msgid "Your company phone"
+msgstr ""
+
+msgid "Your company vat number"
+msgstr ""
+
+msgid "Your feedback will help shape the integration and test real-world workflows. If you would like to take part, contact me and tell me how you use Qonto and Gestion."
+msgstr ""
+
+msgid "Your invoice/quote"
+msgstr ""
+
+msgid "Zambian Kwacha"
+msgstr ""
+
+msgid "Zero-rated"
+msgstr ""
+
+msgid "Zimbabwean Dollar"
+msgstr ""
+
+msgid "Zip code"
+msgstr ""
+
+msgid "city_name"
+msgstr ""
+
+msgid "footer image"
+msgstr ""
+
+msgid "for the big work on legal notice for France"
+msgstr ""
+
+msgid "for the coffee ;)"
+msgstr ""
+
+msgid "zip_code"
+msgstr ""
+
+msgid "{max} entries filtered"
+msgstr ""

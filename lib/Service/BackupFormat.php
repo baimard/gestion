@@ -25,7 +25,7 @@ final class BackupFormat {
                         if (!in_array($tax['name'] ?? '', ['GST','QST'], true) || !is_int($tax['rate'] ?? null) || !is_int($tax['cents'] ?? null)) throw new \InvalidArgumentException('Invalid tax snapshot.');
                     }
                 }
-                if (isset($row['billing_mode']) && !in_array($row['billing_mode'], ['legacy', 'global'], true)) BillingMode::check((string)$row['billing_mode']);
+                if (isset($row['billing_mode']) && $row['billing_mode'] !== 'legacy') BillingMode::check((string)$row['billing_mode']);
                 if (isset($row['quebec_tax'])) BillingMode::checkQuebecTax((string)$row['quebec_tax'], in_array($table, ['produit', 'produit_devis'], true));
                 foreach ($row as $value) if (!is_scalar($value) && $value !== null) throw new \InvalidArgumentException('Invalid backup value.');
                 $ids[$row['id']] = true;

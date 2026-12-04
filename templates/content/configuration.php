@@ -10,14 +10,15 @@
             <button type="button" id="newCompany"><?php p($l->t('Create new company')); ?></button>
         </div>
     </header>
-    <dialog id="company-create-dialog" aria-labelledby="create-heading">
+    <dialog class="gestion-workspace-dialog" id="company-create-dialog" aria-labelledby="create-heading">
         <h2 id="create-heading"><?php p($l->t('Create new company')); ?></h2>
         <label><?php p($l->t('Billing mode')); ?>
-            <select id="new-company-mode"><?php print_unescaped($this->inc('content/mode_options', ['selected' => 'france'])); ?></select>
+            <select id="new-company-mode"><?php print_unescaped($this->inc('content/mode_options', ['selected' => 'global'])); ?></select>
         </label>
-        <p><?php p($l->t('France enables Factur-X. Choose Canada for ordinary Québec invoices.')); ?></p>
+        <p><?php p($l->t('Global uses manual taxes. France enables Factur-X. Canada supports ordinary Québec invoices.')); ?></p>
         <details><summary><?php p($l->t('Example invoice')); ?></summary>
-            <p data-example-mode="france"><?php p($l->t('Subtotal €100.00 · VAT €20.00 · Total €120.00')); ?></p>
+            <p data-example-mode="global"><?php p($l->t('Subtotal 100.00 · Manual tax 0.00 · Total 100.00')); ?></p>
+            <p data-example-mode="france" hidden><?php p($l->t('Subtotal €100.00 · VAT €20.00 · Total €120.00')); ?></p>
             <p data-example-mode="canada" hidden><?php p($l->t('Subtotal $1,000.00 · GST $50.00 · QST $99.75 · Total $1,149.75 CAD')); ?></p>
         </details>
         <button type="button" class="primary" id="confirm-create-company"><?php p($l->t('Create new company')); ?></button>

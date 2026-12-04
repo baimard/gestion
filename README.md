@@ -249,7 +249,7 @@ UI tests may require Firefox, GeckoDriver, and a properly initialized Nextcloud 
 4. Install dependencies and run the relevant tests.
 5. Submit a pull request that clearly describes the change, tests performed, and any potential impact.
 
-Please avoid editing generated translation files directly when the change should go through Transifex.
+Wrap interface text in literal Nextcloud translation calls, such as `$l->t('Billing mode')` in PHP or `t('gestion', 'Billing mode')` in JavaScript. Run `make translation-source` with PHP and GNU gettext to rebuild `translationfiles/templates/gestion.pot`, the English source configured in `.tx/config`. Translations are maintained in Transifex. After pulling PO files into `translationfiles/<language>/gestion.po`, run `make translate` to generate the Nextcloud JSON and JavaScript files in `l10n/`.
 
 ## License
 

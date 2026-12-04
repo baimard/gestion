@@ -1470,7 +1470,10 @@ button.electronic-invoice-help:focus-visible {
     .gestion-template-sheet { min-height: 360px; }
 }
 
-#gestion-guide:not([hidden]) {
+#gestion-guide {
+    box-sizing: border-box;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
     position: fixed;
     inset-inline-end: 1rem;
     bottom: 1rem;
@@ -1483,6 +1486,7 @@ button.electronic-invoice-help:focus-visible {
     padding: 1rem;
 }
 #gestion-guide p { margin: .5rem 0 1rem; }
+#company-create-dialog:not([open]) { display: none; }
 #company-create-dialog { max-width: min(32rem, 90vw); padding: 1.5rem; border-radius: var(--border-radius-large); }
 #company-create-dialog p { margin: 1rem 0; }
 
@@ -1499,3 +1503,20 @@ button.electronic-invoice-help:focus-visible {
 .gestion-project-page li { margin-block: 6px; }
 .gestion-project-page a:not(.button) { text-decoration: underline; }
 .gestion-project-page .button { display: inline-block; white-space: normal; }
+
+#modalConfig .gestion-author-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-block-start: 20px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-large, 12px);
+    color: var(--color-main-text);
+    text-decoration: none;
+}
+#modalConfig .gestion-author-link:hover { background-color: var(--color-background-hover); }
+.gestion-author-link img { flex: none; border-radius: 12px; background: #191815; }
+.gestion-author-link strong, .gestion-author-link small { display: block; }
+.gestion-author-link small { color: var(--color-text-maxcontrast); }
+.gestion-author-link .material-symbols-outlined { margin-inline-start: auto; font-size: 18px; }

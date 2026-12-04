@@ -1,7 +1,8 @@
 export function initializeGuide(closeModal) {
-    const guide = document.getElementById('gestion-guide');
-    if (!guide || window.self !== window.top) return;
-    document.body.appendChild(guide);
+    const template = document.getElementById('gestion-guide-template');
+    if (!template || window.self !== window.top) return;
+    const guide = template.content.firstElementChild.cloneNode(true);
+    const app = document.getElementById('app');
     const steps = [
         ['config', t('gestion', 'My company'), t('gestion', 'Create or select your company, check its billing mode and enter your registration numbers in Company details.')],
         ['', t('gestion', 'Customers'), t('gestion', 'Add the customer who will receive your quote and invoice.')],
@@ -17,13 +18,13 @@ export function initializeGuide(closeModal) {
         const [route, title, text] = steps[index];
         const link = guide.querySelector('[data-guide-open]');
         link.href = OC.generateUrl('/apps/gestion/' + route);
-        guide.hidden = false;
+        if (!guide.isConnected) app.append(guide);
         guide.querySelector('h2').textContent = title;
         guide.querySelector('[data-guide-text]').textContent = text;
         guide.querySelector('[data-guide-next]').hidden = index === steps.length - 1;
         guide.querySelector('[data-guide-back]').hidden = index === 0;
         sessionStorage.setItem(storageKey, String(index));
-        guide.querySelector('h2').focus();
+        guide.querySelector('h2').focus({preventScroll: true});
     }
     for (const trigger of document.querySelectorAll('[data-start-guide]')) {
         trigger.addEventListener('click', async () => {
@@ -40,8 +41,10 @@ export function initializeGuide(closeModal) {
     guide.querySelector('[data-guide-back]').addEventListener('click', () => { index--; display(); });
     guide.querySelector('[data-guide-end]').addEventListener('click', () => {
         sessionStorage.removeItem(storageKey);
-        guide.hidden = true;
-        document.querySelector('.gestion-nav [data-start-guide]')?.focus();
+        guide.remove();
+        const trigger = app.querySelector('.gestion-nav [data-start-guide]');
+        const focusTarget = trigger.getClientRects().length ? trigger : app.querySelector('.gestion-navigation-toggle');
+        focusTarget?.focus({preventScroll: true});
     });
     const saved = sessionStorage.getItem(storageKey);
     if (saved !== null && steps[Number(saved)]) {

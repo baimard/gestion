@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace OCA\Gestion\Service;
 
 final class BillingMode {
-    private const SELECTABLE_MODES = ['france', 'canada'];
+    private const SELECTABLE_MODES = ['global', 'france', 'canada'];
 
     public static function check(string $mode): void {
         if (!in_array($mode, self::SELECTABLE_MODES, true)) {

@@ -357,6 +357,7 @@ OC.L10N.register(
     "You can add your company logo here." : "Pode engadir o logotipo da súa empresa aquí.",
     "Blocks" : "Bloques",
     "Required" : "Obrigatorio",
+    "Visible" : "Visíbel",
     "Move up" : "Mover cara arriba",
     "Move down" : "Mover cara abaixo",
     "Add invoice" : "Engadir factura",

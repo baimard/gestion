@@ -71,6 +71,7 @@ OC.L10N.register(
     "Recipient" : "Vastaanottaja",
     "Blocks" : "Lohkot",
     "Required" : "Vaadittu",
+    "Visible" : "Näkyvissä",
     "Move up" : "Siirrä ylös",
     "Move down" : "Siirrä alas",
     "Add invoice" : "Lisää lasku",

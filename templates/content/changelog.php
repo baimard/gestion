@@ -4,80 +4,18 @@
 	<h2 id="gestion-release-title"><?php p($l->t('Welcome to GESTION')); ?> <?php p($_['appVersion']); ?></h2>
 
     <section aria-labelledby="gestion-v4-title">
-        <h3 id="gestion-v4-title"><?php p($l->t('Discover Gestion 4')); ?></h3>
-        <p><?php p($l->t('Choose a billing mode for each company and follow a quote through to its invoice.')); ?></p>
+        <h3 id="gestion-v4-title"><?php p($l->t('Billing in Gestion 4')); ?></h3>
+        <p><?php p($l->t('France is the default billing mode for new companies and companies migrated from version 3. Factur-X is available in this mode.')); ?></p>
+        <p><?php p($l->t('A future release will let you choose Global mode if you do not need electronic invoicing.')); ?></p>
+    </section>
+    <section aria-labelledby="gestion-first-login">
+        <h3 id="gestion-first-login"><?php p($l->t('Getting started')); ?></h3>
+        <p><?php p($l->t('Open My company, create or select your company and check its details and billing mode. For ordinary Québec invoices, choose Canada. Then add a customer and create your first quote.')); ?></p>
         <button type="button" class="primary" data-start-guide><?php p($l->t('Guided tour')); ?></button>
-        <button type="button" data-dismiss-guide><?php p($l->t('Skip tour')); ?></button>
+        <button type="button" data-dismiss-guide><?php p($l->t('Close')); ?></button>
     </section>
-    <section id="gestion-announcement" aria-labelledby="gestion-announcement-title" style="font-size:14px;margin-bottom:20px;">
-        <h3 id="gestion-announcement-title"><?php p($l->t('Qonto application: beta testers wanted')); ?></h3>
-        <p><?php p($l->t('I am looking for beta testers for the Qonto application, with the aim of fully integrating it with Gestion.')); ?></p>
-        <p><strong><?php p($l->t('Beta testing is open only to users based in France.')); ?></strong></p>
-        <p><?php p($l->t('Your feedback will help shape the integration and test real-world workflows. If you would like to take part, contact me and tell me how you use Qonto and Gestion.')); ?></p>
-        <p><a href="mailto:contact@cybercorp.fr?subject=Gestion%20-%20Qonto%20beta%20testing"><?php p($l->t('Join the beta testing')); ?></a></p>
-    </section>
+    <p><a href="https://aimard.pro" target="_blank" rel="noopener noreferrer"><?php p($l->t('Personal website of Benjamin AIMARD')); ?></a></p>
 
-	<hr />
-
-	<p style="font-size:16px;margin-bottom:20px;">
-		<?php p($l->t('Gestion is developed and maintained by its author in his free time. Your support helps keep the project active, improve the application and answer users. If Gestion is useful to you, you can support the project by buying the author a coffee. Even a €1 contribution is a meaningful gesture and helps the project move forward.')); ?>
-		<strong><a href="https://www.buymeacoffee.com/benjaminaimard" target="_blank" rel="noopener noreferrer"><?php p($l->t('Support Gestion by buying a coffee')); ?></a></strong> &#9749;
-	</p>
-
-	<p style="margin-bottom:20px;"><?php p($l->t('If you need documentation, follow this link')); ?> &#128073; 
-		<a href="https://baimard.github.io/gestion/"><?php p($l->t('Documentation')); ?></a>
-	<br/>	<?php p($l->t('Others questions?')); ?> &#128073; 
-		<a href="mailto:contact@cybercorp.fr"><?php p($l->t('Contact')); ?></a>
-	<br/>	<?php p($l->t('Leave me a comment, but only if you like this application :)')); ?> &#128073; 
-		<a href="https://apps.nextcloud.com/apps/gestion"><?php p($l->t('Nextcloud apps')); ?></a>
-	<br/>	<?php p($l->t('Want to talk with the community?')); ?> &#128073; 
-		<a href="https://github.com/baimard/gestion/discussions"><?php p($l->t('Git discussion')); ?></a>
-	<br/>	<?php p($l->t('Have an issue?')); ?> &#128073; 
-		<a href="https://github.com/baimard/gestion/issues"><?php p($l->t('Git discussion')); ?></a>
-	</p>
-
-	<hr />
-	<h2><?php p($l->t('Newsletter')); ?></h2>
-	<p style="font-size:14px;"><?php p($l->t('This version adds data recovery, document protection and a refreshed Nextcloud workspace.')); ?></p>
-	<ul style="font-size:14px;margin-bottom:20px;">
-        <li><?php p($l->t('Back up your companies and restore them safely into new companies.')); ?></li>
-        <li><?php p($l->t('Finalize documents and protect linked customer, product and company data.')); ?></li>
-        <li><?php p($l->t('Apply commercial discounts per line, including in PDF and Factur-X calculations.')); ?></li>
-        <li><?php p($l->t('Choose the display precision for prices and quantities without truncating stored values.')); ?></li>
-        <li><?php p($l->t('Review changes by date and author in the company history.')); ?></li>
-        <li><?php p($l->t('Import customers from accessible Nextcloud address books and detect duplicates.')); ?></li>
-	</ul>
-
-	<hr/>
-	<h2><?php p($l->t('Changelog')); ?></h2>
-	<h3><?php p($l->t('Version')); ?> <?php p($_['appVersion']); ?></h3>
-	<p style="font-size:14px;"><?php p($l->t('This version adds data recovery, document protection and a refreshed Nextcloud workspace.')); ?></p>
-	<p><a href="https://github.com/baimard/gestion/releases"><?php p($l->t('Releases')); ?></a></p>
-
-	<hr/>
-	<h2><?php p($l->t('Special thanks to:')); ?></h2>
-	<ul>
-		<li><a href="https://www.avocat-rainio.com" target="_blank" rel="noopener noreferrer">Timo RAINIO</a> - <?php p($l->t('for the big work on legal notice for France')); ?></li>
-		<li><?php p($l->t('The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year')); ?></li>
-		<li>Aaron Stevens - <?php p($l->t('for the coffee ;)')); ?></li>
-		<li>@CarlKDE - <?php p($l->t('for the coffee ;)')); ?></li>
-		<li>little5bull - <?php p($l->t('for the coffee ;)')); ?></li>
-		<li>Someone - <?php p($l->t('for the coffee ;)')); ?></li>
-		<li>somerandomNCuser - <?php p($l->t('for the coffee ;)')); ?></li>
-		<li><a href="https://github.com/OursSansPlus" target="_blank" rel="noopener noreferrer">OursSansPlus</a> - <?php p($l->t('for the coffee ;)')); ?></li>
-	</ul>
-	<h3><?php p($l->t('GitHub contributors')); ?></h3>
-	<ul>
-		<li><a href="https://github.com/Valdnet" target="_blank" rel="noopener noreferrer">Valdnet</a></li>
-		<li><a href="https://github.com/rakekniven" target="_blank" rel="noopener noreferrer">rakekniven</a></li>
-		<li><a href="https://github.com/timkrief" target="_blank" rel="noopener noreferrer">timkrief</a></li>
-		<li><a href="https://github.com/xtofpic" target="_blank" rel="noopener noreferrer">xtofpic</a></li>
-		<li><a href="https://github.com/ByrmGkcn" target="_blank" rel="noopener noreferrer">ByrmGkcn</a></li>
-		<li><a href="https://github.com/roliverio" target="_blank" rel="noopener noreferrer">roliverio</a></li>
-		<li><a href="https://github.com/relisiuol" target="_blank" rel="noopener noreferrer">relisiuol</a></li>
-		<li><a href="https://github.com/freed40" target="_blank" rel="noopener noreferrer">freed40</a></li>
-		<li><a href="https://github.com/p-bo" target="_blank" rel="noopener noreferrer">p-bo</a></li>
-	</ul>
 </div>
 
 </div>

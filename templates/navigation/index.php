@@ -1,4 +1,4 @@
-<nav data-company-mode="<?php p($_['companyMode'] ?? 'global'); ?>" class="gestion-nav" aria-label="<?php p($l->t('Gestion')); ?>">
+<nav data-company-mode="<?php p($_['companyMode'] ?? 'france'); ?>" class="gestion-nav" aria-label="<?php p($l->t('Gestion')); ?>">
     <div class="gestion-mobile-navigation-controls">
         <span>Gestion</span>
         <button type="button" class="gestion-navigation-close" aria-label="<?php p($l->t('Close navigation')); ?>" title="<?php p($l->t('Close navigation')); ?>">
@@ -60,6 +60,9 @@
         </a>
         <button class="gestion-nav-link" type="button" data-start-guide><?php p($l->t('Guided tour')); ?></button>
         <button class="gestion-nav-link" type="button" id="about"><?php p($l->t('About')); ?></button>
+        <a class="gestion-nav-link" href="<?php p($_['url']['support']); ?>"><?php p($l->t('Support the project')); ?><span aria-hidden="true">☕</span></a>
+        <a class="gestion-nav-link" href="<?php p($_['url']['help']); ?>"><?php p($l->t('Help')); ?></a>
+        <a class="gestion-nav-link" href="<?php p($_['url']['releaseNotes']); ?>"><?php p($l->t('Release notes')); ?></a>
     </div>
     <p class="gestion-version"><?php p($l->t('Gestion version')); ?> <?php p($_['appVersion']); ?></p>
 </nav>

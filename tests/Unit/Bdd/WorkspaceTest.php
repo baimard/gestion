@@ -37,8 +37,39 @@ class WorkspaceTest extends TestCase {
         return compact('client', 'product', 'quote', 'line');
     }
 
+    public function testGlobalCannotBeSelectedForACompany(): void {
+        try {
+            $this->db->createCompany($this->owner, 'global');
+            $this->fail('Global must not be selectable at creation.');
+        } catch (\InvalidArgumentException $expected) {
+            $this->assertCount(1, $this->db->getCompaniesOwner($this->owner));
+        }
+        $this->expectException(\InvalidArgumentException::class);
+        $this->db->setBillingMode($this->company, $this->owner, 'global', 'both');
+    }
+
+    /** @dataProvider historicalCompanyModes */
+    public function testRestoredCompanyDefaultsDoNotChangeHistoricalQuotes(?string $oldMode, string $companyMode): void {
+        $this->fixture();
+        $backup = $this->db->exportBackup($this->owner);
+        foreach (['configuration', 'devis'] as $table) {
+            if ($oldMode === null) {
+                unset($backup['tables'][$table][0]['billing_mode']);
+            } else {
+                $backup['tables'][$table][0]['billing_mode'] = $oldMode;
+            }
+        }
+        $restored = $this->db->restoreBackup(BackupFormat::decode(json_encode($backup)), $this->owner)[0];
+        $this->assertSame($companyMode, $this->db->requireRecord('configuration', $restored, $restored)['billing_mode']);
+        $this->assertSame($oldMode ?? 'legacy', json_decode($this->db->getDevis($restored), true)[0]['billing_mode']);
+    }
+
+    public function historicalCompanyModes(): array {
+        return [[null, 'france'], ['legacy', 'france'], ['global', 'france'], ['canada', 'canada']];
+    }
+
     public function testCanadianInvoiceKeepsItsTaxesThroughModeChangesAndRestore(): void {
-        $this->assertSame('global', $this->db->requireRecord('configuration', $this->company, $this->company)['billing_mode']);
+        $this->assertSame('france', $this->db->requireRecord('configuration', $this->company, $this->company)['billing_mode']);
         $this->db->setBillingMode($this->company, $this->owner, 'canada', 'both');
         $f = $this->fixture();
         $this->db->gestion_update('produit', 'prix_unitaire', '1000', $f['product'], $this->company);

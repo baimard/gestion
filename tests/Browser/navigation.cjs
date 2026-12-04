@@ -55,7 +55,7 @@ const assert = require('node:assert/strict');
         }
         await page.setViewportSize({ width: 390, height: 844 });
         // Click real links: a CSS class alone does not prove a menu works.
-        for (const suffix of ['/devis', '/facture', '/produit', '/statistique', '/legalnotice', '/config']) {
+        for (const suffix of ['/devis', '/facture', '/produit', '/statistique', '/legalnotice', '/support', '/help', '/release-notes', '/config']) {
             await open();
             const link = navigation.locator(`a[href$="${suffix}"]`).first();
             const url = await link.getAttribute('href');

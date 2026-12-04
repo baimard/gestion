@@ -1,6 +1,6 @@
 <?php
 	style('gestion', array('style'));
-	script('gestion', array('legalnotice.app'));
+	script('gestion', array('information.app'));
 ?>
 
 <div id="app">

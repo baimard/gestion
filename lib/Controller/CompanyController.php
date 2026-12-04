@@ -32,7 +32,7 @@ class CompanyController extends Controller {
 	 * @UseSession
 	 */
 	#[UseSession]
-	public function createCompany(string $mode = 'global') {
+	public function createCompany(string $mode = 'france') {
         try {
             $this->companyService->createCompany($mode);
         } catch (\InvalidArgumentException $e) {

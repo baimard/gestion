@@ -21,6 +21,9 @@ class NavigationService {
 			"isConfig" => $this->urlGenerator->linkToRouteAbsolute("gestion.configuration.isConfig"),
 			"statistique" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.statistique"),
 			"legalnotice" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.legalnotice"),
+			"support" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.support"),
+			"releaseNotes" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.releaseNotes"),
+			"help" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.help"),
 			"france" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.france"),
 		];
 	}

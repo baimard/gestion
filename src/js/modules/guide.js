@@ -3,7 +3,7 @@ export function initializeGuide(closeModal) {
     if (!guide || window.self !== window.top) return;
     document.body.appendChild(guide);
     const steps = [
-        ['config', t('gestion', 'My company'), t('gestion', 'Create or select your company and choose Global, France or Canada. Add your registration numbers in Company details.')],
+        ['config', t('gestion', 'My company'), t('gestion', 'Create or select your company, check its billing mode and enter your registration numbers in Company details.')],
         ['', t('gestion', 'Customers'), t('gestion', 'Add the customer who will receive your quote and invoice.')],
         ['produit', t('gestion', 'Products'), t('gestion', 'Set a price and the applicable taxes for each product or service.')],
         ['devis', t('gestion', 'Quotes'), t('gestion', 'Select a customer, add products and review the taxes and total before creating the invoice.')],

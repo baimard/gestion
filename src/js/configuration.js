@@ -50,7 +50,6 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('apply-billing-mode')?.addEventListener('click', async () => {
         const mode = document.getElementById('company-mode');
         const tax = document.getElementById('company-default-tax');
-        if (mode.value === 'legacy') return;
         if (mode.value !== mode.querySelector('[selected]')?.value &&
             !window.confirm(t('gestion', 'Apply this mode to new quotes? Existing documents keep their tax rules.'))) return;
         try {

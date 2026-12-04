@@ -12,6 +12,9 @@ return [
         ['name' => 'announcement#acknowledge', 'url' => '/announcements/acknowledge', 'verb' => 'POST'],
         ['name' => 'view#statistique', 'url' => '/statistique', 'verb' => 'GET'],
         ['name' => 'view#legalnotice', 'url' => '/legalnotice', 'verb' => 'GET'],
+        ['name' => 'view#support', 'url' => '/support', 'verb' => 'GET'],
+        ['name' => 'view#releaseNotes', 'url' => '/release-notes', 'verb' => 'GET'],
+        ['name' => 'view#help', 'url' => '/help', 'verb' => 'GET'],
         ['name' => 'view#france', 'url' => '/legalnotice/france', 'verb' => 'GET'],
 
         ['name' => 'client#getClients', 'url' => '/getClients', 'verb' => 'PROPFIND'],

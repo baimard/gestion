@@ -41,7 +41,7 @@ class TemplateService {
         $current = $this->companyService->getCurrentCompany();
         $company = array_column($companies, null, 'id')[$current] ?? [];
         return [
-            'companyMode' => $company['billing_mode'] ?? 'global',
+            'companyMode' => $company['billing_mode'] ?? 'france',
 			'path' => $this->userId,
 			'appVersion' => $this->appManager->getAppVersion('gestion'),
             'announcementVersion' => $this->announcementService->pendingVersion(),
@@ -57,8 +57,8 @@ class TemplateService {
         return new TemplateResponse('gestion', $template, $params);
 	}
 
-	public function legalnotice($page): TemplateResponse {
-		return new TemplateResponse('gestion', 'legalnotice', array_merge(['page' => $page], $this->baseParams()));
+	public function information(string $page): TemplateResponse {
+		return new TemplateResponse('gestion', 'information', array_merge(['page' => $page], $this->baseParams()));
 	}
 
 	public function config(): TemplateResponse {

@@ -1,0 +1,33 @@
+<div id="contentTable" class="gestion-project-page">
+    <div class="menu-content">
+        <?php print_unescaped($this->inc('navigation/toggle')); ?>
+        <h1><?php p($l->t('Release notes')); ?></h1>
+    </div>
+    <section>
+        <h2>Gestion <?php p($_['appVersion']); ?></h2>
+        <ul>
+            <li><?php p($l->t('France is the default billing mode for new companies and companies migrated from version 3. Factur-X is available in this mode.')); ?></li>
+            <li><?php p($l->t('Canada mode shows GST and QST separately on ordinary Québec invoices. Quotes and invoices keep their original tax rules when the company changes mode.')); ?></li>
+            <li><?php p($l->t('A guided tour takes you from setting up your company to issuing your first invoice.')); ?></li>
+        </ul>
+    </section>
+    <details>
+        <summary>Gestion 3.x</summary>
+        <ul>
+            <li><?php p($l->t('Back up your companies and restore them safely into new companies.')); ?></li>
+            <li><?php p($l->t('Finalize documents and protect linked customer, product and company data.')); ?></li>
+            <li><?php p($l->t('Apply commercial discounts per line, including in PDF and Factur-X calculations.')); ?></li>
+            <li><?php p($l->t('Choose the display precision for prices and quantities without truncating stored values.')); ?></li>
+            <li><?php p($l->t('Review changes by date and author in the company history.')); ?></li>
+            <li><?php p($l->t('Import customers from accessible Nextcloud address books and detect duplicates.')); ?></li>
+        </ul>
+        <p><a href="https://github.com/baimard/gestion/releases"><?php p($l->t('Previous releases on GitHub')); ?></a></p>
+    </details>
+    <section id="gestion-announcement" aria-labelledby="gestion-announcement-title">
+        <h2 id="gestion-announcement-title"><?php p($l->t('Qonto application: beta testers wanted')); ?></h2>
+        <p><?php p($l->t('I am looking for beta testers for the Qonto application, with the aim of fully integrating it with Gestion.')); ?></p>
+        <p><strong><?php p($l->t('Beta testing is open only to users based in France.')); ?></strong></p>
+        <p><?php p($l->t('Your feedback will help shape the integration and test real-world workflows. If you would like to take part, contact me and tell me how you use Qonto and Gestion.')); ?></p>
+        <p><a href="mailto:contact@cybercorp.fr?subject=Gestion%20-%20Qonto%20beta%20testing"><?php p($l->t('Join the beta testing')); ?></a></p>
+    </section>
+</div>

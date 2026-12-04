@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace OCA\Gestion\Service;
 
 final class BillingMode {
-    public const MODES = ['global', 'france', 'canada'];
+    private const SELECTABLE_MODES = ['france', 'canada'];
 
     public static function check(string $mode): void {
-        if (!in_array($mode, self::MODES, true)) {
+        if (!in_array($mode, self::SELECTABLE_MODES, true)) {
             throw new \InvalidArgumentException('Unknown billing mode.');
         }
     }

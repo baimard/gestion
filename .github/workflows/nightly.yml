@@ -40,3 +40,29 @@ jobs:
             gestion/gestion-v4-nightly.sha256
           retention-days: 30
           if-no-files-found: error
+
+  install:
+    name: Install published archive on Nextcloud 35
+    runs-on: ubuntu-latest
+    needs: package
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: gestion-v4-nightly
+      - name: Verify archive checksum
+        run: sha256sum --check gestion-v4-nightly.sha256
+      - uses: shivammathur/setup-php@cf4cade2721270509d5b1c766ab3549210a39a2a
+        with:
+          php-version: '8.3'
+          extensions: curl, gd, intl, mbstring, pdo_sqlite, zip
+          coverage: none
+      - name: Install the packaged app
+        run: |
+          curl --fail --location --retry 3 --output nextcloud.zip https://download.nextcloud.com/server/releases/latest-35.zip
+          unzip -q nextcloud.zip
+          tar -xzf gestion-v4-nightly.tar.gz -C nextcloud/apps
+          cd nextcloud
+          php occ maintenance:install --database=sqlite --admin-user=admin --admin-pass="$(openssl rand -hex 24)"
+          php occ app:enable gestion
+          version=$(php -r 'echo simplexml_load_file("apps/gestion/appinfo/info.xml")->version;')
+          php occ app:list --enabled --output=json | jq -e --arg version "$version" '.enabled.gestion == $version'

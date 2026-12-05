@@ -26,8 +26,43 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         await dismissAnnouncement(page);
         assert.equal(await page.locator('[data-qonto-menu]').isVisible(), false);
         await page.locator('#open_configuration_modal').click();
+        const dialog = page.locator('#configuration_modal');
+        const sectionSelect = dialog.locator('.configuration-section-select');
+        await page.emulateMedia({ colorScheme: 'dark' });
+        for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 667, height: 375 }]) {
+            await page.setViewportSize(viewport);
+            await sectionSelect.selectOption('configuration-electronic-invoicing');
+            await page.waitForFunction(() => !document.querySelector('#einvoice_provider').disabled);
+            await page.locator('#einvoice_provider').selectOption('qonto');
+            assert.equal(await dialog.locator('.configuration-section:visible').count(), 1);
+            assert.equal(await dialog.locator('.configuration-section-link:visible').count(), 0);
+            assert.ok(await dialog.evaluate(el => {
+                const rect = el.getBoundingClientRect();
+                const content = el.querySelector('.configuration-sections');
+                const close = el.querySelector('.modalClose').getBoundingClientRect();
+                const header = document.querySelector('#header').getBoundingClientRect();
+                const login = el.querySelector('#qonto-login').getBoundingClientRect();
+                const key = el.querySelector('#qonto-key').getBoundingClientRect();
+                return el.matches(':modal') && rect.top >= header.bottom && rect.bottom <= innerHeight
+                    && close.right <= innerWidth && content.scrollWidth === content.clientWidth
+                    && login.left === key.left && login.width === key.width && login.bottom < key.top;
+            }), JSON.stringify(viewport));
+            await page.locator('#save_einvoice_provider').scrollIntoViewIfNeeded();
+            await sectionSelect.selectOption('configuration-logos');
+            assert.equal(await dialog.locator('#configuration-logos').isVisible(), true);
+        }
+        await page.setViewportSize({ width: 1280, height: 800 });
+        await page.emulateMedia({ colorScheme: 'light' });
+        assert.equal(await dialog.locator('[href="#configuration-logos"]').getAttribute('aria-current'), 'true');
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({ state: 'hidden' });
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'open_configuration_modal');
+        await page.locator('#open_configuration_modal').click();
         await page.locator('a[href="#configuration-invoicing"]').click();
         assert.equal(await page.locator('#configuration-invoicing #theFolder').getAttribute('data-company'), String(company));
+        await page.locator('#theFolder').click();
+        await dialog.locator('.modal-container__close').click();
+        assert.equal(await dialog.isVisible(), true);
         await page.locator('#configuration-invoicing').getByRole('link', { name: 'Document templates' }).click();
         const editors = page.locator('[data-template-editor]');
         await editors.first().waitFor();

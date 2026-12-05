@@ -1,17 +1,27 @@
-<?php $french = \OCA\Gestion\Service\BillingMode::allowsFacturX($_['companyMode'] ?? null); ?>
-<div style="display: none;" id="configuration_modal" class="modal">
-	<div class="modal-content configuration-modal-content">
-		<button type="button" class="modalClose" aria-label="<?php p($l->t('Close')); ?>">&times;</button>
-		<h2 class="configuration-modal-title"><?php p($l->t('Company settings'));?></h2>
-		<div class="configuration-modal-layout">
-			<nav class="configuration-section-navigation" aria-label="<?php p($l->t('Company settings sections'));?>">
-				<a class="configuration-section-link active" href="#configuration-general"><?php p($l->t('General'));?></a>
-				<a class="configuration-section-link" href="#configuration-invoicing"><?php p($l->t('Invoicing'));?></a>
-                <?php if (($_['companyMode'] ?? '') === 'france'): ?>
-                <a class="configuration-section-link" href="#configuration-electronic-invoicing"><?php p($l->t('Electronic invoicing'));?></a>
-                <?php endif; ?>
-				<a class="configuration-section-link" href="#configuration-logos"><?php p($l->t('Logos'));?></a>
-			</nav>
+<?php
+$french = \OCA\Gestion\Service\BillingMode::allowsFacturX($_['companyMode'] ?? null);
+$sections = ['general' => $l->t('General'), 'invoicing' => $l->t('Invoicing')];
+if (($_['companyMode'] ?? '') === 'france') {
+    $sections['electronic-invoicing'] = $l->t('Electronic invoicing');
+}
+$sections['logos'] = $l->t('Logos');
+?>
+<dialog id="configuration_modal" aria-labelledby="configuration-title">
+    <div class="configuration-dialog-header">
+        <h2 id="configuration-title"><?php p($l->t('Company settings')); ?></h2>
+        <button type="button" class="modalClose" aria-label="<?php p($l->t('Close')); ?>">&times;</button>
+    </div>
+    <div class="configuration-modal-layout">
+        <nav class="configuration-section-navigation" aria-label="<?php p($l->t('Company settings sections')); ?>">
+            <select class="configuration-section-select" aria-label="<?php p($l->t('Company settings sections')); ?>">
+                <?php foreach ($sections as $id => $label): ?>
+                    <option value="configuration-<?php p($id); ?>"><?php p($label); ?></option>
+                <?php endforeach; ?>
+            </select>
+            <?php foreach ($sections as $id => $label): ?>
+                <a class="configuration-section-link" href="#configuration-<?php p($id); ?>" <?php if ($id === 'general'): ?>aria-current="true"<?php endif; ?>><?php p($label); ?></a>
+            <?php endforeach; ?>
+        </nav>
 			<div class="configuration-sections">
 				<section id="configuration-general" class="configuration-section" tabindex="-1">
 					<h2><?php p($l->t('General'));?></h2>
@@ -34,7 +44,7 @@
 					<div class="configuration-global"><label class="configuration" for="vat_number"><?php p($l->t('VAT number'));?></label><input type="text" id="vat_number" class="configuration-content editableConfiguration" data-table="configuration" data-column="vat_number" data-id="" /></div>
 					<div class="configuration-global"><label class="configuration" for="iban"><?php p($l->t('IBAN'));?></label><input type="text" id="iban" class="configuration-content editableConfiguration" data-table="configuration" data-column="iban" data-id="" /></div>
 				</section>
-				<section id="configuration-invoicing" class="configuration-section" tabindex="-1">
+				<section id="configuration-invoicing" hidden class="configuration-section" tabindex="-1">
 					<h2><?php p($l->t('Invoicing'));?></h2>
                 <?php if ($_['companyMode'] !== 'canada'): ?>
 					<div class="configuration-global"><label class="configuration" for="tva_default"><?php p($l->t('VAT Default'));?></label><input type="number" id="tva_default" class="configuration-content editableConfiguration" data-table="configuration" data-column="tva_default" data-id="" /> %</div>
@@ -50,22 +60,39 @@
 					<div class="configuration-global"><label class="configuration" for="mentions_default"><?php p($l->t('Mentions Default'));?></label><textarea id="mentions_default" class="configuration-content editableConfiguration" data-table="configuration" data-column="mentions_default" data-id="" rows="5"></textarea></div>
 				</section>
                 <?php if (($_['companyMode'] ?? '') === 'france'): ?>
-                <section id="configuration-electronic-invoicing" class="configuration-section" tabindex="-1">
+                <section id="configuration-electronic-invoicing" hidden class="configuration-section" tabindex="-1">
 					<h2><?php p($l->t('Electronic invoicing platform'));?></h2>
-					<p><?php p($l->t('Electronic invoicing is only for businesses in France. If your business is not based in France, you can still generate and download simple PDF invoices.'));?></p>
-					<p><?php p($l->t('Factur-X generation and download remain available without Qonto.'));?></p>
-					<div class="configuration-global"><label class="configuration" for="einvoice_provider"><?php p($l->t('Approved platform'));?></label><select id="einvoice_provider" class="configuration-content"><option value=""><?php p($l->t('No platform'));?></option><option value="qonto">Qonto</option></select></div>
-                    <div id="einvoice-provider-qonto" hidden data-company="<?php p($_['CurrentCompany']); ?>">
-                        <p><?php p($l->t('Qonto may link or create the invoice recipient during import.')); ?></p>
-                        <label><?php p($l->t('Qonto API login')); ?> <input id="qonto-login" autocomplete="off"></label>
-                        <label><?php p($l->t('Organization API key')); ?> <input id="qonto-key" type="password" autocomplete="new-password"></label>
-                        <label><input type="checkbox" id="qonto-bank"> <?php p($l->t('Allow read-only access to bank transactions')); ?></label>
-                        <p><?php p($l->t('This option controls what Gestion displays. The organization API key keeps its Qonto permissions.')); ?></p>
+                    <p class="configuration-hint"><?php p($l->t('Factur-X generation and download remain available without Qonto.')); ?></p>
+                    <div class="configuration-global">
+                        <label class="configuration" for="einvoice_provider"><?php p($l->t('Approved platform')); ?></label>
+                        <select id="einvoice_provider" class="configuration-content">
+                            <option value=""><?php p($l->t('No platform')); ?></option>
+                            <option value="qonto">Qonto</option>
+                        </select>
                     </div>
-					<p><button type="button" id="save_einvoice_provider"><?php p($l->t('Save electronic invoicing platform'));?></button> <span id="einvoice_provider_status"></span></p>
+                    <div id="einvoice-provider-qonto" hidden data-company="<?php p($_['CurrentCompany']); ?>">
+                        <div class="configuration-global">
+                            <label class="configuration" for="qonto-login"><?php p($l->t('Qonto API login')); ?></label>
+                            <input class="configuration-content" id="qonto-login" autocomplete="off">
+                        </div>
+                        <div class="configuration-global">
+                            <label class="configuration" for="qonto-key"><?php p($l->t('Organization API key')); ?></label>
+                            <input class="configuration-content" id="qonto-key" type="password" autocomplete="new-password">
+                        </div>
+                        <p class="configuration-hint"><?php p($l->t('Qonto may link or create the invoice recipient during import.')); ?></p>
+                        <div class="configuration-bank-option">
+                            <input type="checkbox" id="qonto-bank" aria-describedby="qonto-bank-hint">
+                            <label for="qonto-bank"><?php p($l->t('Allow read-only access to bank transactions')); ?></label>
+                            <p id="qonto-bank-hint" class="configuration-hint"><?php p($l->t('This option controls what Gestion displays. The organization API key keeps its Qonto permissions.')); ?></p>
+                        </div>
+                    </div>
+                    <div class="configuration-provider-actions">
+                        <button class="primary" type="button" id="save_einvoice_provider"><?php p($l->t('Save')); ?></button>
+                        <span id="einvoice_provider_status" role="status"></span>
+                    </div>
 				</section>
                 <?php endif; ?>
-				<section id="configuration-logos" class="configuration-section" tabindex="-1">
+				<section id="configuration-logos" hidden class="configuration-section" tabindex="-1">
 					<h2><?php p($l->t('Logos'));?></h2>
 					<p><?php p($l->t('Set the width used for each logo in quotes, invoices and generated PDFs.'));?></p>
 					<p><?php p($l->t('A maximum height of 0 means automatic height. Images are resized to fit both limits without being stretched.'));?></p>
@@ -100,7 +127,6 @@
 					<div class="configuration-global"><label class="configuration" for="logo_footer_height"><?php p($l->t('Footer logo maximum height'));?></label><input type="number" min="0" max="600" step="10" id="logo_footer_height" class="configuration-content editableConfiguration" data-table="configuration" data-column="logo_footer_height" data-id="" /> px</div>
 					</div>
 				</section>
-			</div>
-		</div>
-	</div>
-</div>
+        </div>
+    </div>
+</dialog>

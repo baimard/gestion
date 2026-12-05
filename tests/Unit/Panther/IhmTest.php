@@ -169,6 +169,7 @@ capture($client, 'statistique.png');
 $client->request('GET', $baseUrl . '/index.php/apps/gestion/config');
 $client->waitFor('#open_configuration_modal');
 $client->executeScript("document.getElementById('open_configuration_modal').click()");
+$client->executeScript("document.querySelector('[href=\"#configuration-invoicing\"]').click()");
 $client->waitForVisibility('#theFolder');
 $client->executeScript("document.getElementById('theFolder').click()");
 $client->waitForVisibility('.modal-container__close');

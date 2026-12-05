@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeSenderProfiles();
     initializeCompanyLogoUpload();
     if (document.getElementById('company-mode')) globalConfiguration(false);
-    initializeConfigurationSectionNavigation();
+    initializeCompanySettings();
 
     const providerSelect = document.getElementById('einvoice_provider');
     const providerSave = document.getElementById('save_einvoice_provider');
@@ -70,32 +70,6 @@ document.addEventListener('DOMContentLoaded', function() {
         } catch (error) { showError(error.message); }
     });
 
-    const detailsButton = document.getElementById('open_configuration_modal');
-    if (detailsButton) {
-        const modal = document.getElementById('configuration_modal');
-        const openDetails = () => {
-            modal.style.display = 'block';
-            configuration(loadConfigurationDT);
-            if (providerSelect) loadElectronicInvoiceProvider();
-            document.getElementById('entreprise').focus();
-        };
-        detailsButton.addEventListener('click', openDetails);
-        const url = new URL(window.location.href);
-        const setupCompany = url.searchParams.get('setupCompany');
-        if (setupCompany !== null) {
-            url.searchParams.delete('setupCompany');
-            history.replaceState(history.state, '', url);
-            if (setupCompany === document.getElementById('CurrentCompany-select').value) {
-                openDetails();
-                document.getElementById('entreprise').select();
-            }
-        }
-        modal.addEventListener('keydown', event => {
-            if (event.key === 'Escape') modal.querySelector('.modalClose').click();
-        });
-        modal.querySelector('.modalClose').addEventListener('click', () => detailsButton.focus());
-    }
-
     var submitEmail = document.getElementById("submitEmail");
     if (submitEmail) {
         submitEmail.addEventListener('click', function() {
@@ -132,34 +106,60 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-function initializeConfigurationSectionNavigation() {
-    const sectionsContainer = document.querySelector('.configuration-sections');
-    const links = [...document.querySelectorAll('.configuration-section-link')];
-    if (!sectionsContainer || links.length === 0) return;
+function initializeCompanySettings() {
+    const trigger = document.getElementById('open_configuration_modal');
+    if (!trigger) return;
+    const dialog = document.getElementById('configuration_modal');
+    const selector = dialog.querySelector('.configuration-section-select');
+    const sections = dialog.querySelectorAll('.configuration-section');
+    const links = dialog.querySelectorAll('.configuration-section-link');
+    const content = dialog.querySelector('.configuration-sections');
 
-    const setActiveLink = (activeLink) => {
-        links.forEach(link => link.classList.toggle('active', link === activeLink));
-    };
+    function selectSection(id) {
+        selector.value = id;
+        for (const section of sections) section.hidden = section.id !== id;
+        for (const link of links) {
+            if (link.hash === '#' + id) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+        }
+        content.scrollTop = 0;
+    }
 
-    links.forEach(link => {
+    for (const link of links) {
         link.addEventListener('click', event => {
             event.preventDefault();
-            const section = document.querySelector(link.getAttribute('href'));
-            if (!section) return;
-            setActiveLink(link);
-            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            section.focus({ preventScroll: true });
+            selectSection(link.hash.slice(1));
         });
+    }
+    selector.addEventListener('change', () => selectSection(selector.value));
+    dialog.querySelector('.modalClose').addEventListener('click', () => dialog.close());
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && dialog.open && !dialog.querySelector('[role="dialog"], dialog[open]')) {
+            event.preventDefault();
+            dialog.close();
+        }
     });
+    dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
 
-    sectionsContainer.addEventListener('scroll', () => {
-        const containerTop = sectionsContainer.getBoundingClientRect().top;
-        const currentSection = [...sectionsContainer.querySelectorAll('.configuration-section')]
-            .filter(section => section.getBoundingClientRect().top <= containerTop + 32)
-            .pop() || sectionsContainer.querySelector('.configuration-section');
-        const currentLink = links.find(link => link.getAttribute('href') === `#${currentSection?.id}`);
-        if (currentLink) setActiveLink(currentLink);
-    }, { passive: true });
+    function openDetails() {
+        selectSection('configuration-general');
+        dialog.showModal();
+        configuration(loadConfigurationDT);
+        if (document.getElementById('einvoice_provider')) loadElectronicInvoiceProvider();
+    }
+    trigger.addEventListener('click', openDetails);
+    const url = new URL(window.location.href);
+    const setupCompany = url.searchParams.get('setupCompany');
+    if (setupCompany !== null) {
+        url.searchParams.delete('setupCompany');
+        history.replaceState(history.state, '', url);
+        if (setupCompany === document.getElementById('CurrentCompany-select').value) {
+            openDetails();
+            const name = document.getElementById('entreprise');
+            name.focus();
+            name.select();
+        }
+    }
 }
 
 function updateProviderVisibility() {

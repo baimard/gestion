@@ -864,9 +864,6 @@ msgstr ""
 msgid "Electronic invoicing and approved platforms · DGFiP"
 msgstr ""
 
-msgid "Electronic invoicing is only for businesses in France. If your business is not based in France, you can still generate and download simple PDF invoices."
-msgstr ""
-
 msgid "Electronic invoicing platform"
 msgstr ""
 
@@ -2114,9 +2111,6 @@ msgid "Save"
 msgstr ""
 
 msgid "Save PDF"
-msgstr ""
-
-msgid "Save electronic invoicing platform"
 msgstr ""
 
 msgid "Save folder"

@@ -380,24 +380,59 @@
     vertical-align: middle;
 }
 
-.configuration-modal-content {
-    position: relative;
-    width: min(1100px, calc(100% - 40px));
-    max-width: 1100px;
-    height: min(760px, calc(100vh - 80px));
-    padding: 20px 24px 24px;
+#configuration_modal {
+    box-sizing: border-box;
+    position: fixed;
+    inset: var(--header-height, 50px) 0 0;
+    width: min(940px, calc(100% - 24px));
+    height: min(700px, calc(100dvh - var(--header-height, 50px) - 24px));
+    max-height: none;
+    max-width: none;
+    margin: auto;
+    padding: 0;
     overflow: hidden;
+    background: var(--color-main-background);
+    color: var(--color-main-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-large, 12px);
+    box-shadow: 0 12px 48px var(--color-box-shadow);
 }
 
-.configuration-modal-title {
-    margin: 0 40px 18px 0;
+#configuration_modal:not([open]) { display: none; }
+#configuration_modal[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
 }
+
+#configuration_modal::backdrop { background: rgb(0 0 0 / 48%); }
+
+.configuration-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px 10px 24px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+#configuration-title { margin: 0; font-size: 1.25rem; line-height: 1.3; }
+.configuration-dialog-header .modalClose {
+    flex: 0 0 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-main-text);
+    font-size: 24px;
+    font-weight: normal;
+}
+.configuration-dialog-header .modalClose:hover { background: var(--color-background-hover); }
 
 .configuration-modal-layout {
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 28px;
-    height: calc(100% - 48px);
+    grid-template-columns: minmax(175px, 24%) minmax(0, 1fr);
     min-height: 0;
 }
 
@@ -405,40 +440,66 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    align-self: start;
+    padding: 16px 10px;
+    overflow: auto;
+    border-inline-end: 1px solid var(--color-border);
 }
 
-.configuration-modal-content .configuration-section-link {
-    display: block;
-    padding: 10px 14px;
-    border-radius: var(--gestion-radius);
-    color: var(--gestion-text);
-    font-weight: 600;
+.configuration-section-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 8px 14px;
+    border-radius: var(--border-radius-large);
+    color: var(--color-main-text);
     text-decoration: none;
 }
 
-.configuration-modal-content .configuration-section-link:hover,
-.configuration-modal-content .configuration-section-link:focus-visible,
-.configuration-modal-content .configuration-section-link.active {
-    background-color: var(--gestion-primary-light);
+.configuration-section-link:hover { background: var(--color-background-hover); }
+.configuration-section-link[aria-current] {
+    background: var(--color-primary-element-light);
+    color: var(--color-primary-element-light-text);
+    font-weight: 600;
 }
 
+.configuration-section-select { display: none; }
 .configuration-sections {
     min-width: 0;
-    overflow-y: auto;
-    scroll-behavior: smooth;
-    scrollbar-gutter: stable;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 24px;
 }
 
-.configuration-section {
-    padding-bottom: 42px;
-    scroll-margin-top: 8px;
+.configuration-section h2 { margin: 0 0 12px; font-size: 1.15rem; line-height: 1.4; }
+.configuration-section .configuration { width: auto; margin: 0 0 4px; font-weight: 600; }
+.configuration-section .configuration-global { margin-block: 16px; }
+.configuration-section :is(.configuration-content, #theFolder) {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-height: 44px;
+    margin: 0;
 }
+.configuration-section textarea.configuration-content { height: auto; }
+.configuration-hint, #einvoice_provider_status { color: var(--color-text-maxcontrast); line-height: 1.5; }
 
-.configuration-section:last-child {
-    min-height: 100%;
-    padding-bottom: 20px;
+.configuration-bank-option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 4px 10px;
+    margin-block: 20px;
+    padding: 14px;
+    background: var(--color-background-hover);
+    border-radius: var(--border-radius-large);
 }
+.configuration-bank-option input { margin: 3px 0 0; }
+.configuration-bank-option label { font-weight: 600; cursor: pointer; }
+.configuration-bank-option p { grid-column: 2; margin: 0; }
+.configuration-provider-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-block-start: 20px; }
+.configuration-provider-actions button { min-height: 44px; margin: 0; }
 
 .configuration-logo-dimensions {
     display: grid;
@@ -448,17 +509,25 @@
 }
 
 @media (max-width: 700px) {
+    #configuration_modal {
+        width: calc(100% - 12px);
+        height: calc(100dvh - var(--header-height, 50px) - 12px);
+    }
+    .configuration-dialog-header { padding: 4px 8px 4px 16px; }
+    .configuration-modal-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .configuration-section-navigation { padding: 8px 16px; border-inline-end: 0; border-bottom: 1px solid var(--color-border); }
+    .configuration-section-navigation .configuration-section-link { display: none; }
+    .configuration-section-navigation .configuration-section-select { display: block; width: 100%; max-width: none; min-height: 44px; margin: 0; }
+    .configuration-sections { padding: 16px; }
+    .configuration-section > h2 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
     .configuration-logo-dimensions { grid-template-columns: 1fr; }
-}
-
-.configuration-section h2 {
-    margin: 0 0 16px;
-}
-
-.configuration-section .configuration-content,
-.configuration-section .einvoice-provider-field {
-    width: 100%;
-    max-width: 100%;
 }
 
 button.electronic-invoice-help {
@@ -996,26 +1065,6 @@ button.electronic-invoice-help:focus-visible {
     .configuration,
     #emailInput {
         width: 100%;
-    }
-
-    .configuration-modal-content {
-        height: calc(100vh - 40px);
-        padding: 16px;
-    }
-
-    .configuration-modal-layout {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto minmax(0, 1fr);
-        gap: 12px;
-    }
-
-    .configuration-section-navigation {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .configuration-modal-content .configuration-section-link {
-        padding: 8px 10px;
     }
 
     .table-mentions-signature-facture,

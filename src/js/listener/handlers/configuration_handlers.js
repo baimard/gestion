@@ -63,6 +63,7 @@ export function initializeReleaseAnnouncement() {
 
 export function openFolderPicker() {
     getFilePickerBuilder(chooseFolderLabel)
+        .setContainer('#configuration_modal')
         .allowDirectories(true)
         .setMultiSelect(false)
         .addButton({

@@ -49,7 +49,17 @@
 					<h2><?php p($l->t('Electronic invoicing platform'));?></h2>
 					<p><?php p($l->t('Electronic invoicing is only for businesses in France. If your business is not based in France, you can still generate and download simple PDF invoices.'));?></p>
 					<p><?php p($l->t('Factur-X generation and download remain available even when no platform is selected. You can chose your preferred platform.'));?></p>
-					<div class="configuration-global"><label class="configuration" for="einvoice_provider"><?php p($l->t('Approved platform'));?></label><select id="einvoice_provider" class="configuration-content"><option value=""><?php p($l->t('No platform'));?></option><option value="iopole">Iopole</option></select></div>
+					<div class="configuration-global"><label class="configuration" for="einvoice_provider"><?php p($l->t('Approved platform'));?></label><select id="einvoice_provider" class="configuration-content"><option value=""><?php p($l->t('No platform'));?></option><option value="iopole">Iopole</option><?php if (($_['companyMode'] ?? null) === 'france'): ?><option value="qonto">Qonto</option><?php endif; ?></select></div>
+                    <?php if (($_['companyMode'] ?? null) === 'france'): ?>
+                    <div id="einvoice-provider-qonto" hidden data-company="<?php p($_['CurrentCompany']); ?>">
+                        <p><?php p($l->t('Qonto may link or create the invoice recipient during import.')); ?></p>
+                        <label><?php p($l->t('Qonto API login')); ?> <input id="qonto-login" autocomplete="off"></label>
+                        <label><?php p($l->t('Organization API key')); ?> <input id="qonto-key" type="password" autocomplete="new-password"></label>
+                        <label><input type="checkbox" id="qonto-bank"> <?php p($l->t('Allow read-only access to bank transactions')); ?></label>
+                        <p><?php p($l->t('This option controls what Gestion displays. The organization API key keeps its Qonto permissions.')); ?></p>
+                        <div id="qonto-reads"></div>
+                    </div>
+                    <?php endif; ?>
 					<div id="einvoice-provider-iopole" style="display:none;">
 						<div class="configuration-global"><label class="configuration" for="iopole_client_id"><?php p($l->t('Client ID'));?></label><input type="text" id="iopole_client_id" class="einvoice-provider-field" autocomplete="off" /></div>
 						<div class="configuration-global"><label class="configuration" for="iopole_client_secret"><?php p($l->t('Client secret'));?></label><input type="password" id="iopole_client_secret" class="einvoice-provider-field" autocomplete="new-password" /></div>

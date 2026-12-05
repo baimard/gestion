@@ -232,7 +232,7 @@ class PdfService {
 		return $mpdf->Output('', \Mpdf\Output\Destination::STRING_RETURN);
 	}
 
-	private function buildFacturX(int $factureId, bool $includePdf): string|DataResponse {
+	public function buildFacturX(int $factureId, bool $includePdf): string|DataResponse {
 		$factureRows = json_decode(
 			$this->dataService->getOneFacture($factureId)
 		);

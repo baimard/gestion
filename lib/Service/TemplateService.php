@@ -108,7 +108,8 @@ class TemplateService {
 		$facture = json_decode($this->dataService->getOneFacture($numfacture));
 
 		return new TemplateResponse('gestion', 'factureshow', array_merge([
-			'documentMode' => $facture[0]->billing_mode ?? 'global',
+			'canUseQonto' => $this->companyService->ownsCompany((int)$this->companyService->getCurrentCompany()),
+            'documentMode' => $facture[0]->billing_mode ?? 'global',
             'configuration' => $this->dataService->getConfiguration($facture[0] ?? null),
 			'facture' => $facture,
 			'documentTemplate' => $this->documentTemplateService->forDocument('invoice'),

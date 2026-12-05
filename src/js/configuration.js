@@ -1,3 +1,4 @@
+import { renderQontoReads } from './modules/qonto.js';
 import { showError } from '@nextcloud/dialogs';
 import { initializeSenderProfiles } from './modules/senderProfiles.js';
 import { initializeCompanyLogoUpload } from './modules/logoUpload.js';
@@ -164,11 +165,15 @@ function initializeConfigurationSectionNavigation() {
 function updateProviderVisibility() {
     const provider = document.getElementById('einvoice_provider')?.value || '';
     const iopole = document.getElementById('einvoice-provider-iopole');
+    const qonto = document.getElementById('einvoice-provider-qonto');
+    if (qonto) qonto.hidden = provider !== 'qonto';
     if (iopole) iopole.style.display = provider === 'iopole' ? 'block' : 'none';
 }
 
 async function loadElectronicInvoiceProvider() {
     const status = document.getElementById('einvoice_provider_status');
+    document.getElementById('einvoice_provider').disabled = true;
+    document.getElementById('save_einvoice_provider').disabled = true;
     try {
         const response = await fetch(providerUrl(), {
             method: 'GET',
@@ -182,6 +187,16 @@ async function loadElectronicInvoiceProvider() {
 
         document.getElementById('einvoice_provider').value = config.provider || '';
         document.getElementById('iopole_client_id').value = credentials.client_id || '';
+        const qonto = document.getElementById('einvoice-provider-qonto');
+        if (qonto) {
+            document.getElementById('qonto-login').value = credentials.login || '';
+            const key = document.getElementById('qonto-key');
+            key.value = '';
+            key.placeholder = config.provider === 'qonto' && config.secretStored ? t('gestion', 'Secret stored — leave empty to keep it') : '';
+            document.getElementById('qonto-bank').checked = credentials.bank_read === true;
+            qonto.querySelectorAll('input').forEach(input => { input.disabled = !config.canConfigure; });
+            renderQontoReads(qonto, config);
+        }
         const secret = document.getElementById('iopole_client_secret');
         secret.value = '';
         secret.placeholder = config.secretStored ? t('gestion', 'Secret stored — leave empty to keep it') : '';
@@ -208,6 +223,10 @@ async function saveElectronicInvoiceProvider() {
         customer_id: document.getElementById('iopole_customer_id').value,
         base_url: document.getElementById('iopole_base_url').value,
         auth_url: document.getElementById('iopole_auth_url').value,
+    } : provider === 'qonto' ? {
+        login: document.getElementById('qonto-login').value,
+        client_secret: document.getElementById('qonto-key').value,
+        bank_read: document.getElementById('qonto-bank').checked,
     } : {};
 
     if (status) status.textContent = t('gestion', 'Saving…');
@@ -219,12 +238,13 @@ async function saveElectronicInvoiceProvider() {
                 'Accept': 'application/json',
                 'Content-Type': 'application/json',
             }),
-            body: JSON.stringify({ provider, credentials }),
+            body: JSON.stringify({ provider, credentials, company: document.getElementById('einvoice-provider-qonto')?.dataset.company }),
         });
         const payload = await response.json();
-        if (!response.ok) throw new Error(payload.message || 'Unable to save provider configuration');
+        if (!response.ok) throw new Error(t('gestion', payload.message || 'Unable to save provider configuration'));
         document.getElementById('iopole_client_secret').value = '';
         document.getElementById('iopole_client_secret').placeholder = payload.secretStored ? t('gestion', 'Secret stored — leave empty to keep it') : '';
+        await loadElectronicInvoiceProvider();
         if (status) status.textContent = payload.configured || provider === ''
             ? t('gestion', 'Saved')
             : t('gestion', 'Some required fields are missing');

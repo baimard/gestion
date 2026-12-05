@@ -49,6 +49,9 @@ class Bdd {
             foreach (['client_id', 'client_secret', 'customer_id', 'base_url', 'auth_url'] as $key) {
                 if (!is_string($credentials[$key] ?? null) || trim($credentials[$key]) === '') $row['einvoice_configured'] = false;
             }
+            $row['qonto_configured'] = ($row['einvoice_provider'] ?? '') === 'qonto'
+                && !empty($credentials['login']) && !empty($credentials['client_secret'])
+                && ($credentials['secret_encrypted'] ?? false) === true;
             unset($row['einvoice_provider_config'], $row['sender_profiles']);
         }
         return json_encode($rows);

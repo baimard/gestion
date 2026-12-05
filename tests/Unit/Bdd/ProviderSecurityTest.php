@@ -73,6 +73,48 @@ class ProviderSecurityTest extends TestCase {
         $service->saveCurrentConfiguration('', []);
         $this->assertFalse($service->getCurrentConfiguration()['secretStored']);
     }
+    public function testQontoKeyIsRedactedAndBoundToCurrentFranceCompany(): void {
+        $service = $this->provider($this->owner);
+        $response = $service->saveCurrentConfiguration('qonto', ['login'=>'fixture-org', 'client_secret'=>'fixture-only-key'], $this->company);
+        self::assertTrue($response['secretStored']);
+        self::assertFalse($response['credentials']['bank_read']);
+        self::assertArrayNotHasKey('client_secret', $response['credentials']);
+        self::assertStringNotContainsString('fixture-only-key', $this->storedConfiguration());
+        self::assertStringNotContainsString('fixture-only-key', json_encode($this->db->history($this->company)));
+        $service->saveCurrentConfiguration('qonto', ['login'=>'fixture-org', 'client_secret'=>'', 'bank_read'=>true], $this->company);
+        self::assertSame('fixture-only-key', $service->requireQontoAccess($this->company)['client_secret']);
+        $this->db->addShareUser($this->company, 'fixture-member');
+        self::assertSame([], $this->provider('fixture-member')->getCurrentConfiguration()['credentials']);
+        $this->expectException(\DomainException::class);
+        $this->provider('fixture-member')->requireProvider('qonto');
+    }
+
+    public function testForeignLockedInvoiceCannotBeSentOrReadThroughQonto(): void {
+        $otherOwner = $this->owner . '-other';
+        $this->db->createCompany($otherOwner, 'france');
+        $other = (int)$this->db->getCompaniesOwner($otherOwner)[0]['id'];
+        $this->db->insertDevis($other);
+        $quote = json_decode($this->db->getDevis($other), true)[0];
+        $invoice = $this->db->insertFacture($other, (int)$quote['id']);
+        $id = (int)$invoice['id'];
+        $this->db->lockDocument('facture', $id, $other);
+        $http = $this->createMock(\OCP\Http\Client\IClientService::class);
+        $http->expects(self::never())->method('newClient');
+        $service = new \OCA\Gestion\Service\QontoDelivery($this->connection, new \OCA\Gestion\Service\QontoApi($http),
+            $this->createMock(\OCA\Gestion\Service\PdfService::class), new DataService($this->db, $this->session(), $this->owner));
+        foreach ([true, false] as $send) {
+            try { $service->process([], $this->company, $id, $send); self::fail('Expected denial.'); }
+            catch (\DomainException $e) { self::assertSame('A finalized France invoice is required.', $e->getMessage()); }
+        }
+        self::assertSame(1, (int)$this->db->requireRecord('facture', $id, $other)['locked']);
+    }
+
+    public function testStaleCompanyCannotOverwriteQontoKey(): void {
+        $service = $this->provider($this->owner);
+        $this->expectException(\DomainException::class);
+        $service->saveCurrentConfiguration('qonto', ['login'=>'fixture-org', 'client_secret'=>'fixture-only-key'], $this->company + 1);
+    }
+
     public function testSharedUserCanSendWithoutReadingCredentialsOrChangingPlatform(): void {
         $this->provider($this->owner)->saveCurrentConfiguration('iopole', $this->credentials);
         $this->db->addShareUser($this->company, 'shared-security-user');

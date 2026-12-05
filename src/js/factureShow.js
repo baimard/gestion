@@ -1,3 +1,4 @@
+import { bindQontoDelivery } from './modules/qonto.js';
 // import "@nextcloud/dialogs/dist/style.css";
 import "datatables.net-dt/css/dataTables.dataTables.css";
 import "../css/mycss.less";
@@ -9,6 +10,7 @@ import { Client } from "./objects/client.js";
 import { capture, captureFacturX, captureFacturXml, sendFacturXToIopole } from "./pdf";
 
 window.addEventListener("DOMContentLoaded", function () {
+    bindQontoDelivery();
     globalConfiguration();
 
     const documentReady = Promise.all([

@@ -81,6 +81,12 @@ return [
         // FACTUR-X generation remains available without a provider
         ['name' => 'pdf#generateFacturX', 'url' => '/generateFacturX', 'verb' => 'POST'],
         ['name' => 'pdf#generateFacturXml', 'url' => '/generateFacturXml', 'verb' => 'POST'],
+        ['name' => 'qonto#send', 'url' => '/qonto/{company}/send', 'verb' => 'POST'],
+        ['name' => 'qonto#status', 'url' => '/qonto/{company}/status', 'verb' => 'GET'],
+        ['name' => 'qonto#suppliers', 'url' => '/qonto/{company}/suppliers', 'verb' => 'GET'],
+        ['name' => 'qonto#attachment', 'url' => '/qonto/{company}/attachment', 'verb' => 'GET'],
+        ['name' => 'qonto#accounts', 'url' => '/qonto/{company}/accounts', 'verb' => 'GET'],
+        ['name' => 'qonto#transactions', 'url' => '/qonto/{company}/transactions', 'verb' => 'GET'],
         ['name' => 'pdf#sendFacturXToIopole', 'url' => '/sendFacturXToIopole', 'verb' => 'POST'],
     ]
 ];

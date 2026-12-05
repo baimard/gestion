@@ -1,0 +1,81 @@
+// Use a disposable France company containing a finalized invoice.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { chromium } = require('playwright');
+const dismissAnnouncement = require('./dismiss-announcement.cjs');
+
+(async () => {
+    const { company, invoice } = JSON.parse(fs.readFileSync(process.env.NEXTCLOUD_TEST_FIXTURE));
+    const base = process.env.NEXTCLOUD_TEST_URL + '/index.php/apps/gestion';
+    const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] });
+    try {
+        const page = await browser.newPage();
+        await page.goto(base + '/config');
+        await page.locator('[name=user]').fill(process.env.NEXTCLOUD_TEST_USER);
+        await page.locator('[name=password]').fill(process.env.NEXTCLOUD_TEST_PASSWORD);
+        await page.locator('button[type=submit]').click();
+        await page.waitForURL('**/apps/gestion/**');
+        await page.evaluate(async id => {
+            const response = await fetch(OC.generateUrl('/apps/gestion/updateSession'), {
+                method: 'POST', headers: { 'Content-Type': 'application/json', requesttoken: OC.requestToken },
+                body: JSON.stringify({ companyID: String(id) }),
+            });
+            if (!response.ok) throw Error(response.status);
+        }, company);
+        await page.goto(base + '/config');
+        await dismissAnnouncement(page);
+        await page.locator('#open_configuration_modal').click();
+        await page.locator('a[href="#configuration-electronic-invoicing"]').click();
+        await page.waitForFunction(() => !document.querySelector('#einvoice_provider').disabled);
+        assert.equal(await page.locator('#einvoice_provider').inputValue(), '', 'Use a fresh test company');
+        await page.locator('#einvoice_provider').selectOption('qonto');
+        await page.locator('#qonto-login').fill('fixture-org');
+        await page.locator('#qonto-key').fill('synthetic-ui-test-only');
+        await page.locator('#save_einvoice_provider').click();
+        await page.getByRole('button', { name: 'Supplier invoices' }).waitFor();
+        assert.equal(await page.locator('#qonto-key').inputValue(), '');
+        assert.equal(await page.getByRole('button', { name: 'Bank transactions' }).count(), 0);
+        const httpStatus = path => page.evaluate(async route => (await fetch(OC.generateUrl(route), {
+            headers: { requesttoken: OC.requestToken },
+        })).status, '/apps/gestion/qonto/' + path);
+        assert.equal(await httpStatus(company + '/accounts'), 403);
+        assert.equal(await httpStatus((Number(company) + 1) + '/suppliers'), 403);
+        assert.equal(await httpStatus(company + '/status?invoice=' + invoice), 200);
+
+        const calls = [];
+        await page.route('**/qonto/**', route => {
+            const url = new URL(route.request().url());
+            const action = url.pathname.split('/').pop();
+            calls.push(action);
+            const second = url.searchParams.get('page') === '2';
+            const replies = {
+                suppliers: { items: [{ supplier: 'Fixture', number: 'S1', status: 'paid', network: !second }], next: second ? null : 2 },
+                accounts: [{ id: 'mock-account', name: 'Test account' }],
+                transactions: { items: [{ label: 'Mock transaction', side: 'credit', amount: '5.00', currency: 'EUR' }] },
+                send: { status: 'Accepted for processing', id: 'mock-invoice' },
+                status: { status: 'Transmitted', id: 'mock-invoice' },
+            };
+            assert.ok(Object.hasOwn(replies, action));
+            return route.fulfill({ json: replies[action] });
+        });
+        await page.getByRole('button', { name: 'Supplier invoices' }).click();
+        await page.getByText(/Received via e-invoicing/).waitFor();
+        await page.locator('#qonto-reads').getByRole('button', { name: 'Next' }).click();
+        await page.getByText(/Other source/).waitFor();
+        await page.locator('#qonto-bank').check();
+        await page.locator('#save_einvoice_provider').click();
+        await page.getByRole('button', { name: 'Bank transactions' }).click();
+        await page.getByRole('button', { name: 'Show transactions' }).click();
+        await page.getByText(/Mock transaction/).waitFor();
+        await page.goto(base + '/facture/' + invoice + '/show');
+        assert.ok(!calls.includes('send'));
+        await page.locator('#qonto-delivery [data-action=send]').click();
+        await page.getByText(/Accepted for processing/).waitFor();
+        await page.locator('#qonto-delivery [data-action=status]').click();
+        await page.getByText(/Transmitted/).waitFor();
+        assert.equal(calls.filter(action => action === 'send').length, 1);
+        console.log('Qonto settings, isolation, bank opt-in, pagination and explicit send/refresh passed.');
+    } finally {
+        await browser.close();
+    }
+})().catch(error => { console.error(error); process.exitCode = 1; });

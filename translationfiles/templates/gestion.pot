@@ -2782,3 +2782,156 @@ msgstr ""
 
 msgid "{max} entries filtered"
 msgstr ""
+
+msgid "Qonto API login"
+msgstr ""
+
+msgid "Organization API key"
+msgstr ""
+
+msgid "Allow read-only access to bank transactions"
+msgstr ""
+
+msgid "Send via Qonto"
+msgstr ""
+
+msgid "Refresh Qonto status"
+msgstr ""
+
+msgid "Not imported"
+msgstr ""
+
+msgid "Import awaiting reconciliation"
+msgstr ""
+
+msgid "Imported"
+msgstr ""
+
+msgid "Awaiting Qonto client"
+msgstr ""
+
+msgid "Accepted for processing"
+msgstr ""
+
+msgid "Transmitted"
+msgstr ""
+
+msgid "Rejected"
+msgstr ""
+
+msgid "Received via e-invoicing"
+msgstr ""
+
+msgid "Other source"
+msgstr ""
+
+msgid "Open attachment"
+msgstr ""
+
+msgid "Supplier invoices"
+msgstr ""
+
+msgid "Bank transactions"
+msgstr ""
+
+msgid "Bank account"
+msgstr ""
+
+msgid "Show transactions"
+msgstr ""
+
+msgid "No results"
+msgstr ""
+
+msgid "Qonto request failed."
+msgstr ""
+
+msgid "Invalid Qonto request."
+msgstr ""
+
+msgid "Company access denied."
+msgstr ""
+
+msgid "A finalized France invoice is required."
+msgstr ""
+
+msgid "Bank account access denied."
+msgstr ""
+
+msgid "Bank access disabled."
+msgstr ""
+
+msgid "Qonto organization changed."
+msgstr ""
+
+msgid "Qonto e-invoicing is disabled."
+msgstr ""
+
+msgid "Recipient unreachable for e-invoicing."
+msgstr ""
+
+msgid "Attachment unavailable."
+msgstr ""
+
+msgid "Invoice access denied."
+msgstr ""
+
+msgid "Invalid Qonto API credentials."
+msgstr ""
+
+msgid "Enter the organization API key for this login."
+msgstr ""
+
+msgid "Qonto requires the France profile."
+msgstr ""
+
+msgid "The selected company changed."
+msgstr ""
+
+msgid "Qonto may link or create the invoice recipient during import."
+msgstr ""
+
+msgid "To review"
+msgstr ""
+
+msgid "To pay"
+msgstr ""
+
+msgid "To approve"
+msgstr ""
+
+msgid "Awaiting payment"
+msgstr ""
+
+msgid "Pending"
+msgstr ""
+
+msgid "Scheduled"
+msgstr ""
+
+msgid "Paid"
+msgstr ""
+
+msgid "Archived"
+msgstr ""
+
+msgid "Discarded"
+msgstr ""
+
+msgid "Completed"
+msgstr ""
+
+msgid "Reversed"
+msgstr ""
+
+msgid "Declined"
+msgstr ""
+
+msgid "Credit"
+msgstr ""
+
+msgid "Debit"
+msgstr ""
+
+msgid "This option controls what Gestion displays. The organization API key keeps its Qonto permissions."
+msgstr ""

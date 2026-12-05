@@ -154,9 +154,6 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-msgid "Activate this option for an automatically generated invoice number. To enter your own invoice number, deactivate this option. The option can be activated and deactivated at any time."
-msgstr ""
-
 msgid "Add"
 msgstr ""
 
@@ -295,9 +292,6 @@ msgstr ""
 msgid "Australian Dollar"
 msgstr ""
 
-msgid "Automatically generated invoice number"
-msgstr ""
-
 msgid "Awaiting Qonto client"
 msgstr ""
 
@@ -308,6 +302,9 @@ msgid "Azerbaijani Manat"
 msgstr ""
 
 msgid "Back"
+msgstr ""
+
+msgid "Back up every company, including ownership, sharing, document history and connector settings. Nextcloud files are stored separately."
 msgstr ""
 
 msgid "Back up your companies and restore them safely into new companies."
@@ -645,9 +642,6 @@ msgstr ""
 msgid "Completed"
 msgstr ""
 
-msgid "Configuration help"
-msgstr ""
-
 msgid "Configure Qonto for this company to continue."
 msgstr ""
 
@@ -673,6 +667,9 @@ msgid "Costa Rican Colon"
 msgstr ""
 
 msgid "Could not create the company. Please try again."
+msgstr ""
+
+msgid "Could not download the backup."
 msgstr ""
 
 msgid "Country code"
@@ -849,6 +846,9 @@ msgstr ""
 msgid "Download a backup of companies you own. Restore it into new companies without replacing existing data."
 msgstr ""
 
+msgid "Download encrypted backup"
+msgstr ""
+
 msgid "Draft"
 msgstr ""
 
@@ -859,9 +859,6 @@ msgid "Duplicate"
 msgstr ""
 
 msgid "Duplicated"
-msgstr ""
-
-msgid "E-mail address which appears in the header of the Quote/Invoice."
 msgstr ""
 
 msgid "EUR"
@@ -907,6 +904,12 @@ msgid "Email sending unavailable"
 msgstr ""
 
 msgid "Empty if not used"
+msgstr ""
+
+msgid "Enable the PHP sodium extension to back up and restore the Gestion database."
+msgstr ""
+
+msgid "Encrypted Gestion backup"
 msgstr ""
 
 msgid "End tour"
@@ -1092,9 +1095,6 @@ msgstr ""
 msgid "First name"
 msgstr ""
 
-msgid "First name appears in the Quote/Invoice header as a contact."
-msgstr ""
-
 msgid "Follow your monthly turnover and annual totals."
 msgstr ""
 
@@ -1192,6 +1192,9 @@ msgstr ""
 msgid "Gestion"
 msgstr ""
 
+msgid "Gestion database backup"
+msgstr ""
+
 msgid "Gestion is developed and maintained by its author in his free time. Your support helps keep the project active, improve the application and answer users. If Gestion is useful to you, you can support the project by buying the author a coffee. Even a €1 contribution is a meaningful gesture and helps the project move forward."
 msgstr ""
 
@@ -1217,15 +1220,6 @@ msgid "Give another Nextcloud user access to this company."
 msgstr ""
 
 msgid "Global"
-msgstr ""
-
-msgid "Global Default VAT rate apply to your Quote/Invoice (globally), to change it, just insert VAT rate amount without the percent sign."
-msgstr ""
-
-msgid "Global currency for the application."
-msgstr ""
-
-msgid "Global default Currency"
 msgstr ""
 
 msgid "Global leaves tax decisions to you. If the French electronic invoicing mandate covers a sale, review the France guide before issuing that invoice."
@@ -1381,6 +1375,9 @@ msgstr ""
 msgid "In My company, you can switch between Global for manual taxes, Canada for Québec GST and QST, and France for Factur-X. Existing documents keep their original tax rules."
 msgstr ""
 
+msgid "In the Qonto web app, select this company, then open Integrations and Partnerships → API key. Copy the API login and secret key. If the organization has no key yet, choose Generate."
+msgstr ""
+
 msgid "In this situation, an invoice for goods or services supplied to a business in an EU Member State must include the wording “Exonération de TVA, article ter 262 du CGI”."
 msgstr ""
 
@@ -1516,6 +1513,9 @@ msgstr ""
 msgid "Kazakhstani Tenge"
 msgstr ""
 
+msgid "Keep the encrypted archive with your Nextcloud recovery material. Restoring it requires the same instance secret and a compatible Gestion schema."
+msgstr ""
+
 msgid "Kenyan Shilling"
 msgstr ""
 
@@ -1534,9 +1534,6 @@ msgstr ""
 msgid "Last name"
 msgstr ""
 
-msgid "Last name appears in the Quote/Invoice header as a contact."
-msgstr ""
-
 msgid "Last updated on 16 May 2022"
 msgstr ""
 
@@ -1550,12 +1547,6 @@ msgid "Legal One"
 msgstr ""
 
 msgid "Legal Two"
-msgstr ""
-
-msgid "Legal disclaimer/mentions"
-msgstr ""
-
-msgid "Legal disclaimer/mentions you need in your footer - before company information."
 msgstr ""
 
 msgid "Legal information"
@@ -1957,9 +1948,6 @@ msgstr ""
 msgid "Please create a new product"
 msgstr ""
 
-msgid "Please set in global configuration"
-msgstr ""
-
 msgid "Polish Złoty"
 msgstr ""
 
@@ -1973,6 +1961,9 @@ msgid "Preparing invoices · Revenu Québec"
 msgstr ""
 
 msgid "Preparing the email…"
+msgstr ""
+
+msgid "Preview restoration"
 msgstr ""
 
 msgid "Previous"
@@ -2015,6 +2006,9 @@ msgid "Qonto API login"
 msgstr ""
 
 msgid "Qonto application: beta testers wanted"
+msgstr ""
+
+msgid "Qonto documentation"
 msgstr ""
 
 msgid "Qonto e-invoicing is disabled."
@@ -2110,6 +2104,9 @@ msgstr ""
 msgid "Remove profile logo"
 msgstr ""
 
+msgid "Replace all Gestion data with this backup"
+msgstr ""
+
 msgid "Required"
 msgstr ""
 
@@ -2122,7 +2119,16 @@ msgstr ""
 msgid "Restore default"
 msgstr ""
 
+msgid "Restore failed. Check the archive, instance and server upload limit."
+msgstr ""
+
 msgid "Restore into new companies"
+msgstr ""
+
+msgid "Restore the database"
+msgstr ""
+
+msgid "Restoring replaces all current Gestion data for every user. Changes made after the backup will be lost. Check any invoices sent to Qonto since the backup before sending them again."
 msgstr ""
 
 msgid "Reverse charge"
@@ -2189,6 +2195,9 @@ msgid "Save logo"
 msgstr ""
 
 msgid "Save template"
+msgstr ""
+
+msgid "Save the database"
 msgstr ""
 
 msgid "Saved"
@@ -2318,12 +2327,6 @@ msgid "Seychelles Rupee"
 msgstr ""
 
 msgid "Short-term hire of a means of transport outside the EU: if the vehicle is made available in France at the start of the hire, French VAT applies."
-msgstr ""
-
-msgid "Show company address in the Quote/Invoice header."
-msgstr ""
-
-msgid "Show phone number in the Quote/Invoice header."
 msgstr ""
 
 msgid "Show transactions"
@@ -2506,6 +2509,9 @@ msgstr ""
 msgid "The Gestion application is not cash register software certified by the French state or eligible for a security attestation from the publisher."
 msgstr ""
 
+msgid "The Gestion database has been restored."
+msgstr ""
+
 msgid "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year"
 msgstr ""
 
@@ -2640,15 +2646,6 @@ msgid "This company is not shared with anyone yet."
 msgstr ""
 
 msgid "This invoice and its linked quote are locked. You can still update the payment status from the invoices list and download the PDF."
-msgstr ""
-
-msgid "This is the first line in the footer of your Quote/Invoice with all legal information you need."
-msgstr ""
-
-msgid "This is the name of the company that will appear in the footer of your quote and invoice. For example, you can set: \"Company: Cybercorp\" or just \"Cybercorp\"."
-msgstr ""
-
-msgid "This is the second line in the footer of your Quote/Invoice with all legal information you need."
 msgstr ""
 
 msgid "This line is exempt from VAT. Check that the selected exemption reason matches your situation."
@@ -2939,6 +2936,9 @@ msgstr ""
 msgid "When opening a ticket, include your Gestion and Nextcloud versions, the steps to reproduce the problem, and what you expected to happen."
 msgstr ""
 
+msgid "Where can I find my Qonto API key?"
+msgstr ""
+
 msgid "Work on movable tangible property outside the EU: the applicable VAT depends on where the property is located. If it is in France, French VAT applies."
 msgstr ""
 
@@ -2952,9 +2952,6 @@ msgid "You can add your company logo here."
 msgstr ""
 
 msgid "Your business address (French General Tax Code, Annex II, Article 242 nonies A, 1° and Commercial Code, Article L.441-3)."
-msgstr ""
-
-msgid "Your company VAT rate"
 msgstr ""
 
 msgid "Your company address"
@@ -3015,6 +3012,9 @@ msgid "for the coffee ;)"
 msgstr ""
 
 msgid "zip_code"
+msgstr ""
+
+msgid "{companies} companies · {quotes} quotes · {invoices} invoices"
 msgstr ""
 
 msgid "{max} entries filtered"

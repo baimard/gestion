@@ -47,6 +47,11 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
                     && close.right <= innerWidth && content.scrollWidth === content.clientWidth
                     && login.left === key.left && login.width === key.width && login.bottom < key.top;
             }), JSON.stringify(viewport));
+            const help = dialog.locator('.gestion-qonto-help');
+            await help.locator('summary').click();
+            assert.match(await help.innerText(), /Qonto/);
+            assert.equal(await help.locator('a').getAttribute('href'), 'https://docs.qonto.com/guides/authentication/api-key');
+            await help.locator('summary').click();
             await page.locator('#save_einvoice_provider').scrollIntoViewIfNeeded();
             await sectionSelect.selectOption('configuration-logos');
             assert.equal(await dialog.locator('#configuration-logos').isVisible(), true);

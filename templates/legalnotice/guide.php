@@ -17,7 +17,7 @@
         </section>
         <p><a href="<?php p($_['url']['billingGuides']['france']); ?>"><?php p($l->t('France')); ?></a></p>
     <?php elseif ($_['guideMode'] === 'france'): ?>
-        <header><h1><?php p($l->t('France')); ?></h1><p><?php p($l->t('French VAT and Factur-X electronic invoices')); ?></p></header>
+        <header><h1><span aria-hidden="true">🇫🇷</span> <?php p($l->t('France')); ?></h1><p><?php p($l->t('French VAT and Factur-X electronic invoices')); ?></p></header>
         <section>
             <h2><?php p($l->t('Set up your company')); ?></h2>
             <p><?php p($l->t('Enter the legal business name, address and VAT number where applicable. In the two legal information fields, enter “SIRET:” followed by the SIRET and “SIREN:” followed by the SIREN for inclusion in the electronic invoice.')); ?></p>
@@ -33,7 +33,7 @@
         </ul></section>
         <aside class="gestion-legal-footnote"><a href="<?php p($_['url']['france']); ?>"><?php p($l->t('Read the legal notice for France')); ?></a> · <?php p($l->t('By %s, lawyer', ['Timo RAINIO'])); ?> · <?php p($l->t('Last updated on 16 May 2022')); ?></aside>
     <?php else: ?>
-        <header><h1><?php p($l->t('Canada — Québec')); ?></h1><p><?php p($l->t('Ordinary Québec invoices with GST and QST')); ?></p></header>
+        <header><h1><span aria-hidden="true">🇨🇦</span> <?php p($l->t('Canada — Québec')); ?></h1><p><?php p($l->t('Ordinary Québec invoices with GST and QST')); ?></p></header>
         <section>
             <h2><?php p($l->t('Set up your company')); ?></h2>
             <p><?php p($l->t('Canada mode covers ordinary Québec invoices. Enter your GST and QST registration numbers in the two legal information fields if you are registered. Set the default tax treatment and check it for each sale.')); ?></p>

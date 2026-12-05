@@ -4,7 +4,7 @@
         <a class="gestion-legal-back" href="<?php p($_['url']['legalnotice']); ?>"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span><?php p($l->t('Legal notice')); ?></a>
     </div>
     <article>
-        <header><h1><?php p($l->t('French legal reference')); ?></h1></header>
+        <header><h1><span aria-hidden="true">🇫🇷</span> <?php p($l->t('French legal reference')); ?></h1></header>
         <p><b><?php p($l->t('Last updated on 16 May 2022')); ?></b></p>
         <p><b><?php p($l->t('Invoicing rules and the main legal and accounting obligations for micro-entrepreneurs, sole traders and self-employed professionals working in France.')); ?></b></p>
         <ul>

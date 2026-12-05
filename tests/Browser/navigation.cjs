@@ -81,11 +81,20 @@ const assert = require('node:assert/strict');
             if (width < 1024) await open();
             await navigation.locator('[data-start-guide]').click();
             await guide.waitFor();
-            for (let step = 0; step < 4; step++) {
+            for (const route of ['config', 'index', 'produit', 'devis', 'facture']) {
+                const link = navigation.locator('[data-guide-route="' + route + '"]');
+                await page.waitForFunction(route => {
+                    const target = document.querySelector('[data-guide-route="' + route + '"]').getBoundingClientRect();
+                    const spot = document.querySelector('.gestion-guide-highlight').getBoundingClientRect();
+                    return target.width > 0 && Math.abs(spot.top - target.top) < 2 && Math.abs(spot.left - target.left) < 2;
+                }, route);
+                assert.equal(await guide.locator('[data-guide-open]').getAttribute('href'), await link.evaluate(el => el.href));
+                if (route === 'facture') break;
                 await guide.locator('[data-guide-next]').click();
             }
             assert.equal(await guide.locator('[data-guide-next]').isVisible(), false);
-            await guide.locator('[data-guide-end]').click();
+            if (width < 1024) await page.keyboard.press('Escape');
+            else await guide.locator('[data-guide-end]').click();
             await guide.waitFor({state: 'detached'});
             assert.equal(await page.evaluate(() => sessionStorage.getItem('gestion.billingTour.v4')), null);
             await page.reload();

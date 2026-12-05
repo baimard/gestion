@@ -82,6 +82,11 @@ $sections['logos'] = $l->t('Logos');
                             <label class="configuration" for="qonto-key"><?php p($l->t('Organization API key')); ?></label>
                             <input class="configuration-content" id="qonto-key" type="password" autocomplete="new-password">
                         </div>
+                        <details class="gestion-qonto-help">
+                            <summary><?php p($l->t('Where can I find my Qonto API key?')); ?></summary>
+                            <p><?php p($l->t('In the Qonto web app, select this company, then open Integrations and Partnerships → API key. Copy the API login and secret key. If the organization has no key yet, choose Generate.')); ?></p>
+                            <a href="https://docs.qonto.com/guides/authentication/api-key" target="_blank" rel="noopener noreferrer"><?php p($l->t('Qonto documentation')); ?></a>
+                        </details>
                         <p class="configuration-hint"><?php p($l->t('Qonto may link or create the invoice recipient during import.')); ?></p>
                         <div class="configuration-bank-option">
                             <input type="checkbox" id="qonto-bank" aria-describedby="qonto-bank-hint">

@@ -2,38 +2,14 @@
 namespace OCA\Gestion\Settings;
 
 use OCP\AppFramework\Http\TemplateResponse;
-use OCP\IConfig;
-use OCP\IL10N;
 use OCP\Settings\ISettings;
-use OCA\Gestion\Db\Bdd;
-use OCP\IURLGenerator;
 
 class GestionAdmin implements ISettings {
-
-    /** @var IL10N */
-    private $l;
-
-    /** @var IURLGenerator */
-    private $urlGenerator;
-
-    /** @var IConfig */
-    private $config;
-
-    public function __construct($UserId, 
-                                Bdd $myDb,
-                                IURLGenerator $urlGenerator,
-                                IL10N $l) {
-        $this->idNextcloud = $UserId;
-        $this->myDb = $myDb;
-        $this->urlGenerator = $urlGenerator;
-        $this->l = $l;
-    }
-
     /**
      * @return TemplateResponse
      */
     public function getForm() {
-        return new TemplateResponse('gestion', 'settings/admin', array("url" => $this->urlGenerator->linkToRouteAbsolute("gestion.admin.dump")));
+        return new TemplateResponse('gestion', 'settings/admin', []);
     }
 
     /**

@@ -53,7 +53,7 @@
                     <?php [$route, $emoji, $label] = $entry; ?>
                     <li>
                         <?php if (isset($_['url'][$route])): ?>
-                            <a class="gestion-nav-link" href="<?php p($_['url'][$route]); ?>" <?php if (in_array($route, ['devis', 'facture'], true)) echo 'data-navigation-descendants'; ?>>
+                            <a data-guide-route="<?php p($route); ?>" class="gestion-nav-link" href="<?php p($_['url'][$route]); ?>" <?php if (in_array($route, ['devis', 'facture'], true)) echo 'data-navigation-descendants'; ?>>
                                 <span aria-hidden="true"><?php p($emoji); ?></span><?php p($label); ?>
                                 <?php if (isset($entry[3])): ?><span class="gestion-nav-count" id="<?php p($entry[3]); ?>"></span><?php endif; ?>
                             </a>
@@ -70,12 +70,13 @@
     <p class="gestion-version"><?php p($l->t('Gestion version')); ?> <?php p($_['appVersion']); ?></p>
 </nav>
 <template id="gestion-guide-template">
-    <aside id="gestion-guide" aria-labelledby="guide-title" aria-live="polite">
+    <dialog id="gestion-guide" aria-labelledby="guide-title" aria-live="polite">
+        <div class="gestion-guide-highlight" aria-hidden="true"></div>
         <h2 id="guide-title" tabindex="-1"></h2>
         <p data-guide-text></p>
         <a class="button" data-guide-open><?php p($l->t('Open this section')); ?></a>
         <button type="button" data-guide-back><?php p($l->t('Back')); ?></button>
         <button type="button" class="primary" data-guide-next><?php p($l->t('Next')); ?></button>
         <button type="button" data-guide-end><?php p($l->t('End tour')); ?></button>
-    </aside>
+    </dialog>
 </template>

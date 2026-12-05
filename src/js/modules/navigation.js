@@ -77,7 +77,7 @@ export function initializeNavigationToggle() {
     });
 
     document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && app.classList.contains('gestion-mobile-navigation-open')) {
+        if (event.key === 'Escape' && !document.querySelector('#gestion-guide[open]') && app.classList.contains('gestion-mobile-navigation-open')) {
             event.preventDefault();
             setMobileOpen(false, true);
         }

@@ -31,12 +31,6 @@ document.addEventListener('DOMContentLoaded', function() {
         providerSave.addEventListener('click', saveElectronicInvoiceProvider);
     }
     
-    var HelpSection = document.getElementById("HelpSection");
-    HelpSection.addEventListener("click", function(){
-        var modal = document.getElementById("ConfigurationHelp");
-        modal.style.display = "block";
-    });
-
     const createDialog = document.getElementById('company-create-dialog');
     const modePicker = document.getElementById('new-company-mode');
     modePicker.addEventListener('change', () => {

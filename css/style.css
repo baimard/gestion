@@ -1654,3 +1654,35 @@ button.electronic-invoice-help:focus-visible {
     border-radius: var(--border-radius-large);
 }
 #custom-tax-picker::backdrop { background: var(--color-background-darker); opacity: .7; }
+
+#gestion-guide { inset: auto 1rem 1rem auto; margin: 0; overflow: visible; color: var(--color-main-text); }
+#gestion-guide.gestion-guide-top { inset-block: .5rem auto; }
+#gestion-guide::backdrop { background: transparent; }
+.gestion-guide-highlight {
+    position: fixed;
+    pointer-events: none;
+    z-index: -1;
+    border-radius: var(--border-radius-large, 12px);
+    outline: 2px solid var(--color-primary-element);
+    box-shadow: 0 0 0 200vmax rgb(0 0 0 / 62%);
+}
+#gestion-guide { isolation: isolate; }
+#gestion-guide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-main-background);
+    z-index: -1;
+}
+#gestion-guide .gestion-guide-highlight { z-index: -2; }
+.gestion-qonto-help { margin-block: .5rem 1rem; }
+.gestion-qonto-help summary { color: var(--color-primary-element-text-dark, var(--color-main-text)); cursor: pointer; font-weight: 600; }
+.gestion-admin-backup { max-width: 760px; }
+.gestion-admin-backup .gestion-card { margin-block: 1rem; display: grid; justify-items: start; gap: .75rem; }
+.gestion-admin-backup h3 { font-weight: 600; }
+.gestion-admin-backup input { max-width: 100%; }
+@media (min-width: 600px) and (max-width: 1023px) {
+    #gestion-guide { width: min(24rem, calc(100vw - 320px)); }
+}
+.gestion-legal-link .gestion-country-flag { display: grid; place-items: center; width: 40px; height: 40px; font-size: 26px; }

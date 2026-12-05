@@ -1746,7 +1746,8 @@ dialog.gestion-bank-detail:not([open]) { display: none; }
 .gestion-bank-detail [data-detail] { display: grid; gap: 16px; padding: 16px 20px; }
 .gestion-bank-detail section { display: grid; gap: 6px; justify-items: start; }
 .gestion-bank-detail h3 { font-weight: 600; margin: 0; }
-.gestion-bank-detail [role=search] { display: flex; gap: 4px; flex-wrap: wrap; }
+.gestion-bank-detail [role=search] { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; }
+.gestion-bank-detail [role=search] input { flex: 1 1 12rem; min-width: 0; }
 .gestion-bank-detail output:not(:empty) { display: block; padding: 0 20px 16px; }
 .gestion-bank-detail select, .gestion-bank-detail input { max-width: 100%; }
 .gestion-bank-detail [data-detail] > * { min-width: 0; }

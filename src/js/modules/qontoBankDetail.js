@@ -42,8 +42,9 @@ export async function showBankDetail(dialog, item, account, call, refresh) {
         if (!active()) return;
         content.replaceChildren();
         content.className = 'qonto-detail-sections';
-        const summary = element('p', [item.amount, item.currency, '·', ((item.status === 'completed' ? item.settled_at : item.emitted_at || item.settled_at) || '').slice(0,10)].join(' '));
-        content.append(summary);
+        const date = item.status === 'completed' ? item.settled_at : item.emitted_at || item.settled_at;
+        const amount = [item.amount, item.currency].filter(value => value != null && value !== '').join(' ');
+        content.append(element('p', [amount, date?.slice(0, 10)].filter(Boolean).join(' · ')));
         const association = section(content, t('gestion', 'Customer invoice'));
         association.append(element('small', t('gestion', 'Payment status is managed on the invoice.')));
         const expected = Number(data.invoice?.id || 0);

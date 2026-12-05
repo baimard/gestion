@@ -24,18 +24,10 @@ export class Client {
    */
   constructor(myresp) {
     this.id = myresp.id;
-    this.entreprise = ((myresp.entreprise.length === 0) ? '-' : myresp.entreprise);
-    this.prenom = ((myresp.prenom.length === 0) ? '-' : myresp.prenom);
-    this.nom = ((myresp.nom.length === 0) ? '-' : myresp.nom);
-    this.legal_one = ((myresp.legal_one.length === 0) ? '-' : myresp.legal_one);
-    this.company_identification = (((myresp.company_identification ?? '').length === 0) ? '-' : myresp.company_identification);
-    this.vat_number = (((myresp.vat_number ?? '').length === 0) ? '-' : myresp.vat_number);
-    this.telephone = ((myresp.telephone.length === 0) ? '-' : myresp.telephone);
-    this.mail = ((myresp.mail.length === 0) ? '-' : myresp.mail);
-    this.adresse = ((myresp.adresse.length === 0) ? '-' : myresp.adresse);
-    this.zip_code = ((myresp.zip_code.length === 0) ? '-' : myresp.zip_code);
-    this.city_name = ((myresp.city_name.length === 0) ? '-' : myresp.city_name);
-    this.country_code = ((myresp.country_code.length === 0) ? '-' : myresp.country_code);
+    for (const field of ['entreprise', 'prenom', 'nom', 'legal_one', 'company_identification', 'vat_number',
+      'telephone', 'mail', 'adresse', 'zip_code', 'city_name', 'country_code']) {
+      this[field] = myresp[field] ?? '';
+    }
     for (const key of Object.keys(this)) {
       if (typeof this[key] === 'string' && key !== 'baseUrl') this[key] = escapeHtml(this[key]);
     }

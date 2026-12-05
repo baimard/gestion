@@ -38,7 +38,7 @@ Translations are maintained with help from the Transifex team. Thank you to ever
 According to the app metadata, Gestion targets:
 
 - PHP 8 or newer;
-- Nextcloud 34 or 35 for Gestion 3.6;
+- Nextcloud 35 for Gestion v4, with 36 declared as the planned upper bound;
 - a Nextcloud-compatible database, such as MariaDB/MySQL or PostgreSQL.
 
 The main dependencies are managed with Composer for PHP and npm/Webpack for JavaScript and CSS assets.
@@ -222,8 +222,8 @@ vendor/bin/phpunit --colors=always --testdox
 ```
 
 Pull requests targeting `master` automatically run the Controller, Bdd, and
-Service test suites against both supported Nextcloud major versions (34 and 35)
-with MariaDB and the latest stable release of each major version. The same
+Service test suites against the latest stable Nextcloud 35 release with MariaDB.
+Nextcloud 36 validation is planned when a stable release becomes available. The same
 compatibility workflow can also be started manually from the GitHub Actions page.
 
 UI tests may require Firefox, GeckoDriver, and a properly initialized Nextcloud test instance. The `protocole_tests.sh` script documents a historical scenario for starting MariaDB/Nextcloud containers and loading test datasets.
@@ -249,7 +249,7 @@ UI tests may require Firefox, GeckoDriver, and a properly initialized Nextcloud 
 4. Install dependencies and run the relevant tests.
 5. Submit a pull request that clearly describes the change, tests performed, and any potential impact.
 
-Please avoid editing generated translation files directly when the change should go through Transifex.
+Wrap interface text in literal Nextcloud translation calls, such as `$l->t('Billing mode')` in PHP or `t('gestion', 'Billing mode')` in JavaScript. Run `make translation-source` with PHP and GNU gettext to rebuild `translationfiles/templates/gestion.pot`, the English source configured in `.tx/config`. Translations are maintained in Transifex. After pulling PO files into `translationfiles/<language>/gestion.po`, run `make translate` to generate the Nextcloud JSON and JavaScript files in `l10n/`.
 
 ## License
 

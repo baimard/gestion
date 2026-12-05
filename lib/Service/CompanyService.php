@@ -46,9 +46,21 @@ class CompanyService {
 		$this->session->set('CurrentCompany', $companyID);
 	}
 
-	public function createCompany(): void {
-		$this->myDb->createCompany($this->userId);
+	public function createCompany(string $mode = 'global'): int {
+		$id = $this->myDb->createCompany($this->userId, $mode);
+        $this->setCurrentCompany($id);
+        return (int)$id;
 	}
+
+    public function saveCompanyTax(int $company, string $id, string $name, string $rate, bool $remove): string {
+        if ($company !== (int)$this->getCurrentCompany()) throw new \DomainException('The selected company changed.');
+        return $this->myDb->saveCompanyTax($company, (string)$this->userId, $id, $name, $rate, $remove);
+    }
+
+    public function setBillingMode(int $company, string $mode, string $tax): void {
+        if ($company !== (int)$this->getCurrentCompany()) throw new \DomainException('The selected company changed.');
+        $this->myDb->setBillingMode($company, (string)$this->userId, $mode, $tax);
+    }
 
     public function ownsCompany(int $company): bool {
         return $this->userId && in_array($company, array_map('intval', array_column($this->myDb->getCompaniesOwner($this->userId), 'id')), true);
@@ -77,13 +89,6 @@ class CompanyService {
 		}
 
 		return $shareUsers;
-	}
-
-	public function ensureConfigExists(): void {
-		$res = $this->myDb->checkConfig($this->session->get('CurrentCompany'), $this->userId);
-		if ($res < 1) {
-			$this->session->set('CurrentCompany', '');
-		}
 	}
 
 	public function addShareUser($email): DataResponse {

@@ -19,8 +19,19 @@ class NavigationService {
 			"config" => $this->urlGenerator->linkToRouteAbsolute("gestion.configuration.config"),
 			"templates" => $this->urlGenerator->linkToRouteAbsolute("gestion.documentTemplate.index"),
 			"isConfig" => $this->urlGenerator->linkToRouteAbsolute("gestion.configuration.isConfig"),
+			"electronicInvoices" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.electronicInvoices"),
+			"bankStatements" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.bankStatements"),
+			"bankTransactions" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.bankTransactions"),
 			"statistique" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.statistique"),
 			"legalnotice" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.legalnotice"),
+			"support" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.support"),
+			"releaseNotes" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.releaseNotes"),
+			"help" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.help"),
+			"billingGuides" => [
+				"global" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.billingGuide", ["mode" => "global"]),
+				"france" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.billingGuide", ["mode" => "france"]),
+				"canada" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.billingGuide", ["mode" => "canada"]),
+			],
 			"france" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.france"),
 		];
 	}

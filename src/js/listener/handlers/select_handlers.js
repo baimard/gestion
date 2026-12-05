@@ -1,17 +1,18 @@
+import { refreshTableCell } from "../../modules/mainFunction.js";
 import { updateDB } from "../../modules/ajaxRequest.js";
 
-export function updateLinkedListSelection(target) {
+export async function updateLinkedListSelection(target) {
     const myDiv = target.closest("div");
     const id = myDiv.dataset.id;
     const val = target.value;
     const column = myDiv.dataset.column;
     const table = myDiv.dataset.table;
     target.setAttribute('data-current', target.value);
-    updateDB(table, column, val, id);
+    if (await updateDB(table, column, val, id)) refreshTableCell(target);
 }
 
-export function updateDateInput(target) {
-    updateDB(target.dataset.table, target.dataset.column, target.value, target.dataset.id);
+export async function updateDateInput(target) {
+    if (await updateDB(target.dataset.table, target.dataset.column, target.value, target.dataset.id)) refreshTableCell(target);
 }
 
 export async function updateEditableSelect(target) {
@@ -20,5 +21,7 @@ export async function updateEditableSelect(target) {
     const value = target.value;
     const id = target.getAttribute('data-id');
 
-    return updateDB(table, column, value, id);
+    const saved = await updateDB(table, column, value, id);
+    if (saved) refreshTableCell(target);
+    return saved;
 }

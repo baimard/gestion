@@ -10,10 +10,7 @@ use OCA\Gestion\Db\Bdd;
 class ElectronicInvoiceProviderService {
     private const TABLE = 'gestion_configuration';
     private const PROVIDERS = [
-        'iopole' => [
-            'label' => 'Iopole',
-            'required' => ['client_id', 'client_secret', 'customer_id', 'base_url', 'auth_url'],
-        ],
+        'qonto' => ['label' => 'Qonto', 'required' => ['login', 'client_secret']],
     ];
 
     public function __construct(
@@ -49,6 +46,7 @@ class ElectronicInvoiceProviderService {
             ->where($qb->expr()->eq('id', $qb->createNamedParameter($companyId)))
             ->executeQuery()->fetch();
         $provider = trim((string)($row['einvoice_provider'] ?? ''));
+        if (!isset(self::PROVIDERS[$provider])) return ['provider' => '', 'credentials' => [], 'configured' => false];
         $credentials = json_decode((string)($row['einvoice_provider_config'] ?? ''), true);
         if (!is_array($credentials)) $credentials = [];
         return ['provider' => $provider, 'credentials' => $credentials, 'configured' => $this->isComplete($provider, $credentials)];
@@ -64,11 +62,20 @@ class ElectronicInvoiceProviderService {
         return $config;
     }
 
-    public function saveCurrentConfiguration(string $provider, array $credentials): array {
-        $companyId = $this->currentCompany();
-        if (!$this->canConfigure($companyId)) throw new \DomainException('Only the company owner can configure the electronic invoice platform.');
+    public function saveCurrentConfiguration(string $provider, array $credentials, ?int $expectedCompany = null): array {
         $provider = strtolower(trim($provider));
+        $companyId = $this->currentCompany();
+        if (($expectedCompany !== null && $expectedCompany !== $companyId) || ($provider === 'qonto' && $expectedCompany === null)) {
+            throw new \DomainException('The selected company changed.');
+        }
+        if (!$this->canConfigure($companyId)) throw new \DomainException('Only the company owner can configure the electronic invoice platform.');
+        if ($provider !== '' && !BillingMode::allowsFacturX($this->myDb->requireRecord('configuration', $companyId, $companyId)['billing_mode'])) {
+            throw new \DomainException('This billing mode does not support an electronic invoicing platform.');
+        }
         if ($provider !== '' && !isset(self::PROVIDERS[$provider])) throw new \InvalidArgumentException('Unsupported electronic invoice provider.');
+        if ($provider === 'qonto' && $this->myDb->requireRecord('configuration', $companyId, $companyId)['billing_mode'] !== 'france') {
+            throw new \DomainException('Qonto requires the France profile.');
+        }
         $previous = $this->readConfiguration($companyId);
         $sanitized = [];
         if ($provider !== '') {
@@ -76,6 +83,15 @@ class ElectronicInvoiceProviderService {
                 if (isset($credentials[$key]) && !is_string($credentials[$key])) throw new \InvalidArgumentException('Invalid platform credential.');
                 $sanitized[$key] = trim($credentials[$key] ?? '');
                 if (strlen($sanitized[$key]) > 4096) throw new \InvalidArgumentException('Platform credential is too long.');
+            }
+            if ($provider === 'qonto') {
+                if (!preg_match('/^[A-Za-z0-9._-]+$/D', $sanitized['login']) || preg_match('/[[:cntrl:]]/', $sanitized['client_secret'])) {
+                    throw new \InvalidArgumentException('Invalid Qonto API credentials.');
+                }
+                if ($sanitized['client_secret'] === '' && $sanitized['login'] !== ($previous['credentials']['login'] ?? null)) {
+                    throw new \InvalidArgumentException('Enter the organization API key for this login.');
+                }
+                $sanitized['bank_read'] = ($credentials['bank_read'] ?? false) === true;
             }
             // An empty password input means keep the stored secret; disabling the provider clears it.
             if ($sanitized['client_secret'] === '' && $previous['provider'] === $provider) {
@@ -85,9 +101,6 @@ class ElectronicInvoiceProviderService {
                 }
             }
             $sanitized = ProviderSecret::protect($sanitized, $this->crypto);
-            foreach (['base_url', 'auth_url'] as $key) {
-                if ($sanitized[$key] !== '') ProviderUrlPolicy::validate($sanitized[$key]);
-            }
         }
         $qb = $this->db->getQueryBuilder();
         $qb->update(self::TABLE)
@@ -99,8 +112,16 @@ class ElectronicInvoiceProviderService {
         return $this->getCurrentConfiguration();
     }
 
-    public function requireProvider(string $provider): array {
-        $config = $this->readConfiguration($this->currentCompany());
+    public function requireQontoAccess(int $company): array {
+        if ($this->currentCompany() !== $company || !$this->canConfigure($company)
+            || $this->myDb->requireRecord('configuration', $company, $company)['billing_mode'] !== 'france') {
+            throw new \DomainException('Company access denied.');
+        }
+        return $this->credentialsFor($company, 'qonto');
+    }
+
+    private function credentialsFor(int $company, string $provider): array {
+        $config = $this->readConfiguration($company);
         if ($config['provider'] !== $provider || !$config['configured']) {
             throw new \RuntimeException('The electronic invoice provider ' . $provider . ' is not configured for the current company.');
         }

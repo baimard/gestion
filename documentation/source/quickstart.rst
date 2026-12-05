@@ -13,7 +13,7 @@ Ce parcours permet de produire un premier devis, puis une facture.
    mentions légales, la devise et le taux de TVA par défaut.
 #. Pour Factur-X, renseignez également le numéro de TVA, l'IBAN et les
    identifiants SIRET/SIREN comme expliqué dans :doc:`configuration`.
-#. Choisissez le **dossier de sauvegarde** dans la navigation latérale.
+#. Choisissez le **dossier de sauvegarde** dans **Mon entreprise → Paramètres → Facturation**.
 
 Les champs éditables sont enregistrés avec la touche **Entrée** ou lors du
 changement de sélection, selon le type de champ.
@@ -76,7 +76,7 @@ changement de sélection, selon le type de champ.
    la TVA et les dates avant de confirmer.
 #. Utilisez **Finalize and lock** pour finaliser manuellement. La confirmation
    décrit le caractère définitif de l'action.
-#. Si vous envoyez par e-mail ou à Iopole, l'écran d'envoi rappelle que la
+#. Si vous envoyez par e-mail, l'écran d'envoi rappelle que la
    finalisation intervient avant la tentative de livraison.
 
 .. important::

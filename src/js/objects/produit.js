@@ -1,3 +1,4 @@
+import { taxOptions } from '../modules/quebecTaxes.js';
 import { escapeHtml } from "../modules/text.js";
 import { showError } from "@nextcloud/dialogs";
 import { baseUrl, unitCurrency, LoadDT, showDone } from "../modules/mainFunction.js";
@@ -23,13 +24,15 @@ export class Produit {
    */
   constructor(myresp) {
     this.id = myresp.id;
-    this.reference = ((myresp.reference.length === 0) ? '-' : myresp.reference);
-    this.description = ((myresp.description.length === 0) ? '-' : myresp.description);
+    this.reference = myresp.reference ?? '';
+    this.description = myresp.description ?? '';
     this.prix_unitaire = ((myresp.prix_unitaire.length === 0) ? '-' : myresp.prix_unitaire);
     this.vat = myresp.vat ?? '-';
     this.vat_category = myresp.vat_category ?? (Number(this.vat) === 0 ? 'E' : 'S');
     this.vat_exemption_reason_code = myresp.vat_exemption_reason_code
       ?? (this.vat_category === 'E' ? DEFAULT_VAT_EXEMPTION_REASON_CODE : '');
+    this.customTaxIds = JSON.parse(myresp.custom_tax_ids || '[]');
+    this.quebecTax = myresp.quebec_tax;
     this.header = myresp.header;
     for (const key of Object.keys(this)) {
       if (typeof this[key] === 'string' && key !== 'baseUrl') this[key] = escapeHtml(this[key]);
@@ -55,6 +58,16 @@ export class Produit {
       '<button type="button" class="vat-exemption-reason-action" data-id="' + this.id + '" data-reason-code="' + this.vat_exemption_reason_code + '" title="' + t('gestion', 'VAT exemption reason') + '" aria-label="' + t('gestion', 'VAT exemption reason') + '"' + exemptionReasonButtonHidden + '><span class="material-symbols-outlined">gavel</span></button>'
         + '<div data-modifier="produit" data-id=' + this.id + ' data-table="produit" style="display:inline-block;margin-right:0px;" class="deleteItem icon-delete"></div>',
     ];
+    const mode = document.getElementById('produit')?.dataset.billingMode;
+    if (mode === 'canada') {
+      myrow[3] = `<select class="editableSelect" data-table="produit" data-column="quebec_tax" data-id="${this.id}">${taxOptions(this.quebecTax)}</select>`;
+      myrow[4] = 'Québec';
+    }
+    if (mode === 'global') myrow[4] = '—';
+    if (mode === 'canada' || mode === 'global') myrow[6] = myrow[6].slice(myrow[6].indexOf('<div'));
+    if (document.getElementById('custom-tax-picker') && !isHeader) {
+      myrow[3] += `<button type="button" data-select-taxes="produit" data-id="${this.id}" data-taxes="${this.customTaxIds.join(',')}">${t('gestion', 'Custom taxes')} (${this.customTaxIds.length})</button>`;
+    }
     return myrow;
   }
 

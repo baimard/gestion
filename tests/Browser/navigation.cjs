@@ -55,7 +55,7 @@ const assert = require('node:assert/strict');
         }
         await page.setViewportSize({ width: 390, height: 844 });
         // Click real links: a CSS class alone does not prove a menu works.
-        for (const suffix of ['/devis', '/facture', '/produit', '/statistique', '/legalnotice', '/config']) {
+        for (const suffix of ['/devis', '/facture', '/produit', '/statistique', '/legalnotice', '/support', '/help', '/release-notes', '/config']) {
             await open();
             const link = navigation.locator(`a[href$="${suffix}"]`).first();
             const url = await link.getAttribute('href');
@@ -63,9 +63,65 @@ const assert = require('node:assert/strict');
             assert.equal(new URL(page.url()).pathname, new URL(url, base).pathname);
             await ready();
             await assertClosed();
+            const content = page.locator('.gestion-project-page');
+            if (['/support', '/help', '/release-notes'].includes(suffix)) {
+                assert.ok(await content.evaluate(el => getComputedStyle(el).backgroundColor
+                    === getComputedStyle(el.closest('#app-content')).backgroundColor), suffix + ' uses the active theme');
+                const header = content.locator('header');
+                const title = await header.locator('h1').boundingBox();
+                const toggle = await header.locator('button').boundingBox();
+                const firstBlock = await header.locator('+ *').boundingBox();
+                assert.ok(title.x >= toggle.x + toggle.width && title.y < toggle.y + toggle.height, suffix);
+                assert.ok(firstBlock.y >= title.y + title.height && firstBlock.y < page.viewportSize().height, suffix);
+                assert.ok(firstBlock.x + firstBlock.width <= page.viewportSize().width, suffix);
+            }
+            if (suffix === '/support') {
+                const thanks = content.locator('li:has(a[href="https://github.com/yvespo56"])');
+                assert.equal(await thanks.locator('a[href="https://github.com/baimard/gestion/issues/732"]').count(), 1);
+                assert.equal(await content.locator('a[href="https://github.com/OursSansPlus"]').count(), 1);
+            } else if (suffix === '/help') {
+                assert.equal(await content.locator('a[href*="/issues/new"]').count(), 1);
+            } else if (suffix === '/release-notes') {
+                assert.match(await content.innerText(), /Qonto/);
+            }
         }
+        for (const width of [390, 1440]) {
+            await page.setViewportSize({width, height: 844});
+            const guide = page.locator('#gestion-guide');
+            const create = page.locator('#company-create-dialog');
+            assert.equal(await guide.count(), 0);
+            assert.equal(await create.isVisible(), false);
+            if (width < 1024) await open();
+            await navigation.locator('[data-start-guide]').click();
+            await guide.waitFor();
+            for (const route of ['config', 'index', 'produit', 'devis', 'facture']) {
+                const link = navigation.locator('[data-guide-route="' + route + '"]');
+                await page.waitForFunction(route => {
+                    const target = document.querySelector('[data-guide-route="' + route + '"]').getBoundingClientRect();
+                    const spot = document.querySelector('.gestion-guide-highlight').getBoundingClientRect();
+                    return target.width > 0 && Math.abs(spot.top - target.top) < 2 && Math.abs(spot.left - target.left) < 2;
+                }, route);
+                assert.equal(await guide.locator('[data-guide-open]').getAttribute('href'), await link.evaluate(el => el.href));
+                if (route === 'facture') break;
+                await guide.locator('[data-guide-next]').click();
+            }
+            assert.equal(await guide.locator('[data-guide-next]').isVisible(), false);
+            if (width < 1024) await page.keyboard.press('Escape');
+            else await guide.locator('[data-guide-end]').click();
+            await guide.waitFor({state: 'detached'});
+            assert.equal(await page.evaluate(() => sessionStorage.getItem('gestion.billingTour.v4')), null);
+            await page.reload();
+            await ready();
+            assert.equal(await guide.count(), 0);
+            await page.locator('#newCompany').click();
+            assert.equal(await create.evaluate(el => el.matches(':modal')), true);
+            await create.locator('#cancel-create-company').click();
+            assert.equal(await create.isVisible(), false);
+        }
+        await page.setViewportSize({width: 390, height: 844});
+        await page.locator('.gestion-navigation-toggle[aria-expanded="false"]').waitFor();
         await open();
-        await navigation.locator('#about').tap();
+        await navigation.locator('#about [aria-hidden=true]').tap();
         await page.locator('dialog[open], .modal[style*="display: block"]').first().waitFor();
         await assertClosed();
         await page.keyboard.press('Escape');
@@ -81,6 +137,7 @@ const assert = require('node:assert/strict');
         await toggle.click();
         assert.equal(await navigation.isVisible(), true);
         await page.setViewportSize({ width: 390, height: 844 });
+        await page.locator('.gestion-navigation-toggle[aria-expanded="false"]').waitFor();
         await assertClosed();
         assert.deepEqual(errors, []);
         console.log('Navigation passed: visible panel, touch links, scrolling, close button, backdrop, Escape/focus, background isolation, five mobile sizes and desktop transitions.');

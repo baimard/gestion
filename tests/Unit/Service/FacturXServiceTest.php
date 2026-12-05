@@ -6,6 +6,13 @@ use OCA\Gestion\Service\FacturXService;
 use PHPUnit\Framework\TestCase;
 
 class FacturXServiceTest extends TestCase {
+    public function testIssueDateAndDeliveryDateRemainDistinct(): void {
+        $invoice = (object)['date' => '2025-11-18', 'issued_on' => '2025-12-01', 'date_paiement' => '2026-01-01', 'num' => 'TEST-1'];
+        $xml = (new FacturXService())->buildXml($invoice, (object)['entreprise' => 'Supplier'], [], (object)['entreprise' => 'Buyer']);
+        $this->assertMatchesRegularExpression('/<ram:IssueDateTime>\s*<udt:DateTimeString format="102">20251201</', $xml);
+        $this->assertMatchesRegularExpression('/<ram:OccurrenceDateTime>\s*<udt:DateTimeString format="102">20251118</', $xml);
+    }
+
     public function testDiscountsAndHeaderRowsProduceMatchingNetXmlTotals(): void {
         $invoice = (object)['date' => '2026-11-02', 'date_paiement' => '2026-12-02', 'num' => 'DISCOUNT-1'];
         $products = [

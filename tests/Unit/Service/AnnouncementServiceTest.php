@@ -7,7 +7,7 @@ use OCP\IConfig;
 use PHPUnit\Framework\TestCase;
 
 class AnnouncementServiceTest extends TestCase {
-    private function service(IConfig $config, string $installed = '3.4.8', ?string $user = 'alice'): AnnouncementService {
+    private function service(IConfig $config, string $installed = AnnouncementService::VERSION, ?string $user = 'alice'): AnnouncementService {
         $apps = $this->createMock(IAppManager::class);
         $apps->method('getAppVersion')->with('gestion')->willReturn($installed);
         return new AnnouncementService($config, $apps, $user);
@@ -17,8 +17,8 @@ class AnnouncementServiceTest extends TestCase {
         $config = $this->createMock(IConfig::class);
         $config->method('getUserValue')->willReturn('');
         $config->expects($this->never())->method('setUserValue');
-        $this->assertSame('3.4.8', $this->service($config)->pendingVersion());
-        $this->assertSame('3.4.8', $this->service($config)->pendingVersion());
+        $this->assertSame(AnnouncementService::VERSION, $this->service($config)->pendingVersion());
+        $this->assertSame(AnnouncementService::VERSION, $this->service($config)->pendingVersion());
     }
 
     public function testEachUserAcknowledgesIndependentlyAcrossVersions(): void {
@@ -27,16 +27,16 @@ class AnnouncementServiceTest extends TestCase {
         $config->method('getUserValue')->willReturnCallback(static function ($user) use (&$seen) { return $seen[$user] ?? ''; });
         $config->method('setUserValue')->willReturnCallback(static function ($user, $app, $key, $version) use (&$seen): void { $seen[$user] = $version; });
         $alice = $this->service($config);
-        $alice->acknowledge('3.4.8');
+        $alice->acknowledge(AnnouncementService::VERSION);
         $this->assertSame('', $alice->pendingVersion());
-        $this->assertSame('3.4.8', $this->service($config, '3.4.8', 'bob')->pendingVersion());
-        $this->assertSame('', $this->service($config, '3.4.9')->pendingVersion());
+        $this->assertSame(AnnouncementService::VERSION, $this->service($config, AnnouncementService::VERSION, 'bob')->pendingVersion());
+        $this->assertSame('', $this->service($config, '4.0.1')->pendingVersion());
     }
 
     public function testNoDisplayBeforeTheSelectedVersionOrWithoutLogin(): void {
         $config = $this->createMock(IConfig::class);
         $this->assertSame('', $this->service($config, '3.4.7')->pendingVersion());
-        $this->assertSame('', $this->service($config, '3.4.8', null)->pendingVersion());
+        $this->assertSame('', $this->service($config, AnnouncementService::VERSION, null)->pendingVersion());
     }
 
     /** @dataProvider invalidAcknowledgements */
@@ -48,15 +48,15 @@ class AnnouncementServiceTest extends TestCase {
     }
 
     public function invalidAcknowledgements(): array {
-        return [['3.4.8', '3.4.9', 'alice'], ['3.4.7', '3.4.8', 'alice'], ['3.4.8', '3.4.8', null]];
+        return [[AnnouncementService::VERSION, '4.0.1', 'alice'], ['3.4.7', AnnouncementService::VERSION, 'alice'], [AnnouncementService::VERSION, AnnouncementService::VERSION, null]];
     }
 
     public function testAnOldTabCannotDowngradeANewerAcknowledgement(): void {
         $config = $this->createMock(IConfig::class);
-        $config->method('getUserValue')->willReturn('3.4.9');
+        $config->method('getUserValue')->willReturn('4.0.1');
         $config->expects($this->never())->method('setUserValue');
-        $service = $this->service($config, '3.4.9');
+        $service = $this->service($config, '4.0.1');
         $this->assertSame('', $service->pendingVersion());
-        $service->acknowledge('3.4.8');
+        $service->acknowledge(AnnouncementService::VERSION);
     }
 }

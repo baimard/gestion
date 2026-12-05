@@ -6,19 +6,49 @@
             <p><?php p($l->t('Manage your company, documents and data in one place.')); ?></p></div>
         </div>
         <div class="gestion-card-actions">
-            <button type="button" id="HelpSection" aria-label="<?php p($l->t('Help')); ?>"><?php p($l->t('Help')); ?></button>
             <button type="button" id="newCompany"><?php p($l->t('Create new company')); ?></button>
         </div>
     </header>
+    <dialog class="gestion-workspace-dialog" id="company-create-dialog" aria-labelledby="create-heading">
+        <h2 id="create-heading"><?php p($l->t('Create new company')); ?></h2>
+        <label><?php p($l->t('Billing mode')); ?>
+            <select id="new-company-mode"><?php print_unescaped($this->inc('content/mode_options', ['selected' => 'global'])); ?></select>
+        </label>
+        <p><?php p($l->t('Global uses manual taxes. France enables Factur-X. Canada supports ordinary Québec invoices.')); ?></p>
+        <details><summary><?php p($l->t('Example invoice')); ?></summary>
+            <p data-example-mode="global"><?php p($l->t('Subtotal 100.00 · Manual tax 0.00 · Total 100.00')); ?></p>
+            <p data-example-mode="france" hidden><?php p($l->t('Subtotal €100.00 · VAT €20.00 · Total €120.00')); ?></p>
+            <p data-example-mode="canada" hidden><?php p($l->t('Subtotal $1,000.00 · GST $50.00 · QST $99.75 · Total $1,149.75 CAD')); ?></p>
+        </details>
+        <button type="button" class="primary" id="confirm-create-company"><?php p($l->t('Create new company')); ?></button>
+        <button type="button" id="cancel-create-company"><?php p($l->t('Cancel')); ?></button>
+    </dialog>
+    <?php if (!empty($_['CurrentCompany'])): ?>
     <div class="gestion-management-grid">
-        <?php if ($_['canManageSenderProfiles'] ?? false): ?>
-            <?php print_unescaped($this->inc('content/sender_profiles')); ?>
-        <?php endif; ?>
         <section class="gestion-card">
             <div class="gestion-card-heading"><span class="gestion-section-icon material-symbols-outlined" aria-hidden="true">store</span><h2><?php p($l->t('Company details')); ?></h2></div>
             <p><?php p($l->t('Manage your identity, billing information, electronic invoicing and document appearance.')); ?></p>
             <button type="button" class="primary" id="open_configuration_modal"><?php p($l->t('Edit company details')); ?></button>
         </section>
+        <section class="gestion-card">
+            <h2><?php p($l->t('Billing mode')); ?></h2>
+            <p><?php p($l->t('This choice applies to new quotes. Existing quotes and their invoices keep their original tax rules.')); ?></p>
+            <label><?php p($l->t('Company mode')); ?>
+                <select id="company-mode" <?php if (empty($_['canManageSenderProfiles'])) echo 'disabled'; ?>>
+                    <?php print_unescaped($this->inc('content/mode_options', ['selected' => $_['companyMode']])); ?>
+                </select>
+            </label>
+            <?php if ($_['companyMode'] === 'canada'): ?>
+                <label><?php p($l->t('Default taxes')); ?><select id="company-default-tax" <?php if (empty($_['canManageSenderProfiles'])) echo 'disabled'; ?>>
+                    <?php print_unescaped($this->inc('content/quebec_options', ['selected' => $_['quebecDefault']])); ?>
+                </select></label>
+            <?php endif; ?>
+            <?php if ($_['canManageSenderProfiles']): ?><button type="button" id="apply-billing-mode"><?php p($l->t('Apply mode')); ?></button><?php endif; ?>
+            <p><a href="<?php p($_['url']['legalnotice']); ?>"><?php p($l->t('Choosing a billing mode')); ?></a></p>
+        </section>
+        <?php if ($_['canManageSenderProfiles'] ?? false): ?>
+            <?php print_unescaped($this->inc('content/sender_profiles')); ?>
+        <?php endif; ?>
         <section class="gestion-card">
             <div class="gestion-card-heading"><span class="gestion-section-icon material-symbols-outlined" aria-hidden="true">person_add</span><h2><?php p($l->t('Access and sharing')); ?></h2></div>
             <p><?php p($l->t('Give another Nextcloud user access to this company.')); ?></p>
@@ -64,4 +94,5 @@
             <button type="button" id="deleteCompany"><?php p($l->t('Delete company')); ?></button>
         </section>
     </div>
+    <?php endif; ?>
 </div>

@@ -13,6 +13,7 @@
 			<?php print_unescaped($this->inc('content/changelog')); ?>
 			<?php print_unescaped($this->inc('modal/vat_exemption_reason_modal')); ?>
 			<?php print_unescaped($this->inc('content/produit')); ?>
+            <?php print_unescaped($this->inc('modal/custom_taxes')); ?>
 		</div>
 	</div>
 </div>

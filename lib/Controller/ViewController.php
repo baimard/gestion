@@ -3,6 +3,8 @@ namespace OCA\Gestion\Controller;
 
 use OCA\Gestion\Service\TemplateService;
 use OCP\AppFramework\Controller;
+use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\Attribute\UseSession;
 use OCP\IRequest;
 
@@ -71,7 +73,28 @@ class ViewController extends Controller {
 	 */
 	#[UseSession]
 	public function legalnotice($page = null) {
-		return $this->templateService->legalnotice('content/legalnotice');
+		return $this->templateService->information('content/legalnotice');
+	}
+
+	#[NoAdminRequired, NoCSRFRequired, UseSession]
+	public function billingGuide(string $mode) {
+		\OCA\Gestion\Service\BillingMode::check($mode);
+		return $this->templateService->information('legalnotice/guide', ['guideMode' => $mode]);
+	}
+
+	#[NoAdminRequired, NoCSRFRequired, UseSession]
+	public function support() {
+		return $this->templateService->information('content/support');
+	}
+
+	#[NoAdminRequired, NoCSRFRequired, UseSession]
+	public function releaseNotes() {
+		return $this->templateService->information('content/release_notes');
+	}
+
+	#[NoAdminRequired, NoCSRFRequired, UseSession]
+	public function help() {
+		return $this->templateService->information('content/help');
 	}
 
 	/**
@@ -81,6 +104,18 @@ class ViewController extends Controller {
 	 */
 	#[UseSession]
 	public function france() {
-		return $this->templateService->legalnotice('legalnotice/france');
+		return $this->templateService->information('legalnotice/france');
 	}
+    #[NoAdminRequired, NoCSRFRequired, UseSession]
+    public function electronicInvoices() {
+        return $this->templateService->bankPage('electronicInvoices');
+    }
+    #[NoAdminRequired, NoCSRFRequired, UseSession]
+    public function bankTransactions() {
+        return $this->templateService->bankPage('bankTransactions');
+    }
+    #[NoAdminRequired, NoCSRFRequired, UseSession]
+    public function bankStatements() {
+        return $this->templateService->bankPage('bankStatements');
+    }
 }

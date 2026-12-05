@@ -1,9 +1,13 @@
 <?php
     $company = json_decode($_['configuration'])[0];
-    $decodePartyValue = static fn ($value): string => trim(html_entity_decode((string)$value, ENT_QUOTES, 'UTF-8'));
+    $decodePartyValue = static fn ($value): string => trim(\OCA\Gestion\Service\StoredText::decode((string)$value));
     $sender = $_['senderProfile'] ?? [];
     $companyContact = ($sender['contact'] ?? '') !== ''
         ? $sender['contact'] : $decodePartyValue(($company->prenom ?? '') . ' ' . ($company->nom ?? ''));
+    $legalLines = array_map($decodePartyValue, [$company->legal_one ?? '', $company->legal_two ?? '']);
+    if (\OCA\Gestion\Service\BillingMode::allowsFacturX($_['documentMode'] ?? null)) {
+        $legalLines = array_map([\OCA\Gestion\Service\ElectronicInvoiceIdentifiers::class, 'documentLine'], $legalLines, ['SIRET', 'SIREN']);
+    }
     $companySections = [
         ($sender['address'] ?? '') !== '' ? [$l->t('Correspondence address'), $sender['address']] : [
             $decodePartyValue($company->adresse ?? ''),
@@ -13,7 +17,9 @@
             ($sender['email'] ?? '') !== '' ? $sender['email'] : $decodePartyValue($company->mail ?? ''),
             ($sender['phone'] ?? '') !== '' ? $sender['phone'] : $decodePartyValue($company->telephone ?? ''),
         ],
-        array_map($decodePartyValue, [$company->legal_one ?? '', $company->legal_two ?? '', $company->vat_number ?? '']),
+        ($_['documentMode'] ?? '') === 'canada'
+            ? \OCA\Gestion\Service\QuebecTaxes::registrationLines($company, $l)
+            : [...$legalLines, $decodePartyValue($company->vat_number ?? '')],
     ];
     $logo = $_['logo'] ?? 'nothing';
     $hasMainLogo = !empty($_['showMainLogo']) && $logo !== 'nothing' && $logo !== '';

@@ -51,13 +51,17 @@ Verrouiller une facture
    La finalisation d'une facture est définitive. Il n'existe pas de bouton de
    déverrouillage. Le devis associé est également protégé.
 
-Envoyer par e-mail ou à Iopole
+Envoyer par e-mail
 --------------------------------
+
+Gestion génère la pièce jointe sur le serveur à partir du devis ou de la facture
+de l’entreprise sélectionnée. Pour une facture, la finalisation précède
+la génération du PDF.
 
 L'envoi d'un **devis** ne le finalise pas. Si une facture associée le verrouille
 ultérieurement, les prochains envois ne lèvent pas cette protection.
 
-L'envoi d'une **facture** par e-mail ou à Iopole la finalise avant la tentative
+L'envoi d'une **facture** par e-mail la finalise avant la tentative
 de livraison, après confirmation. Elle et son devis restent verrouillés même
 en cas d'échec d'envoi ; vous pouvez réessayer. Annuler le dialogue n'envoie rien
 et ne change aucun état. Les messages de résultat indiquent si le document est
@@ -105,7 +109,7 @@ Modifier une nouvelle offre sans toucher à l'original
   lorsque cette action est disponible, puis associez-la au nouveau devis.
 * **Identité ou coordonnées de l'émetteur** : créez une nouvelle configuration
   d'entreprise pour les futurs documents.
-* **Échec de messagerie ou d'Iopole** : corrigez les paramètres d'envoi et
+* **Échec de messagerie** : corrigez les paramètres d'envoi et
   réessayez avec le document déjà verrouillé.
 
 Un duplicata ne remplace pas un document émis. Pour corriger une facture déjà

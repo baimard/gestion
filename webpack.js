@@ -13,7 +13,7 @@ module.exports =
       factureShow: './src/js/factureShow.js',
       produit: './src/js/produit.js',
       statistique: './src/js/statistique.js',
-      legalnotice: './src/js/legalnotice.js',
+      information: './src/js/information.js',
       adminSection: './src/js/adminSection.js',
       configuration: './src/js/configuration.js',
       documentTemplates: './src/js/documentTemplates.js',

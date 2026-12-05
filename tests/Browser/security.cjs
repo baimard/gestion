@@ -15,7 +15,6 @@ const fs = require('node:fs');
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         await context.route('**/personal-mail/send', route => route.abort());
-        await context.route('**/sendFacturXToIopole', route => route.abort());
         await page.goto(`${base}/index.php/apps/gestion/config`);
         await page.locator('[name=user]').fill(process.env.NEXTCLOUD_TEST_USER);
         await page.locator('[name=password]').fill(process.env.NEXTCLOUD_TEST_PASSWORD);
@@ -61,7 +60,7 @@ const fs = require('node:fs');
             clone.appendChild(logo);
             return clone.outerHTML;
         });
-        const folder = await page.locator('#theFolder').inputValue();
+        const folder = await page.locator('[data-document-settings]').evaluate(el => JSON.parse(el.dataset.documentSettings).path);
         const pdf = await api('/generatePDF', { html, name: 'security-fixture.pdf', folder: folder + '/security-check/' });
         assert.equal(pdf.status, 200, pdf.text.slice(0, 500));
         assert.ok(pdf.text.startsWith('%PDF-'));
@@ -70,7 +69,7 @@ const fs = require('node:fs');
             assert.equal(rejected.status, 400);
         }
         assert.deepEqual(errors, []);
-        console.log('Security browser checks passed: stored text stays text, configuration redacts secrets, real PDF with embedded logo succeeds, external/local PDF resources rejected. No mail or Iopole delivery.');
+        console.log('Security browser checks passed: stored text stays text, configuration redacts secrets, real PDF with embedded logo succeeds, external/local PDF resources rejected. No mail or Qonto delivery.');
     } finally {
         await browser.close();
     }

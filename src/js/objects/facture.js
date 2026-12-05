@@ -14,9 +14,20 @@ export class Facture {
     ['58', t('gestion', 'SEPA credit transfer')],
   ];
 
-  static normalizePaymentMeans(value) {
+  static paymentMeans(canadian, stored) {
+    if (!canadian) return stored === '30'
+      ? [...Facture.PAYMENT_MEANS, ['30', t('gestion', 'Credit transfer')]] : Facture.PAYMENT_MEANS;
+    return [
+      ...Facture.PAYMENT_MEANS.filter(([code]) => code !== '58'),
+      ['30', t('gestion', 'Direct deposit')],
+      ['interac', t('gestion', 'Interac e-Transfer')],
+      ...(stored === '58' ? [['58', t('gestion', 'Credit transfer')]] : []),
+    ];
+  }
+
+  static normalizePaymentMeans(value, choices = Facture.PAYMENT_MEANS) {
     const paymentMeans = String(value ?? '').trim();
-    if (Facture.PAYMENT_MEANS.some(([code]) => code === paymentMeans)) {
+    if (choices.some(([code]) => code === paymentMeans)) {
       return paymentMeans;
     }
 
@@ -37,13 +48,15 @@ export class Facture {
    */
   constructor(myresp) {
     this.id = myresp.id;
+    this.facturX = ['france', 'legacy'].includes(myresp.billing_mode);
     this.locked = Number(myresp.locked) === 1;
     this.user_id = myresp.user_id;
     this.date = ((myresp.date == null || myresp.date.length === 0) ? '-' : myresp.date);
     this.num = ((myresp.num == null || myresp.num.length === 0) ? '-' : myresp.num);
     this.version = ((myresp.version == null || myresp.version.length === 0) ? '-' : myresp.version);
     this.date_paiement = ((myresp.date_paiement == null || myresp.date_paiement.length === 0) ? '-' : myresp.date_paiement);
-    this.type_paiement = Facture.normalizePaymentMeans(myresp.type_paiement);
+    this.paymentChoices = Facture.paymentMeans(myresp.billing_mode === 'canada', String(myresp.type_paiement));
+    this.type_paiement = Facture.normalizePaymentMeans(myresp.type_paiement, this.paymentChoices);
     this.dnum = ((myresp.dnum == null || myresp.dnum.length === 0) ? '-' : myresp.dnum);
     this.nom = ((myresp.nom == null || myresp.nom.length === 0) ? '-' : myresp.nom);
     this.prenom = ((myresp.prenom == null || myresp.prenom.length === 0) ? '-' : myresp.prenom);
@@ -59,7 +72,7 @@ export class Facture {
    * Get datatable row for a devis
    */
   getDTRow() {
-    const paymentMeansOptions = `<option value=""${this.type_paiement === '' ? ' selected' : ''} disabled>${t('gestion', 'Select a means of payment')}</option>` + Facture.PAYMENT_MEANS.map(([code, label]) =>
+    const paymentMeansOptions = `<option value=""${this.type_paiement === '' ? ' selected' : ''} disabled>${t('gestion', 'Select a means of payment')}</option>` + this.paymentChoices.map(([code, label]) =>
       `<option value="${code}"${this.type_paiement === code ? ' selected' : ''}>${label}</option>`
     ).join('');
     let myrow = [
@@ -78,8 +91,8 @@ export class Facture {
           ${this.locked ? '' : `<button type="button" data-lock-invoice="${this.id}" data-document-label="${this.num}" class="document-action"><span class="material-symbols">lock</span><span>${t('gestion', 'Finalize and lock')}</span></button>`}
           <button type="button" data-url="${this.baseUrl}" class="document-action downloadDocumentPdf"><span class="material-symbols">download</span><span>${t('gestion', 'Download PDF')}</span></button>
           <button type="button" data-url="${this.baseUrl}" class="document-action sendDocumentMail"><span class="material-symbols">mail</span><span>${t('gestion', 'Send by email')}</span></button>
-          <button type="button" data-url="${this.baseUrl}" class="document-action downloadFacturX"><span class="material-symbols">receipt_long</span><span>${t('gestion', 'Factur-X PDF + XML')}</span></button>
-          <button type="button" data-url="${this.baseUrl}" class="document-action downloadFacturXml"><span class="material-symbols">data_object</span><span>${t('gestion', 'Factur-X XML')}</span></button>
+          ${this.facturX ? `<button type="button" data-url="${this.baseUrl}" class="document-action downloadFacturX"><span class="material-symbols">receipt_long</span><span>${t('gestion', 'Factur-X PDF + XML')}</span></button>
+          <button type="button" data-url="${this.baseUrl}" class="document-action downloadFacturXml"><span class="material-symbols">data_object</span><span>${t('gestion', 'Factur-X XML')}</span></button>` : ''}
           <button type="button" data-modifier="facture" data-id="${this.id}" data-table="facture" class="document-action deleteItem"><span class="material-symbols">delete</span><span>${t('gestion', 'Delete')}</span></button>
         </div>
       </details>`

@@ -58,11 +58,12 @@ export function initializeReleaseAnnouncement() {
             else if (!event.shiftKey && event.target === last) { event.preventDefault(); first?.focus(); }
         }
     });
-    if (modal.dataset.announcementVersion) openAboutModal();
+    if (modal.dataset.announcementVersion && window.self === window.top) openAboutModal();
 }
 
 export function openFolderPicker() {
     getFilePickerBuilder(chooseFolderLabel)
+        .setContainer('#configuration_modal')
         .allowDirectories(true)
         .setMultiSelect(false)
         .addButton({
@@ -72,7 +73,7 @@ export function openFolderPicker() {
         .build()
         .pick()
         .catch(error => {
-            console.error("Erreur lors de l'ouverture du sélecteur :", error);
+            console.error('Could not open the folder picker', error);
         });
 }
 
@@ -96,6 +97,7 @@ async function updateSelectedFolder(nodes) {
             }),
             body: JSON.stringify({
                 column: 'path',
+                id: Number(theFolder.dataset.company),
                 data: selectedFolder
             })
         });

@@ -43,48 +43,42 @@ En cas d'erreur, relisez le message affiché : Gestion refuse notamment les
 codes de TVA inconnus et plusieurs motifs d'exonération ``E`` dans une même
 facture.
 
-Configurer Iopole
------------------
+Configurer Qonto
+----------------
 
-Dans **Mon entreprise** puis **Modifier les informations**, sélectionnez
-**Iopole** comme plateforme et renseignez :
+Le propriétaire configure le profil France dans **Mon entreprise** avec
+l’identifiant API et la clé de son organisation Qonto. Un champ secret vide
+conserve la clé enregistrée. Sur une facture finalisée, **Envoyer via Qonto**
+importe le Factur-X natif. Actualisez le statut pour suivre la transmission.
 
-* Client ID ;
-* Client secret ;
-* Customer ID ;
-* URL de l'API ;
-* URL d'authentification.
+Dans **Banque → Facturation électronique**, consultez les factures fournisseurs
+et ouvrez les pièces disponibles. Les dépôts de PDF et les factures reçues
+sur le réseau sont distingués. Pour consulter les mouvements, activez la
+lecture bancaire dans les paramètres de l’entreprise puis ouvrez **Banque →
+Opérations bancaires**. Choisissez le compte et le mois.
 
-Enregistrez la plateforme. Lorsque la configuration est complète, le bouton
-**Envoyer à Iopole** apparaît dans la facture.
+En cas de réponse perdue après la demande de transmission, utilisez
+l’actualisation du statut. Gestion interroge la facture Qonto et ses événements
+de cycle de vie. Si la situation reste indéterminée, vérifiez-la dans Qonto
+avant toute intervention manuelle.
 
-.. warning::
+Historique, opérations et relevés Qonto
+---------------------------------------
 
-   Les identifiants Iopole sont enregistrés pour l'entreprise courante.
-   Réservez l'accès à la configuration aux utilisateurs autorisés et utilisez
-   exclusivement les URL communiquées par le fournisseur.
+Sur une facture envoyée, cliquez sur **Actualiser le statut Qonto**, puis ouvrez
+l’historique pour lire les événements datés et le motif d’un refus ou rejet
+lorsque Qonto le communique.
 
-Limites et responsabilité
--------------------------
+Avec la lecture bancaire activée, le propriétaire peut ouvrir **Banque →
+Opérations bancaires**, choisir le compte, le mois et le statut, puis ouvrir le
+détail du mouvement. Les justificatifs et le détail de TVA dépendent des données
+présentes dans Qonto. Dans **Facture client**, cherchez le numéro ou le client,
+sélectionnez la facture et confirmez l’association. Un mouvement peut être lié à
+une facture et une facture peut recevoir plusieurs mouvements. Le lien peut être
+retiré dans le même écran. Seul Gestion conserve cette association. Le statut
+de paiement de la facture reste géré séparément.
 
-La disponibilité d'une plateforme, son statut réglementaire et les exigences
-de facturation peuvent évoluer. Vérifiez vos obligations auprès des sources
-officielles et de vos conseillers. Un PDF classique reste disponible pour les
-entreprises non concernées par le dispositif français.
-
-Sécurité de la plateforme
--------------------------
-
-Seul le propriétaire de l'entreprise peut modifier la configuration Iopole.
-Les utilisateurs qui disposent d'un partage peuvent envoyer les factures
-avec cette configuration, mais ne reçoivent pas ses identifiants. Le secret
-n'est jamais renvoyé dans les réponses de configuration, même au propriétaire.
-Un champ secret laissé vide conserve le secret enregistré ; désactiver la
-plateforme efface sa configuration.
-
-Les deux URL doivent utiliser un nom d'hôte public en HTTPS sur le port 443,
-sans identifiant intégré ni fragment. Les redirections ne sont pas suivies.
-Le client HTTP Nextcloud applique la validation TLS et sa politique réseau ;
-la protection des destinations locales doit rester activée dans les réglages
-système Nextcloud (``allow_local_remote_servers`` désactivé). Une configuration
-historique avec une URL HTTP ou locale doit être corrigée avant un nouvel envoi.
+**Banque → Relevés bancaires** donne accès aux PDF émis par Qonto pour le
+compte et le mois choisis. Le mois en cours peut ne pas avoir de relevé.
+La sauvegarde globale chiffrée inclut les associations bancaires. L’export
+portable d’une entreprise ne transporte pas ses associations bancaires.

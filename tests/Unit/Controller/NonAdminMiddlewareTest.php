@@ -58,6 +58,9 @@ class NonAdminMiddlewareTest extends TestCase {
 
     /** @dataProvider businessRoutes */
     public function testNextcloudAcceptsStandardUserOnEveryBusinessRoute(string $controller, string $method): void {
+        if ($controller === \OCA\Gestion\Controller\GlobalBackupController::class) {
+            $this->expectException(\OC\AppFramework\Middleware\Security\Exceptions\NotAdminException::class);
+        }
         $this->check($controller, $method);
         $this->addToAssertionCount(1);
     }

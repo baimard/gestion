@@ -27,7 +27,11 @@ vous devenez propriétaire. Elle ne remplace ni ne supprime les données en plac
 Tous les identifiants et liens entre les enregistrements sont réattribués dans
 une transaction ; en cas d'échec, aucun import partiel n'est conservé. Les états
 de verrouillage des factures et la protection de leurs devis sont conservés.
-Les plateformes doivent être reconfigurées.
+Les plateformes doivent être reconfigurées. Pour une facture France déjà
+verrouillée au moment de la sauvegarde, Gestion conserve le marqueur de suivi
+Qonto lorsqu'il est disponible. Après restauration, utilisez l’actualisation
+du statut. Si l’archive ne contient aucun marqueur, vérifiez directement la
+facture dans Qonto. Gestion bloque son réimport depuis la copie restaurée.
 
 Les anciens fichiers texte séparés par des points-virgules ne peuvent pas être
 restaurés automatiquement : ils ne conservent pas de façon fiable les colonnes,
@@ -69,13 +73,5 @@ Le bouton **À propos** affiche les nouveautés et les liens du projet. La versi
 installée apparaît aussi au bas de la navigation. Ces deux valeurs proviennent
 automatiquement de ``appinfo/info.xml``.
 
-Depuis **3.4.8**, un appel à bêta-testeurs pour l'application Qonto apparaît
-dans la fenêtre habituelle des nouveautés. Les bêta-tests sont réservés aux
-utilisateurs situés en France, en vue d'une intégration complète avec Gestion.
-Le message s'affiche pour chaque utilisateur et reste consultable dans
-**À propos** après sa fermeture.
-
-Le bouton de participation ouvre votre logiciel de messagerie pour contacter
-l'auteur. Aucun message n'est envoyé automatiquement. Si vous rechargez la
-page sans fermer l'annonce, elle reste à lire ; sa fermeture est mémorisée
-individuellement, y compris pour les utilisateurs d'une entreprise partagée.
+La fermeture de la fenêtre des nouveautés est mémorisée individuellement,
+y compris pour les utilisateurs d’une entreprise partagée.

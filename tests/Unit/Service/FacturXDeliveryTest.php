@@ -10,7 +10,6 @@ use OCA\Gestion\Service\DataService;
 use OCA\Gestion\Service\DocumentTemplateService;
 use OCA\Gestion\Service\FacturXService;
 use OCA\Gestion\Service\FileService;
-use OCA\Gestion\Service\IopoleService;
 use OCA\Gestion\Service\NavigationService;
 use OCA\Gestion\Service\PdfService;
 use OCA\Gestion\Service\TemplateService;
@@ -23,19 +22,68 @@ use PHPUnit\Framework\TestCase;
 use Smalot\PdfParser\Parser;
 
 class FacturXDeliveryTest extends TestCase {
-    /** @dataProvider deliveryModes */
-    public function testSavedInvoiceAppearsInThePdfAndEmbeddedXml(bool $send): void {
-        $invoice = ['id' => 17, 'id_devis' => 9, 'num' => 'INV-17', 'dnum' => 'Q-9', 'version' => '1',
+    public function testSavedInvoiceAppearsInThePdfAndEmbeddedXml(): void {
+        $invoice = ['billing_mode' => 'france', 'id' => 17, 'id_devis' => 9, 'num' => 'INV-17', 'dnum' => 'Q-9', 'version' => '1',
             'entreprise' => 'Customer Test', 'date' => '2026-11-21', 'date_paiement' => '2026-12-21',
-            'type_paiement' => '58', 'comment' => 'Invoice comment'];
+            'type_paiement' => '58', 'comment' => 'Invoice comment',
+            'legal_one' => '55210055400013', 'company_identification' => '552100554'];
         $company = ['entreprise' => 'Seller Test', 'devise' => 'USD', 'format' => 'en-US', 'adresse' => '123 Test St',
-            'legal_one' => '', 'legal_two' => '', 'mentions_default' => 'Legal notice'];
+            'legal_one' => '30326504500018', 'legal_two' => '303265045', 'mentions_default' => 'Legal notice'];
         $lines = [['reference' => 'REF', 'description' => 'Saved product &amp; service', 'comment' => '', 'prix_unitaire' => 50,
             'quantite' => 2, 'discount' => 10, 'vat' => 20]];
         $data = $this->createMock(DataService::class);
         $data->expects($this->once())->method('getOneFacture')->with(17)->willReturn(json_encode([$invoice]));
         $data->expects($this->once())->method('getConfiguration')->willReturn(json_encode([$company]));
         $data->expects($this->once())->method('getProduitsById')->with(9)->willReturn(json_encode($lines));
+        $service = $this->pdfService($data);
+        $response = $service->generateFacturX('INV-17.pdf', '/', 17);
+        self::assertInstanceOf(DataDownloadResponse::class, $response);
+        $pdf = $response->render();
+        $text = preg_replace('/\s+/u', ' ', (new Parser())->parseContent($pdf)->getText());
+        $xml = (new Reader())->extractXML($pdf, false);
+        foreach (['INV-17', 'Customer Test', 'Saved product', '108.00'] as $field) {
+            self::assertStringContainsString($field, $text);
+            self::assertStringContainsString($field, $xml);
+        }
+        foreach (['SIRET : 30326504500018', 'SIREN : 303265045'] as $label) self::assertStringContainsString($label, $text);
+        $dom = new \DOMDocument();
+        self::assertTrue($dom->loadXML($xml));
+        $xpath = new \DOMXPath($dom);
+        $xpath->registerNamespace('ram', 'urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100');
+        foreach (['Seller' => ['30326504500018','303265045'], 'Buyer' => ['55210055400013','552100554']] as $party => [$siret, $siren]) {
+            $path = '//ram:' . $party . 'TradeParty';
+            self::assertSame($siret, $xpath->evaluate('string(' . $path . '/ram:GlobalID[@schemeID="0009"])'));
+            self::assertSame($siren, $xpath->evaluate('string(' . $path . '/ram:SpecifiedLegalOrganization/ram:ID[@schemeID="0002"])'));
+        }
+        self::assertStringContainsString('Saved product & service', $text);
+        self::assertStringContainsString('Saved product &amp; service</ram:Name>', $xml);
+        self::assertStringContainsString('<ram:InvoiceCurrencyCode>USD</ram:InvoiceCurrencyCode>', $xml);
+    }
+
+    /** @dataProvider mailDocuments */
+    public function testMailAttachmentUsesTheSavedDocumentAndItsTaxes(string $table, string $mode, string $total): void {
+        $document = ['num'=>'Stored-017', 'devisid'=>9, 'id_devis'=>9, 'dnum'=>'Q-9', 'version'=>'1', 'delay'=>'',
+            'billing_mode'=>$mode, 'locked'=>1, 'type_paiement'=>'30', 'entreprise'=>'Saved customer',
+            'date'=>'2026-12-01', 'date_paiement'=>'2026-12-31','comment'=>'Saved comment'];
+        $line = ['reference'=>'REF','description'=>'Saved service','comment'=>'','quantite'=>1,'prix_unitaire'=>100,
+            'discount'=>0,'vat'=>20,'custom_taxes'=>[['id'=>'fixture','name'=>'Local levy','rate'=>'3','cents'=>300]]];
+        if ($mode === 'canada') $line['tax_detail'] = ['treatment'=>'both','net'=>10000,'taxes'=>[
+            ['name'=>'GST','rate'=>5000,'cents'=>500], ['name'=>'QST','rate'=>9975,'cents'=>998]]];
+        $data = $this->createMock(DataService::class);
+        $data->expects(self::once())->method($table === 'devis' ? 'getOneDevis' : 'getOneFacture')->with(9)->willReturn(json_encode([$document]));
+        $data->method('getConfiguration')->willReturn('[{"entreprise":"Seller","devise":"CAD","format":"en-CA","legal_one":"","legal_two":""}]');
+        $data->expects(self::once())->method('getProduitsById')->with(9)->willReturn(json_encode([$line]));
+        $attachment = $this->pdfService($data)->mailAttachment($table, 9);
+        self::assertStringEndsWith('_Stored-017.pdf', $attachment['name']);
+        $text = preg_replace('/\s+/u', ' ', (new Parser())->parseContent($attachment['pdf'])->getText());
+        foreach (['Stored-017','Saved customer','Saved service','Local levy',$total] as $expected) self::assertStringContainsString($expected, $text);
+    }
+
+    public static function mailDocuments(): array {
+        return [['facture','canada','117.98'], ['devis','global','123.00']];
+    }
+
+    private function pdfService(DataService $data): PdfService {
         $files = $this->createMock(FileService::class);
         $files->method('getLogo')->willReturn('nothing');
         $db = $this->createMock(Bdd::class);
@@ -43,35 +91,8 @@ class FacturXDeliveryTest extends TestCase {
         $templates = new TemplateService('tester', $this->createMock(IAppManager::class), $companies, $data, $files,
             $this->createMock(NavigationService::class), new ContentSecurityPolicy(),
             $this->createMock(AnnouncementService::class), $db,
-            new DocumentTemplateService($db, $companies, $this->createMock(IL10N::class)));
-        $platform = $this->createMock(IopoleService::class);
-        $pdf = '';
-        $platform->expects($send ? $this->once() : $this->never())->method('sendInvoice')
-            ->willReturnCallback(static function (string $content) use (&$pdf): array {
-                $pdf = $content;
-                return ['id' => 'test-invoice'];
-            });
-        $service = new PdfService($this->createMock(IMailer::class), $files, $data, $platform, new FacturXService(), $templates);
-        if ($send) {
-            $response = $service->sendFacturXToIopole('INV-17.pdf', 17);
-            self::assertSame(200, $response->getStatus(), json_encode($response->getData()));
-        } else {
-            $response = $service->generateFacturX('INV-17.pdf', '/', 17);
-            self::assertInstanceOf(DataDownloadResponse::class, $response);
-            $pdf = $response->render();
-        }
-        $text = preg_replace('/\s+/u', ' ', (new Parser())->parseContent($pdf)->getText());
-        $xml = (new Reader())->extractXML($pdf, false);
-        foreach (['INV-17', 'Customer Test', 'Saved product', '108.00'] as $field) {
-            self::assertStringContainsString($field, $text);
-            self::assertStringContainsString($field, $xml);
-        }
-        self::assertStringContainsString('Saved product & service', $text);
-        self::assertStringContainsString('Saved product &amp; service</ram:Name>', $xml);
-        self::assertStringContainsString('<ram:InvoiceCurrencyCode>USD</ram:InvoiceCurrencyCode>', $xml);
-    }
-
-    public function deliveryModes(): array {
-        return [[false], [true]];
+            new DocumentTemplateService($db, $companies, $this->createMock(IL10N::class)),
+            new \OCA\Gestion\Service\TablePreferences($this->createMock(\OCP\IConfig::class), 'tester'));
+        return new PdfService($this->createMock(IMailer::class), $files, $data, new FacturXService(), $templates);
     }
 }

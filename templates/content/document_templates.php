@@ -31,7 +31,7 @@
         <div class="gestion-template-grid">
             <?php foreach (['quote', 'invoice'] as $type): ?>
                 <?php $template = $_['templates'][$type]; ?>
-                <form class="gestion-template-editor gestion-card" data-template-editor data-template-type="<?php p($type); ?>" data-can-manage="<?php p(!empty($_['canManageTemplates']) ? 'true' : 'false'); ?>" data-default-layout="<?php p(json_encode($_['templateDefaults'][$type], JSON_THROW_ON_ERROR)); ?>">
+                <form class="gestion-template-editor gestion-card" data-template-editor data-company="<?php p($_['CurrentCompany']); ?>" data-template-type="<?php p($type); ?>" data-can-manage="<?php p(!empty($_['canManageTemplates']) ? 'true' : 'false'); ?>" data-default-layout="<?php p(json_encode($_['templateDefaults'][$type], JSON_THROW_ON_ERROR)); ?>">
                     <div class="gestion-card-heading">
                         <span class="gestion-section-icon material-symbols-outlined" aria-hidden="true"><?php p($type === 'quote' ? 'description' : 'receipt_long'); ?></span>
                         <div>

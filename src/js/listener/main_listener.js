@@ -1,4 +1,6 @@
 import '../modules/icons.js';
+import { initializeGuide } from '../modules/guide.js';
+import { getProduitsById, updateDB } from '../modules/ajaxRequest.js';
 import '../modules/workspace.js';
 import { Client } from '../objects/client.js';
 import { Devis } from '../objects/devis.js';
@@ -44,6 +46,7 @@ let lastKeyEventTime = 0;
 
 function registerMainListeners() {
     initializeNavigationToggle();
+    initializeGuide(closeModal);
     document.body.addEventListener('click', handleBodyClick);
     document.body.addEventListener('change', handleBodyChange);
     document.body.addEventListener('keydown', handleBodyKeydown);
@@ -96,7 +99,7 @@ function handleBodyClick(event) {
         return;
     }
 
-    if (target && target.id === 'about') {
+    if (target.closest?.('#about')) {
         openAboutModal();
     }
 
@@ -166,6 +169,15 @@ function handleEditableOrCreationClick(event) {
 async function handleBodyChange(event) {
     const target = event.target;
 
+    if (target.matches('.quebec-line-tax, .quebec-document-tax')) {
+        target.disabled = true;
+        try {
+            await updateDB(target.matches('.quebec-line-tax') ? 'produit_devis' : 'devis', 'quebec_tax', target.value, target.dataset.id);
+            if (target.matches('.quebec-document-tax')) location.reload();
+            else await getProduitsById();
+        } finally { target.disabled = false; }
+        return;
+    }
     if (target.classList.contains('listClient') || target.classList.contains('listDevis')) {
         updateLinkedListSelection(target);
     }

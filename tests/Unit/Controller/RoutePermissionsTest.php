@@ -13,6 +13,7 @@ class RoutePermissionsTest extends TestCase {
         $cases = [];
         foreach ($routes['routes'] as $route) {
             [$controller, $method] = explode('#', $route['name']);
+            if ($controller === 'globalBackup') continue;
             $cases[$route['name']] = ['OCA\\Gestion\\Controller\\' . ucfirst($controller) . 'Controller', $method];
         }
         return $cases;
@@ -34,6 +35,15 @@ class RoutePermissionsTest extends TestCase {
         $reflector->reflect($controller, $method);
         $reflection = new \ReflectionMethod($controller, $method);
         $this->assertFalse($reflector->hasAnnotation('NoCSRFRequired') || $reflection->getAttributes(NoCSRFRequired::class) !== []);
+    }
+
+    public function testGlobalBackupRequiresAdministrator(): void {
+        foreach (['download', 'restore'] as $method) {
+            $reflection = new \ReflectionMethod(\OCA\Gestion\Controller\GlobalBackupController::class, $method);
+            $this->assertSame([], $reflection->getAttributes(NoAdminRequired::class));
+            $this->assertSame([], $reflection->getAttributes(PublicPage::class));
+            $this->assertSame([], $reflection->getAttributes(NoCSRFRequired::class));
+        }
     }
 
     public function sessionRoutes(): array {

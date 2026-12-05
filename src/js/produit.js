@@ -1,3 +1,4 @@
+import { initializeTaxPicker } from './modules/companyTaxes.js';
 // import "@nextcloud/dialogs/dist/style.css";
 import "datatables.net-dt/css/dataTables.dataTables.css";
 import "../css/mycss.less";
@@ -9,6 +10,7 @@ import { Produit } from "./objects/produit.js";
 import { updateDB } from "./modules/ajaxRequest.js";
 
 window.addEventListener("DOMContentLoaded", function () {
+    initializeTaxPicker();
     globalConfiguration();
 
     Produit.loadProduitDT(new DataTable(".tabledt",optionDatatable));

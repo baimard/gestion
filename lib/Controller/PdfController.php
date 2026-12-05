@@ -113,30 +113,4 @@ class PdfController extends Controller {
 		return $this->pdfService->generateFacturXml($factureId, $name, $folder);
 	}
 
-	/**
-	 * @NoAdminRequired
-	 * @UseSession
-	 *
-	 * @param string $name
-	 * @param int $factureId
-	 */
-	#[UseSession]
-	public function sendFacturXToIopole(string $name, int $factureId) {
-        $documentLocked = false;
-        try {
-            $invoice = json_decode($this->dataService->getOneFacture($factureId))[0] ?? null;
-            if (!\OCA\Gestion\Service\BillingMode::allowsFacturX($invoice->billing_mode ?? null)) {
-                return new DataResponse(['message' => 'Factur-X is unavailable for this document mode.', 'documentLocked' => false], 409);
-            }
-            $this->dataService->lockDocument('facture', $factureId);
-            $documentLocked = true;
-            $response = $this->pdfService->sendFacturXToIopole($name, $factureId);
-            $data = $response->getData();
-            $data['documentLocked'] = true;
-            $response->setData($data);
-            return $response;
-        } catch (\Throwable $e) {
-            return new DataResponse(['status' => 'error', 'message' => $e->getMessage(), 'documentLocked' => $documentLocked], 400);
-        }
-	}
 }

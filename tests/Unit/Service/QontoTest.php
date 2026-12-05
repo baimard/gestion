@@ -1,0 +1,185 @@
+<?php
+namespace OCA\Gestion\Tests\Unit\Service;
+
+use OCA\Gestion\Db\Bdd;
+use OCA\Gestion\Service\{DataService, ElectronicInvoiceProviderService, PdfService, QontoApi, QontoDelivery};
+use OCP\DB\IResult;
+use OCP\Http\Client\{IClient, IClientService, IResponse};
+use OCP\{IDBConnection, ISession};
+use OCP\Security\ICrypto;
+use PHPUnit\Framework\TestCase;
+
+class QontoTest extends TestCase {
+    private const CONFIG = ['login' => 'test-org', 'client_secret' => 'mock-key'];
+    private const ID = '00000000-0000-4000-8000-000000000001';
+    private const OTHER = '00000000-0000-4000-8000-000000000002';
+
+    private function api(callable $handle): QontoApi {
+        $client = $this->createMock(IClient::class);
+        foreach (['get','post'] as $method) {
+            $client->method($method)->willReturnCallback(function ($url, $options) use ($handle, $method) {
+                self::assertFalse($options['allow_redirects']);
+                self::assertSame('test-org:mock-key', $options['headers']['Authorization']);
+                [$status, $data] = $handle($method, substr($url, strlen('https://thirdparty.qonto.com/v2/')), $options);
+                $r = $this->createMock(IResponse::class);
+                $r->method('getStatusCode')->willReturn($status);
+                $r->method('getBody')->willReturn(json_encode($data));
+                return $r;
+            });
+        }
+        $factory = $this->createMock(IClientService::class);
+        $factory->method('newClient')->willReturn($client);
+        return new QontoApi($factory);
+    }
+
+    private function database(): IDBConnection {
+        $pdo = new \PDO('sqlite::memory:');
+        $pdo->exec('CREATE TABLE gestion_qonto_delivery(company INTEGER, invoice INTEGER, account_hash TEXT, marker TEXT, remote_id TEXT, accepted INTEGER DEFAULT 0, PRIMARY KEY(company,invoice))');
+        $exec = function ($sql, $params) use ($pdo) {
+            $s = $pdo->prepare(str_replace('*PREFIX*', '', $sql));
+            $s->execute($params);
+            return $s;
+        };
+        $db = $this->createMock(IDBConnection::class);
+        $db->method('executeQuery')->willReturnCallback(function ($sql, $params) use ($exec) {
+            $r = $this->createMock(IResult::class);
+            $r->method('fetch')->willReturn($exec($sql, $params)->fetch(\PDO::FETCH_ASSOC));
+            return $r;
+        });
+        $db->method('executeStatement')->willReturnCallback(fn($sql, $params) => $exec($sql, $params)->rowCount());
+        return $db;
+    }
+
+    public static function importOutcomes(): array {
+        return [['success'], ['lost response']];
+    }
+
+    /** @dataProvider importOutcomes */
+    public function testExplicitImportSendAndRefresh(string $outcome): void {
+        $filename = null;
+        $imports = $sends = 0;
+        $events = [];
+        $api = $this->api(function ($method, $path, $options) use ($outcome, &$filename, &$imports, &$sends, &$events) {
+            if ($path === 'einvoicing/settings') return [200, ['sending_status'=>'enabled']];
+            if ($path === 'client_invoices/bulk') {
+                $imports++;
+                $file = $options['multipart'][0];
+                self::assertSame('client_invoices', $file['name']);
+                self::assertSame('native-pdf', $file['contents']);
+                $filename = $file['filename'];
+                if ($outcome === 'lost response') throw new \RuntimeException('timeout');
+                return [200, ['client_invoices'=>[['file_name'=>$filename, 'invoice_id'=>self::ID]]]];
+            }
+            if (str_starts_with($path, 'client_invoices?')) {
+                self::assertStringContainsString('exclude_imported=false', $path);
+                return [200, ['client_invoices'=>[['number'=>'F01', 'id'=>self::ID, 'attachment_id'=>self::OTHER]]]];
+            }
+            if ($path === 'attachments/' . self::OTHER) return [200, ['attachment'=>['id'=>self::OTHER,'file_name'=>$filename]]];
+            if ($path === 'client_invoices/' . self::ID) return [200, ['client_invoice'=>['id'=>self::ID, 'number'=>'F01', 'client'=>['id'=>self::OTHER], 'einvoicing_lifecycle_events'=>$events]]];
+            if ($path === 'clients/' . self::OTHER) return [200, ['client'=>['id'=>self::OTHER, 'e_invoicing_reachable'=>true]]];
+            self::assertSame('client_invoices/' . self::ID . '/send_by_einvoice', $path);
+            $sends++;
+            return [204, null];
+        });
+        $pdf = $this->createMock(PdfService::class);
+        $pdf->expects(self::once())->method('buildFacturX')->with(4,true)->willReturn('native-pdf');
+        $data = $this->createMock(DataService::class);
+        $data->method('getOneFacture')->willReturn('[{"locked":1,"billing_mode":"france","num":"F01"}]');
+        $delivery = new QontoDelivery($this->database(), $api, $pdf, $data);
+        if ($outcome === 'lost response') {
+            try {
+                $delivery->process(self::CONFIG, 2, 4, true);
+                self::fail('Expected transport failure.');
+            } catch (\RuntimeException $e) { self::assertSame('Qonto request outcome unknown.', $e->getMessage()); }
+            self::assertSame('Imported', $delivery->process(self::CONFIG, 2, 4, false)['status']);
+            self::assertSame(0, $sends);
+        }
+        self::assertSame('Accepted for processing', $delivery->process(self::CONFIG, 2, 4, true)['status']);
+        $events = [['status_code'=>201]];
+        self::assertSame('Transmitted', $delivery->process(self::CONFIG, 2, 4, true)['status']);
+        $events[] = ['status_code'=>213];
+        self::assertSame('Rejected', $delivery->process(self::CONFIG, 2, 4, false)['status']);
+        self::assertSame(1, $imports);
+        self::assertSame(1, $sends);
+    }
+
+    public function testErrorsAreRedacted(): void {
+        foreach ([401,403,429] as $status) {
+            $api = $this->api(fn() => [$status, ['detail'=>'sensitive-fixture']]);
+            try {
+                $api->suppliers(self::CONFIG, 1);
+                self::fail('Expected rejection.');
+            } catch (\RuntimeException $e) {
+                self::assertSame('Qonto HTTP ' . $status, $e->getMessage());
+                self::assertSame($status, $e->getCode());
+            }
+        }
+    }
+
+    public function testBankDisabledAndAccountIsolation(): void {
+        $calls = 0;
+        $api = $this->api(function () use (&$calls) {
+            $calls++;
+            return [200, ['organization'=>['bank_accounts'=>[['id'=>self::ID]]]]];
+        });
+        foreach ([false,true] as $enabled) {
+            try {
+                $api->transactions(self::CONFIG + ['bank_read'=>$enabled], self::OTHER, '2026-12-01', '2026-12-05', 1);
+                self::fail('Expected bank access denial.');
+            } catch (\DomainException $e) {
+                self::assertSame($enabled ? 'Bank account access denied.' : 'Bank access disabled.', $e->getMessage());
+            }
+        }
+        self::assertSame(1, $calls);
+    }
+
+    public function testDifferentAccountInTransactionResponseIsRejected(): void {
+        $api = $this->api(function ($method, $path) {
+            if ($path === 'organization') return [200, ['organization'=>['bank_accounts'=>[['id'=>self::ID]]]]];
+            parse_str(parse_url($path, PHP_URL_QUERY), $query);
+            self::assertSame(self::ID, $query['bank_account_id']);
+            self::assertSame('2', $query['page']);
+            self::assertSame('2026-12-01T00:00:00Z', $query['settled_at_from']);
+            return [200, ['transactions'=>[['bank_account_id'=>self::OTHER]]]];
+        });
+        $this->expectException(\DomainException::class);
+        $api->transactions(self::CONFIG + ['bank_read'=>true], self::ID, '2026-12-01', '2026-12-05', 2);
+    }
+
+    public function testAttachmentIsResolvedFromAuthorizedSupplierInvoice(): void {
+        $api = $this->api(function ($method, $path) {
+            if ($path === 'supplier_invoices/' . self::ID) return [200, ['supplier_invoice'=>['id'=>self::ID, 'attachment_id'=>self::OTHER]]];
+            self::assertSame('attachments/' . self::OTHER, $path);
+            return [200, ['attachment'=>['id'=>self::OTHER, 'url'=>'https://example.test/file.pdf']]];
+        });
+        self::assertSame(['url'=>'https://example.test/file.pdf'], $api->attachment(self::CONFIG, self::ID));
+    }
+
+    public function testSupplierNetworkProvenanceAndPagination(): void {
+        $api = $this->api(function ($method, $path) {
+            self::assertSame('supplier_invoices?page=2&per_page=25', $path);
+            return [200, ['supplier_invoices'=>[
+                ['id'=>self::ID,'source_type'=>'direct_upload','is_einvoice'=>true],
+                ['id'=>self::OTHER,'source_type'=>'e_invoicing'],
+            ], 'meta'=>['next_page'=>3]]];
+        });
+        $page = $api->suppliers(self::CONFIG, 2);
+        self::assertSame([false,true], array_column($page['items'], 'network'));
+        self::assertSame(3, $page['next']);
+    }
+
+    public function testOtherCompanyAndSharedUserCannotReadOrganizationCredentials(): void {
+        $session = $this->createMock(ISession::class);
+        $session->method('get')->willReturn(8);
+        $records = $this->createMock(Bdd::class);
+        $records->method('getCompaniesList')->willReturn([['id'=>8],['id'=>9]]);
+        $records->method('getCompaniesOwner')->willReturn([['id'=>9]]);
+        $db = $this->createMock(IDBConnection::class);
+        $db->expects(self::never())->method('getQueryBuilder');
+        $provider = new ElectronicInvoiceProviderService($db, $session, $records, 'member', $this->createMock(ICrypto::class));
+        foreach ([8,9] as $id) {
+            try { $provider->requireQontoAccess($id); self::fail('Expected denial.'); }
+            catch (\DomainException $e) { self::assertSame('Company access denied.', $e->getMessage()); }
+        }
+    }
+}

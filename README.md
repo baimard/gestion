@@ -38,7 +38,7 @@ Translations are maintained with help from the Transifex team. Thank you to ever
 According to the app metadata, Gestion targets:
 
 - PHP 8 or newer;
-- Nextcloud 34 or 35 for Gestion 3.6;
+- Nextcloud 35 for Gestion v4, with 36 declared as the planned upper bound;
 - a Nextcloud-compatible database, such as MariaDB/MySQL or PostgreSQL.
 
 The main dependencies are managed with Composer for PHP and npm/Webpack for JavaScript and CSS assets.
@@ -222,8 +222,8 @@ vendor/bin/phpunit --colors=always --testdox
 ```
 
 Pull requests targeting `master` automatically run the Controller, Bdd, and
-Service test suites against both supported Nextcloud major versions (34 and 35)
-with MariaDB and the latest stable release of each major version. The same
+Service test suites against the latest stable Nextcloud 35 release with MariaDB.
+Nextcloud 36 validation is planned when a stable release becomes available. The same
 compatibility workflow can also be started manually from the GitHub Actions page.
 
 UI tests may require Firefox, GeckoDriver, and a properly initialized Nextcloud test instance. The `protocole_tests.sh` script documents a historical scenario for starting MariaDB/Nextcloud containers and loading test datasets.

@@ -17,7 +17,7 @@ export class Devis {
     this.locked = Number(myresp.locked) === 1;
     this.user_id = myresp.user_id;
     this.date = ((myresp.date == null || myresp.date.length === 0) ? '-' : myresp.date);
-    this.num = ((myresp.num == null || myresp.num.length === 0) ? '-' : myresp.num);
+    this.num = myresp.num ?? '';
     this.cid = ((myresp.cid == null || myresp.cid.length === 0) ? '-' : myresp.cid);
     this.entreprise = ((myresp.entreprise == null || myresp.entreprise.length === 0) ? '-' : myresp.entreprise);
     this.nom = ((myresp.nom == null || myresp.nom.length === 0) ? '-' : myresp.nom);

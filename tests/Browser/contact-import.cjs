@@ -16,7 +16,6 @@ const assert = require('node:assert/strict');
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         await context.route('**/personal-mail/send', route => route.abort());
-        await context.route('**/sendFacturXToIopole', route => route.abort());
         await page.goto(`${base}/index.php/apps/gestion/config`);
         await page.locator('[name=user]').fill(user);
         await page.locator('[name=password]').fill(password);

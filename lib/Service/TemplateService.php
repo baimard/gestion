@@ -40,8 +40,13 @@ class TemplateService {
 		$companies = $this->companyService->getCompaniesList();
         $current = $this->companyService->getCurrentCompany();
         $company = array_column($companies, null, 'id')[$current] ?? [];
+        $qontoOwner = ($company['billing_mode'] ?? '') === 'france' && $this->companyService->ownsCompany((int)$current);
+        $config = $qontoOwner ? json_decode($this->db->getConfiguration((int)$current), true, 512, JSON_THROW_ON_ERROR)[0] : [];
         return [
             'companyMode' => $company['billing_mode'] ?? 'global',
+            'qontoOwner' => $qontoOwner,
+            'qontoConfigured' => !empty($config['qonto_configured']),
+            'qontoBankRead' => !empty($config['qonto_bank_read']),
 			'path' => $this->userId,
 			'appVersion' => $this->appManager->getAppVersion('gestion'),
             'announcementVersion' => $this->announcementService->pendingVersion(),
@@ -54,6 +59,9 @@ class TemplateService {
 	public function page($template): TemplateResponse {
 		$params = $this->baseParams();
         if (empty($params['CurrentCompany'])) return $this->config();
+        if ($template === 'produit' && CompanyTaxes::supported($params['companyMode'])) {
+            $params['taxCatalog'] = $this->db->getTaxCatalog((int)$params['CurrentCompany']);
+        }
         return new TemplateResponse('gestion', $template, $params);
 	}
 
@@ -70,6 +78,7 @@ class TemplateService {
 			$params,
 			[
                 'shareUsers' => $this->companyService->getShareUsers(),
+                'taxCatalog' => $canManageProfiles && CompanyTaxes::supported($params['companyMode']) ? $this->db->getTaxCatalog($company) : [],
                 'quebecDefault' => $company ? $this->db->requireRecord('configuration', $company, $company)['quebec_tax'] : 'both',
                 'canManageSenderProfiles' => $canManageProfiles,
                 'senderProfiles' => $canManageProfiles ? $this->db->getSenderProfiles($company) : [],
@@ -80,7 +89,18 @@ class TemplateService {
 		return $response;
 	}
 
-	public function documentTemplates(): TemplateResponse {
+	public function bankPage(string $section): TemplateResponse {
+        $params = $this->baseParams();
+        if (!$params['qontoOwner']) {
+            return $this->config();
+        }
+        return new TemplateResponse('gestion', 'information', $params + [
+            'page' => 'content/qonto',
+            'section' => $section,
+        ]);
+    }
+
+    public function documentTemplates(): TemplateResponse {
         $params = $this->baseParams();
         if (empty($params['CurrentCompany'])) return $this->config();
 		$response = new TemplateResponse('gestion', 'document_templates', array_merge(
@@ -97,6 +117,8 @@ class TemplateService {
 
 		return new TemplateResponse('gestion', 'devisshow', array_merge([
 			'documentMode' => $devis[0]->billing_mode ?? 'global',
+            'taxCatalog' => CompanyTaxes::supported($devis[0]->billing_mode ?? '') && empty($devis[0]->locked)
+                ? $this->db->getTaxCatalog((int)$this->companyService->getCurrentCompany()) : [],
             'configuration' => $this->dataService->getConfiguration($devis[0] ?? null),
 			'devis' => $devis,
 			'produit' => json_decode($produits),
@@ -108,7 +130,8 @@ class TemplateService {
 		$facture = json_decode($this->dataService->getOneFacture($numfacture));
 
 		return new TemplateResponse('gestion', 'factureshow', array_merge([
-			'documentMode' => $facture[0]->billing_mode ?? 'global',
+			'canUseQonto' => $this->companyService->ownsCompany((int)$this->companyService->getCurrentCompany()),
+            'documentMode' => $facture[0]->billing_mode ?? 'global',
             'configuration' => $this->dataService->getConfiguration($facture[0] ?? null),
 			'facture' => $facture,
 			'documentTemplate' => $this->documentTemplateService->forDocument('invoice'),
@@ -122,6 +145,7 @@ class TemplateService {
             'configuration' => json_encode([$company], JSON_THROW_ON_ERROR),
             'facture' => [$invoice],
             'printInvoice' => $invoice,
+            'documentMode' => $invoice->billing_mode ?? 'global',
             'printRows' => InvoicePrintRows::fromInvoice($company, $products, $totals),
         ]);
         $response = new TemplateResponse('gestion', 'content/document_layout', $params, TemplateResponse::RENDER_AS_BLANK);

@@ -3,12 +3,13 @@ export function initializeGuide(closeModal) {
     if (!template || window.self !== window.top) return;
     const guide = template.content.firstElementChild.cloneNode(true);
     const app = document.getElementById('app');
+    const canadian = app.querySelector('.gestion-nav')?.dataset.companyMode === 'canada';
     const steps = [
         ['config', t('gestion', 'My company'), t('gestion', 'Create or select your company, check its billing mode and enter your registration numbers in Company details.')],
         ['', t('gestion', 'Customers'), t('gestion', 'Add the customer who will receive your quote and invoice.')],
         ['produit', t('gestion', 'Products'), t('gestion', 'Set a price and the applicable taxes for each product or service.')],
         ['devis', t('gestion', 'Quotes'), t('gestion', 'Select a customer, add products and review the taxes and total before creating the invoice.')],
-        ['facture', t('gestion', 'Invoices'), t('gestion', 'Review the invoice and download its PDF. French-mode invoices also offer Factur-X.')],
+        ['facture', t('gestion', 'Invoices'), canadian ? t('gestion', 'Review the GST and QST totals and download the invoice PDF.') : t('gestion', 'Review the invoice and download its PDF. French-mode invoices also offer Factur-X.')],
     ];
     const dismiss = document.querySelector('[data-dismiss-guide]');
     dismiss?.addEventListener('click', () => closeModal(dismiss));

@@ -198,7 +198,7 @@ l'exécuter avec un compte ou des données de production. Les captures sont
 écrites dans ``/tmp/``. Le scénario ``documents.cjs`` écrit aussi sa référence de
 jeu de test dans ``/tmp/gestion-e2e-fixture.json`` ; ``lock-information.cjs`` la
 réutilise, crée une facture de test et intercepte tous les points d'envoi pour
-vérifier les avertissements sans contacter un destinataire ni Iopole. Le chemin
+vérifier les avertissements sans contacter un destinataire. Le chemin
 peut être fourni dans ``NEXTCLOUD_TEST_FIXTURE``. Installer Playwright dans un dossier temporaire puis
 exposer ses modules via ``NODE_PATH`` ; définir ``NEXTCLOUD_TEST_USER`` et
 ``NEXTCLOUD_TEST_PASSWORD`` avant de lancer les scénarios.
@@ -227,7 +227,7 @@ traduisibles utilisées par la confirmation manuelle, le bandeau persistant et
 les envois. Le bandeau se trouve hors de ``PDFcontent`` afin de ne pas apparaître
 dans les documents générés.
 
-Les réponses d'envoi par Mail et Iopole contiennent ``documentLocked`` :
+Les réponses d'envoi par Mail contiennent ``documentLocked`` :
 ``true`` quand le document est effectivement verrouillé, y compris si la
 livraison échoue ensuite. Un devis envoyé seul reste déverrouillé ; un devis
 protégé par une facture conserve cet état. L'interface évite ainsi d'affirmer un verrouillage lorsque
@@ -242,7 +242,7 @@ Les protections de mutation exposent un message explicatif et une réponse
 ``409`` pour les conflits liés au verrouillage : édition, suppression, ajout
 ou ordre des lignes, motif d'exonération et suppression d'entreprise.
 ``LockInformationTest`` vérifie ces réponses avec des services de livraison
-simulés, sans envoi externe. Les confirmations e-mail/Iopole sont contrôlées
+simulés, sans envoi externe. Les confirmations e-mail sont contrôlées
 avant toute requête d'envoi dans le navigateur.
 
 La branche autonome ``gh-pages`` conserve les sources dans ``source/`` et le
@@ -276,15 +276,14 @@ d'un contact. Les sauts de ligne ``br`` historiques sont normalisés.
 commentaires/directives et les attributs actifs, refuse les feuilles de style
 et les ressources externes ou locales. Seules les images PNG/JPEG intégrées
 en base64, valides et limitées en taille, sont admises. Tous les rendus PDF
-passent par cette politique. ``ProviderUrlPolicy`` et le client HTTP Nextcloud
-protègent les requêtes Iopole ; aucune redirection n'est suivie et les corps
+passent par cette politique. Le client HTTP Nextcloud envoie les requêtes Qonto à une adresse HTTPS fixe ; aucune redirection n'est suivie et les corps
 d'erreur du fournisseur ne sont pas retournés au navigateur. Le propriétaire
 est seul autorisé à configurer les identifiants ; le secret reste côté serveur
 et n'est pas inclus dans les sauvegardes ou l'historique.
 
 Les tests ``ProviderSecurityTest`` couvrent l'isolation, les partages révoqués,
 le refus d'accès sans identité et l'absence de secret dans les réponses.
-``IopoleSecurityTest`` utilise exclusivement un client HTTP simulé. Le scénario
+``QontoTest`` utilise exclusivement un client HTTP simulé. Le scénario
 ``security.cjs`` intercepte les données de contact et de produit pour vérifier
 le rendu de valeurs malveillantes ; il génère un véritable PDF dans l'instance
 de test et vérifie le rejet des ressources interdites, sans livraison externe.

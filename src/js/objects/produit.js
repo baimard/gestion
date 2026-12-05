@@ -24,13 +24,14 @@ export class Produit {
    */
   constructor(myresp) {
     this.id = myresp.id;
-    this.reference = ((myresp.reference.length === 0) ? '-' : myresp.reference);
-    this.description = ((myresp.description.length === 0) ? '-' : myresp.description);
+    this.reference = myresp.reference ?? '';
+    this.description = myresp.description ?? '';
     this.prix_unitaire = ((myresp.prix_unitaire.length === 0) ? '-' : myresp.prix_unitaire);
     this.vat = myresp.vat ?? '-';
     this.vat_category = myresp.vat_category ?? (Number(this.vat) === 0 ? 'E' : 'S');
     this.vat_exemption_reason_code = myresp.vat_exemption_reason_code
       ?? (this.vat_category === 'E' ? DEFAULT_VAT_EXEMPTION_REASON_CODE : '');
+    this.customTaxIds = JSON.parse(myresp.custom_tax_ids || '[]');
     this.quebecTax = myresp.quebec_tax;
     this.header = myresp.header;
     for (const key of Object.keys(this)) {
@@ -64,6 +65,9 @@ export class Produit {
     }
     if (mode === 'global') myrow[4] = '—';
     if (mode === 'canada' || mode === 'global') myrow[6] = myrow[6].slice(myrow[6].indexOf('<div'));
+    if (document.getElementById('custom-tax-picker') && !isHeader) {
+      myrow[3] += `<button type="button" data-select-taxes="produit" data-id="${this.id}" data-taxes="${this.customTaxIds.join(',')}">${t('gestion', 'Custom taxes')} (${this.customTaxIds.length})</button>`;
+    }
     return myrow;
   }
 

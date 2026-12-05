@@ -43,48 +43,16 @@ En cas d'erreur, relisez le message affiché : Gestion refuse notamment les
 codes de TVA inconnus et plusieurs motifs d'exonération ``E`` dans une même
 facture.
 
-Configurer Iopole
------------------
+Configurer Qonto
+----------------
 
-Dans **Mon entreprise** puis **Modifier les informations**, sélectionnez
-**Iopole** comme plateforme et renseignez :
+Le propriétaire configure le profil France dans **Mon entreprise** avec
+l’identifiant API et la clé de son organisation Qonto. Un champ secret vide
+conserve la clé enregistrée. Sur une facture finalisée, **Envoyer via Qonto**
+importe le Factur-X natif. Actualisez le statut pour suivre la transmission.
 
-* Client ID ;
-* Client secret ;
-* Customer ID ;
-* URL de l'API ;
-* URL d'authentification.
-
-Enregistrez la plateforme. Lorsque la configuration est complète, le bouton
-**Envoyer à Iopole** apparaît dans la facture.
-
-.. warning::
-
-   Les identifiants Iopole sont enregistrés pour l'entreprise courante.
-   Réservez l'accès à la configuration aux utilisateurs autorisés et utilisez
-   exclusivement les URL communiquées par le fournisseur.
-
-Limites et responsabilité
--------------------------
-
-La disponibilité d'une plateforme, son statut réglementaire et les exigences
-de facturation peuvent évoluer. Vérifiez vos obligations auprès des sources
-officielles et de vos conseillers. Un PDF classique reste disponible pour les
-entreprises non concernées par le dispositif français.
-
-Sécurité de la plateforme
--------------------------
-
-Seul le propriétaire de l'entreprise peut modifier la configuration Iopole.
-Les utilisateurs qui disposent d'un partage peuvent envoyer les factures
-avec cette configuration, mais ne reçoivent pas ses identifiants. Le secret
-n'est jamais renvoyé dans les réponses de configuration, même au propriétaire.
-Un champ secret laissé vide conserve le secret enregistré ; désactiver la
-plateforme efface sa configuration.
-
-Les deux URL doivent utiliser un nom d'hôte public en HTTPS sur le port 443,
-sans identifiant intégré ni fragment. Les redirections ne sont pas suivies.
-Le client HTTP Nextcloud applique la validation TLS et sa politique réseau ;
-la protection des destinations locales doit rester activée dans les réglages
-système Nextcloud (``allow_local_remote_servers`` désactivé). Une configuration
-historique avec une URL HTTP ou locale doit être corrigée avant un nouvel envoi.
+Dans **Banque → Facturation électronique**, consultez les factures fournisseurs
+et ouvrez les pièces disponibles. Les dépôts de PDF et les factures reçues
+sur le réseau sont distingués. Pour consulter les mouvements, activez la
+lecture bancaire dans les paramètres de l’entreprise puis ouvrez **Banque →
+Opérations bancaires**. Choisissez le compte et le mois.

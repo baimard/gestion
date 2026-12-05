@@ -1,4 +1,3 @@
-import { plainText } from "./text.js";
 import { showSuccess } from "@nextcloud/dialogs";
 import { translate as t } from '@nextcloud/l10n'
 import { configuration, getStats, isconfig, updateEditable } from "./ajaxRequest.js";
@@ -55,6 +54,9 @@ function normalizeCurrencyCode(currencyCode) {
  export var optionDatatable = {
     autoWidth: false,
     stateSave: true,
+    drawCallback(settings) {
+        configureDT(settings.nTable);
+    },
     lengthMenu: [[100, 300, 500, -1], [100, 300, 500, t('gestion', 'All')]],
     language: {
         "search": t('gestion', 'Search'),
@@ -87,15 +89,18 @@ export function globalConfiguration(checkConfig=true){
     }
 
     configuration(getCurrency);
-    configuration(path);
+    if (document.getElementById("theFolder")) configuration(path);
 }
 
 /**
  * 
  */
-export function configureDT() {
-    document.querySelectorAll('.editable').forEach(element => {
+function configureDT(table) {
+    table.querySelectorAll('.editable').forEach(element => {
         element.setAttribute('title', t('gestion', 'Editable (Click to change)'));
+        const cell = element.closest('td');
+        const heading = cell?.closest('table')?.tHead?.rows[0]?.cells[cell.cellIndex];
+        if (heading) element.dataset.placeholder = heading.textContent.trim();
     });
 }
 
@@ -127,7 +132,6 @@ export function LoadDT(DT, response, cls) {
         DT.row.add(c.getDTRow());
     });
     DT.columns.adjust(optionDatatable).draw(true);
-    configureDT();
 }
 
 /**
@@ -164,19 +168,6 @@ export function getCurrency(response) {
         quantityFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: Math.max(0, Math.min(6, Number(myresp.quantity_decimals ?? 2))) });
     } catch {
         cur = new Intl.NumberFormat(defaultCurrencyLocale, { style: 'currency', currency: defaultCurrencyCode, minimumFractionDigits: 2 });
-    }
-}
-
-/**
- * 
- * @param {*} total 
- */
-export function getGlobal() {
-    const settings = document.querySelector('[data-document-settings]');
-    const mentions = document.getElementById('mentions_default');
-    if (mentions && settings) {
-        mentions.textContent = plainText(JSON.parse(settings.dataset.documentSettings).mentions_default);
-        mentions.style.whiteSpace = 'pre-line';
     }
 }
 

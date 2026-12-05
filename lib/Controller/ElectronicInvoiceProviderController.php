@@ -41,10 +41,10 @@ class ElectronicInvoiceProviderController extends Controller {
 	 * @UseSession
 	 */
 	#[UseSession]
-	public function saveConfiguration(string $provider = '', array $credentials = []): DataResponse {
+	public function saveConfiguration(string $provider = '', array $credentials = [], ?int $company = null): DataResponse {
 		try {
 			return new DataResponse(
-				$this->providerService->saveCurrentConfiguration($provider, $credentials)
+				$this->providerService->saveCurrentConfiguration($provider, $credentials, $company)
 			);
 		} catch (\DomainException $e) {
             return new DataResponse(['message' => $e->getMessage()], 403);

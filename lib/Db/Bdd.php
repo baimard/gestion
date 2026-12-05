@@ -6,8 +6,12 @@ use OCP\IDBConnection;
 use OCP\IL10N;
 use OCA\Gestion\Service\BillingMode;
 use OCA\Gestion\Service\QuebecTaxes;
+use OCA\Gestion\Service\StoredText;
+use OCA\Gestion\Service\CompanyTaxes;
 use OCA\Gestion\Service\CommercialMath;
 use OCA\Gestion\Service\BackupFormat;
+use OCA\Gestion\Service\QontoDelivery;
+use OCA\Gestion\Service\QontoApi;
 use OCA\Gestion\Service\DocumentTemplatePolicy;
 use OCA\Gestion\Service\InvoicePaymentMeans;
 use OCA\Gestion\Service\LogoImage;
@@ -45,10 +49,10 @@ class Bdd {
         $rows = $this->execSQLNoJsonReturn($sql, array($idNextcloud));
         foreach ($rows as &$row) {
             $credentials = json_decode((string)($row['einvoice_provider_config'] ?? ''), true);
-            $row['einvoice_configured'] = ($row['einvoice_provider'] ?? '') === 'iopole' && is_array($credentials);
-            foreach (['client_id', 'client_secret', 'customer_id', 'base_url', 'auth_url'] as $key) {
-                if (!is_string($credentials[$key] ?? null) || trim($credentials[$key]) === '') $row['einvoice_configured'] = false;
-            }
+            $row['qonto_configured'] = ($row['einvoice_provider'] ?? '') === 'qonto'
+                && !empty($credentials['login']) && !empty($credentials['client_secret'])
+                && ($credentials['secret_encrypted'] ?? false) === true;
+            $row['qonto_bank_read'] = $row['qonto_configured'] && ($credentials['bank_read'] ?? false) === true;
             unset($row['einvoice_provider_config'], $row['sender_profiles']);
         }
         return json_encode($rows);
@@ -62,6 +66,57 @@ class Bdd {
     public function getCompaniesOwner($User){
         $sql = "SELECT id FROM ".$this->tableprefix."configuration WHERE id_nextcloud = ?";
         return $this->execSQLNoJsonReturn($sql, array($User));
+    }
+
+    public function getTaxCatalog(int $company): array {
+        $rows = $this->execSQLNoJsonReturn('SELECT tax_catalog FROM ' . $this->tableprefix . 'configuration WHERE id = ?', [$company]);
+        return CompanyTaxes::catalog($rows[0]['tax_catalog'] ?? null);
+    }
+
+    public function saveCompanyTax(int $company, string $owner, string $id, string $name, string $rate, bool $remove = false): string {
+        return $this->companyMutation($company, function () use ($company, $owner, $id, $name, $rate, $remove): string {
+            $row = $this->requireRecord('configuration', $company, $company);
+            if ($row['id_nextcloud'] !== $owner || !CompanyTaxes::supported($row['billing_mode'])) {
+                throw new \DomainException('Cannot manage taxes for this company.');
+            }
+            $catalog = CompanyTaxes::catalog($row['tax_catalog']);
+            if (($id !== '' || $remove) && !isset($catalog[$id])) throw new \InvalidArgumentException('Tax not found in this company.');
+            if ($remove) {
+                foreach (['produit', 'devis'] as $table) {
+                    if ($this->execSQLNoJsonReturn('SELECT id FROM ' . $this->tableprefix . $table
+                        . ' WHERE id_configuration = ? AND custom_tax_ids LIKE ?', [$company, '%"' . $id . '"%'])) {
+                        throw new \DomainException('This tax is still used by a product or quote.');
+                    }
+                }
+                unset($catalog[$id]);
+            } else {
+                $definition = CompanyTaxes::definition($name, $rate);
+                foreach ($catalog as $key => $tax) {
+                    if ($key !== $id && mb_strtolower($tax['name']) === mb_strtolower($definition['name'])) {
+                        throw new \InvalidArgumentException('A tax with this name already exists.');
+                    }
+                }
+                $id = $id !== '' ? $id : bin2hex(random_bytes(16));
+                $catalog[$id] = $definition;
+            }
+            $this->db->executeStatement('UPDATE ' . $this->tableprefix . 'configuration SET tax_catalog = ? WHERE id = ?',
+                [json_encode($catalog, JSON_THROW_ON_ERROR), $company]);
+            $this->recordHistory($company, 'update', 'configuration', $company, ['tax' => $id, 'definition' => $catalog[$id] ?? null]);
+            return $id;
+        });
+    }
+
+    public function selectCompanyTaxes(int $company, string $table, int $id, array $ids): void {
+        if (!in_array($table, ['produit', 'devis'], true)) throw new \InvalidArgumentException('Invalid tax selection target.');
+        $this->companyMutation($company, function () use ($company, $table, $id, $ids): void {
+            $this->guardDocument($table, $id, $company);
+            $configuration = $this->requireRecord('configuration', $company, $company);
+            $mode = $table === 'devis' ? $this->requireRecord($table, $id, $company)['billing_mode'] : $configuration['billing_mode'];
+            if (!CompanyTaxes::supported($mode)) throw new \DomainException('Custom taxes are unavailable in this billing mode.');
+            $selection = CompanyTaxes::selection($ids, CompanyTaxes::catalog($configuration['tax_catalog']));
+            $this->execSQLNoData('UPDATE ' . $this->tableprefix . $table . ' SET custom_tax_ids = ? WHERE id = ? AND id_configuration = ?',
+                [json_encode($selection, JSON_THROW_ON_ERROR), $id, $company]);
+        });
     }
 
     public function getSenderProfiles(int $company): array {
@@ -181,7 +236,7 @@ class Bdd {
     }
 
     public function getClientbyiddevis($id, $idNextcloud){
-        $sql = "SELECT * FROM ".$this->tableprefix."devis as d, ".$this->tableprefix."client as c WHERE d.id_client = c.id AND d.id = ? AND d.id_configuration = ?";
+        $sql = "SELECT * FROM ".$this->tableprefix."devis as d, ".$this->tableprefix."client as c WHERE d.id_client = c.id AND d.id_configuration = c.id_configuration AND d.id = ? AND d.id_configuration = ?";
         return $this->execSQL($sql, array($id, $idNextcloud));
     }
 
@@ -199,16 +254,18 @@ class Bdd {
     }
 
     public function getFactures($idNextcloud){
-        $sql = "SELECT ".$this->tableprefix."facture.id, ".$this->tableprefix."facture.locked, ".$this->tableprefix."facture.user_id, ".$this->tableprefix."facture.num, ".$this->tableprefix."facture.date, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.num as dnum, date_paiement, type_paiement, id_devis, nom, prenom, entreprise, ".$this->tableprefix."facture.version, status_paiement FROM (".$this->tableprefix."facture LEFT JOIN ".$this->tableprefix."devis on ".$this->tableprefix."facture.id_devis = ".$this->tableprefix."devis.id AND ".$this->tableprefix."facture.id_configuration = ".$this->tableprefix."devis.id_configuration) LEFT JOIN ".$this->tableprefix."client on ".$this->tableprefix."devis.id_client = ".$this->tableprefix."client.id AND ".$this->tableprefix."devis.id_configuration = ".$this->tableprefix."client.id_configuration  WHERE ".$this->tableprefix."facture.id_configuration = ?";
+        $sql = "SELECT ".$this->tableprefix."facture.id, ".$this->tableprefix."facture.locked, ".$this->tableprefix."facture.user_id, ".$this->tableprefix."facture.num, ".$this->tableprefix."facture.date, ".$this->tableprefix."facture.issued_on, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.num as dnum, date_paiement, type_paiement, id_devis, nom, prenom, entreprise, ".$this->tableprefix."facture.version, status_paiement FROM (".$this->tableprefix."facture LEFT JOIN ".$this->tableprefix."devis on ".$this->tableprefix."facture.id_devis = ".$this->tableprefix."devis.id AND ".$this->tableprefix."facture.id_configuration = ".$this->tableprefix."devis.id_configuration) LEFT JOIN ".$this->tableprefix."client on ".$this->tableprefix."devis.id_client = ".$this->tableprefix."client.id AND ".$this->tableprefix."devis.id_configuration = ".$this->tableprefix."client.id_configuration  WHERE ".$this->tableprefix."facture.id_configuration = ?";
         $rows = $this->execSQLNoJsonReturn($sql, [$idNextcloud]);
         foreach ($rows as &$row) {
-            $row['type_paiement'] = InvoicePaymentMeans::normalizeTransfer((string)$row['type_paiement']);
+            if (!$row['locked']) {
+                $row['type_paiement'] = InvoicePaymentMeans::normalizeTransfer((string)$row['type_paiement'], $row['billing_mode']);
+            }
         }
         return $this->rowsToJson($rows);
     }
 
     public function getOneFacture($numfacture, $idNextcloud){
-        $sql = "SELECT ".$this->tableprefix."facture.id," . $this->tableprefix . "facture.issuer_snapshot," . $this->tableprefix . "facture.locked," . $this->tableprefix . "facture.version," . $this->tableprefix . "facture.num, ".$this->tableprefix."facture.date, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.num as dnum, ".$this->tableprefix."devis.sender_profile, comment, date_paiement, type_paiement, id_devis, nom, prenom, entreprise, legal_one, mail, telephone, adresse, zip_code, city_name, country_code, company_identification, vat_number FROM (".$this->tableprefix."facture LEFT JOIN ".$this->tableprefix."devis on ".$this->tableprefix."facture.id_devis = ".$this->tableprefix."devis.id AND ".$this->tableprefix."facture.id_configuration = ".$this->tableprefix."devis.id_configuration) LEFT JOIN ".$this->tableprefix."client on ".$this->tableprefix."devis.id_client = ".$this->tableprefix."client.id AND ".$this->tableprefix."devis.id_configuration = ".$this->tableprefix."client.id_configuration WHERE ".$this->tableprefix."facture.id = ? AND ".$this->tableprefix."facture.id_configuration = ?";
+        $sql = "SELECT ".$this->tableprefix."facture.id," . $this->tableprefix . "facture.issuer_snapshot," . $this->tableprefix . "facture.locked," . $this->tableprefix . "facture.version," . $this->tableprefix . "facture.num, ".$this->tableprefix."facture.date, ".$this->tableprefix."facture.issued_on, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.num as dnum, ".$this->tableprefix."devis.sender_profile, comment, date_paiement, type_paiement, id_devis, nom, prenom, entreprise, legal_one, mail, telephone, adresse, zip_code, city_name, country_code, company_identification, vat_number FROM (".$this->tableprefix."facture LEFT JOIN ".$this->tableprefix."devis on ".$this->tableprefix."facture.id_devis = ".$this->tableprefix."devis.id AND ".$this->tableprefix."facture.id_configuration = ".$this->tableprefix."devis.id_configuration) LEFT JOIN ".$this->tableprefix."client on ".$this->tableprefix."devis.id_client = ".$this->tableprefix."client.id AND ".$this->tableprefix."devis.id_configuration = ".$this->tableprefix."client.id_configuration WHERE ".$this->tableprefix."facture.id = ? AND ".$this->tableprefix."facture.id_configuration = ?";
         return $this->execSQL($sql, array($numfacture, $idNextcloud));
     }
 
@@ -218,7 +275,7 @@ class Bdd {
     }
 
     public function getOneDevis($numdevis,$idNextcloud){
-        $sql = "SELECT ".$this->tableprefix."devis.id as devisid, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.quebec_tax, ".$this->tableprefix."devis.issuer_snapshot, ".$this->tableprefix."devis.sender_profile, ".$this->quoteLockExpression($this->tableprefix . 'devis')." AS locked, ".$this->tableprefix."devis.version, ".$this->tableprefix."devis.comment, date, num, id_client, ".$this->tableprefix."client.id as clientid, nom, prenom, legal_one, entreprise, telephone, mail, adresse, zip_code, city_name, country_code, company_identification, vat_number, delay FROM ".$this->tableprefix."devis left join ".$this->tableprefix."client on id_client = ".$this->tableprefix."client.id WHERE ".$this->tableprefix."devis.id = ? AND ".$this->tableprefix."devis.id_configuration = ?";
+        $sql = "SELECT ".$this->tableprefix."devis.id as devisid, ".$this->tableprefix."devis.custom_tax_ids, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.quebec_tax, ".$this->tableprefix."devis.issuer_snapshot, ".$this->tableprefix."devis.sender_profile, ".$this->quoteLockExpression($this->tableprefix . 'devis')." AS locked, ".$this->tableprefix."devis.version, ".$this->tableprefix."devis.comment, date, num, id_client, ".$this->tableprefix."client.id as clientid, nom, prenom, legal_one, entreprise, telephone, mail, adresse, zip_code, city_name, country_code, company_identification, vat_number, delay FROM ".$this->tableprefix."devis left join ".$this->tableprefix."client on id_client = ".$this->tableprefix."client.id AND ".$this->tableprefix."client.id_configuration = ".$this->tableprefix."devis.id_configuration WHERE ".$this->tableprefix."devis.id = ? AND ".$this->tableprefix."devis.id_configuration = ?";
         return $this->execSQL($sql, array($numdevis,$idNextcloud));
     }
 
@@ -228,7 +285,9 @@ class Bdd {
             ->selectAlias('pd.id', 'pdid')
             ->selectAlias('p.quebec_tax', 'product_tax')
             ->selectAlias('d.quebec_tax', 'document_tax')
-            ->addSelect('pd.quebec_tax', 'pd.tax_snapshot')
+            ->selectAlias('p.custom_tax_ids', 'product_tax_ids')
+            ->selectAlias('d.custom_tax_ids', 'quote_tax_ids')
+            ->addSelect('pd.quebec_tax', 'pd.tax_snapshot', 'pd.custom_tax_snapshot', 'c.tax_catalog')
             ->addSelect(
                 'd.billing_mode',
                 'p.header',
@@ -246,19 +305,30 @@ class Bdd {
             ->from('gestion_produit', 'p')
             ->innerJoin('p', 'gestion_produit_devis', 'pd', $query->expr()->eq('p.id', 'pd.produit_id'))
             ->innerJoin('pd', 'gestion_devis', 'd', $query->expr()->eq('d.id', 'pd.devis_id'))
+            ->innerJoin('d', 'gestion_configuration', 'c', $query->expr()->eq('c.id', 'd.id_configuration'))
             ->where($query->expr()->eq('d.id', $query->createNamedParameter($numdevis)))
+            ->andWhere($query->expr()->eq('pd.id_configuration', 'd.id_configuration'))
             ->andWhere($query->expr()->eq('d.id_configuration', $query->createNamedParameter($idNextcloud)))
             ->andWhere($query->expr()->eq('p.id_configuration', $query->createNamedParameter($idNextcloud)))
             ->orderBy('pd.order', 'ASC');
 
         $rows = $this->fetchAll($query);
+        $catalog = CompanyTaxes::catalog($rows[0]['tax_catalog'] ?? null);
         foreach ($rows as &$row) {
+            $row['product_tax_ids'] = json_decode($row['product_tax_ids'] ?? '[]', true, 16, JSON_THROW_ON_ERROR);
+            $row['quote_tax_ids'] = json_decode($row['quote_tax_ids'] ?? '[]', true, 16, JSON_THROW_ON_ERROR);
+            $row['custom_taxes'] = [];
+            if (CompanyTaxes::supported($row['billing_mode']) && !$row['header']) {
+                $row['custom_taxes'] = $row['custom_tax_snapshot'] === null
+                    ? CompanyTaxes::forLine($row, $catalog)
+                    : json_decode($row['custom_tax_snapshot'], true, 16, JSON_THROW_ON_ERROR);
+            }
             if ($row['billing_mode'] === 'canada' && !$row['header']) {
                 $row['tax_detail'] = $row['tax_snapshot'] === null
                     ? QuebecTaxes::forLine($row)
                     : json_decode($row['tax_snapshot'], true, 16, JSON_THROW_ON_ERROR);
             }
-            unset($row['tax_snapshot']);
+            unset($row['tax_catalog'], $row['tax_snapshot'], $row['custom_tax_snapshot']);
         }
         return $this->rowsToJson($rows);
     }
@@ -289,15 +359,15 @@ class Bdd {
     public function insertClient($idNextcloud, array $client = []){
         $sql = "INSERT INTO ".$this->tableprefix."client (id_configuration,nom,prenom,legal_one,entreprise,telephone,mail,adresse,zip_code,city_name,country_code,company_identification,vat_number) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)";
         $this->execSQLNoData($sql,array($idNextcloud,
-                                            $client['nom'] ?? $this->l->t('Last name'),
-                                            $client['prenom'] ?? $this->l->t('First name'),
-                                            $this->l->t('Limited company'),
-                                            $client['entreprise'] ?? $this->l->t('Company'),
-                                            $client['telephone'] ?? $this->l->t('Phone number'),
-                                            $client['mail'] ?? $this->l->t('Email'),
-                                            $client['adresse'] ?? $this->l->t('Address'),
-                                            $client['zip_code'] ?? $this->l->t('zip_code'),
-                                            $client['city_name'] ?? $this->l->t('city_name'),
+                                            $client['nom'] ?? '',
+                                            $client['prenom'] ?? '',
+                                            '',
+                                            $client['entreprise'] ?? '',
+                                            $client['telephone'] ?? '',
+                                            $client['mail'] ?? '',
+                                            $client['adresse'] ?? '',
+                                            $client['zip_code'] ?? '',
+                                            $client['city_name'] ?? '',
                                             $client['country_code'] ?? $this->defaultClientCountry((int)$idNextcloud),
                                             '',
                                             ''
@@ -332,13 +402,13 @@ class Bdd {
                                                             delay, billing_mode, quebec_tax
                                                         )
                                                 VALUES (?,?,?,0,'0.1',?,?,?,?,?,?);";
-        $this->execSQLNoData($sql, array((new \DateTimeImmutable())->format('Y-m-d'),$idNextcloud,$this->l->t('Quote number'),$this->l->t('New'),$this->l->t('Comment'),$last,$this->l->t('Offer valid for 1 month from: '), $company['billing_mode'], $company['quebec_tax']));
+        $this->execSQLNoData($sql, array((new \DateTimeImmutable())->format('Y-m-d'),$idNextcloud,$this->l->t('Quote number'),$this->l->t('New'),'',$last,$this->l->t('Offer valid for 1 month from: '), $company['billing_mode'], $company['quebec_tax']));
         return true;
     }
 
     private function mutateInsertFacture($idNextcloud, int $devisId, $datePaiement = null): array {
         $quotes = $this->execSQLNoJsonReturn(
-            "SELECT id, date FROM ".$this->tableprefix."devis WHERE id = ? AND id_configuration = ?",
+            "SELECT id, date, billing_mode FROM ".$this->tableprefix."devis WHERE id = ? AND id_configuration = ?",
             [$devisId, $idNextcloud]
         );
         if (empty($quotes)) {
@@ -357,18 +427,19 @@ class Bdd {
         $paymentDate = $datePaiement ?: $date->modify('+1 month')->format('Y-m-d');
 
         $sql = "INSERT INTO ".$this->tableprefix."facture
-        (date,id_configuration,num,date_paiement,type_paiement,id_devis,user_id)
+        (date,issued_on,id_configuration,num,date_paiement,type_paiement,id_devis,user_id)
         VALUES
-        (?, ?, ?, ?, ?, ?, ?);";
+        (?, ?, ?, ?, ?, ?, ?, ?);";
 
         $this->execSQLNoData(
             $sql,
             array(
                 $quotes[0]['date'],
+                $date->format('Y-m-d'),
                 $idNextcloud,
                 $pref[0]['facture_prefixe']."-".$last,
                 $paymentDate,
-                InvoicePaymentMeans::SEPA,
+                $quotes[0]['billing_mode'] === 'canada' ? '30' : InvoicePaymentMeans::SEPA,
                 $devisId,
                 $last
             )
@@ -398,8 +469,8 @@ class Bdd {
 
         $this->execSQLNoData($sql, array(
             $idNextcloud,
-            $this->l->t('Reference'),
-            $this->l->t('Designation'),
+            '',
+            '',
             $vat,
             $vatCategory,
             $exemptionReasonCode,
@@ -459,7 +530,12 @@ class Bdd {
             $safeData = rtrim($safeData);
             $safeData = $this->normalizeColumnData($column, $safeData);
             if ($table === 'facture' && $column === 'type_paiement') {
-                $safeData = InvoicePaymentMeans::normalizeTransfer($safeData);
+                $invoice = $this->requireRecord('facture', (int)$id, (int)$id_configuration);
+                $quote = $this->requireRecord('devis', (int)$invoice['id_devis'], (int)$id_configuration);
+                if ($safeData === 'interac' && $quote['billing_mode'] !== 'canada') {
+                    throw new \InvalidArgumentException('Interac requires a Canadian invoice.');
+                }
+                $safeData = InvoicePaymentMeans::normalizeTransfer($safeData, $quote['billing_mode']);
             }
 
             $sql = "UPDATE " . $this->tableprefix . $table . " SET $column = ? WHERE id = ? AND id_configuration = ?";
@@ -542,8 +618,11 @@ class Bdd {
             return false;
         }
 
+        if ($column === 'iban' && (!$this->actor || $this->requireRecord('configuration', (int)$idConfiguration, (int)$idConfiguration)['id_nextcloud'] !== $this->actor)) {
+            throw new \DomainException($this->l->t('Only the company owner can change the IBAN.'), 403);
+        }
         $this->freezeLegacyIssuers((int)$idConfiguration);
-        $safeData = $this->normalizeColumnData($column, htmlentities(rtrim($data)));
+        $safeData = $this->normalizeColumnData($column, htmlspecialchars(rtrim($data), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
         $sql = "UPDATE ".$this->tableprefix."configuration SET $column = ? WHERE id = ?";
         $this->execSQLNoData($sql, array($safeData, $idConfiguration));
         return true;
@@ -562,11 +641,11 @@ class Bdd {
         }
         if (in_array($column, ['quantite','prix_unitaire','vat'], true) && (!is_numeric($data) || !is_finite((float)$data) || (float)$data < 0 || ($column === 'vat' && (float)$data > 100))) throw new \InvalidArgumentException('Invalid numeric value.');
         if ($column === 'zip_code') {
-            return substr($data, 0, 20);
+            return mb_substr($data, 0, 20);
         }
 
         if ($column === 'country_code') {
-            return substr($data, 0, 5);
+            return mb_substr($data, 0, 5);
         }
 
         if (in_array($column, ['logo_height', 'logo_header_height', 'logo_footer_height'], true)) {
@@ -607,6 +686,7 @@ class Bdd {
                     BillingMode::check($targetMode);
                     if ($company['billing_mode'] !== $targetMode) throw new \DomainException('The company mode changed.');
                     $res[0]['billing_mode'] = $targetMode;
+                    if (!CompanyTaxes::supported($targetMode)) $res[0]['custom_tax_ids'] = null;
                     $res[0]['quebec_tax'] = $company['quebec_tax'];
                 }
             }
@@ -623,7 +703,7 @@ class Bdd {
                 $id_devis = $createdId;
 
                 foreach ($res_produit_devis as $line) {
-                    unset($line['id'], $line['tax_snapshot']);
+                    unset($line['id'], $line['tax_snapshot'], $line['custom_tax_snapshot']);
                     if ($targetMode !== null) $line['quebec_tax'] = 'inherit';
                     $line['devis_id'] = $id_devis;
                     $q = $this->db->getQueryBuilder();
@@ -703,6 +783,7 @@ class Bdd {
 
     private function mutateGestion_delete($table, $id, $CurrentCompany){
         $this->guardDeletion($table, (int)$id, (int)$CurrentCompany);
+        if ($table === 'facture') $this->db->executeStatement('DELETE FROM *PREFIX*gestion_bank_link WHERE id_configuration=? AND invoice=?', [$CurrentCompany, $id]);
         if ($table === 'devis') {
             foreach ($this->selectProductQuoteRows(['devis_id' => $id, 'id_configuration' => $CurrentCompany]) as $line) $this->gestion_delete('produit_devis', $line['id'], $CurrentCompany);
         }
@@ -712,6 +793,62 @@ class Bdd {
             return true;
         }
         return false;
+    }
+
+    public function bankInvoiceChoices(int $company, string $search, int $page): array {
+        if ($page < 1 || $page > 100000 || mb_strlen($search) > 160) throw new \InvalidArgumentException();
+        $q = $this->db->getQueryBuilder();
+        $q->select('f.id', 'f.num', 'c.entreprise', 'c.nom', 'c.prenom')->from('gestion_facture', 'f')
+            ->leftJoin('f', 'gestion_devis', 'd', 'f.id_devis = d.id AND f.id_configuration = d.id_configuration')
+            ->leftJoin('d', 'gestion_client', 'c', 'd.id_client = c.id AND d.id_configuration = c.id_configuration')
+            ->where($q->expr()->eq('f.id_configuration', $q->createNamedParameter($company)))
+            ->orderBy('f.id','DESC')->setFirstResult(($page-1)*25)->setMaxResults(26);
+        if ($search !== '') {
+            $matches = [];
+            $pattern = '%' . $this->db->escapeLikeParameter($search) . '%';
+            foreach (['f.num', 'c.entreprise', 'c.nom', 'c.prenom'] as $field) {
+                $matches[] = $q->expr()->iLike($field, $q->createNamedParameter($pattern));
+            }
+            $q->andWhere($q->expr()->orX(...$matches));
+        }
+        $rows = $this->fetchAll($q);
+        $items = [];
+        foreach (array_slice($rows, 0, 25) as $row) {
+            $items[] = ['id'=>(int)$row['id'], 'number'=>StoredText::decode((string)$row['num']),
+                'customer'=>StoredText::decode($row['entreprise'] ?: trim($row['prenom'] . ' ' . $row['nom']))];
+        }
+        return ['items'=>$items,'next'=>count($rows)>25 ? $page+1 : null];
+    }
+
+    /** Only links for the selected organization and bank account are visible. */
+    public function bankLinks(int $company, string $scope, array $movements): array {
+        if (!$movements) return [];
+        $slots = implode(',', array_fill(0, count($movements), '?'));
+        $rows = $this->execSQLNoJsonReturn("SELECT b.movement, f.id, f.num FROM *PREFIX*gestion_bank_link b
+            JOIN *PREFIX*gestion_facture f ON b.invoice=f.id AND b.id_configuration=f.id_configuration
+            WHERE b.id_configuration=? AND b.scope_hash=? AND b.movement IN ($slots)", [$company, $scope, ...$movements]);
+        foreach ($rows as &$row) $row['num'] = StoredText::decode((string)$row['num']);
+        return array_column($rows, null, 'movement');
+    }
+
+    public function changeBankLink(int $company, string $login, string $account, string $movement, int $invoice, int $expected): void {
+        $this->companyMutation($company, function () use ($company, $login, $account, $movement, $invoice, $expected) {
+            $owner = $this->requireRecord('configuration', $company, $company);
+            $config = json_decode((string)($owner['einvoice_provider_config'] ?? ''), true);
+            if (!$this->actor || $owner['id_nextcloud'] !== $this->actor || $owner['billing_mode'] !== 'france'
+                || $owner['einvoice_provider'] !== 'qonto' || ($config['login'] ?? '') !== $login || ($config['bank_read'] ?? false) !== true) {
+                throw new \DomainException('Bank account access denied.');
+            }
+            if ($invoice < 0 || $expected < 0) throw new \InvalidArgumentException();
+            if ($invoice) $this->requireRecord('facture', $invoice, $company);
+            $scope = QontoApi::accountScope($login, $account);
+            $existing = (int)($this->bankLinks($company, $scope, [$movement])[$movement]['id'] ?? 0);
+            if ($existing === $invoice) return;
+            if ($existing !== $expected) throw new \DomainException('The invoice link changed. Refresh the transaction.', 409);
+            $key = [$company, $scope, $movement];
+            if ($existing) $this->db->executeStatement('DELETE FROM *PREFIX*gestion_bank_link WHERE id_configuration=? AND scope_hash=? AND movement=?', $key);
+            if ($invoice) $this->db->executeStatement('INSERT INTO *PREFIX*gestion_bank_link (id_configuration,scope_hash,movement,invoice) VALUES (?,?,?,?)', [...$key,$invoice]);
+        });
     }
 
     public function setBillingMode(int $company, string $owner, string $mode, string $tax): void {
@@ -729,20 +866,12 @@ class Bdd {
     public function createCompany($idNextcloud, string $mode = 'global'){
         BillingMode::check($mode);
         $sql = "INSERT INTO ".$this->tableprefix."configuration (entreprise, nom, prenom, legal_one, legal_two, mail, telephone, adresse, path, id_nextcloud,mentions_default,tva_default,devise,facture_prefixe, vat_number, city_name, zip_code, billing_mode, format, changelog) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, '0',?,?,?,?,?,?,?,30200);";
-        $id = $this->execSQLNoData($sql, array( $this->l->t('Your company name'),
-                                         $this->l->t('Your company contact last name'),
-                                         $this->l->t('Your company contact first name'),
-                                         $this->l->t('Company legal information line one'),
-                                         $this->l->t('Company legal information line two'),
-                                         $this->l->t('Your company email'),
-                                         $this->l->t('Your company phone'),
-                                         $this->l->t('Your company address'),
-                                         $idNextcloud, $this->l->t('All Legal mentions, disclaimer or everything you want to place in the footer.'),
-                                         $mode === 'canada' ? 'CAD' : $this->l->t('EUR'),
-                                         $this->l->t('INVOICE'),
-                                         $this->l->t('Your company vat number'),
-                                         $this->l->t('Your company city name'),
-                                         '', $mode, $mode === 'canada' ? (str_starts_with((string)$this->l->getLanguageCode(), 'fr') ? 'fr-CA' : 'en-CA') : 'en-EN'));
+        $format = $mode === 'canada'
+            ? (str_starts_with((string)$this->l->getLanguageCode(), 'fr') ? 'fr-CA' : 'en-CA') : 'en-EN';
+        $id = $this->execSQLNoData($sql, [
+            '', '', '', '', '', '', '', '', $idNextcloud, '',
+            $mode === 'canada' ? 'CAD' : $this->l->t('EUR'), $this->l->t('INVOICE'), '', '', '', $mode, $format,
+        ]);
         return $id;
     }
 
@@ -762,7 +891,7 @@ class Bdd {
         if ($deleted !== 1) {
             return false;
         }
-        foreach (['produit_devis', 'facture', 'devis', 'produit', 'client', 'conf_share', 'history'] as $table) {
+        foreach (['bank_link', 'produit_devis', 'facture', 'devis', 'produit', 'client', 'conf_share', 'history'] as $table) {
             $this->db->executeStatement('DELETE FROM ' . $this->tableprefix . $table . ' WHERE id_configuration = ?', [$idCompany]);
         }
         return true;
@@ -871,6 +1000,16 @@ class Bdd {
             foreach ($companies as $company) {
                 $column = $table === 'configuration' ? 'id' : 'id_configuration';
                 $rows = $this->execSQLNoJsonReturn('SELECT * FROM ' . $this->tableprefix . $table . " WHERE $column = ?", [$company['id']]);
+                if ($table === 'facture') {
+                    $tracking = array_column($this->execSQLNoJsonReturn('SELECT invoice, account_hash, marker FROM *PREFIX*gestion_qonto_delivery WHERE company = ?', [$company['id']]), null, 'invoice');
+                    foreach ($rows as &$invoice) {
+                        $record = $tracking[$invoice['id']] ?? null;
+                        if ($record && $record['account_hash'] !== '') {
+                            $invoice['qonto_tracking'] = $record['account_hash'] . ':' . $record['marker'];
+                        }
+                    }
+                    unset($invoice);
+                }
                 foreach ($rows as &$row) foreach (array_keys($row) as $key) {
                     if (preg_match('/secret|token|password|einvoice_provider_config/i', $key)) unset($row[$key]);
                 }
@@ -909,6 +1048,9 @@ class Bdd {
                             }
                         } elseif ($table === 'configuration' && $field === 'sender_profiles') {
                             $row[$field] = json_encode(SenderProfile::decode($value), JSON_THROW_ON_ERROR);
+                        } elseif (in_array($field, ['tax_catalog', 'custom_tax_ids', 'custom_tax_snapshot'], true)) {
+                            // BackupFormat validated these JSON fields. Preserve tax names verbatim.
+                            continue;
                         } elseif ($field === 'issuer_snapshot' && $value !== null) {
                             $snapshot = json_decode($value, true, 32, JSON_THROW_ON_ERROR);
                             $snapshot = array_intersect_key($snapshot, array_flip(self::ISSUER_FIELDS));
@@ -937,6 +1079,15 @@ class Bdd {
                     foreach ($row as $field => $value) $q->setValue($field, $q->createNamedParameter($value));
                     $q->executeStatement();
                     $maps[$table][$oldId] = $this->db->lastInsertId('*PREFIX*gestion_' . $table);
+                    if ($table === 'facture' && !empty($row['locked'])) {
+                        $quote = $this->requireRecord('devis', (int)$row['id_devis'], (int)$row['id_configuration']);
+                        if ($quote['billing_mode'] === 'france') {
+                            // Portable archives carry a reconciliation hint, never permission to send.
+                            $known = preg_match('/^([a-f0-9]{64}):([a-f0-9]{32})$/D', (string)($source['qonto_tracking'] ?? ''), $match);
+                            $this->db->executeStatement('INSERT INTO *PREFIX*gestion_qonto_delivery (company, invoice, account_hash, marker, accepted) VALUES (?, ?, ?, ?, ?)',
+                                [$row['id_configuration'], $maps[$table][$oldId], $known ? $match[1] : '', $known ? $match[2] : '', $known ? QontoDelivery::SEND_UNCERTAIN : QontoDelivery::RESTORED_UNTRACKED]);
+                        }
+                    }
                 }
             }
             foreach ($maps['configuration'] ?? [] as $id) $this->recordHistory($id, 'restore', 'configuration', $id, ['source' => 'JSON backup']);
@@ -973,9 +1124,12 @@ class Bdd {
         try {
             $row = $this->requireRecord($table, $id, $company);
             $quote = $this->requireRecord('devis', (int)$row['id_devis'], $company);
-            if ($quote['billing_mode'] === 'canada' && !(int)$row['locked']) {
+            if (CompanyTaxes::supported($quote['billing_mode']) && !(int)$row['locked']) {
                 $lines = json_decode($this->getListProduit($quote['id'], $company), true, 512, JSON_THROW_ON_ERROR);
                 foreach ($lines as $line) {
+                    if ($line['header']) continue;
+                    $this->db->executeStatement('UPDATE ' . $this->tableprefix . 'produit_devis SET custom_tax_snapshot = ? WHERE id = ? AND id_configuration = ? AND custom_tax_snapshot IS NULL',
+                        [json_encode($line['custom_taxes'], JSON_THROW_ON_ERROR), $line['pdid'], $company]);
                     if (!isset($line['tax_detail'])) continue;
                     $this->db->executeStatement('UPDATE ' . $this->tableprefix . 'produit_devis SET tax_snapshot = ? WHERE id = ? AND id_configuration = ? AND tax_snapshot IS NULL',
                         [json_encode($line['tax_detail'], JSON_THROW_ON_ERROR), $line['pdid'], $company]);
@@ -987,7 +1141,7 @@ class Bdd {
             }
             if ((int)$row['locked'] === 0) {
                 $paymentMeans = (string)$row['type_paiement'];
-                $normalized = InvoicePaymentMeans::normalizeTransfer($paymentMeans);
+                $normalized = InvoicePaymentMeans::normalizeTransfer($paymentMeans, $quote['billing_mode']);
                 if ($normalized !== $paymentMeans) {
                     $this->execSQLNoData(
                         'UPDATE ' . $this->tableprefix . 'facture SET type_paiement = ? WHERE id = ? AND id_configuration = ?',
@@ -1121,6 +1275,14 @@ class Bdd {
     }
 
     private function rowsToJson(array $rows): string {
+        foreach ($rows as &$row) {
+            foreach (['nom', 'prenom', 'entreprise', 'adresse', 'city_name', 'legal_one', 'num', 'dnum',
+                'reference', 'description', 'comment', 'delay', 'mentions', 'status_paiement'] as $field) {
+                if (isset($row[$field]) && is_string($row[$field])) {
+                    $row[$field] = StoredText::recoverLetters($row[$field]);
+                }
+            }
+        }
         return json_encode($rows);
     }
 

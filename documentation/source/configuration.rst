@@ -24,7 +24,7 @@ Créer et sélectionner une entreprise
 ------------------------------------
 
 Ouvrez **Mon entreprise**, puis utilisez **Créer une nouvelle entreprise**.
-Sélectionnez ensuite l'entreprise souhaitée dans la navigation latérale.
+Sélectionnez ensuite l'entreprise souhaitée dans **Mon entreprise → Paramètres → Facturation**.
 
 Informations générales
 -----------------------
@@ -46,19 +46,19 @@ fenêtre de configuration :
 Identifiants français
 ---------------------
 
-Pour inclure les identifiants qualifiés dans Factur-X :
+Dans **Mon entreprise**, avec le profil **France**, entrez uniquement les numéros :
 
-* saisissez ``SIRET: 12345678901234`` dans **Informations légales 1** ;
-* saisissez ``SIREN: 123456789`` dans **Informations légales 2**.
+* saisissez ``12345678901234`` dans **SIRET** ;
+* saisissez ``123456789`` dans **SIREN**.
 
 Les espaces et séparateurs sont tolérés, mais le SIRET doit contenir 14 chiffres
 et le SIREN 9 chiffres. Si seul un SIRET valide est fourni, Gestion peut en
-déduire le SIREN.
+déduire le SIREN. Les anciennes valeurs préfixées restent utilisables.
 
 Dossier de sauvegarde
 ---------------------
 
-Le champ **Dossier de sauvegarde** de la navigation ouvre le sélecteur de
+Le champ **Dossier de sauvegarde** des paramètres de **Mon entreprise** ouvre le sélecteur de
 dossiers Nextcloud. Les PDF et fichiers Factur-X sont enregistrés sous ce
 dossier, dans un sous-dossier propre au document.
 

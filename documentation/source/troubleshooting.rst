@@ -51,11 +51,11 @@ Si le message indique que le document a été verrouillé avant l'échec,
 rechargez sa page pour voir son état puis réessayez le même envoi après
 correction des paramètres. Il n'est pas nécessaire de le déverrouiller.
 
-Iopole n'est pas proposé dans la facture
------------------------------------------
+Qonto manque sur une facture
+----------------------------
 
-Le bouton apparaît uniquement si les cinq champs de configuration Iopole sont
-remplis et enregistrés pour l'entreprise courante.
+Vérifiez que la facture France est finalisée, que Qonto est configuré et que
+vous êtes connecté comme propriétaire de l’entreprise sélectionnée.
 
 Mode maintenance Nextcloud
 ---------------------------

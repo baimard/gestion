@@ -34,6 +34,15 @@ class CrudController extends Controller {
         return new DataResponse($this->dataService->history($before));
     }
 
+    #[NoAdminRequired]
+    #[UseSession]
+    public function selectTaxes(int $company, string $table, int $id, array $taxes): DataResponse {
+        return $this->result(function () use ($company, $table, $id, $taxes) {
+            $this->dataService->selectTaxes($company, $table, $id, $taxes);
+            return new DataResponse(['saved' => true]);
+        });
+    }
+
     private function result(callable $action) {
         try { return $action(); }
         catch (\DomainException $e) { return new DataResponse(['message' => $e->getMessage()], 409); }

@@ -32,7 +32,7 @@ msgid ""
 "\n"
 "✨ Electronic invoicing is supported in France. Gestion can generate Factur-X invoices that combine a human-readable PDF with structured electronic invoice data.\n"
 "\n"
-"Factur-X files can always be generated and downloaded without using an external platform. Each company can also select and configure a compatible approved electronic invoicing platform.\n"
+"Factur-X files can always be generated and downloaded without using an external platform. Companies using the France profile can connect Qonto for electronic invoicing and optionally view monthly bank transactions.\n"
 "\n"
 "The PDF generation system has also been redesigned to improve document layout, styling, and compatibility.\n"
 "\n"
@@ -103,6 +103,9 @@ msgstr ""
 msgid "3.4.3. Dedicated bank account"
 msgstr ""
 
+msgid "A finalized France invoice is required."
+msgstr ""
+
 msgid "A finalized document protects its profile. Create another profile when your details change."
 msgstr ""
 
@@ -133,22 +136,22 @@ msgstr ""
 msgid "A tax fine of €15 for each omission or inaccuracy on an invoice or equivalent document. The total fine for one invoice cannot exceed one quarter of the amount invoiced or that should have been invoiced (General Tax Code, Article 1737 II)."
 msgstr ""
 
+msgid "A tax with this name already exists."
+msgstr ""
+
 msgid "ADB Unit of Account"
 msgstr ""
 
-msgid "API URL"
+msgid "About"
 msgstr ""
 
-msgid "About"
+msgid "Accepted for processing"
 msgstr ""
 
 msgid "Access and sharing"
 msgstr ""
 
 msgid "Actions"
-msgstr ""
-
-msgid "Activate this option for an automatically generated invoice number. To enter your own invoice number, deactivate this option. The option can be activated and deactivated at any time."
 msgstr ""
 
 msgid "Add"
@@ -193,7 +196,13 @@ msgstr ""
 msgid "All Legal mentions, disclaimer or everything you want to place in the footer."
 msgstr ""
 
+msgid "Allow read-only access to transactions, receipts and bank statements"
+msgstr ""
+
 msgid "Allowed CSS selectors and properties"
+msgstr ""
+
+msgid "Amount"
 msgstr ""
 
 msgid "Amounts excluding VAT, grouped by settlement month."
@@ -206,6 +215,9 @@ msgid "Angolan Kwanza"
 msgstr ""
 
 msgid "Any price reduction earned by the date of the service and directly related to it (General Tax Code, Annex II, Article 242 nonies A, 9° and Commercial Code, Article L.441-3)."
+msgstr ""
+
+msgid "Applicable taxes"
 msgstr ""
 
 msgid "Apply"
@@ -223,6 +235,9 @@ msgstr ""
 msgid "Approval and signature"
 msgstr ""
 
+msgid "Approved"
+msgstr ""
+
 msgid "Approved for Agreement"
 msgstr ""
 
@@ -230,6 +245,9 @@ msgid "Approved platform"
 msgstr ""
 
 msgid "April"
+msgstr ""
+
+msgid "Archived"
 msgstr ""
 
 msgid "Are you sure you want to delete?"
@@ -265,22 +283,34 @@ msgstr ""
 msgid "Attached to this email you will find a new document."
 msgstr ""
 
+msgid "Attachment"
+msgstr ""
+
+msgid "Attachment unavailable."
+msgstr ""
+
+msgid "Attachments"
+msgstr ""
+
 msgid "August"
 msgstr ""
 
 msgid "Australian Dollar"
 msgstr ""
 
-msgid "Authentication URL"
+msgid "Awaiting Qonto client"
 msgstr ""
 
-msgid "Automatically generated invoice number"
+msgid "Awaiting payment"
 msgstr ""
 
 msgid "Azerbaijani Manat"
 msgstr ""
 
 msgid "Back"
+msgstr ""
+
+msgid "Back up every company, including ownership, sharing, document history and connector settings. Nextcloud files are stored separately."
 msgstr ""
 
 msgid "Back up your companies and restore them safely into new companies."
@@ -302,6 +332,24 @@ msgid "Bahraini Dinar"
 msgstr ""
 
 msgid "Bangladeshi Taka"
+msgstr ""
+
+msgid "Bank"
+msgstr ""
+
+msgid "Bank access disabled."
+msgstr ""
+
+msgid "Bank account"
+msgstr ""
+
+msgid "Bank account access denied."
+msgstr ""
+
+msgid "Bank statements"
+msgstr ""
+
+msgid "Bank transactions"
 msgstr ""
 
 msgid "Barbadian Dollar"
@@ -326,12 +374,6 @@ msgid "Bermudian Dollar"
 msgstr ""
 
 msgid "Best regards,"
-msgstr ""
-
-msgid "Beta"
-msgstr ""
-
-msgid "Beta testing is open only to users based in France."
 msgstr ""
 
 msgid "Bhutanese Ngultrum"
@@ -534,16 +576,13 @@ msgstr ""
 msgid "Click here to change the product"
 msgstr ""
 
-msgid "Client ID"
-msgstr ""
-
-msgid "Client secret"
-msgstr ""
-
 msgid "Close"
 msgstr ""
 
 msgid "Close navigation"
+msgstr ""
+
+msgid "Collected"
 msgstr ""
 
 msgid "Colombian Peso"
@@ -564,6 +603,9 @@ msgstr ""
 msgid "Company"
 msgstr ""
 
+msgid "Company access denied."
+msgstr ""
+
 msgid "Company defaults"
 msgstr ""
 
@@ -571,9 +613,6 @@ msgid "Company deleted"
 msgstr ""
 
 msgid "Company details"
-msgstr ""
-
-msgid "Company identification/Siren"
 msgstr ""
 
 msgid "Company legal information line one"
@@ -603,7 +642,13 @@ msgstr ""
 msgid "Company settings sections"
 msgstr ""
 
-msgid "Configuration help"
+msgid "Company taxes"
+msgstr ""
+
+msgid "Completed"
+msgstr ""
+
+msgid "Configure Qonto for this company to continue."
 msgstr ""
 
 msgid "Congolese Franc"
@@ -628,6 +673,12 @@ msgid "Costa Rican Colon"
 msgstr ""
 
 msgid "Could not create the company. Please try again."
+msgstr ""
+
+msgid "Could not download the backup."
+msgstr ""
+
+msgid "Could not save your table preferences."
 msgstr ""
 
 msgid "Country code"
@@ -657,6 +708,9 @@ msgstr ""
 msgid "Creation in progress …"
 msgstr ""
 
+msgid "Credit"
+msgstr ""
+
 msgid "Credit transfer"
 msgstr ""
 
@@ -672,19 +726,31 @@ msgstr ""
 msgid "Currency Select"
 msgstr ""
 
+msgid "Current month"
+msgstr ""
+
 msgid "Custom document CSS"
 msgstr ""
 
 msgid "Custom logo"
 msgstr ""
 
+msgid "Custom taxes"
+msgstr ""
+
 msgid "Customer"
 msgstr ""
 
-msgid "Customer ID"
+msgid "Customer invoice"
+msgstr ""
+
+msgid "Customer invoices"
 msgstr ""
 
 msgid "Customer quote"
+msgstr ""
+
+msgid "Customer receiving the quote."
 msgstr ""
 
 msgid "Customers"
@@ -696,7 +762,19 @@ msgstr ""
 msgid "Danish Krone"
 msgstr ""
 
+msgid "Date"
+msgstr ""
+
 msgid "Date of service"
+msgstr ""
+
+msgid "Date on which the goods or services were supplied."
+msgstr ""
+
+msgid "Date on which the quote was issued."
+msgstr ""
+
+msgid "Date when payment is due."
 msgstr ""
 
 msgid "Date:"
@@ -705,7 +783,16 @@ msgstr ""
 msgid "Dear,"
 msgstr ""
 
+msgid "Debit"
+msgstr ""
+
+msgid "Debit / Credit"
+msgstr ""
+
 msgid "December"
+msgstr ""
+
+msgid "Declined"
 msgstr ""
 
 msgid "Default taxes"
@@ -723,7 +810,22 @@ msgstr ""
 msgid "Deletion is permanent. Companies with finalized documents are protected. Download a backup before deleting a company."
 msgstr ""
 
+msgid "Delivery history"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
 msgid "Designation"
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "Direct deposit"
+msgstr ""
+
+msgid "Discarded"
 msgstr ""
 
 msgid "Discount"
@@ -738,6 +840,9 @@ msgstr ""
 msgid "Document preparation"
 msgstr ""
 
+msgid "Document revision."
+msgstr ""
+
 msgid "Document templates"
 msgstr ""
 
@@ -750,6 +855,9 @@ msgstr ""
 msgid "Double-click a product to select it."
 msgstr ""
 
+msgid "Download"
+msgstr ""
+
 msgid "Download PDF"
 msgstr ""
 
@@ -757,6 +865,9 @@ msgid "Download a backup"
 msgstr ""
 
 msgid "Download a backup of companies you own. Restore it into new companies without replacing existing data."
+msgstr ""
+
+msgid "Download encrypted backup"
 msgstr ""
 
 msgid "Draft"
@@ -769,9 +880,6 @@ msgid "Duplicate"
 msgstr ""
 
 msgid "Duplicated"
-msgstr ""
-
-msgid "E-mail address which appears in the header of the Quote/Invoice."
 msgstr ""
 
 msgid "EUR"
@@ -789,9 +897,6 @@ msgstr ""
 msgid "Egyptian Pound"
 msgstr ""
 
-msgid "Electronic invoice"
-msgstr ""
-
 msgid "Electronic invoice VAT category"
 msgstr ""
 
@@ -802,9 +907,6 @@ msgid "Electronic invoicing"
 msgstr ""
 
 msgid "Electronic invoicing and approved platforms · DGFiP"
-msgstr ""
-
-msgid "Electronic invoicing is only for businesses in France. If your business is not based in France, you can still generate and download simple PDF invoices."
 msgstr ""
 
 msgid "Electronic invoicing platform"
@@ -822,13 +924,25 @@ msgstr ""
 msgid "Empty if not used"
 msgstr ""
 
+msgid "Enable the PHP sodium extension to back up and restore the Gestion database."
+msgstr ""
+
+msgid "Encrypted Gestion backup"
+msgstr ""
+
 msgid "End tour"
+msgstr ""
+
+msgid "Endorsed"
 msgstr ""
 
 msgid "Enter a clear and unique business reference for the quote so it can be identified and linked to an invoice."
 msgstr ""
 
 msgid "Enter a customer contact phone number, preferably with its international country prefix. This is contact information and is not a general mandatory invoice field in France."
+msgstr ""
+
+msgid "Enter a description of the product or service."
 msgstr ""
 
 msgid "Enter a precise description of the supplied product or service. A clear designation is mandatory on French invoices."
@@ -852,13 +966,16 @@ msgstr ""
 msgid "Enter the applicable VAT rate as a number, for example 20 for 20 percent. French invoices must distinguish the applicable VAT rate and related tax amount when VAT applies."
 msgstr ""
 
-msgid "Enter the business identifier. For a French business customer, use the 9-digit SIREN. The customer SIREN is required for French electronic invoicing where applicable from 1 September 2026."
-msgstr ""
-
 msgid "Enter the city or locality of the customer address. It forms part of the mandatory buyer address on French invoices."
 msgstr ""
 
 msgid "Enter the current quote status, for example Draft, Sent, Accepted, Rejected or Expired. An accepted quote can become binding evidence of the agreement."
+msgstr ""
+
+msgid "Enter the customer business identifier, such as a Québec enterprise number (NEQ), if available."
+msgstr ""
+
+msgid "Enter the customer business identifier."
 msgstr ""
 
 msgid "Enter the customer company or legal business name. In France, the buyer identity must appear on invoices."
@@ -870,7 +987,7 @@ msgstr ""
 msgid "Enter the customer first name. Use it with the last name for an individual customer or contact."
 msgstr ""
 
-msgid "Enter the customer intra-Community VAT number when applicable. A French VAT number contains FR, a 2-digit key and the 9-digit SIREN. It is required on French invoices in particular when the business customer is liable for VAT, including reverse charge cases."
+msgid "Enter the customer intra-Community VAT number when applicable."
 msgstr ""
 
 msgid "Enter the customer last name. In France, an individual buyer must be identified by name on the invoice."
@@ -885,7 +1002,10 @@ msgstr ""
 msgid "Enter the invoice number. In France, it is mandatory and must be unique within a chronological, continuous and gap-free sequence."
 msgstr ""
 
-msgid "Enter the legal business name, address and VAT number where applicable. In the two legal information fields, enter “SIRET:” followed by the SIRET and “SIREN:” followed by the SIREN for inclusion in the electronic invoice."
+msgid "Enter the legal business name, address and VAT number where applicable. The company identification fields accept free text. For Factur-X, enter your 14-digit SIRET and 9-digit SIREN when available."
+msgstr ""
+
+msgid "Enter the organization API key for this login."
 msgstr ""
 
 msgid "Enter the payment due date. French business invoices must state the due date or applicable payment terms."
@@ -906,6 +1026,9 @@ msgstr ""
 msgid "Enter the unit price before VAT in the configured invoice currency. The unit price excluding VAT is mandatory on French invoices when line details are required."
 msgstr ""
 
+msgid "Enter the unit price before tax."
+msgstr ""
+
 msgid "Eritrean Nakfa"
 msgstr ""
 
@@ -913,9 +1036,6 @@ msgid "Error generating the XML: "
 msgstr ""
 
 msgid "Error generating the electronic invoice: "
-msgstr ""
-
-msgid "Error sending to Iopole: "
 msgstr ""
 
 msgid "Error when creating PDF."
@@ -960,7 +1080,7 @@ msgstr ""
 msgid "Factur-X XML file generated and saved."
 msgstr ""
 
-msgid "Factur-X generation and download remain available even when no platform is selected. You can chose your preferred platform."
+msgid "Factur-X generation and download remain available without Qonto."
 msgstr ""
 
 msgid "Falkland Islands Pound"
@@ -976,12 +1096,6 @@ msgid "File a European Declaration of Services (DES) on the French customs websi
 msgstr ""
 
 msgid "Finalize and lock"
-msgstr ""
-
-msgid "Finalize and send"
-msgstr ""
-
-msgid "Finalize and send to Iopole?"
 msgstr ""
 
 msgid "Finalize documents and protect linked customer, product and company data."
@@ -1000,9 +1114,6 @@ msgid "First"
 msgstr ""
 
 msgid "First name"
-msgstr ""
-
-msgid "First name appears in the Quote/Invoice header as a contact."
 msgstr ""
 
 msgid "Follow your monthly turnover and annual totals."
@@ -1063,9 +1174,6 @@ msgstr ""
 msgid "France mode can generate a Factur-X PDF with embedded invoice data. If a transaction is covered by the electronic invoicing mandate, send it through an approved platform. Emailing the PDF alone does not fulfil that requirement."
 msgstr ""
 
-msgid "Free text printed on your documents. Enter the GST and QST registration numbers here."
-msgstr ""
-
 msgid "French VAT and Factur-X electronic invoices"
 msgstr ""
 
@@ -1084,6 +1192,9 @@ msgstr ""
 msgid "GST and QST"
 msgstr ""
 
+msgid "GST registration number"
+msgstr ""
+
 msgid "Gambian Dalasi"
 msgstr ""
 
@@ -1100,6 +1211,9 @@ msgid "Georgian Lari"
 msgstr ""
 
 msgid "Gestion"
+msgstr ""
+
+msgid "Gestion database backup"
 msgstr ""
 
 msgid "Gestion is developed and maintained by its author in his free time. Your support helps keep the project active, improve the application and answer users. If Gestion is useful to you, you can support the project by buying the author a coffee. Even a €1 contribution is a meaningful gesture and helps the project move forward."
@@ -1127,15 +1241,6 @@ msgid "Give another Nextcloud user access to this company."
 msgstr ""
 
 msgid "Global"
-msgstr ""
-
-msgid "Global Default VAT rate apply to your Quote/Invoice (globally), to change it, just insert VAT rate amount without the percent sign."
-msgstr ""
-
-msgid "Global currency for the application."
-msgstr ""
-
-msgid "Global default Currency"
 msgstr ""
 
 msgid "Global leaves tax decisions to you. If the French electronic invoicing mandate covers a sale, review the France guide before issuing that invoice."
@@ -1191,6 +1296,9 @@ msgstr ""
 msgid "Help"
 msgstr ""
 
+msgid "Help and project"
+msgstr ""
+
 msgid "Hide company logos when this profile has no logo"
 msgstr ""
 
@@ -1204,9 +1312,6 @@ msgid "How to declare and pay contributions"
 msgstr ""
 
 msgid "Hungarian Forint"
-msgstr ""
-
-msgid "I am looking for beta testers for the Qonto application, with the aim of fully integrating it with Gestion."
 msgstr ""
 
 msgid "IBAN"
@@ -1267,6 +1372,9 @@ msgstr ""
 msgid "Import a Nextcloud contact"
 msgstr ""
 
+msgid "Import awaiting reconciliation"
+msgstr ""
+
 msgid "Import customer"
 msgstr ""
 
@@ -1276,10 +1384,19 @@ msgstr ""
 msgid "Import from Contacts"
 msgstr ""
 
+msgid "Imported"
+msgstr ""
+
 msgid "Importing…"
 msgstr ""
 
 msgid "In My company, you can switch between Global for manual taxes, Canada for Québec GST and QST, and France for Factur-X. Existing documents keep their original tax rules."
+msgstr ""
+
+msgid "In dispute"
+msgstr ""
+
+msgid "In the Qonto web app, select this company, then open Integrations and Partnerships → API key. Copy the API login and secret key. If the organization has no key yet, choose Generate."
 msgstr ""
 
 msgid "In this situation, an invoice for goods or services supplied to a business in an EU Member State must include the wording “Exonération de TVA, article ter 262 du CGI”."
@@ -1303,6 +1420,9 @@ msgstr ""
 msgid "Inside address block"
 msgstr ""
 
+msgid "Interac e-Transfer"
+msgstr ""
+
 msgid "Internal identifier of the Nextcloud user associated with the invoice. It is generated by the application and is not the legal invoice number."
 msgstr ""
 
@@ -1321,19 +1441,34 @@ msgstr ""
 msgid "Intra-community VAT"
 msgstr ""
 
+msgid "Invalid Qonto API credentials."
+msgstr ""
+
+msgid "Invalid Qonto request."
+msgstr ""
+
 msgid "Invoice"
+msgstr ""
+
+msgid "Invoice access denied."
 msgstr ""
 
 msgid "Invoice created from the quote."
 msgstr ""
 
+msgid "Invoice date"
+msgstr ""
+
 msgid "Invoice number"
 msgstr ""
 
-msgid "Invoice prefix"
+msgid "Invoice number already exists in Qonto. Verify it there."
 msgstr ""
 
-msgid "Invoice sent to Iopole! Identifier: "
+msgid "Invoice number or customer"
+msgstr ""
+
+msgid "Invoice prefix"
 msgstr ""
 
 msgid "Invoice template"
@@ -1369,6 +1504,9 @@ msgstr ""
 msgid "Israeli New Shekel"
 msgstr ""
 
+msgid "Issued by the platform"
+msgstr ""
+
 msgid "Issuer"
 msgstr ""
 
@@ -1390,9 +1528,6 @@ msgstr ""
 msgid "Japanese Yen"
 msgstr ""
 
-msgid "Join the beta testing"
-msgstr ""
-
 msgid "Jordanian Dinar"
 msgstr ""
 
@@ -1403,6 +1538,9 @@ msgid "June"
 msgstr ""
 
 msgid "Kazakhstani Tenge"
+msgstr ""
+
+msgid "Keep the encrypted archive with your Nextcloud recovery material. Restoring it requires the same instance secret and a compatible Gestion schema."
 msgstr ""
 
 msgid "Kenyan Shilling"
@@ -1423,9 +1561,6 @@ msgstr ""
 msgid "Last name"
 msgstr ""
 
-msgid "Last name appears in the Quote/Invoice header as a contact."
-msgstr ""
-
 msgid "Last updated on 16 May 2022"
 msgstr ""
 
@@ -1439,12 +1574,6 @@ msgid "Legal One"
 msgstr ""
 
 msgid "Legal Two"
-msgstr ""
-
-msgid "Legal disclaimer/mentions"
-msgstr ""
-
-msgid "Legal disclaimer/mentions you need in your footer - before company information."
 msgstr ""
 
 msgid "Legal information"
@@ -1469,6 +1598,9 @@ msgid "Limited company"
 msgstr ""
 
 msgid "Line taxes"
+msgstr ""
+
+msgid "Link invoice"
 msgstr ""
 
 msgid "Load older changes"
@@ -1499,6 +1631,9 @@ msgid "Macanese Pataca"
 msgstr ""
 
 msgid "Macedonian Denar"
+msgstr ""
+
+msgid "Made available"
 msgstr ""
 
 msgid "Mail"
@@ -1594,6 +1729,9 @@ msgstr ""
 msgid "Mongolian Tögrög"
 msgstr ""
 
+msgid "Month"
+msgstr ""
+
 msgid "Monthly turnover without VAT"
 msgstr ""
 
@@ -1639,6 +1777,12 @@ msgstr ""
 msgid "New companies will be created. Your existing data will not be replaced. Sharing permissions and provider credentials are not restored."
 msgstr ""
 
+msgid "New company"
+msgstr ""
+
+msgid "New tax"
+msgstr ""
+
 msgid "Next"
 msgstr ""
 
@@ -1652,6 +1796,12 @@ msgid "Nigerian Naira"
 msgstr ""
 
 msgid "No Nextcloud contact is available."
+msgstr ""
+
+msgid "No VAT details supplied"
+msgstr ""
+
+msgid "No attachments"
 msgstr ""
 
 msgid "No changes have been recorded yet."
@@ -1669,6 +1819,9 @@ msgstr ""
 msgid "No platform"
 msgstr ""
 
+msgid "No results"
+msgstr ""
+
 msgid "No turnover to display yet."
 msgstr ""
 
@@ -1676,6 +1829,9 @@ msgid "North Korean Won"
 msgstr ""
 
 msgid "Norwegian Krone"
+msgstr ""
+
+msgid "Not imported"
 msgstr ""
 
 msgid "Nothing changed"
@@ -1688,6 +1844,9 @@ msgid "Number formatting"
 msgstr ""
 
 msgid "Number formatting saved."
+msgstr ""
+
+msgid "Number identifying this invoice."
 msgstr ""
 
 msgid "Number of products"
@@ -1711,6 +1870,9 @@ msgstr ""
 msgid "Only the company owner can change document templates. Shared users can view the current configuration."
 msgstr ""
 
+msgid "Only the company owner can change the IBAN."
+msgstr ""
+
 msgid "Only the company owner can configure the electronic invoice platform."
 msgstr ""
 
@@ -1726,16 +1888,40 @@ msgstr ""
 msgid "Open"
 msgstr ""
 
+msgid "Open a finalized invoice to send it via Qonto or refresh its delivery status."
+msgstr ""
+
 msgid "Open a ticket"
+msgstr ""
+
+msgid "Open attachment"
 msgstr ""
 
 msgid "Open navigation"
 msgstr ""
 
+msgid "Open the available actions."
+msgstr ""
+
 msgid "Open this section"
 msgstr ""
 
+msgid "Optional free text. Enter the 14-digit SIRET of the customer establishment, if available."
+msgstr ""
+
+msgid "Optional free text. Enter the nine-digit SIREN of the customer company, if available."
+msgstr ""
+
+msgid "Optional tax registration information supplied by the customer."
+msgstr ""
+
 msgid "Ordinary Québec invoices with GST and QST"
+msgstr ""
+
+msgid "Organization API key"
+msgstr ""
+
+msgid "Other source"
 msgstr ""
 
 msgid "Others questions?"
@@ -1759,6 +1945,9 @@ msgstr ""
 msgid "Page preview"
 msgstr ""
 
+msgid "Paid"
+msgstr ""
+
 msgid "Pakistani Rupee"
 msgstr ""
 
@@ -1774,6 +1963,9 @@ msgstr ""
 msgid "Paraguayan Guarani"
 msgstr ""
 
+msgid "Partially approved"
+msgstr ""
+
 msgid "Passenger transport outside the EU: apply VAT in the country where the greatest part of the journey took place. If more than half of the distance was travelled in France, French VAT applies."
 msgstr ""
 
@@ -1781,6 +1973,15 @@ msgid "Payment card"
 msgstr ""
 
 msgid "Payment date"
+msgstr ""
+
+msgid "Payment sent"
+msgstr ""
+
+msgid "Payment status is managed on the invoice."
+msgstr ""
+
+msgid "Pending"
 msgstr ""
 
 msgid "Personal website of Benjamin AIMARD"
@@ -1807,9 +2008,6 @@ msgstr ""
 msgid "Please create a new product"
 msgstr ""
 
-msgid "Please set in global configuration"
-msgstr ""
-
 msgid "Polish Złoty"
 msgstr ""
 
@@ -1823,6 +2021,9 @@ msgid "Preparing invoices · Revenu Québec"
 msgstr ""
 
 msgid "Preparing the email…"
+msgstr ""
+
+msgid "Preview restoration"
 msgstr ""
 
 msgid "Previous"
@@ -1852,13 +2053,34 @@ msgstr ""
 msgid "QST"
 msgstr ""
 
+msgid "QST registration number"
+msgstr ""
+
 msgid "QUOTE"
 msgstr ""
 
 msgid "Qatari Riyal"
 msgstr ""
 
-msgid "Qonto application: beta testers wanted"
+msgid "Qonto API login"
+msgstr ""
+
+msgid "Qonto documentation"
+msgstr ""
+
+msgid "Qonto e-invoicing is disabled."
+msgstr ""
+
+msgid "Qonto may link or create the invoice recipient during import."
+msgstr ""
+
+msgid "Qonto organization changed."
+msgstr ""
+
+msgid "Qonto request failed."
+msgstr ""
+
+msgid "Qonto requires the France profile."
 msgstr ""
 
 msgid "Quantity"
@@ -1879,6 +2101,9 @@ msgstr ""
 msgid "Quote number or customer"
 msgstr ""
 
+msgid "Quote taxes apply to every product. A tax selected on both the product and the quote is charged once."
+msgstr ""
+
 msgid "Quote template"
 msgstr ""
 
@@ -1894,10 +2119,19 @@ msgstr ""
 msgid "Read the legal notice for France"
 msgstr ""
 
+msgid "Received by the platform"
+msgstr ""
+
+msgid "Received via e-invoicing"
+msgstr ""
+
 msgid "Recipient"
 msgstr ""
 
 msgid "Recipient email"
+msgstr ""
+
+msgid "Recipient unreachable for e-invoicing."
 msgstr ""
 
 msgid "Record receipts in chronological order and include the following details."
@@ -1909,7 +2143,16 @@ msgstr ""
 msgid "Reference or designation"
 msgstr ""
 
+msgid "Refresh Qonto status"
+msgstr ""
+
+msgid "Refused"
+msgstr ""
+
 msgid "Region"
+msgstr ""
+
+msgid "Rejected"
 msgstr ""
 
 msgid "Release notes"
@@ -1924,6 +2167,9 @@ msgstr ""
 msgid "Remove profile logo"
 msgstr ""
 
+msgid "Replace all Gestion data with this backup"
+msgstr ""
+
 msgid "Required"
 msgstr ""
 
@@ -1936,13 +2182,31 @@ msgstr ""
 msgid "Restore default"
 msgstr ""
 
+msgid "Restore failed. Check the archive, instance and server upload limit."
+msgstr ""
+
 msgid "Restore into new companies"
+msgstr ""
+
+msgid "Restore the database"
+msgstr ""
+
+msgid "Restored invoice: verify delivery in Qonto."
+msgstr ""
+
+msgid "Restoring replaces all current Gestion data for every user. Changes made after the backup will be lost. Check any invoices sent to Qonto since the backup before sending them again."
 msgstr ""
 
 msgid "Reverse charge"
 msgstr ""
 
+msgid "Reversed"
+msgstr ""
+
 msgid "Review changes by date and author in the company history."
+msgstr ""
+
+msgid "Review the GST and QST totals and download the invoice PDF."
 msgstr ""
 
 msgid "Review the invoice and download its PDF. French-mode invoices also offer Factur-X."
@@ -1987,9 +2251,6 @@ msgstr ""
 msgid "Save PDF"
 msgstr ""
 
-msgid "Save electronic invoicing platform"
-msgstr ""
-
 msgid "Save folder"
 msgstr ""
 
@@ -2002,6 +2263,9 @@ msgstr ""
 msgid "Save template"
 msgstr ""
 
+msgid "Save the database"
+msgstr ""
+
 msgid "Saved"
 msgstr ""
 
@@ -2009,6 +2273,9 @@ msgid "Saved profile logo"
 msgstr ""
 
 msgid "Saving…"
+msgstr ""
+
+msgid "Scheduled"
 msgstr ""
 
 msgid "Search"
@@ -2041,10 +2308,16 @@ msgstr ""
 msgid "Select a product"
 msgstr ""
 
+msgid "Select an invoice"
+msgstr ""
+
 msgid "Select the company that owns this quote."
 msgstr ""
 
 msgid "Select the customer receiving the quote. For French mandatory quotes, the customer name and address must be stated."
+msgstr ""
+
+msgid "Select the expected means of payment."
 msgstr ""
 
 msgid "Select the expected payment method: cash, cheque, payment card or SEPA credit transfer."
@@ -2068,7 +2341,7 @@ msgstr ""
 msgid "Send document by email"
 msgstr ""
 
-msgid "Send to Iopole"
+msgid "Send via Qonto"
 msgstr ""
 
 msgid "Sender email"
@@ -2087,9 +2360,6 @@ msgid "Sending a quote does not lock it. It remains editable unless a linked inv
 msgstr ""
 
 msgid "Sending finalizes and permanently locks the invoice and its linked quote before the delivery attempt. If delivery fails, they remain locked and you can retry sending. Canceling does not lock or send anything."
-msgstr ""
-
-msgid "Sending the electronic invoice to Iopole"
 msgstr ""
 
 msgid "Separate multiple recipients by \";\""
@@ -2128,10 +2398,10 @@ msgstr ""
 msgid "Short-term hire of a means of transport outside the EU: if the vehicle is made available in France at the start of the hire, French VAT applies."
 msgstr ""
 
-msgid "Show company address in the Quote/Invoice header."
+msgid "Show statements"
 msgstr ""
 
-msgid "Show phone number in the Quote/Invoice header."
+msgid "Show transactions"
 msgstr ""
 
 msgid "Show {menu} entries"
@@ -2173,6 +2443,12 @@ msgstr ""
 msgid "Some required fields are missing"
 msgstr ""
 
+msgid "Sort the screen view. Click a third time to restore document order."
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
 msgid "South African Rand"
 msgstr ""
 
@@ -2191,6 +2467,9 @@ msgstr ""
 msgid "Sri Lankan Rupee"
 msgstr ""
 
+msgid "Statement"
+msgstr ""
+
 msgid "Statistics"
 msgstr ""
 
@@ -2201,6 +2480,9 @@ msgid "Subject"
 msgstr ""
 
 msgid "Subject to VAT"
+msgstr ""
+
+msgid "Submitted"
 msgstr ""
 
 msgid "Subtotal"
@@ -2218,6 +2500,12 @@ msgstr ""
 msgid "Sudanese Pound"
 msgstr ""
 
+msgid "Supplier"
+msgstr ""
+
+msgid "Supplier invoices"
+msgstr ""
+
 msgid "Support Gestion"
 msgstr ""
 
@@ -2228,6 +2516,9 @@ msgid "Support the project"
 msgstr ""
 
 msgid "Surinamese Dollar"
+msgstr ""
+
+msgid "Suspended"
 msgstr ""
 
 msgid "Swazi Lilangeni"
@@ -2248,6 +2539,9 @@ msgstr ""
 msgid "Tajikistani Somoni"
 msgstr ""
 
+msgid "Taken over"
+msgstr ""
+
 msgid "Tanzanian Shilling"
 msgstr ""
 
@@ -2255,6 +2549,9 @@ msgid "Tax"
 msgstr ""
 
 msgid "Tax breakdown"
+msgstr ""
+
+msgid "Tax name"
 msgstr ""
 
 msgid "Tax rate"
@@ -2284,19 +2581,22 @@ msgstr ""
 msgid "Template saved."
 msgstr ""
 
-msgid "Templates"
-msgstr ""
-
 msgid "Templates never execute HTML, JavaScript or PHP. CSS is limited to approved selectors, visual properties and local document content. External resources are forbidden."
 msgstr ""
 
 msgid "Thai Baht"
 msgstr ""
 
+msgid "The Bank menu opens electronic invoicing and monthly bank transactions for Qonto."
+msgstr ""
+
 msgid "The French government provides an online tool to help determine whether your business must use cash register software."
 msgstr ""
 
 msgid "The Gestion application is not cash register software certified by the French state or eligible for a security attestation from the publisher."
+msgstr ""
+
+msgid "The Gestion database has been restored."
 msgstr ""
 
 msgid "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year"
@@ -2309,6 +2609,9 @@ msgid "The application of French VAT depends on the activity, the place of suppl
 msgstr ""
 
 msgid "The backup must be smaller than 20 MB."
+msgstr ""
+
+msgid "The customer tax number is optional. Enter your own GST and QST registration numbers in My company."
 msgstr ""
 
 msgid "The customer’s intra-EU VAT number if they are a taxable person established in another EU Member State (General Tax Code, Annex II, Article 242 nonies A, 2°)."
@@ -2336,6 +2639,9 @@ msgid "The guidance therefore recommends keeping invoices for at least 10 years 
 msgstr ""
 
 msgid "The invoice date (General Tax Code, Annex II, Article 242 nonies A, 6°). In principle, issue the invoice on the day the service is completed (Commercial Code, Article L.441-9)."
+msgstr ""
+
+msgid "The invoice link changed. Refresh the transaction."
 msgstr ""
 
 msgid "The invoice number. Number invoices in a continuous chronological sequence (General Tax Code, Annex II, Article 242 nonies A, 7°)."
@@ -2381,6 +2687,12 @@ msgstr ""
 msgid "The quote or sender profile could not be found in this company."
 msgstr ""
 
+msgid "The save folder and document templates are in My company settings."
+msgstr ""
+
+msgid "The selected company changed."
+msgstr ""
+
 msgid "The selected company changed. Reopen My company before editing its details."
 msgstr ""
 
@@ -2400,6 +2712,12 @@ msgid "There is an error with the format, please check the documentation"
 msgstr ""
 
 msgid "There is an error."
+msgstr ""
+
+msgid "These taxes are added to the selected products or quotes. Changes to a rate apply to drafts."
+msgstr ""
+
+msgid "These two fields accept free text and can be left blank."
 msgstr ""
 
 msgid "They may give up both the simplified micro-enterprise tax regime and the VAT exemption and choose the simplified or standard actual-profit regime. They can then charge VAT and deduct VAT billed by suppliers. Send a letter stating the option to the business tax office responsible for the business."
@@ -2426,25 +2744,34 @@ msgstr ""
 msgid "This invoice and its linked quote are locked. You can still update the payment status from the invoices list and download the PDF."
 msgstr ""
 
-msgid "This is the first line in the footer of your Quote/Invoice with all legal information you need."
-msgstr ""
-
-msgid "This is the name of the company that will appear in the footer of your quote and invoice. For example, you can set: \"Company: Cybercorp\" or just \"Cybercorp\"."
-msgstr ""
-
-msgid "This is the second line in the footer of your Quote/Invoice with all legal information you need."
-msgstr ""
-
 msgid "This line is exempt from VAT. Check that the selected exemption reason matches your situation."
 msgstr ""
 
+msgid "This option controls what Gestion displays. The organization API key keeps its Qonto permissions."
+msgstr ""
+
 msgid "This quote is locked because a linked invoice has been finalized. You can still update its status from the quotes list and download the PDF."
+msgstr ""
+
+msgid "This record is still referenced by another document."
+msgstr ""
+
+msgid "This tax is still used by a product or quote."
 msgstr ""
 
 msgid "To"
 msgstr ""
 
 msgid "To add the main logo, open My company, edit the company details and select Logos."
+msgstr ""
+
+msgid "To approve"
+msgstr ""
+
+msgid "To pay"
+msgstr ""
+
+msgid "To review"
 msgstr ""
 
 msgid "To use this function, the Nextcloud Mail application must be installed and enabled. You must also configure a personal default email account and verify that it is connected and able to send messages."
@@ -2469,6 +2796,15 @@ msgid "Total with taxes"
 msgstr ""
 
 msgid "Total without VAT"
+msgstr ""
+
+msgid "Transaction details"
+msgstr ""
+
+msgid "Transmission awaiting confirmation"
+msgstr ""
+
+msgid "Transmitted"
 msgstr ""
 
 msgid "Trinidad and Tobago Dollar"
@@ -2564,6 +2900,9 @@ msgstr ""
 msgid "United States Dollar"
 msgstr ""
 
+msgid "Unlink invoice"
+msgstr ""
+
 msgid "Urssaf micro-entrepreneur portal"
 msgstr ""
 
@@ -2606,9 +2945,6 @@ msgstr ""
 msgid "Use this column to delete the customer record. Deletion cannot be used to replace legally required invoice retention."
 msgstr ""
 
-msgid "Use “SIRET:” in Legal One and “SIREN:” in Legal Two for these identifiers to be included in the electronic invoice."
-msgstr ""
-
 msgid "User Display Name"
 msgstr ""
 
@@ -2625,6 +2961,9 @@ msgid "VAT Rate"
 msgstr ""
 
 msgid "VAT category (France only)"
+msgstr ""
+
+msgid "VAT details"
 msgstr ""
 
 msgid "VAT exempt"
@@ -2702,6 +3041,9 @@ msgstr ""
 msgid "When opening a ticket, include your Gestion and Nextcloud versions, the steps to reproduce the problem, and what you expected to happen."
 msgstr ""
 
+msgid "Where can I find my Qonto API key?"
+msgstr ""
+
 msgid "Work on movable tangible property outside the EU: the applicable VAT depends on where the property is located. If it is in France, French VAT applies."
 msgstr ""
 
@@ -2715,9 +3057,6 @@ msgid "You can add your company logo here."
 msgstr ""
 
 msgid "Your business address (French General Tax Code, Annex II, Article 242 nonies A, 1° and Commercial Code, Article L.441-3)."
-msgstr ""
-
-msgid "Your company VAT rate"
 msgstr ""
 
 msgid "Your company address"
@@ -2744,9 +3083,6 @@ msgstr ""
 msgid "Your company vat number"
 msgstr ""
 
-msgid "Your feedback will help shape the integration and test real-world workflows. If you would like to take part, contact me and tell me how you use Qonto and Gestion."
-msgstr ""
-
 msgid "Your given names and surname, followed by “micro-entreprise”, “entreprise individuelle” or “EI”, and your trading name if you have one."
 msgstr ""
 
@@ -2768,6 +3104,9 @@ msgstr ""
 msgid "city_name"
 msgstr ""
 
+msgid "excluding VAT"
+msgstr ""
+
 msgid "footer image"
 msgstr ""
 
@@ -2778,6 +3117,9 @@ msgid "for the coffee ;)"
 msgstr ""
 
 msgid "zip_code"
+msgstr ""
+
+msgid "{companies} companies · {quotes} quotes · {invoices} invoices"
 msgstr ""
 
 msgid "{max} entries filtered"

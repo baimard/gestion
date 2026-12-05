@@ -57,7 +57,7 @@ class PersonalMailService {
 		$message->setTo(new Address($recipient));
 		$message->setSubject($subject);
 		$message->setBody($body, false);
-		$message->setAttachments(new Attachment($pdf, html_entity_decode($name), 'application/pdf'));
+		$message->setAttachments(new Attachment($pdf, $name, 'application/pdf'));
 
 		$service->sendMessage($message);
 	}

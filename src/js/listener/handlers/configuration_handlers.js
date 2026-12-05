@@ -63,6 +63,7 @@ export function initializeReleaseAnnouncement() {
 
 export function openFolderPicker() {
     getFilePickerBuilder(chooseFolderLabel)
+        .setContainer('#configuration_modal')
         .allowDirectories(true)
         .setMultiSelect(false)
         .addButton({
@@ -96,6 +97,7 @@ async function updateSelectedFolder(nodes) {
             }),
             body: JSON.stringify({
                 column: 'path',
+                id: Number(theFolder.dataset.company),
                 data: selectedFolder
             })
         });

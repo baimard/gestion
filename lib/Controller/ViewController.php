@@ -106,4 +106,16 @@ class ViewController extends Controller {
 	public function france() {
 		return $this->templateService->information('legalnotice/france');
 	}
+    #[NoAdminRequired, NoCSRFRequired, UseSession]
+    public function electronicInvoices() {
+        return $this->templateService->bankPage('electronicInvoices');
+    }
+    #[NoAdminRequired, NoCSRFRequired, UseSession]
+    public function bankTransactions() {
+        return $this->templateService->bankPage('bankTransactions');
+    }
+    #[NoAdminRequired, NoCSRFRequired, UseSession]
+    public function bankStatements() {
+        return $this->templateService->bankPage('bankStatements');
+    }
 }

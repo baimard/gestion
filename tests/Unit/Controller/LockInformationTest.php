@@ -20,11 +20,11 @@ class LockInformationTest extends TestCase {
         $data = $this->createMock(DataService::class);
         $data->expects($this->once())->method('prepareDocumentForSending')->with('facture', 12)->willReturn(true);
         $pdf = $this->createMock(PdfService::class);
-        $pdf->method('renderPdf')->willReturn('%PDF-test');
+        $pdf->method('mailAttachment')->willReturn(['pdf' => '%PDF-test', 'name' => 'saved.pdf']);
         $mail = $this->createMock(PersonalMailService::class);
         $mail->method('sendPdf')->willThrowException(new \RuntimeException('Delivery unavailable.'));
         $controller = new PdfController('gestion', $this->createMock(IRequest::class), $pdf, $mail, $data);
-        $response = $controller->sendPersonalMail('html','invoice.pdf','subject','body','test@example.test','facture',12);
+        $response = $controller->sendPersonalMail('subject','body','test@example.test','facture',12);
         $this->assertSame(400, $response->getStatus());
         $this->assertTrue($response->getData()['documentLocked']);
         $this->assertSame('Delivery unavailable.', $response->getData()['message']);
@@ -34,46 +34,32 @@ class LockInformationTest extends TestCase {
         $data->expects($this->once())->method('prepareDocumentForSending')->with('devis', 12)->willReturn(false);
         $data->expects($this->never())->method('lockDocument');
         $pdf = $this->createMock(PdfService::class);
-        $pdf->method('renderPdf')->willReturn('%PDF-test');
+        $pdf->method('mailAttachment')->willReturn(['pdf' => '%PDF-test', 'name' => 'saved.pdf']);
         $mail = $this->createMock(PersonalMailService::class);
         $mail->method('sendPdf')->willThrowException(new \RuntimeException('Delivery unavailable.'));
-        $response = (new PdfController('gestion', $this->createMock(IRequest::class), $pdf, $mail, $data))->sendPersonalMail('html', 'quote.pdf', 'subject', 'body', 'test@example.test', 'devis', 12);
+        $response = (new PdfController('gestion', $this->createMock(IRequest::class), $pdf, $mail, $data))->sendPersonalMail('subject', 'body', 'test@example.test', 'devis', 12);
         $this->assertSame(400, $response->getStatus());
         $this->assertFalse($response->getData()['documentLocked']);
     }
 
+    public function testSystemMailUsesTheServerAttachment(): void {
+        $data = $this->createMock(DataService::class);
+        $data->expects(self::once())->method('prepareDocumentForSending')->with('facture', 12)->willReturn(true);
+        $pdf = $this->createMock(PdfService::class);
+        $pdf->expects(self::once())->method('mailAttachment')->with('facture', 12)->willReturn(['pdf'=>'saved bytes', 'name'=>'saved.pdf']);
+        $pdf->expects(self::once())->method('sendPDF')->with('saved bytes','saved.pdf','subject','body','[]','[]')->willReturn(new DataResponse([]));
+        $controller = new PdfController('gestion', $this->createMock(IRequest::class), $pdf, $this->createMock(PersonalMailService::class), $data);
+        self::assertSame(200, $controller->sendPDF('subject','body','[]','[]','facture',12)->getStatus());
+    }
     public function testRejectedFinalizationDoesNotClaimTheDocumentWasLocked(): void {
         $data = $this->createMock(DataService::class);
         $data->method('prepareDocumentForSending')->willThrowException(new \DomainException('Access denied.'));
         $mail = $this->createMock(PersonalMailService::class);
         $mail->expects($this->never())->method('sendPdf');
         $controller = new PdfController('gestion', $this->createMock(IRequest::class), $this->createMock(PdfService::class), $mail, $data);
-        $response = $controller->sendPersonalMail('html','invoice.pdf','subject','body','test@example.test','facture',12);
+        $response = $controller->sendPersonalMail('subject','body','test@example.test','facture',12);
         $this->assertFalse($response->getData()['documentLocked']);
     }
-    public function testIopoleRejectionPreservesTheLockedInformation(): void {
-        $data = $this->createMock(DataService::class);
-        $data->method('getOneFacture')->willReturn('[{"billing_mode":"france"}]');
-        $data->expects($this->once())->method('lockDocument')->with('facture',12);
-        $pdf = $this->createMock(PdfService::class);
-        $pdf->method('sendFacturXToIopole')->willReturn(new DataResponse(['message' => 'Platform rejected document.'], 400));
-        $controller = new PdfController('gestion', $this->createMock(IRequest::class), $pdf, $this->createMock(PersonalMailService::class), $data);
-        $response = $controller->sendFacturXToIopole('invoice.pdf',12);
-        $this->assertSame(400, $response->getStatus());
-        $this->assertTrue($response->getData()['documentLocked']);
-    }
-    public function testCanadianInvoiceCannotBeLockedOrSentByThePlatformEndpoint(): void {
-        $data = $this->createMock(DataService::class);
-        $data->method('getOneFacture')->willReturn('[{"billing_mode":"canada"}]');
-        $data->expects($this->never())->method('lockDocument');
-        $pdf = $this->createMock(PdfService::class);
-        $pdf->expects($this->never())->method('sendFacturXToIopole');
-        $controller = new PdfController('gestion', $this->createMock(IRequest::class), $pdf, $this->createMock(PersonalMailService::class), $data);
-        $response = $controller->sendFacturXToIopole('invoice.pdf',12);
-        $this->assertSame(409, $response->getStatus());
-        $this->assertFalse($response->getData()['documentLocked']);
-    }
-
     public function testLockedActionsReturnAnExplanatoryConflict(): void {
         $data = $this->createMock(DataService::class);
         foreach (['reorderProducts','insertProduitDevis','updateProductVatExemptionReason'] as $method) $data->method($method)->willThrowException(new \DomainException('This record is used by a locked document.'));

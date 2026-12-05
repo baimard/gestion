@@ -56,7 +56,7 @@ class FacturXService
 
         $totals = $this->calculateTotals($products);
 
-        $invoiceDate = new DateTime($invoice->date);
+        $invoiceDate = new DateTime($invoice->issued_on ?? $invoice->date);
         $dueDate     = new DateTime($invoice->date_paiement);
 
         $lineItemsXml = $this->buildLineItems($products);
@@ -331,7 +331,7 @@ XML;
 
     /** Older company, product and customer records contain HTML-encoded text. */
     private static function xmlText(string $value): string {
-        return htmlspecialchars(html_entity_decode($value, ENT_QUOTES, 'UTF-8'), ENT_XML1 | ENT_SUBSTITUTE, 'UTF-8');
+        return htmlspecialchars(StoredText::decode($value), ENT_XML1 | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     public static function currency(object $company): string {
@@ -381,8 +381,9 @@ XML;
         $buyerCountry = htmlspecialchars($customer->country_code ?? 'FR', ENT_XML1);
 		$buyerCompanyId = trim($customer->company_identification ?? '');
 		$buyerVatId = htmlspecialchars(trim($customer->vat_number ?? ''), ENT_XML1);
-		$buyerSiret = ElectronicInvoiceIdentifiers::siretFrom($buyerCompanyId);
-		$buyerSiren = ElectronicInvoiceIdentifiers::sirenFrom($buyerCompanyId);
+		$buyerSiret = ElectronicInvoiceIdentifiers::fieldDigits((string)($customer->legal_one ?? ''), 'SIRET')
+			?: ElectronicInvoiceIdentifiers::siretFrom($buyerCompanyId);
+		$buyerSiren = ElectronicInvoiceIdentifiers::sirenFrom($buyerCompanyId) ?: ElectronicInvoiceIdentifiers::sirenFrom($buyerSiret);
 		$buyerEndpointXml = $this->buildElectronicAddress(
 			$buyerSiren,
 			(string)($customer->mail ?? '')
@@ -414,6 +415,7 @@ XML;
 
         $invoiceDateFormatted = $invoiceDate->format('Ymd');
         $dueDateFormatted = $dueDate->format('Ymd');
+        $serviceDateFormatted = (new DateTime($invoice->date))->format('Ymd');
 		$profileId = self::PROFILE_ID;
 		$businessProcessId = self::BUSINESS_PROCESS_ID;
 		$invoiceNotesXml = $this->buildFrenchInvoiceNotes();
@@ -506,7 +508,7 @@ XML;
         <ram:ApplicableHeaderTradeDelivery>
             <ram:ActualDeliverySupplyChainEvent>
                 <ram:OccurrenceDateTime>
-                    <udt:DateTimeString format="102">{$invoiceDateFormatted}</udt:DateTimeString>
+                    <udt:DateTimeString format="102">{$serviceDateFormatted}</udt:DateTimeString>
                 </ram:OccurrenceDateTime>
             </ram:ActualDeliverySupplyChainEvent>
         </ram:ApplicableHeaderTradeDelivery>

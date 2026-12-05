@@ -6,7 +6,6 @@
             <p><?php p($l->t('Manage your company, documents and data in one place.')); ?></p></div>
         </div>
         <div class="gestion-card-actions">
-            <button type="button" id="HelpSection" aria-label="<?php p($l->t('Help')); ?>"><?php p($l->t('Help')); ?></button>
             <button type="button" id="newCompany"><?php p($l->t('Create new company')); ?></button>
         </div>
     </header>

@@ -1,3 +1,4 @@
+import { preparePrintTables } from './modules/sortTable.js';
 import { sendingNotice, lockedAfterSendNotice } from './modules/documentLockMessages.js';
 import { showMessage } from "@nextcloud/dialogs";
 import { baseUrl } from "./modules/mainFunction.js";
@@ -10,11 +11,12 @@ export function capture(afterCapturefunction, sourceDocument = document) {
   const pdfElement = sourceDocument.getElementById("pdf");
   const pdfName = pdfElement.getAttribute("data-name");
   
-  const folder = sourceDocument.getElementById("theFolder").value;
+  const folder = JSON.parse(sourceDocument.querySelector('[data-document-settings]').dataset.documentSettings).path || '';
   const pdfFolder = pdfElement.getAttribute("data-folder");
   
   const element = sourceDocument.querySelector("#PDFcontent");
   const clonedElement = element.cloneNode(true);
+  preparePrintTables(clonedElement);
   clonedElement.querySelectorAll('[data-html2canvas-ignore]').forEach(el => el.remove());
   const htmlContent = clonedElement.outerHTML;
   
@@ -117,11 +119,7 @@ async function sendDocumentByMail(detailUrl) {
     const pdfName = pdfElement.getAttribute("data-name");
     const isInvoice = Boolean(sourceDocument.getElementById("factureid"));
     const type = isInvoice ? t("gestion", "Invoice") : t("gestion", "Quote");
-    const name = (isInvoice ? t("gestion", "INVOICE") : t("gestion", "QUOTE")) + "_" + pdfName + ".pdf";
     const recipient = sourceDocument.getElementById("mail")?.textContent?.trim() || "";
-    const element = sourceDocument.querySelector("#PDFcontent").cloneNode(true);
-    element.querySelectorAll("[data-html2canvas-ignore]").forEach(node => node.remove());
-
     const email = await showMailConfirmation({
       isInvoice,
       from: status.account?.address || status.account?.label || "",
@@ -138,10 +136,8 @@ async function sendDocumentByMail(detailUrl) {
       method: "POST",
       headers: csrfHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify({
-        html: element.outerHTML,
         table: isInvoice ? 'facture' : 'devis',
         documentId: Number(sourceDocument.querySelector('[data-document-lock]').dataset.id),
-        name,
         to: email.to,
         subject: email.subject,
         body: email.body
@@ -342,7 +338,7 @@ export function captureFacturX(sourceDocument = document) {
   const pdfElement  = sourceDocument.getElementById("pdf");
   const facturxBtn  = sourceDocument.getElementById("facturx");
   const pdfName     = pdfElement.getAttribute("data-name");
-  const folder      = sourceDocument.getElementById("theFolder").value;
+  const folder      = JSON.parse(sourceDocument.querySelector('[data-document-settings]').dataset.documentSettings).path || '';
   const pdfFolder   = pdfElement.getAttribute("data-folder");
   const factureId   = parseInt(facturxBtn.getAttribute("data-factureid"), 10);
 
@@ -390,82 +386,11 @@ export function captureFacturXml(sourceDocument = document) {
   const pdfElement = sourceDocument.getElementById("pdf");
   const facturxBtn = sourceDocument.getElementById("facturx-xml");
   const pdfName    = pdfElement.getAttribute("data-name");
-  const folder     = sourceDocument.getElementById("theFolder").value;
+  const folder     = JSON.parse(sourceDocument.querySelector('[data-document-settings]').dataset.documentSettings).path || '';
   const pdfFolder  = pdfElement.getAttribute("data-folder");
   const factureId  = parseInt(facturxBtn.getAttribute("data-factureid"), 10);
 
   const xmlFileName = t("gestion", "INVOICE") + "_" + pdfName + "_facturx.xml";
 
   return generateFacturXmlRequest(factureId, xmlFileName, folder + "/" + pdfFolder + "/");
-}
-
-/**
- * Génère le PDF Factur-X courant et l'envoie Ã  Iopole.
- */
-export async function sendFacturXToIopole() {
-  if (!await confirmIopoleSending()) return;
-  showMessage(t("gestion", "Sending the electronic invoice to Iopole"));
-
-  const pdfElement = document.getElementById("pdf");
-  const facturxBtn = document.getElementById("facturx-iopole");
-  const pdfName = pdfElement.getAttribute("data-name");
-  const factureId = parseInt(facturxBtn.getAttribute("data-factureid"), 10);
-
-  const name = t("gestion", "INVOICE") + "_" + pdfName + "_facturx.pdf";
-
-  return fetch(baseUrl + '/sendFacturXToIopole', {
-    method: 'POST',
-    headers: csrfHeaders({
-      'Content-Type': 'application/json'
-    }),
-    body: JSON.stringify({
-      name: name,
-      factureId: factureId
-    })
-  })
-  .then(response => {
-    if (!response.ok) {
-      return response.json().then(err => { throw new Error((err.message || t('gestion', 'Unable to send this invoice.')) + (err.documentLocked ? ' ' + lockedAfterSendNotice() : '')); });
-    }
-    return response.json();
-  })
-  .then(data => {
-    showMessage(t("gestion", "Invoice sent to Iopole! Identifier: ") + data.iopoleInvoiceId);
-    if (data.documentLocked) showMessage(lockedAfterSendNotice());
-  })
-  .catch(error => {
-    console.error("Iopole error:", error);
-    showMessage(t("gestion", "Error sending to Iopole: ") + error.message);
-  });
-}
-
-function confirmIopoleSending() {
-  return new Promise(resolve => {
-    const dialog = document.createElement('dialog');
-    dialog.className = 'gestion-workspace-dialog';
-    dialog.setAttribute('aria-labelledby', 'iopole-confirm-title');
-    const title = document.createElement('h2');
-    title.id = 'iopole-confirm-title';
-    title.textContent = t('gestion', 'Finalize and send to Iopole?');
-    const warning = document.createElement('p');
-    warning.className = 'gestion-lock-information';
-    warning.id = 'iopole-lock-warning';
-    dialog.setAttribute('aria-describedby', warning.id);
-    warning.textContent = sendingNotice();
-    const cancel = document.createElement('button');
-    cancel.type = 'button';
-    cancel.textContent = t('gestion', 'Cancel');
-    const send = document.createElement('button');
-    send.type = 'button';
-    send.className = 'primary';
-    send.textContent = t('gestion', 'Finalize and send');
-    let confirmed = false;
-    cancel.addEventListener('click', () => dialog.close());
-    send.addEventListener('click', () => { confirmed = true; dialog.close(); });
-    dialog.addEventListener('close', () => { dialog.remove(); resolve(confirmed); }, {once:true});
-    dialog.append(title, warning, cancel, send);
-    document.body.append(dialog);
-    dialog.showModal();
-    cancel.focus();
-  });
 }

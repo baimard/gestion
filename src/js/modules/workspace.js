@@ -149,7 +149,7 @@ function applyLockedState() {
     const toolbar = document.querySelector('[data-document-lock]');
     if (!toolbar) return;
     const locked = toolbar.dataset.locked === '1';
-    const status = toolbar.querySelector('.gestion-status');
+    const status = toolbar.querySelector('[data-document-status]');
     if (status) status.textContent = locked ? t('gestion', 'Locked document') : t('gestion', 'Draft');
     const lockButton = toolbar.querySelector('#lock-document');
     if (lockButton) lockButton.hidden = locked;

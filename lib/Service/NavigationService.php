@@ -20,6 +20,7 @@ class NavigationService {
 			"templates" => $this->urlGenerator->linkToRouteAbsolute("gestion.documentTemplate.index"),
 			"isConfig" => $this->urlGenerator->linkToRouteAbsolute("gestion.configuration.isConfig"),
 			"electronicInvoices" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.electronicInvoices"),
+			"bankStatements" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.bankStatements"),
 			"bankTransactions" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.bankTransactions"),
 			"statistique" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.statistique"),
 			"legalnotice" => $this->urlGenerator->linkToRouteAbsolute("gestion.view.legalnotice"),

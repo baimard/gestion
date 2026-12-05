@@ -9,7 +9,7 @@ use OCP\IDBConnection;
 
 /** Authenticated, instance-bound snapshot of Gestion's tables. Files live in Nextcloud separately. */
 final class GlobalBackup {
-    private const TABLES = ['configuration', 'client', 'produit', 'devis', 'facture', 'produit_devis', 'conf_share', 'history', 'qonto_delivery'];
+    private const TABLES = ['configuration', 'client', 'produit', 'devis', 'facture', 'produit_devis', 'conf_share', 'history', 'qonto_delivery', 'bank_link'];
     private const BLOCK_SIZE = 1024 * 1024;
     private const MAGIC = "GESTION-BACKUP-1\n";
 
@@ -138,7 +138,10 @@ final class GlobalBackup {
             return [json_decode($json, true, 64, JSON_THROW_ON_ERROR), $block[1]];
         };
         [$layout, $tag] = $next();
-        if ($layout !== $this->layout() || $tag !== SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_PUSH) throw $invalid;
+        $current = $this->layout();
+        $previous = $current;
+        unset($previous['bank_link']);
+        if (($layout !== $current && $layout !== $previous) || $tag !== SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_PUSH) throw $invalid;
         $counts = array_fill_keys(self::TABLES, 0);
         if ($restore) $this->beginSnapshot();
         try {

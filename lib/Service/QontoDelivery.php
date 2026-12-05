@@ -96,9 +96,12 @@ final class QontoDelivery {
                 return ['id' => $remote, 'status' => 'Transmission awaiting confirmation'];
             }
             $this->db->executeStatement('UPDATE ' . self::TABLE . ' SET accepted = 1 WHERE company = ? AND invoice = ?', $key);
-            $status = self::status($read(), true);
+            $row = $read();
+            $status = self::status($row, true);
         }
-        return ['id' => $remote, 'status' => $status];
+        $events = array_map(static fn(array $event) => array_intersect_key($event,
+            array_flip(['status_code', 'timestamp', 'reason', 'reason_message'])), $row['einvoicing_lifecycle_events'] ?? []);
+        return ['id' => $remote, 'status' => $status, 'events' => $events];
     }
 
     private function reconcile(array $config, ?string $marker, string $number): ?string {
@@ -125,7 +128,7 @@ final class QontoDelivery {
     public static function status(array $row, bool $accepted): string {
         $codes = array_map('intval', array_column($row['einvoicing_lifecycle_events'] ?? [], 'status_code'));
         if (array_intersect($codes, [210, 213])) return 'Rejected';
-        if (array_intersect($codes, range(201, 209))) return 'Transmitted';
+        if (array_intersect($codes, range(201, 214))) return 'Transmitted';
         if ($accepted || in_array(200, $codes, true)) return 'Accepted for processing';
         return 'Imported';
     }

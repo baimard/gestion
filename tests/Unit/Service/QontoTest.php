@@ -98,8 +98,10 @@ class QontoTest extends TestCase {
         self::assertSame('Accepted for processing', $delivery->process(self::CONFIG, 2, 4, true)['status']);
         $events = [['status_code'=>201]];
         self::assertSame('Transmitted', $delivery->process(self::CONFIG, 2, 4, true)['status']);
-        $events[] = ['status_code'=>213];
-        self::assertSame('Rejected', $delivery->process(self::CONFIG, 2, 4, false)['status']);
+        $events[] = ['status_code'=>213, 'timestamp'=>'2026-03-01T10:01:00Z', 'reason'=>'Duplicate', 'reason_message'=>'Already received'];
+        $response = $delivery->process(self::CONFIG, 2, 4, false);
+        self::assertSame('Rejected', $response['status']);
+        self::assertSame($events, $response['events']);
         self::assertSame(1, $imports);
         self::assertSame(1, $sends);
     }
@@ -188,6 +190,60 @@ class QontoTest extends TestCase {
         });
         $this->expectException(\DomainException::class);
         $api->transactions(self::CONFIG + ['bank_read'=>true], self::ID, '2026-12-01', '2026-12-05', 2);
+    }
+
+    public function testBankDetailAndStatementsUseOnlyScopedReads(): void {
+        $api = $this->api(function ($method, $path) {
+            self::assertSame('get', $method);
+            if ($path === 'organization') return [200, ['organization'=>['bank_accounts'=>[['id'=>self::ID]]]]];
+            parse_str(parse_url($path, PHP_URL_QUERY), $query);
+            if (str_starts_with($path, 'statements?')) {
+                self::assertSame([self::ID], $query['bank_account_ids']);
+                self::assertSame('02-2024', $query['period_from']);
+                self::assertSame($query['period_from'], $query['period_to']);
+                return [200, ['statements'=>[['bank_account_id'=>self::ID, 'period'=>'02-2024','file'=>['file_name'=>'month.pdf','file_url'=>'https://example.test/month']]], 'meta'=>['next_page'=>2]]];
+            }
+            if (str_starts_with($path, 'transactions?')) {
+                self::assertSame(['pending'], $query['status']);
+                self::assertArrayHasKey('emitted_at_from', $query);
+                return [200, ['transactions'=>[]]];
+            }
+            self::assertSame(['vat_details','attachments'], $query['includes']);
+            return [200, ['transaction'=>['id'=>self::OTHER,'bank_account_id'=>self::ID,'currency'=>'EUR',
+                'attachments'=>[['file_name'=>'receipt.pdf','url'=>'https://example.test/file'],['url'=>'http://example.test/invalid']],
+                'vat_details'=>['items'=>[['rate'=>20,'amount'=>2,'amount_excluding_vat'=>10]]]]]];
+        });
+        $c = self::CONFIG + ['bank_read'=>true];
+        $detail = $api->transaction($c,self::ID,self::OTHER,true);
+        self::assertSame([['name'=>'receipt.pdf','url'=>'https://example.test/file']], $detail['attachments']);
+        self::assertSame(2,$detail['vat'][0]['amount']);
+        self::assertSame(2,$api->statements($c,self::ID,'2024-02',1)['next']);
+        self::assertSame([], $api->transactions($c,self::ID,'2024-02-01','2024-02-29',1,'pending')['items']);
+        foreach (['statements','transaction'] as $name) {
+            try {
+                if ($name === 'statements') $api->statements(self::CONFIG,self::ID,'2024-02',1);
+                else $api->transaction(self::CONFIG,self::ID,self::OTHER);
+                self::fail('Bank access must be enabled');
+            } catch (\DomainException $e) { self::assertSame('Bank access disabled.', $e->getMessage()); }
+        }
+        $this->expectException(\DomainException::class);
+        $api->transaction($c, self::OTHER, self::ID);
+    }
+
+    public function testForeignBankDataIsRejectedEvenOnAnAuthorizedAccountRequest(): void {
+        $api = $this->api(function ($method, $path) {
+            if ($path === 'organization') return [200, ['organization'=>['bank_accounts'=>[['id'=>self::ID]]]]];
+            $row = ['id'=>self::OTHER,'bank_account_id'=>self::OTHER];
+            return str_starts_with($path, 'statements?') ? [200, ['statements'=>[$row]]] : [200, ['transaction'=>$row]];
+        });
+        $c = self::CONFIG + ['bank_read'=>true];
+        foreach (['statement','transaction'] as $name) {
+            try {
+                if ($name === 'statement') $api->statements($c,self::ID,'2024-02',1);
+                else $api->transaction($c,self::ID,self::OTHER,true);
+                self::fail('Foreign bank data exposed.');
+            } catch (\DomainException $e) { self::assertSame('Bank account access denied.', $e->getMessage()); }
+        }
     }
 
     public function testAttachmentIsResolvedFromAuthorizedSupplierInvoice(): void {

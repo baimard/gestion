@@ -196,7 +196,7 @@ msgstr ""
 msgid "All Legal mentions, disclaimer or everything you want to place in the footer."
 msgstr ""
 
-msgid "Allow read-only access to bank transactions"
+msgid "Allow read-only access to transactions, receipts and bank statements"
 msgstr ""
 
 msgid "Allowed CSS selectors and properties"
@@ -233,6 +233,9 @@ msgid "Apply this mode to new quotes? Existing documents keep their tax rules."
 msgstr ""
 
 msgid "Approval and signature"
+msgstr ""
+
+msgid "Approved"
 msgstr ""
 
 msgid "Approved for Agreement"
@@ -284,6 +287,9 @@ msgid "Attachment"
 msgstr ""
 
 msgid "Attachment unavailable."
+msgstr ""
+
+msgid "Attachments"
 msgstr ""
 
 msgid "August"
@@ -338,6 +344,9 @@ msgid "Bank account"
 msgstr ""
 
 msgid "Bank account access denied."
+msgstr ""
+
+msgid "Bank statements"
 msgstr ""
 
 msgid "Bank transactions"
@@ -573,6 +582,9 @@ msgstr ""
 msgid "Close navigation"
 msgstr ""
 
+msgid "Collected"
+msgstr ""
+
 msgid "Colombian Peso"
 msgstr ""
 
@@ -729,6 +741,9 @@ msgstr ""
 msgid "Customer"
 msgstr ""
 
+msgid "Customer invoice"
+msgstr ""
+
 msgid "Customer invoices"
 msgstr ""
 
@@ -795,10 +810,16 @@ msgstr ""
 msgid "Deletion is permanent. Companies with finalized documents are protected. Download a backup before deleting a company."
 msgstr ""
 
+msgid "Delivery history"
+msgstr ""
+
 msgid "Description"
 msgstr ""
 
 msgid "Designation"
+msgstr ""
+
+msgid "Details"
 msgstr ""
 
 msgid "Direct deposit"
@@ -832,6 +853,9 @@ msgid "Dominican Peso"
 msgstr ""
 
 msgid "Double-click a product to select it."
+msgstr ""
+
+msgid "Download"
 msgstr ""
 
 msgid "Download PDF"
@@ -907,6 +931,9 @@ msgid "Encrypted Gestion backup"
 msgstr ""
 
 msgid "End tour"
+msgstr ""
+
+msgid "Endorsed"
 msgstr ""
 
 msgid "Enter a clear and unique business reference for the quote so it can be identified and linked to an invoice."
@@ -1366,6 +1393,9 @@ msgstr ""
 msgid "In My company, you can switch between Global for manual taxes, Canada for Québec GST and QST, and France for Factur-X. Existing documents keep their original tax rules."
 msgstr ""
 
+msgid "In dispute"
+msgstr ""
+
 msgid "In the Qonto web app, select this company, then open Integrations and Partnerships → API key. Copy the API login and secret key. If the organization has no key yet, choose Generate."
 msgstr ""
 
@@ -1435,6 +1465,9 @@ msgstr ""
 msgid "Invoice number already exists in Qonto. Verify it there."
 msgstr ""
 
+msgid "Invoice number or customer"
+msgstr ""
+
 msgid "Invoice prefix"
 msgstr ""
 
@@ -1469,6 +1502,9 @@ msgid "Iraqi Dinar"
 msgstr ""
 
 msgid "Israeli New Shekel"
+msgstr ""
+
+msgid "Issued by the platform"
 msgstr ""
 
 msgid "Issuer"
@@ -1564,6 +1600,9 @@ msgstr ""
 msgid "Line taxes"
 msgstr ""
 
+msgid "Link invoice"
+msgstr ""
+
 msgid "Load older changes"
 msgstr ""
 
@@ -1592,6 +1631,9 @@ msgid "Macanese Pataca"
 msgstr ""
 
 msgid "Macedonian Denar"
+msgstr ""
+
+msgid "Made available"
 msgstr ""
 
 msgid "Mail"
@@ -1756,6 +1798,12 @@ msgstr ""
 msgid "No Nextcloud contact is available."
 msgstr ""
 
+msgid "No VAT details supplied"
+msgstr ""
+
+msgid "No attachments"
+msgstr ""
+
 msgid "No changes have been recorded yet."
 msgstr ""
 
@@ -1915,6 +1963,9 @@ msgstr ""
 msgid "Paraguayan Guarani"
 msgstr ""
 
+msgid "Partially approved"
+msgstr ""
+
 msgid "Passenger transport outside the EU: apply VAT in the country where the greatest part of the journey took place. If more than half of the distance was travelled in France, French VAT applies."
 msgstr ""
 
@@ -1922,6 +1973,12 @@ msgid "Payment card"
 msgstr ""
 
 msgid "Payment date"
+msgstr ""
+
+msgid "Payment sent"
+msgstr ""
+
+msgid "Payment status is managed on the invoice."
 msgstr ""
 
 msgid "Pending"
@@ -2062,6 +2119,9 @@ msgstr ""
 msgid "Read the legal notice for France"
 msgstr ""
 
+msgid "Received by the platform"
+msgstr ""
+
 msgid "Received via e-invoicing"
 msgstr ""
 
@@ -2084,6 +2144,9 @@ msgid "Reference or designation"
 msgstr ""
 
 msgid "Refresh Qonto status"
+msgstr ""
+
+msgid "Refused"
 msgstr ""
 
 msgid "Region"
@@ -2245,6 +2308,9 @@ msgstr ""
 msgid "Select a product"
 msgstr ""
 
+msgid "Select an invoice"
+msgstr ""
+
 msgid "Select the company that owns this quote."
 msgstr ""
 
@@ -2332,6 +2398,9 @@ msgstr ""
 msgid "Short-term hire of a means of transport outside the EU: if the vehicle is made available in France at the start of the hire, French VAT applies."
 msgstr ""
 
+msgid "Show statements"
+msgstr ""
+
 msgid "Show transactions"
 msgstr ""
 
@@ -2398,6 +2467,9 @@ msgstr ""
 msgid "Sri Lankan Rupee"
 msgstr ""
 
+msgid "Statement"
+msgstr ""
+
 msgid "Statistics"
 msgstr ""
 
@@ -2408,6 +2480,9 @@ msgid "Subject"
 msgstr ""
 
 msgid "Subject to VAT"
+msgstr ""
+
+msgid "Submitted"
 msgstr ""
 
 msgid "Subtotal"
@@ -2443,6 +2518,9 @@ msgstr ""
 msgid "Surinamese Dollar"
 msgstr ""
 
+msgid "Suspended"
+msgstr ""
+
 msgid "Swazi Lilangeni"
 msgstr ""
 
@@ -2459,6 +2537,9 @@ msgid "São Tomé and Príncipe Dobra"
 msgstr ""
 
 msgid "Tajikistani Somoni"
+msgstr ""
+
+msgid "Taken over"
 msgstr ""
 
 msgid "Tanzanian Shilling"
@@ -2558,6 +2639,9 @@ msgid "The guidance therefore recommends keeping invoices for at least 10 years 
 msgstr ""
 
 msgid "The invoice date (General Tax Code, Annex II, Article 242 nonies A, 6°). In principle, issue the invoice on the day the service is completed (Commercial Code, Article L.441-9)."
+msgstr ""
+
+msgid "The invoice link changed. Refresh the transaction."
 msgstr ""
 
 msgid "The invoice number. Number invoices in a continuous chronological sequence (General Tax Code, Annex II, Article 242 nonies A, 7°)."
@@ -2714,6 +2798,9 @@ msgstr ""
 msgid "Total without VAT"
 msgstr ""
 
+msgid "Transaction details"
+msgstr ""
+
 msgid "Transmission awaiting confirmation"
 msgstr ""
 
@@ -2813,6 +2900,9 @@ msgstr ""
 msgid "United States Dollar"
 msgstr ""
 
+msgid "Unlink invoice"
+msgstr ""
+
 msgid "Urssaf micro-entrepreneur portal"
 msgstr ""
 
@@ -2871,6 +2961,9 @@ msgid "VAT Rate"
 msgstr ""
 
 msgid "VAT category (France only)"
+msgstr ""
+
+msgid "VAT details"
 msgstr ""
 
 msgid "VAT exempt"
@@ -3009,6 +3102,9 @@ msgid "Zip code"
 msgstr ""
 
 msgid "city_name"
+msgstr ""
+
+msgid "excluding VAT"
 msgstr ""
 
 msgid "footer image"

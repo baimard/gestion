@@ -16,7 +16,7 @@ final class QontoApi {
 
     public function request(array $config, string $path, array $query = [], ?array $post = null): array {
         $url = 'https://thirdparty.qonto.com/v2/' . $path;
-        if ($query) $url .= '?' . http_build_query($query);
+        if ($query) $url .= '?' . preg_replace('/%5B[0-9]+%5D=/', '%5B%5D=', http_build_query($query));
         $options = [
             'headers' => ['Authorization' => $config['login'] . ':' . $config['client_secret'], 'Accept' => 'application/json'],
             'allow_redirects' => false, 'http_errors' => false, 'timeout' => 30,
@@ -75,21 +75,63 @@ final class QontoApi {
         return $items;
     }
 
-    public function transactions(array $config, string $account, string $from, string $to, int $page): array {
+    public static function accountScope(string $login, string $account): string {
+        return hash('sha256', $login . ':' . self::id($account));
+    }
+
+    private function requireAccount(array $config, string $account): void {
         if (!in_array($account, array_column($this->accounts($config), 'id'), true)) throw new \DomainException('Bank account access denied.');
+    }
+
+    private function fileUrl(mixed $url): ?string {
+        return is_string($url) && filter_var($url, FILTER_VALIDATE_URL) && parse_url($url, PHP_URL_SCHEME) === 'https'
+            && !parse_url($url, PHP_URL_USER) ? $url : null;
+    }
+
+    public function statements(array $config, string $account, string $month, int $page): array {
+        $this->requireAccount($config, $account);
+        if (!preg_match('/^(\d{4})-(0[1-9]|1[0-2])$/D', $month, $parts)) throw new \InvalidArgumentException('Invalid month.');
+        $period = $parts[2] . '-' . $parts[1];
+        $data = $this->request($config, 'statements', ['bank_account_ids[]'=>$account, 'period_from'=>$period, 'period_to'=>$period, 'page'=>max(1,$page), 'per_page'=>25]);
+        $items = [];
+        foreach ($data['statements'] as $row) {
+            if (($row['bank_account_id'] ?? null) !== $account) throw new \DomainException('Bank account access denied.');
+            if (($row['period'] ?? '') !== $period) continue;
+            $items[] = ['period'=>$period, 'name'=>$row['file']['file_name'] ?? '', 'url'=>$this->fileUrl($row['file']['file_url'] ?? null)];
+        }
+        return ['items'=>$items, 'next'=>$data['meta']['next_page'] ?? null];
+    }
+
+    public function transaction(array $config, string $account, string $id, bool $details = false): array {
+        $this->requireAccount($config, $account);
+        $row = $this->request($config, 'transactions/' . self::id($id), $details ? ['includes'=>['vat_details','attachments']] : [])['transaction'] ?? [];
+        if (($row['bank_account_id'] ?? null) !== $account || ($row['id'] ?? null) !== $id) throw new \DomainException('Bank account access denied.');
+        $files = [];
+        foreach ($row['attachments'] ?? [] as $file) {
+            $url = $this->fileUrl($file['url'] ?? null);
+            if ($url !== null) $files[] = ['name'=>$file['file_name'] ?? '', 'url'=>$url];
+        }
+        return ['attachments'=>$files, 'currency'=>$row['currency'] ?? '', 'vat'=>array_map(
+            static fn(array $item) => array_intersect_key($item, array_flip(['rate','amount','amount_excluding_vat'])), $row['vat_details']['items'] ?? [])];
+    }
+
+    public function transactions(array $config, string $account, string $from, string $to, int $page, string $status = 'completed'): array {
+        $this->requireAccount($config, $account);
+        if (!in_array($status, ['completed','pending','declined','reversed'], true)) throw new \InvalidArgumentException('Invalid status.');
+        $dateField = $status === 'completed' ? 'settled_at' : 'emitted_at';
         foreach ([$from, $to] as $date) {
             $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $date);
             if (!$parsed || $parsed->format('Y-m-d') !== $date) throw new \InvalidArgumentException('Invalid date.');
         }
         if ($from > $to) throw new \InvalidArgumentException('Invalid date interval.');
         $data = $this->request($config, 'transactions', [
-            'bank_account_id' => $account, 'settled_at_from' => $from . 'T00:00:00Z',
-            'settled_at_to' => $to . 'T23:59:59.999999Z', 'page' => max(1, $page), 'per_page' => 25,
+            'bank_account_id' => $account, 'status[]' => $status, $dateField . '_from' => $from . 'T00:00:00Z',
+            $dateField . '_to' => $to . 'T23:59:59.999999Z', 'page' => max(1, $page), 'per_page' => 25,
         ]);
         $items = [];
         foreach ($data['transactions'] as $row) {
             if (($row['bank_account_id'] ?? null) !== $account) throw new \DomainException('Bank account access denied.');
-            $items[] = array_intersect_key($row, array_flip(['settled_at', 'label', 'side', 'amount', 'currency', 'status']));
+            $items[] = array_intersect_key($row, array_flip(['id', 'emitted_at', 'settled_at', 'label', 'side', 'amount', 'currency', 'status']));
         }
         return ['items' => $items, 'next' => $data['meta']['next_page'] ?? null];
     }

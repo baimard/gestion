@@ -61,3 +61,24 @@ En cas de réponse perdue après la demande de transmission, utilisez
 l’actualisation du statut. Gestion interroge la facture Qonto et ses événements
 de cycle de vie. Si la situation reste indéterminée, vérifiez-la dans Qonto
 avant toute intervention manuelle.
+
+Historique, opérations et relevés Qonto
+---------------------------------------
+
+Sur une facture envoyée, cliquez sur **Actualiser le statut Qonto**, puis ouvrez
+l’historique pour lire les événements datés et le motif d’un refus ou rejet
+lorsque Qonto le communique.
+
+Avec la lecture bancaire activée, le propriétaire peut ouvrir **Banque →
+Opérations bancaires**, choisir le compte, le mois et le statut, puis ouvrir le
+détail du mouvement. Les justificatifs et le détail de TVA dépendent des données
+présentes dans Qonto. Dans **Facture client**, cherchez le numéro ou le client,
+sélectionnez la facture et confirmez l’association. Un mouvement peut être lié à
+une facture et une facture peut recevoir plusieurs mouvements. Le lien peut être
+retiré dans le même écran. Seul Gestion conserve cette association. Le statut
+de paiement de la facture reste géré séparément.
+
+**Banque → Relevés bancaires** donne accès aux PDF émis par Qonto pour le
+compte et le mois choisis. Le mois en cours peut ne pas avoir de relevé.
+La sauvegarde globale chiffrée inclut les associations bancaires. L’export
+portable d’une entreprise ne transporte pas ses associations bancaires.

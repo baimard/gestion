@@ -35,6 +35,7 @@
             $sections[] = [$l->t('Bank'), [
                 ['electronicInvoices', '📨', $l->t('Electronic invoicing')],
                 ['bankTransactions', '🏦', $l->t('Bank transactions')],
+                ['bankStatements', '📄', $l->t('Bank statements')],
             ]];
         }
         $sections[] = [$l->t('Help and project'), [

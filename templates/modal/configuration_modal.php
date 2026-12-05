@@ -90,7 +90,7 @@ $sections['logos'] = $l->t('Logos');
                         <p class="configuration-hint"><?php p($l->t('Qonto may link or create the invoice recipient during import.')); ?></p>
                         <div class="configuration-bank-option">
                             <input type="checkbox" id="qonto-bank" aria-describedby="qonto-bank-hint">
-                            <label for="qonto-bank"><?php p($l->t('Allow read-only access to bank transactions')); ?></label>
+                            <label for="qonto-bank"><?php p($l->t('Allow read-only access to transactions, receipts and bank statements')); ?></label>
                             <p id="qonto-bank-hint" class="configuration-hint"><?php p($l->t('This option controls what Gestion displays. The organization API key keeps its Qonto permissions.')); ?></p>
                         </div>
                     </div>

@@ -31,14 +31,18 @@ final class GlobalBackupTest extends TestCase {
             $store->lockDocument('facture', $invoice, $company);
             $db->executeStatement('INSERT INTO *PREFIX*gestion_qonto_delivery (company,invoice,account_hash,marker) VALUES (?,?,?,?)',
                 [$company, $invoice, str_repeat('0', 64), str_repeat('a', 32)]);
+            $scope = str_repeat('b', 64);
+            $movement = '00000000-0000-4000-8000-000000000001';
+            $db->executeStatement('INSERT INTO *PREFIX*gestion_bank_link (id_configuration,scope_hash,movement,invoice) VALUES (?,?,?,?)', [$company,$scope,$movement,$invoice]);
             $history = $store->history($company);
             $archive = $service->export();
             $bytes = stream_get_contents($archive);
             $this->assertStringNotContainsString($owner, $bytes);
             rewind($archive);
             $counts = $service->read($archive, false);
-            $this->assertCount(9, $counts);
+            $this->assertCount(10, $counts);
             $db->executeStatement('UPDATE *PREFIX*gestion_configuration SET entreprise = ? WHERE id = ?', ['after backup', $company]);
+            $db->executeStatement('DELETE FROM *PREFIX*gestion_bank_link WHERE id_configuration=?', [$company]);
             $broken = tmpfile();
             fwrite($broken, substr($bytes, 0, -5));
             rewind($broken);
@@ -54,6 +58,7 @@ final class GlobalBackupTest extends TestCase {
             $this->assertEquals($company, $store->getCompaniesOwner($owner)[0]['id']);
             $this->assertCount(2, $store->getCompaniesList($otherOwner));
             $this->assertEquals($history, $store->history($company));
+            $this->assertEquals($invoice, $store->bankLinks($company,$scope,[$movement])[$movement]['id']);
             $this->assertNotEmpty($store->requireRecord('facture', $invoice, $company)['locked']);
             $this->assertSame(str_repeat('a', 32), $db->executeQuery('SELECT marker FROM *PREFIX*gestion_qonto_delivery WHERE company=? AND invoice=?', [$company, $invoice])->fetchOne());
         } finally {

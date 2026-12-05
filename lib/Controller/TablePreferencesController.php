@@ -19,10 +19,10 @@ final class TablePreferencesController extends Controller {
     public function save(int $company, string $mode, string $name, array $state): DataResponse {
         $allowed = array_column($this->companies->getCompaniesList(), null, 'id');
         if (!$company || $company !== (int)$this->companies->getCurrentCompany() || !isset($allowed[$company]) || $mode !== ($allowed[$company]['billing_mode'] ?? 'global')) return new DataResponse([], 403);
-        if (in_array($name, ['suppliers', 'transactions'], true)) {
+        if (in_array($name, ['suppliers', 'transactions', 'statements'], true)) {
             if ($mode !== 'france' || !$this->companies->ownsCompany($company)) return new DataResponse([], 403);
             $config = json_decode($this->db->getConfiguration($company), true, 512, JSON_THROW_ON_ERROR)[0] ?? [];
-            $permission = $name === 'transactions' ? 'qonto_bank_read' : 'qonto_configured';
+            $permission = in_array($name, ['transactions', 'statements'], true) ? 'qonto_bank_read' : 'qonto_configured';
             if (empty($config[$permission])) return new DataResponse([], 403);
         }
         try {

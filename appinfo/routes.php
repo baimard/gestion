@@ -92,6 +92,11 @@ return [
         ['name' => 'qonto#status', 'url' => '/qonto/{company}/status', 'verb' => 'GET'],
         ['name' => 'qonto#suppliers', 'url' => '/qonto/{company}/suppliers', 'verb' => 'GET'],
         ['name' => 'qonto#attachment', 'url' => '/qonto/{company}/attachment', 'verb' => 'GET'],
+        ['name' => 'view#bankStatements', 'url' => '/bank/statements', 'verb' => 'GET'],
+        ['name' => 'qonto#invoiceChoices', 'url' => '/qonto/{company}/invoices', 'verb' => 'GET'],
+        ['name' => 'qonto#transaction', 'url' => '/qonto/{company}/transaction', 'verb' => 'GET'],
+        ['name' => 'qonto#linkInvoice', 'url' => '/qonto/{company}/link', 'verb' => 'POST'],
+        ['name' => 'qonto#statements', 'url' => '/qonto/{company}/statements', 'verb' => 'GET'],
         ['name' => 'qonto#accounts', 'url' => '/qonto/{company}/accounts', 'verb' => 'GET'],
         ['name' => 'qonto#transactions', 'url' => '/qonto/{company}/transactions', 'verb' => 'GET'],
     ]

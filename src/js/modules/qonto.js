@@ -1,3 +1,4 @@
+import { fileLink, showBankDetail } from './qontoBankDetail.js';
 import { compareValues, sortTable } from './sortTable.js';
 import { preferences, remember } from './tablePreferences.js';
 import { csrfHeaders } from './csrf.js';
@@ -15,6 +16,7 @@ export function qontoMessage(message) {
         case 'Rejected': return t('gestion', 'Rejected');
         case 'Not imported': return t('gestion', 'Not imported');
         case 'Import awaiting reconciliation': return t('gestion', 'Import awaiting reconciliation');
+        case 'The invoice link changed. Refresh the transaction.': return t('gestion', 'The invoice link changed. Refresh the transaction.');
         case 'Invalid Qonto request.': return t('gestion', 'Invalid Qonto request.');
         case 'Qonto request failed.': return t('gestion', 'Qonto request failed.');
         case 'Company access denied.': return t('gestion', 'Company access denied.');
@@ -44,8 +46,10 @@ const label = code => statusLabels.has(code) ? statusLabels.get(code)() : code;
 
 async function request(company, action, params = {}) {
     const url = OC.generateUrl('/apps/gestion/qonto/' + encodeURIComponent(company) + '/' + action);
-    const response = await fetch(url + '?' + new URLSearchParams(params), {
-        method: action === 'send' ? 'POST' : 'GET', headers: csrfHeaders({ Accept: 'application/json' }), cache: 'no-store',
+    const write = action === 'send' || action === 'link';
+    const response = await fetch(write ? url : url + '?' + new URLSearchParams(params), {
+        method: write ? 'POST' : 'GET', headers: csrfHeaders({ Accept: 'application/json', 'Content-Type': 'application/json' }), cache: 'no-store',
+        ...(write ? {body: JSON.stringify(params)} : {}),
     });
     const data = await response.json();
     if (!response.ok) throw new Error(qontoMessage(data.message || 'Qonto request failed.') + ' (HTTP ' + response.status + ')');
@@ -65,6 +69,40 @@ function button(parent, label, handler, output) {
     parent.append(b);
 }
 
+function eventHistory(events) {
+    const history = document.createElement('details');
+    history.className = 'qonto-events';
+    const title = document.createElement('summary');
+    title.textContent = t('gestion', 'Delivery history') + ' (' + events.length + ')';
+    const list = document.createElement('ol');
+    const names = [
+        t('gestion', 'Submitted'), t('gestion', 'Issued by the platform'), t('gestion', 'Received by the platform'), t('gestion', 'Made available'),
+        t('gestion', 'Taken over'), t('gestion', 'Approved'), t('gestion', 'Partially approved'), t('gestion', 'In dispute'), t('gestion', 'Suspended'),
+        t('gestion', 'Completed'), t('gestion', 'Refused'), t('gestion', 'Payment sent'), t('gestion', 'Collected'), t('gestion', 'Rejected'), t('gestion', 'Endorsed'),
+    ];
+    for (const event of [...events].sort((a,b) => Date.parse(a.timestamp) - Date.parse(b.timestamp))) {
+        const row = document.createElement('li');
+        const name = document.createElement('strong');
+        name.textContent = names[Number(event.status_code)-200] || event.status_code;
+        row.append(name);
+        const date = new Date(event.timestamp);
+        if (event.timestamp && Number.isFinite(date.getTime())) {
+            const time = document.createElement('time');
+            time.dateTime = event.timestamp;
+            time.textContent = date.toLocaleString();
+            row.append(time);
+        }
+        if (event.reason || event.reason_message) {
+            const reason = document.createElement('p');
+            reason.textContent = [event.reason, event.reason_message].filter(Boolean).join(' · ');
+            row.append(reason);
+        }
+        list.append(row);
+    }
+    history.append(title, list);
+    return history;
+}
+
 export function bindQontoDelivery() {
     const panel = document.getElementById('qonto-delivery');
     if (!panel) return;
@@ -74,6 +112,9 @@ export function bindQontoDelivery() {
         buttons.forEach(item => { item.disabled = true; });
         try {
             const data = await request(panel.dataset.company, b.dataset.action, { invoice: panel.dataset.invoice });
+            const history = panel.closest('.gestion-document-toolbar').querySelector('[data-qonto-history]');
+            history.replaceChildren();
+            if (data.events?.length) history.append(eventHistory(data.events));
             output.textContent = [qontoMessage(data.status), data.id].filter(Boolean).join(' · ');
         } catch (error) { output.textContent = error.message; }
         finally { buttons.forEach(item => { item.disabled = false; }); }
@@ -87,17 +128,20 @@ export async function initializeQontoPage() {
     const result = panel.querySelector('[data-results]');
     const call = (operation, params) => request(panel.dataset.company, operation, params);
     const suppliers = action === 'suppliers';
-    const values = item => suppliers
+    const statements = action === 'statements';
+    const values = item => statements ? [item.period, item.name] : suppliers
         ? [item.supplier, item.number, label(item.status), item.network ? t('gestion', 'Received via e-invoicing') : t('gestion', 'Other source')]
-        : [item.settled_at?.slice(0, 10), item.label, label(item.side), item.amount, label(item.status)];
+        : [(item.status === 'completed' ? item.settled_at : item.emitted_at || item.settled_at)?.slice(0, 10), item.label, label(item.side), item.amount, label(item.status)];
     let revision = 0;
+    let currentQuery;
     async function list(params, page = 1, allItems = null) {
         const current = ++revision;
+        currentQuery = {params, page};
         result.textContent = t('gestion', 'Loading records …');
         try {
             const [column, direction] = preferences(action).order?.[0] || [];
             let data;
-            if (Number.isInteger(column) && column >= 0 && column < (suppliers ? 4 : 5)) {
+            if (Number.isInteger(column) && column >= 0 && column < (statements ? 2 : suppliers ? 4 : 5)) {
                 if (!allItems) {
                     allItems = [];
                     let next = 1;
@@ -126,9 +170,9 @@ export async function initializeQontoPage() {
     function render(data, params, page, allItems) {
         result.replaceChildren();
         if (data.items.length) {
-            const headings = suppliers
+            const headings = statements ? [t('gestion', 'Month'), t('gestion', 'Statement'), t('gestion', 'Download')] : suppliers
                 ? [t('gestion', 'Supplier'), t('gestion', 'Invoice number'), t('gestion', 'Status'), t('gestion', 'Source'), t('gestion', 'Attachment')]
-                : [t('gestion', 'Date'), t('gestion', 'Description'), t('gestion', 'Debit / Credit'), t('gestion', 'Amount'), t('gestion', 'Status')];
+                : [t('gestion', 'Date'), t('gestion', 'Description'), t('gestion', 'Debit / Credit'), t('gestion', 'Amount'), t('gestion', 'Status'), t('gestion', 'Details')];
             const table = document.createElement('table');
             const header = table.createTHead().insertRow();
             for (const heading of headings) {
@@ -141,9 +185,23 @@ export async function initializeQontoPage() {
             for (const item of data.items) {
                 const row = body.insertRow();
                 const cells = values(item);
-                if (!suppliers) cells[3] = [item.amount, item.currency].join(' ');
+                if (action === 'transactions') cells[3] = [item.amount, item.currency].join(' ');
                 for (const value of cells) row.insertCell().textContent = value ?? '';
-                if (suppliers) {
+                if (statements) {
+                    const cell = row.insertCell();
+                    if (item.url) cell.append(fileLink({url: item.url, name: t('gestion', 'Download PDF')}));
+                } else if (!suppliers) {
+                    const cell = row.insertCell();
+                    if (item.invoice) {
+                        const linked = document.createElement('a');
+                        linked.className = 'qonto-linked-invoice';
+                        linked.textContent = item.invoice.num || '#' + item.invoice.id;
+                        linked.href = OC.generateUrl('/apps/gestion/facture/' + Number(item.invoice.id) + '/show');
+                        cell.append(linked);
+                    }
+                    button(cell, t('gestion', 'Transaction details'), () => showBankDetail(panel.querySelector('dialog'), item, params.account, call,
+                        () => list(currentQuery.params, currentQuery.page)), result);
+                } else {
                     const cell = row.insertCell();
                     if (item.attachment) button(cell, t('gestion', 'Open attachment'), async () => {
                         const { url } = await call('attachment', { invoice: item.id });
@@ -152,7 +210,7 @@ export async function initializeQontoPage() {
                 }
             }
             result.append(table);
-            sortTable(table, action, suppliers ? [4] : [], () => list(params, 1, allItems));
+            sortTable(table, action, statements ? [2] : suppliers ? [4] : [5], () => list(params, 1, allItems));
         } else {
             result.textContent = t('gestion', 'No results');
         }
@@ -164,9 +222,10 @@ export async function initializeQontoPage() {
             await list({});
             return;
         }
-        const form = panel.querySelector('form');
+        const form = panel.querySelector('#qonto-filters');
         const month = form.elements.month;
         const account = form.elements.account;
+        const status = form.elements.status;
         let rolling = true;
         const setCurrentMonth = () => {
             rolling = true;
@@ -175,15 +234,17 @@ export async function initializeQontoPage() {
         };
         const refresh = async () => {
             if (!form.reportValidity()) return;
-            await remember(action, {account: account.value, month: rolling ? 'current' : month.value});
+            await remember(action, {account: account.value, month: rolling ? 'current' : month.value, ...(status ? {status: status.value} : {})});
             const [year, selected] = month.value.split('-').map(Number);
             const end = new Date(year, selected, 0).getDate();
             try {
-                await list({ account: account.value, from: month.value + '-01', to: month.value + '-' + end });
+                await list(statements ? {account: account.value, month: month.value} :
+                    {account: account.value, status: status.value, from: month.value + '-01', to: month.value + '-' + end});
             } catch (error) { result.textContent = error.message; }
         };
         setCurrentMonth();
         const saved = preferences(action);
+        if (status && saved.status) status.value = saved.status;
         if (saved.month && saved.month !== 'current') { month.value = saved.month; rolling = false; }
         month.addEventListener('input', () => { rolling = false; });
         form.onsubmit = event => { event.preventDefault(); refresh(); };

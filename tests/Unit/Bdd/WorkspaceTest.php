@@ -103,6 +103,36 @@ class WorkspaceTest extends TestCase {
     }
     public static function restoredDeliveryStates(): array { return [[true], [false]]; }
 
+    public function testBankInvoiceAssociationIsLocalScopedAndReversible(): void {
+        $fixture = $this->fixture();
+        $invoice = (int)$this->db->insertFacture($this->company,$fixture['quote'])['id'];
+        $before = $this->db->requireRecord('facture', $invoice, $this->company);
+        $this->connection->executeStatement('UPDATE *PREFIX*gestion_configuration SET billing_mode=?, einvoice_provider=?, einvoice_provider_config=? WHERE id=?',
+            ['france','qonto',json_encode(['login'=>'fixture','bank_read'=>true]),$this->company]);
+        $account = '00000000-0000-4000-8000-000000000001';
+        $movement = '00000000-0000-4000-8000-000000000002';
+        $scope = \OCA\Gestion\Service\QontoApi::accountScope('fixture', $account);
+        $change = fn($target,$expected) => $this->db->changeBankLink($this->company,'fixture',$account,$movement,$target,$expected);
+        $change($invoice,0);
+        $change($invoice,0);
+        self::assertEquals($invoice,$this->db->bankLinks($this->company,$scope,[$movement])[$movement]['id']);
+        self::assertSame([], $this->db->bankLinks($this->company,'different account',[$movement]));
+        self::assertSame([], $this->db->bankLinks($this->company+1,$scope,[$movement]));
+        self::assertSame($invoice, $this->db->bankInvoiceChoices($this->company,'Ada',1)['items'][0]['id']);
+        try { $change(0,0); self::fail('Expected stale link conflict'); }
+        catch (\DomainException $e) { self::assertSame(409,$e->getCode()); }
+        $this->db->createCompany($this->owner,'france');
+        $other = (int)$this->connection->executeQuery('SELECT MAX(id) FROM *PREFIX*gestion_configuration WHERE id_nextcloud=?',[$this->owner])->fetchOne();
+        $this->db->insertDevis($other);
+        $quote = (int)json_decode($this->db->getDevis($other),true)[0]['id'];
+        $foreign = (int)$this->db->insertFacture($other,$quote)['id'];
+        try { $change($foreign,$invoice); self::fail('Expected company isolation'); }
+        catch (\InvalidArgumentException $e) { self::assertSame('Record not found in this company.', $e->getMessage()); }
+        $change(0,$invoice);
+        self::assertSame([], $this->db->bankLinks($this->company,$scope,[$movement]));
+        self::assertSame($before, $this->db->requireRecord('facture',$invoice,$this->company));
+    }
+
     private function fixture(): array {
         $this->db->insertClient($this->company, ['nom' => 'Test;new\nline', 'prenom' => 'Ada', 'mail' => 'ada@example.test']);
         $client = json_decode($this->db->getClients($this->company), true)[0]['id'];

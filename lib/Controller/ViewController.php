@@ -114,4 +114,8 @@ class ViewController extends Controller {
     public function bankTransactions() {
         return $this->templateService->bankPage('bankTransactions');
     }
+    #[NoAdminRequired, NoCSRFRequired, UseSession]
+    public function bankStatements() {
+        return $this->templateService->bankPage('bankStatements');
+    }
 }

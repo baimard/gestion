@@ -11,6 +11,7 @@ use OCA\Gestion\Service\CompanyTaxes;
 use OCA\Gestion\Service\CommercialMath;
 use OCA\Gestion\Service\BackupFormat;
 use OCA\Gestion\Service\QontoDelivery;
+use OCA\Gestion\Service\QontoApi;
 use OCA\Gestion\Service\DocumentTemplatePolicy;
 use OCA\Gestion\Service\InvoicePaymentMeans;
 use OCA\Gestion\Service\LogoImage;
@@ -782,6 +783,7 @@ class Bdd {
 
     private function mutateGestion_delete($table, $id, $CurrentCompany){
         $this->guardDeletion($table, (int)$id, (int)$CurrentCompany);
+        if ($table === 'facture') $this->db->executeStatement('DELETE FROM *PREFIX*gestion_bank_link WHERE id_configuration=? AND invoice=?', [$CurrentCompany, $id]);
         if ($table === 'devis') {
             foreach ($this->selectProductQuoteRows(['devis_id' => $id, 'id_configuration' => $CurrentCompany]) as $line) $this->gestion_delete('produit_devis', $line['id'], $CurrentCompany);
         }
@@ -791,6 +793,62 @@ class Bdd {
             return true;
         }
         return false;
+    }
+
+    public function bankInvoiceChoices(int $company, string $search, int $page): array {
+        if ($page < 1 || $page > 100000 || mb_strlen($search) > 160) throw new \InvalidArgumentException();
+        $q = $this->db->getQueryBuilder();
+        $q->select('f.id', 'f.num', 'c.entreprise', 'c.nom', 'c.prenom')->from('gestion_facture', 'f')
+            ->leftJoin('f', 'gestion_devis', 'd', 'f.id_devis = d.id AND f.id_configuration = d.id_configuration')
+            ->leftJoin('d', 'gestion_client', 'c', 'd.id_client = c.id AND d.id_configuration = c.id_configuration')
+            ->where($q->expr()->eq('f.id_configuration', $q->createNamedParameter($company)))
+            ->orderBy('f.id','DESC')->setFirstResult(($page-1)*25)->setMaxResults(26);
+        if ($search !== '') {
+            $matches = [];
+            $pattern = '%' . $this->db->escapeLikeParameter($search) . '%';
+            foreach (['f.num', 'c.entreprise', 'c.nom', 'c.prenom'] as $field) {
+                $matches[] = $q->expr()->iLike($field, $q->createNamedParameter($pattern));
+            }
+            $q->andWhere($q->expr()->orX(...$matches));
+        }
+        $rows = $this->fetchAll($q);
+        $items = [];
+        foreach (array_slice($rows, 0, 25) as $row) {
+            $items[] = ['id'=>(int)$row['id'], 'number'=>StoredText::decode((string)$row['num']),
+                'customer'=>StoredText::decode($row['entreprise'] ?: trim($row['prenom'] . ' ' . $row['nom']))];
+        }
+        return ['items'=>$items,'next'=>count($rows)>25 ? $page+1 : null];
+    }
+
+    /** Only links for the selected organization and bank account are visible. */
+    public function bankLinks(int $company, string $scope, array $movements): array {
+        if (!$movements) return [];
+        $slots = implode(',', array_fill(0, count($movements), '?'));
+        $rows = $this->execSQLNoJsonReturn("SELECT b.movement, f.id, f.num FROM *PREFIX*gestion_bank_link b
+            JOIN *PREFIX*gestion_facture f ON b.invoice=f.id AND b.id_configuration=f.id_configuration
+            WHERE b.id_configuration=? AND b.scope_hash=? AND b.movement IN ($slots)", [$company, $scope, ...$movements]);
+        foreach ($rows as &$row) $row['num'] = StoredText::decode((string)$row['num']);
+        return array_column($rows, null, 'movement');
+    }
+
+    public function changeBankLink(int $company, string $login, string $account, string $movement, int $invoice, int $expected): void {
+        $this->companyMutation($company, function () use ($company, $login, $account, $movement, $invoice, $expected) {
+            $owner = $this->requireRecord('configuration', $company, $company);
+            $config = json_decode((string)($owner['einvoice_provider_config'] ?? ''), true);
+            if (!$this->actor || $owner['id_nextcloud'] !== $this->actor || $owner['billing_mode'] !== 'france'
+                || $owner['einvoice_provider'] !== 'qonto' || ($config['login'] ?? '') !== $login || ($config['bank_read'] ?? false) !== true) {
+                throw new \DomainException('Bank account access denied.');
+            }
+            if ($invoice < 0 || $expected < 0) throw new \InvalidArgumentException();
+            if ($invoice) $this->requireRecord('facture', $invoice, $company);
+            $scope = QontoApi::accountScope($login, $account);
+            $existing = (int)($this->bankLinks($company, $scope, [$movement])[$movement]['id'] ?? 0);
+            if ($existing === $invoice) return;
+            if ($existing !== $expected) throw new \DomainException('The invoice link changed. Refresh the transaction.', 409);
+            $key = [$company, $scope, $movement];
+            if ($existing) $this->db->executeStatement('DELETE FROM *PREFIX*gestion_bank_link WHERE id_configuration=? AND scope_hash=? AND movement=?', $key);
+            if ($invoice) $this->db->executeStatement('INSERT INTO *PREFIX*gestion_bank_link (id_configuration,scope_hash,movement,invoice) VALUES (?,?,?,?)', [...$key,$invoice]);
+        });
     }
 
     public function setBillingMode(int $company, string $owner, string $mode, string $tax): void {
@@ -833,7 +891,7 @@ class Bdd {
         if ($deleted !== 1) {
             return false;
         }
-        foreach (['produit_devis', 'facture', 'devis', 'produit', 'client', 'conf_share', 'history'] as $table) {
+        foreach (['bank_link', 'produit_devis', 'facture', 'devis', 'produit', 'client', 'conf_share', 'history'] as $table) {
             $this->db->executeStatement('DELETE FROM ' . $this->tableprefix . $table . ' WHERE id_configuration = ?', [$idCompany]);
         }
         return true;

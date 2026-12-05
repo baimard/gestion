@@ -88,6 +88,9 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
             headers: { requesttoken: OC.requestToken },
         })).status, '/apps/gestion/qonto/' + path);
         assert.equal(await httpStatus(company + '/accounts'), 403);
+        assert.equal(await httpStatus(company + '/statements?account=disabled&month=2026-03'), 403);
+        assert.equal(await httpStatus(company + '/transaction?account=disabled&movement=disabled'), 403);
+        assert.equal(await httpStatus(company + '/invoices'), 403);
         assert.equal(await page.evaluate(async company => (await fetch(OC.generateUrl('/apps/gestion/table-preferences'), {
             method: 'POST', headers: {requesttoken: OC.requestToken, 'Content-Type': 'application/json'},
             body: JSON.stringify({company, mode:'france', name:'transactions', state:{order:[]}}),
@@ -99,18 +102,31 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         await page.locator('#save_einvoice_provider').click();
         await page.waitForFunction(() => document.getElementById('einvoice_provider_status').textContent === 'Saved');
         await page.locator('#configuration_modal .modalClose').click();
+        assert.equal(await httpStatus(company + '/invoices'), 200);
         const calls = [];
+        let linked = null;
         await page.route('**/qonto/**', route => {
             const url = new URL(route.request().url());
             const action = url.pathname.split('/').pop();
             calls.push(action);
             const second = url.searchParams.get('page') === '2';
+            if (action === 'link') {
+                assert.equal(route.request().method(), 'POST');
+                const body = route.request().postDataJSON();
+                assert.equal(body.expected, linked ? invoice : 0);
+                assert.equal(body.movement, 'mock-movement');
+                linked = body.invoice ? {id:invoice, num:'TEST-01'} : null;
+                return route.fulfill({json:{saved:true}});
+            }
             const replies = {
                 suppliers: { items: [{ supplier: second ? 'Alpha' : 'Zulu', number: 'S1', status: 'paid', network: !second }], next: second ? null : 2 },
                 accounts: [{ id: 'mock-account', name: 'Test account' }],
-                transactions: { items: [{ label: 'Mock transaction', side: 'credit', amount: '5.00', currency: 'EUR' }] },
+                transactions: { items: [{ id:'mock-movement', invoice:linked, label: 'Mock transaction', side: 'credit', amount: '5.00', currency: 'EUR' }] },
+                transaction: {invoice:linked, attachments:[{name:'receipt.pdf',url:'https://example.test/receipt'}], vat:[{rate:20,amount:2}], currency:'EUR'},
+                invoices: {items:[{id:invoice,number:'TEST-01',customer:'Customer'}]},
+                statements: {items:[{period:'02-2024',name:'statement.pdf',url:'https://example.test/statement'}]},
                 send: { status: 'Accepted for processing', id: 'mock-invoice' },
-                status: { status: 'Transmitted', id: 'mock-invoice' },
+                status: { status: 'Transmitted', id: 'mock-invoice', events:[{status_code:201,timestamp:'2024-02-01T10:00:00Z',reason_message:'Test event'}] },
             };
             assert.ok(Object.hasOwn(replies, action));
             return route.fulfill({ json: replies[action] });
@@ -142,14 +158,32 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         assert.equal((await state()).transactions.account, 'mock-account');
         await page.getByRole('button', { name: 'Current month' }).click();
         assert.equal(await month.inputValue(), current);
+        await page.setViewportSize({width:390,height:844});
+        await page.getByRole('button',{name:'Transaction details'}).click();
+        const detail = page.locator('.gestion-bank-detail');
+        await detail.getByRole('link',{name:'receipt.pdf'}).waitFor();
+        assert.match(await detail.innerText(), /20%.*2 EUR/);
+        assert.ok(await detail.evaluate(el => el.matches(':modal') && el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth));
+        await detail.getByRole('combobox').selectOption(String(invoice));
+        await detail.getByRole('button',{name:'Link invoice',exact:true}).click();
+        await page.locator('#qonto-page table').getByRole('link',{name:'TEST-01'}).waitFor();
+        await page.getByRole('button',{name:'Transaction details'}).click();
+        await detail.getByRole('button',{name:'Unlink invoice'}).click();
+        await detail.waitFor({state:'hidden'});
+        assert.equal(linked,null);
+        await page.setViewportSize({width:1280,height:800});
+        await page.goto(base + '/bank/statements');
+        assert.equal(await page.getByRole('link',{name:'Download PDF'}).getAttribute('href'),'https://example.test/statement');
         await page.goto(base + '/facture/' + invoice + '/show');
         assert.ok(!calls.includes('send'));
         await page.locator('#qonto-delivery [data-action=send]').click();
         await page.getByText(/Accepted for processing/).waitFor();
         await page.locator('#qonto-delivery [data-action=status]').click();
         await page.getByText(/Transmitted/).waitFor();
+        await page.getByText('Delivery history (1)').click();
+        await page.getByText(/Test event/).waitFor();
         assert.equal(calls.filter(action => action === 'send').length, 1);
-        console.log('Qonto settings, isolation, bank opt-in, pagination and explicit send/refresh passed.');
+        console.log('Qonto settings, isolation, filters, mobile transaction details, manual link/unlink, statements and invoice history passed.');
     } finally {
         await browser.close();
     }

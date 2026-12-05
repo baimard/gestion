@@ -1,0 +1,53 @@
+name: Publish beta documentation
+on:
+  push:
+    branches: [gh-pages]
+    paths:
+      - 'v4-beta/**'
+      - 'source/_static/**'
+      - '.github/workflows/pages-beta.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Assemble versioned documentation sources
+        run: |
+          git restore --source=origin/master --worktree -- documentation
+          git restore --source=df4053c8224cf693ebfc95d6ffa2624e5e66f23d --worktree -- appinfo/info.xml
+          find documentation/source -maxdepth 1 -name '*.rst' -delete
+          cp v4-beta/*.rst documentation/source/
+          cp -a source/_static/. documentation/source/_static/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: documentation/requirements.txt
+      - run: python -m pip install -r documentation/requirements.txt
+      - run: python documentation/build_versions.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: documentation/build/versions
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

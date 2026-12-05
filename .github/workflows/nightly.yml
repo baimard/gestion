@@ -2,7 +2,7 @@ name: Gestion nightly
 
 on:
   push:
-    branches: [codex/issue-732]
+    branches: [codex/issue-732, codex/issue-732-alpha-6]
   workflow_dispatch:
 
 permissions:

@@ -103,6 +103,9 @@ msgstr ""
 msgid "3.4.3. Dedicated bank account"
 msgstr ""
 
+msgid "A finalized France invoice is required."
+msgstr ""
+
 msgid "A finalized document protects its profile. Create another profile when your details change."
 msgstr ""
 
@@ -140,6 +143,9 @@ msgid "API URL"
 msgstr ""
 
 msgid "About"
+msgstr ""
+
+msgid "Accepted for processing"
 msgstr ""
 
 msgid "Access and sharing"
@@ -193,6 +199,9 @@ msgstr ""
 msgid "All Legal mentions, disclaimer or everything you want to place in the footer."
 msgstr ""
 
+msgid "Allow read-only access to bank transactions"
+msgstr ""
+
 msgid "Allowed CSS selectors and properties"
 msgstr ""
 
@@ -232,6 +241,9 @@ msgstr ""
 msgid "April"
 msgstr ""
 
+msgid "Archived"
+msgstr ""
+
 msgid "Are you sure you want to delete?"
 msgstr ""
 
@@ -265,6 +277,9 @@ msgstr ""
 msgid "Attached to this email you will find a new document."
 msgstr ""
 
+msgid "Attachment unavailable."
+msgstr ""
+
 msgid "August"
 msgstr ""
 
@@ -275,6 +290,12 @@ msgid "Authentication URL"
 msgstr ""
 
 msgid "Automatically generated invoice number"
+msgstr ""
+
+msgid "Awaiting Qonto client"
+msgstr ""
+
+msgid "Awaiting payment"
 msgstr ""
 
 msgid "Azerbaijani Manat"
@@ -302,6 +323,18 @@ msgid "Bahraini Dinar"
 msgstr ""
 
 msgid "Bangladeshi Taka"
+msgstr ""
+
+msgid "Bank access disabled."
+msgstr ""
+
+msgid "Bank account"
+msgstr ""
+
+msgid "Bank account access denied."
+msgstr ""
+
+msgid "Bank transactions"
 msgstr ""
 
 msgid "Barbadian Dollar"
@@ -564,6 +597,9 @@ msgstr ""
 msgid "Company"
 msgstr ""
 
+msgid "Company access denied."
+msgstr ""
+
 msgid "Company defaults"
 msgstr ""
 
@@ -601,6 +637,9 @@ msgid "Company settings"
 msgstr ""
 
 msgid "Company settings sections"
+msgstr ""
+
+msgid "Completed"
 msgstr ""
 
 msgid "Configuration help"
@@ -657,6 +696,9 @@ msgstr ""
 msgid "Creation in progress …"
 msgstr ""
 
+msgid "Credit"
+msgstr ""
+
 msgid "Credit transfer"
 msgstr ""
 
@@ -705,7 +747,13 @@ msgstr ""
 msgid "Dear,"
 msgstr ""
 
+msgid "Debit"
+msgstr ""
+
 msgid "December"
+msgstr ""
+
+msgid "Declined"
 msgstr ""
 
 msgid "Default taxes"
@@ -724,6 +772,9 @@ msgid "Deletion is permanent. Companies with finalized documents are protected. 
 msgstr ""
 
 msgid "Designation"
+msgstr ""
+
+msgid "Discarded"
 msgstr ""
 
 msgid "Discount"
@@ -886,6 +937,9 @@ msgid "Enter the invoice number. In France, it is mandatory and must be unique w
 msgstr ""
 
 msgid "Enter the legal business name, address and VAT number where applicable. In the two legal information fields, enter “SIRET:” followed by the SIRET and “SIREN:” followed by the SIREN for inclusion in the electronic invoice."
+msgstr ""
+
+msgid "Enter the organization API key for this login."
 msgstr ""
 
 msgid "Enter the payment due date. French business invoices must state the due date or applicable payment terms."
@@ -1267,6 +1321,9 @@ msgstr ""
 msgid "Import a Nextcloud contact"
 msgstr ""
 
+msgid "Import awaiting reconciliation"
+msgstr ""
+
 msgid "Import customer"
 msgstr ""
 
@@ -1274,6 +1331,9 @@ msgid "Import customers from accessible Nextcloud address books and detect dupli
 msgstr ""
 
 msgid "Import from Contacts"
+msgstr ""
+
+msgid "Imported"
 msgstr ""
 
 msgid "Importing…"
@@ -1321,7 +1381,16 @@ msgstr ""
 msgid "Intra-community VAT"
 msgstr ""
 
+msgid "Invalid Qonto API credentials."
+msgstr ""
+
+msgid "Invalid Qonto request."
+msgstr ""
+
 msgid "Invoice"
+msgstr ""
+
+msgid "Invoice access denied."
 msgstr ""
 
 msgid "Invoice created from the quote."
@@ -1669,6 +1738,9 @@ msgstr ""
 msgid "No platform"
 msgstr ""
 
+msgid "No results"
+msgstr ""
+
 msgid "No turnover to display yet."
 msgstr ""
 
@@ -1676,6 +1748,9 @@ msgid "North Korean Won"
 msgstr ""
 
 msgid "Norwegian Krone"
+msgstr ""
+
+msgid "Not imported"
 msgstr ""
 
 msgid "Nothing changed"
@@ -1729,6 +1804,9 @@ msgstr ""
 msgid "Open a ticket"
 msgstr ""
 
+msgid "Open attachment"
+msgstr ""
+
 msgid "Open navigation"
 msgstr ""
 
@@ -1736,6 +1814,12 @@ msgid "Open this section"
 msgstr ""
 
 msgid "Ordinary Québec invoices with GST and QST"
+msgstr ""
+
+msgid "Organization API key"
+msgstr ""
+
+msgid "Other source"
 msgstr ""
 
 msgid "Others questions?"
@@ -1757,6 +1841,9 @@ msgid "PNG or JPEG up to 5 MiB and 20 megapixels. The image is reduced automatic
 msgstr ""
 
 msgid "Page preview"
+msgstr ""
+
+msgid "Paid"
 msgstr ""
 
 msgid "Pakistani Rupee"
@@ -1781,6 +1868,9 @@ msgid "Payment card"
 msgstr ""
 
 msgid "Payment date"
+msgstr ""
+
+msgid "Pending"
 msgstr ""
 
 msgid "Personal website of Benjamin AIMARD"
@@ -1858,7 +1948,25 @@ msgstr ""
 msgid "Qatari Riyal"
 msgstr ""
 
+msgid "Qonto API login"
+msgstr ""
+
 msgid "Qonto application: beta testers wanted"
+msgstr ""
+
+msgid "Qonto e-invoicing is disabled."
+msgstr ""
+
+msgid "Qonto may link or create the invoice recipient during import."
+msgstr ""
+
+msgid "Qonto organization changed."
+msgstr ""
+
+msgid "Qonto request failed."
+msgstr ""
+
+msgid "Qonto requires the France profile."
 msgstr ""
 
 msgid "Quantity"
@@ -1894,10 +2002,16 @@ msgstr ""
 msgid "Read the legal notice for France"
 msgstr ""
 
+msgid "Received via e-invoicing"
+msgstr ""
+
 msgid "Recipient"
 msgstr ""
 
 msgid "Recipient email"
+msgstr ""
+
+msgid "Recipient unreachable for e-invoicing."
 msgstr ""
 
 msgid "Record receipts in chronological order and include the following details."
@@ -1909,7 +2023,13 @@ msgstr ""
 msgid "Reference or designation"
 msgstr ""
 
+msgid "Refresh Qonto status"
+msgstr ""
+
 msgid "Region"
+msgstr ""
+
+msgid "Rejected"
 msgstr ""
 
 msgid "Release notes"
@@ -1940,6 +2060,9 @@ msgid "Restore into new companies"
 msgstr ""
 
 msgid "Reverse charge"
+msgstr ""
+
+msgid "Reversed"
 msgstr ""
 
 msgid "Review changes by date and author in the company history."
@@ -2011,6 +2134,9 @@ msgstr ""
 msgid "Saving…"
 msgstr ""
 
+msgid "Scheduled"
+msgstr ""
+
 msgid "Search"
 msgstr ""
 
@@ -2069,6 +2195,9 @@ msgid "Send document by email"
 msgstr ""
 
 msgid "Send to Iopole"
+msgstr ""
+
+msgid "Send via Qonto"
 msgstr ""
 
 msgid "Sender email"
@@ -2132,6 +2261,9 @@ msgid "Show company address in the Quote/Invoice header."
 msgstr ""
 
 msgid "Show phone number in the Quote/Invoice header."
+msgstr ""
+
+msgid "Show transactions"
 msgstr ""
 
 msgid "Show {menu} entries"
@@ -2216,6 +2348,9 @@ msgid "Subtotal €100.00 · VAT €20.00 · Total €120.00"
 msgstr ""
 
 msgid "Sudanese Pound"
+msgstr ""
+
+msgid "Supplier invoices"
 msgstr ""
 
 msgid "Support Gestion"
@@ -2381,6 +2516,9 @@ msgstr ""
 msgid "The quote or sender profile could not be found in this company."
 msgstr ""
 
+msgid "The selected company changed."
+msgstr ""
+
 msgid "The selected company changed. Reopen My company before editing its details."
 msgstr ""
 
@@ -2438,6 +2576,9 @@ msgstr ""
 msgid "This line is exempt from VAT. Check that the selected exemption reason matches your situation."
 msgstr ""
 
+msgid "This option controls what Gestion displays. The organization API key keeps its Qonto permissions."
+msgstr ""
+
 msgid "This quote is locked because a linked invoice has been finalized. You can still update its status from the quotes list and download the PDF."
 msgstr ""
 
@@ -2445,6 +2586,15 @@ msgid "To"
 msgstr ""
 
 msgid "To add the main logo, open My company, edit the company details and select Logos."
+msgstr ""
+
+msgid "To approve"
+msgstr ""
+
+msgid "To pay"
+msgstr ""
+
+msgid "To review"
 msgstr ""
 
 msgid "To use this function, the Nextcloud Mail application must be installed and enabled. You must also configure a personal default email account and verify that it is connected and able to send messages."
@@ -2469,6 +2619,9 @@ msgid "Total with taxes"
 msgstr ""
 
 msgid "Total without VAT"
+msgstr ""
+
+msgid "Transmitted"
 msgstr ""
 
 msgid "Trinidad and Tobago Dollar"
@@ -2781,157 +2934,4 @@ msgid "zip_code"
 msgstr ""
 
 msgid "{max} entries filtered"
-msgstr ""
-
-msgid "Qonto API login"
-msgstr ""
-
-msgid "Organization API key"
-msgstr ""
-
-msgid "Allow read-only access to bank transactions"
-msgstr ""
-
-msgid "Send via Qonto"
-msgstr ""
-
-msgid "Refresh Qonto status"
-msgstr ""
-
-msgid "Not imported"
-msgstr ""
-
-msgid "Import awaiting reconciliation"
-msgstr ""
-
-msgid "Imported"
-msgstr ""
-
-msgid "Awaiting Qonto client"
-msgstr ""
-
-msgid "Accepted for processing"
-msgstr ""
-
-msgid "Transmitted"
-msgstr ""
-
-msgid "Rejected"
-msgstr ""
-
-msgid "Received via e-invoicing"
-msgstr ""
-
-msgid "Other source"
-msgstr ""
-
-msgid "Open attachment"
-msgstr ""
-
-msgid "Supplier invoices"
-msgstr ""
-
-msgid "Bank transactions"
-msgstr ""
-
-msgid "Bank account"
-msgstr ""
-
-msgid "Show transactions"
-msgstr ""
-
-msgid "No results"
-msgstr ""
-
-msgid "Qonto request failed."
-msgstr ""
-
-msgid "Invalid Qonto request."
-msgstr ""
-
-msgid "Company access denied."
-msgstr ""
-
-msgid "A finalized France invoice is required."
-msgstr ""
-
-msgid "Bank account access denied."
-msgstr ""
-
-msgid "Bank access disabled."
-msgstr ""
-
-msgid "Qonto organization changed."
-msgstr ""
-
-msgid "Qonto e-invoicing is disabled."
-msgstr ""
-
-msgid "Recipient unreachable for e-invoicing."
-msgstr ""
-
-msgid "Attachment unavailable."
-msgstr ""
-
-msgid "Invoice access denied."
-msgstr ""
-
-msgid "Invalid Qonto API credentials."
-msgstr ""
-
-msgid "Enter the organization API key for this login."
-msgstr ""
-
-msgid "Qonto requires the France profile."
-msgstr ""
-
-msgid "The selected company changed."
-msgstr ""
-
-msgid "Qonto may link or create the invoice recipient during import."
-msgstr ""
-
-msgid "To review"
-msgstr ""
-
-msgid "To pay"
-msgstr ""
-
-msgid "To approve"
-msgstr ""
-
-msgid "Awaiting payment"
-msgstr ""
-
-msgid "Pending"
-msgstr ""
-
-msgid "Scheduled"
-msgstr ""
-
-msgid "Paid"
-msgstr ""
-
-msgid "Archived"
-msgstr ""
-
-msgid "Discarded"
-msgstr ""
-
-msgid "Completed"
-msgstr ""
-
-msgid "Reversed"
-msgstr ""
-
-msgid "Declined"
-msgstr ""
-
-msgid "Credit"
-msgstr ""
-
-msgid "Debit"
-msgstr ""
-
-msgid "This option controls what Gestion displays. The organization API key keeps its Qonto permissions."
 msgstr ""

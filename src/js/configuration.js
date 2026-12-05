@@ -1,4 +1,4 @@
-import { renderQontoReads } from './modules/qonto.js';
+import { qontoMessage, renderQontoReads } from './modules/qonto.js';
 import { showError } from '@nextcloud/dialogs';
 import { initializeSenderProfiles } from './modules/senderProfiles.js';
 import { initializeCompanyLogoUpload } from './modules/logoUpload.js';
@@ -241,7 +241,7 @@ async function saveElectronicInvoiceProvider() {
             body: JSON.stringify({ provider, credentials, company: document.getElementById('einvoice-provider-qonto')?.dataset.company }),
         });
         const payload = await response.json();
-        if (!response.ok) throw new Error(t('gestion', payload.message || 'Unable to save provider configuration'));
+        if (!response.ok) throw new Error(qontoMessage(payload.message || 'Unable to save provider configuration'));
         document.getElementById('iopole_client_secret').value = '';
         document.getElementById('iopole_client_secret').placeholder = payload.secretStored ? t('gestion', 'Secret stored — leave empty to keep it') : '';
         await loadElectronicInvoiceProvider();

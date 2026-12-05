@@ -15,6 +15,29 @@ si nécessaire. Les flèches permettent de réordonner les lignes.
 .. video:: _static/videos/devis.webm
    :width: 800
 
+Taxes personnalisées
+--------------------
+
+Dans **Mon entreprise → Paramètres de la société → Facturation**, le
+propriétaire d’une entreprise des profils Global ou Canada — Québec peut
+enregistrer une taxe avec son nom et son taux en pourcentage (jusqu’à six
+décimales). Le catalogue appartient à cette entreprise.
+
+Dans la liste des **Produits** ou sur un **Devis**, le bouton **Taxes
+personnalisées** permet de cocher plusieurs taxes. Celles du devis
+s’appliquent à toutes ses lignes de produits. Si une taxe est cochée à la fois
+sur un produit et sur le devis, elle est comptée une seule fois sur cette
+ligne. Les taxes personnalisées s’ajoutent aux taxes ordinaires choisies.
+Par exemple, pour utiliser la TPS avec une taxe provinciale personnalisée
+au Canada, sélectionner la TPS seule, puis cocher la taxe provinciale.
+
+Chaque taxe est calculée séparément sur le montant de la ligne après remise,
+arrondie au centime puis cumulée sous son nom et son taux dans le récapitulatif
+du PDF. Un changement de nom ou de taux actualise les brouillons. Une facture
+verrouillée et son devis lié conservent les noms, taux et montants lors de la
+finalisation. Une taxe utilisée par un produit ou un devis doit être désélectionnée
+avant de pouvoir être supprimée du catalogue.
+
 Factures
 --------
 

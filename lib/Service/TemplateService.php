@@ -59,6 +59,9 @@ class TemplateService {
 	public function page($template): TemplateResponse {
 		$params = $this->baseParams();
         if (empty($params['CurrentCompany'])) return $this->config();
+        if ($template === 'produit' && CompanyTaxes::supported($params['companyMode'])) {
+            $params['taxCatalog'] = $this->db->getTaxCatalog((int)$params['CurrentCompany']);
+        }
         return new TemplateResponse('gestion', $template, $params);
 	}
 
@@ -75,6 +78,7 @@ class TemplateService {
 			$params,
 			[
                 'shareUsers' => $this->companyService->getShareUsers(),
+                'taxCatalog' => $canManageProfiles && CompanyTaxes::supported($params['companyMode']) ? $this->db->getTaxCatalog($company) : [],
                 'quebecDefault' => $company ? $this->db->requireRecord('configuration', $company, $company)['quebec_tax'] : 'both',
                 'canManageSenderProfiles' => $canManageProfiles,
                 'senderProfiles' => $canManageProfiles ? $this->db->getSenderProfiles($company) : [],
@@ -113,6 +117,8 @@ class TemplateService {
 
 		return new TemplateResponse('gestion', 'devisshow', array_merge([
 			'documentMode' => $devis[0]->billing_mode ?? 'global',
+            'taxCatalog' => CompanyTaxes::supported($devis[0]->billing_mode ?? '') && empty($devis[0]->locked)
+                ? $this->db->getTaxCatalog((int)$this->companyService->getCurrentCompany()) : [],
             'configuration' => $this->dataService->getConfiguration($devis[0] ?? null),
 			'devis' => $devis,
 			'produit' => json_decode($produits),

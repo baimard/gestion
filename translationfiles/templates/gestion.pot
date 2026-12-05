@@ -136,6 +136,9 @@ msgstr ""
 msgid "A tax fine of €15 for each omission or inaccuracy on an invoice or equivalent document. The total fine for one invoice cannot exceed one quarter of the amount invoiced or that should have been invoiced (General Tax Code, Article 1737 II)."
 msgstr ""
 
+msgid "A tax with this name already exists."
+msgstr ""
+
 msgid "ADB Unit of Account"
 msgstr ""
 
@@ -215,6 +218,9 @@ msgid "Angolan Kwanza"
 msgstr ""
 
 msgid "Any price reduction earned by the date of the service and directly related to it (General Tax Code, Annex II, Article 242 nonies A, 9° and Commercial Code, Article L.441-3)."
+msgstr ""
+
+msgid "Applicable taxes"
 msgstr ""
 
 msgid "Apply"
@@ -633,6 +639,9 @@ msgstr ""
 msgid "Company settings sections"
 msgstr ""
 
+msgid "Company taxes"
+msgstr ""
+
 msgid "Completed"
 msgstr ""
 
@@ -718,6 +727,9 @@ msgid "Custom document CSS"
 msgstr ""
 
 msgid "Custom logo"
+msgstr ""
+
+msgid "Custom taxes"
 msgstr ""
 
 msgid "Customer"
@@ -1744,6 +1756,9 @@ msgstr ""
 msgid "New company"
 msgstr ""
 
+msgid "New tax"
+msgstr ""
+
 msgid "Next"
 msgstr ""
 
@@ -2033,6 +2048,9 @@ msgid "Quote number"
 msgstr ""
 
 msgid "Quote number or customer"
+msgstr ""
+
+msgid "Quote taxes apply to every product. A tax selected on both the product and the quote is charged once."
 msgstr ""
 
 msgid "Quote template"
@@ -2443,6 +2461,9 @@ msgstr ""
 msgid "Tax breakdown"
 msgstr ""
 
+msgid "Tax name"
+msgstr ""
+
 msgid "Tax rate"
 msgstr ""
 
@@ -2594,6 +2615,9 @@ msgstr ""
 msgid "There is an error."
 msgstr ""
 
+msgid "These taxes are added to the selected products or quotes. Changes to a rate apply to drafts."
+msgstr ""
+
 msgid "They may give up both the simplified micro-enterprise tax regime and the VAT exemption and choose the simplified or standard actual-profit regime. They can then charge VAT and deduct VAT billed by suppliers. Send a letter stating the option to the business tax office responsible for the business."
 msgstr ""
 
@@ -2637,6 +2661,9 @@ msgid "This quote is locked because a linked invoice has been finalized. You can
 msgstr ""
 
 msgid "This record is still referenced by another document."
+msgstr ""
+
+msgid "This tax is still used by a product or quote."
 msgstr ""
 
 msgid "To"

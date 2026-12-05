@@ -9,6 +9,9 @@
                 <?php print_unescaped($this->inc('content/quebec_options', ['selected' => $_['devis'][0]->quebec_tax])); ?>
             </select></label>
             <?php endif; ?>
+            <?php if (!empty($_['taxCatalog']) && empty($_['devis'][0]->locked)): ?>
+                <button type="button" data-select-taxes="devis" data-id="<?php p($_['devis'][0]->devisid); ?>" data-taxes="<?php p(implode(',', json_decode($_['devis'][0]->custom_tax_ids ?? '[]', true))); ?>"><?php p($l->t('Custom taxes')); ?></button>
+            <?php endif; ?>
             <button id="devisAdd" type="button" class="btn btn-outline-success" data-html2canvas-ignore><?php p($l->t('Add product')); ?></button>
             <button type="button" class="btn btn-outline-primary createInvoiceFromQuote" data-devis-id="<?php p((string)$_['devis'][0]->devisid); ?>" data-html2canvas-ignore><?php p($l->t('Create invoice')); ?></button>
             <button id="pdf" type="button" class="btn btn-outline-success" data-html2canvas-ignore data-name=""><?php p($l->t('Save PDF')); ?></button>

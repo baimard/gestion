@@ -46,6 +46,9 @@ $sections['logos'] = $l->t('Logos');
 				</section>
 				<section id="configuration-invoicing" hidden class="configuration-section" tabindex="-1">
 					<h2><?php p($l->t('Invoicing'));?></h2>
+                <?php if (!empty($_['canManageSenderProfiles']) && \OCA\Gestion\Service\CompanyTaxes::supported($_['companyMode'])): ?>
+                    <?php print_unescaped($this->inc('content/company_taxes')); ?>
+                <?php endif; ?>
                 <?php if ($_['companyMode'] !== 'canada'): ?>
 					<div class="configuration-global"><label class="configuration" for="tva_default"><?php p($l->t('VAT Default'));?></label><input type="number" id="tva_default" class="configuration-content editableConfiguration" data-table="configuration" data-column="tva_default" data-id="" /> %</div>
                 <?php endif; ?>

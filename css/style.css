@@ -1634,3 +1634,23 @@ button.electronic-invoice-help:focus-visible {
 }
 
 .gestion-nav-section[data-qonto-menu][hidden] { display: none; }
+
+#company-tax-editor, #custom-tax-picker form {
+    display: grid;
+    gap: 12px;
+}
+#company-tax-editor label, #custom-tax-picker fieldset label { display: grid; gap: 4px; }
+#custom-tax-picker fieldset label { display: flex; align-items: center; padding: 4px 0; }
+#custom-tax-picker {
+    box-sizing: border-box;
+    width: min(30rem, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+    overflow: auto;
+    margin: auto;
+    padding: 20px;
+    color: var(--color-main-text);
+    background-color: var(--color-main-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-large);
+}
+#custom-tax-picker::backdrop { background: var(--color-background-darker); opacity: .7; }

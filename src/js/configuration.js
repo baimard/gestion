@@ -1,3 +1,4 @@
+import { initializeTaxEditor } from './modules/companyTaxes.js';
 import { qontoMessage } from './modules/qonto.js';
 import { showError } from '@nextcloud/dialogs';
 import { initializeSenderProfiles } from './modules/senderProfiles.js';
@@ -13,6 +14,7 @@ import { csrfHeaders } from "./modules/csrf.js";
 const providerUrl = () => OC.generateUrl('/apps/gestion/einvoice/provider');
 
 document.addEventListener('DOMContentLoaded', function() {
+    initializeTaxEditor();
     initializeSenderProfiles();
     initializeCompanyLogoUpload();
     if (document.getElementById('company-mode')) globalConfiguration(false);

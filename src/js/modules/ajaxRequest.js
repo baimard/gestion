@@ -498,6 +498,8 @@ export function getProduitsById() {
 
         const vatGroups = {};
         const taxGroups = new Map();
+        const customGroups = new Map();
+        const customRate = new Intl.NumberFormat(cur.resolvedOptions().locale, {maximumFractionDigits: 6});
         const taxRate = new Intl.NumberFormat(cur.resolvedOptions().locale, {maximumFractionDigits: 3});
         const isInvoice = document.getElementById('produits').dataset.type === 'facture';
         const readOnly = isInvoice || document.querySelector('[data-document-lock]')?.dataset.locked === '1';
@@ -524,6 +526,16 @@ export function getProduitsById() {
                     taxes += `<select data-html2canvas-ignore class="quebec-line-tax" data-id="${myresp.pdid}" aria-label="${t('gestion', 'Line taxes')}">${taxOptions(myresp.quebec_tax)}</select>`;
                 }
                 lineGross = (detail.net + detail.taxes.reduce((sum, tax) => sum + tax.cents, 0)) / 100;
+            }
+            for (const tax of myresp.custom_taxes || []) {
+                const label = tax.name + ' ' + customRate.format(Number(tax.rate)) + ' %';
+                const group = customGroups.get(tax.id) || {label, net: 0, quantity: 0, cents: 0};
+                group.quantity += Number(myresp.quantite);
+                group.net += Math.round(lineTotal(myresp) * 100);
+                group.cents += tax.cents;
+                customGroups.set(tax.id, group);
+                taxes += '<br>' + new Option(label).innerHTML;
+                lineGross += tax.cents / 100;
             }
             const reference = readOnly
                 ? `<span>${myresp.reference}</span>`
@@ -610,6 +622,7 @@ export function getProduitsById() {
             totalTVAGlobal += group.totalTVA;
         });
         for (const group of taxGroups.values()) totalTVAGlobal += group.cents / 100;
+        for (const group of customGroups.values()) totalTVAGlobal += group.cents / 100;
         totalTTCGlobal = totalHTGlobal + totalTVAGlobal;
         const totalBody = document.getElementById('totaldevis')?.querySelector('tbody');
         if (totalBody) totalBody.innerHTML = '';
@@ -620,6 +633,13 @@ export function getProduitsById() {
             for (const value of [group.quantity, cur.format(group.net / 100), label, cur.format(group.cents / 100)]) {
                 row.insertCell().textContent = value;
             }
+        }
+        for (const group of customGroups.values()) {
+            const row = totalBody?.insertRow();
+            if (!row) continue;
+            const cells = [group.quantity, cur.format(group.net / 100), group.label, cur.format(group.cents / 100)];
+            if (totalBody.closest('table').tHead.rows[0].cells.length === 5) cells.push(cur.format((group.net + group.cents) / 100));
+            for (const value of cells) row.insertCell().textContent = value;
         }
         Object.keys(vatGroups).forEach(vat => {
             const row = `

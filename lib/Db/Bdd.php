@@ -6,6 +6,7 @@ use OCP\IDBConnection;
 use OCP\IL10N;
 use OCA\Gestion\Service\BillingMode;
 use OCA\Gestion\Service\QuebecTaxes;
+use OCA\Gestion\Service\CompanyTaxes;
 use OCA\Gestion\Service\CommercialMath;
 use OCA\Gestion\Service\BackupFormat;
 use OCA\Gestion\Service\DocumentTemplatePolicy;
@@ -62,6 +63,57 @@ class Bdd {
     public function getCompaniesOwner($User){
         $sql = "SELECT id FROM ".$this->tableprefix."configuration WHERE id_nextcloud = ?";
         return $this->execSQLNoJsonReturn($sql, array($User));
+    }
+
+    public function getTaxCatalog(int $company): array {
+        $rows = $this->execSQLNoJsonReturn('SELECT tax_catalog FROM ' . $this->tableprefix . 'configuration WHERE id = ?', [$company]);
+        return CompanyTaxes::catalog($rows[0]['tax_catalog'] ?? null);
+    }
+
+    public function saveCompanyTax(int $company, string $owner, string $id, string $name, string $rate, bool $remove = false): string {
+        return $this->companyMutation($company, function () use ($company, $owner, $id, $name, $rate, $remove): string {
+            $row = $this->requireRecord('configuration', $company, $company);
+            if ($row['id_nextcloud'] !== $owner || !CompanyTaxes::supported($row['billing_mode'])) {
+                throw new \DomainException('Cannot manage taxes for this company.');
+            }
+            $catalog = CompanyTaxes::catalog($row['tax_catalog']);
+            if (($id !== '' || $remove) && !isset($catalog[$id])) throw new \InvalidArgumentException('Tax not found in this company.');
+            if ($remove) {
+                foreach (['produit', 'devis'] as $table) {
+                    if ($this->execSQLNoJsonReturn('SELECT id FROM ' . $this->tableprefix . $table
+                        . ' WHERE id_configuration = ? AND custom_tax_ids LIKE ?', [$company, '%"' . $id . '"%'])) {
+                        throw new \DomainException('This tax is still used by a product or quote.');
+                    }
+                }
+                unset($catalog[$id]);
+            } else {
+                $definition = CompanyTaxes::definition($name, $rate);
+                foreach ($catalog as $key => $tax) {
+                    if ($key !== $id && mb_strtolower($tax['name']) === mb_strtolower($definition['name'])) {
+                        throw new \InvalidArgumentException('A tax with this name already exists.');
+                    }
+                }
+                $id = $id !== '' ? $id : bin2hex(random_bytes(16));
+                $catalog[$id] = $definition;
+            }
+            $this->db->executeStatement('UPDATE ' . $this->tableprefix . 'configuration SET tax_catalog = ? WHERE id = ?',
+                [json_encode($catalog, JSON_THROW_ON_ERROR), $company]);
+            $this->recordHistory($company, 'update', 'configuration', $company, ['tax' => $id, 'definition' => $catalog[$id] ?? null]);
+            return $id;
+        });
+    }
+
+    public function selectCompanyTaxes(int $company, string $table, int $id, array $ids): void {
+        if (!in_array($table, ['produit', 'devis'], true)) throw new \InvalidArgumentException('Invalid tax selection target.');
+        $this->companyMutation($company, function () use ($company, $table, $id, $ids): void {
+            $this->guardDocument($table, $id, $company);
+            $configuration = $this->requireRecord('configuration', $company, $company);
+            $mode = $table === 'devis' ? $this->requireRecord($table, $id, $company)['billing_mode'] : $configuration['billing_mode'];
+            if (!CompanyTaxes::supported($mode)) throw new \DomainException('Custom taxes are unavailable in this billing mode.');
+            $selection = CompanyTaxes::selection($ids, CompanyTaxes::catalog($configuration['tax_catalog']));
+            $this->execSQLNoData('UPDATE ' . $this->tableprefix . $table . ' SET custom_tax_ids = ? WHERE id = ? AND id_configuration = ?',
+                [json_encode($selection, JSON_THROW_ON_ERROR), $id, $company]);
+        });
     }
 
     public function getSenderProfiles(int $company): array {
@@ -220,7 +272,7 @@ class Bdd {
     }
 
     public function getOneDevis($numdevis,$idNextcloud){
-        $sql = "SELECT ".$this->tableprefix."devis.id as devisid, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.quebec_tax, ".$this->tableprefix."devis.issuer_snapshot, ".$this->tableprefix."devis.sender_profile, ".$this->quoteLockExpression($this->tableprefix . 'devis')." AS locked, ".$this->tableprefix."devis.version, ".$this->tableprefix."devis.comment, date, num, id_client, ".$this->tableprefix."client.id as clientid, nom, prenom, legal_one, entreprise, telephone, mail, adresse, zip_code, city_name, country_code, company_identification, vat_number, delay FROM ".$this->tableprefix."devis left join ".$this->tableprefix."client on id_client = ".$this->tableprefix."client.id WHERE ".$this->tableprefix."devis.id = ? AND ".$this->tableprefix."devis.id_configuration = ?";
+        $sql = "SELECT ".$this->tableprefix."devis.id as devisid, ".$this->tableprefix."devis.custom_tax_ids, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.quebec_tax, ".$this->tableprefix."devis.issuer_snapshot, ".$this->tableprefix."devis.sender_profile, ".$this->quoteLockExpression($this->tableprefix . 'devis')." AS locked, ".$this->tableprefix."devis.version, ".$this->tableprefix."devis.comment, date, num, id_client, ".$this->tableprefix."client.id as clientid, nom, prenom, legal_one, entreprise, telephone, mail, adresse, zip_code, city_name, country_code, company_identification, vat_number, delay FROM ".$this->tableprefix."devis left join ".$this->tableprefix."client on id_client = ".$this->tableprefix."client.id WHERE ".$this->tableprefix."devis.id = ? AND ".$this->tableprefix."devis.id_configuration = ?";
         return $this->execSQL($sql, array($numdevis,$idNextcloud));
     }
 
@@ -230,7 +282,9 @@ class Bdd {
             ->selectAlias('pd.id', 'pdid')
             ->selectAlias('p.quebec_tax', 'product_tax')
             ->selectAlias('d.quebec_tax', 'document_tax')
-            ->addSelect('pd.quebec_tax', 'pd.tax_snapshot')
+            ->selectAlias('p.custom_tax_ids', 'product_tax_ids')
+            ->selectAlias('d.custom_tax_ids', 'quote_tax_ids')
+            ->addSelect('pd.quebec_tax', 'pd.tax_snapshot', 'pd.custom_tax_snapshot', 'c.tax_catalog')
             ->addSelect(
                 'd.billing_mode',
                 'p.header',
@@ -248,19 +302,30 @@ class Bdd {
             ->from('gestion_produit', 'p')
             ->innerJoin('p', 'gestion_produit_devis', 'pd', $query->expr()->eq('p.id', 'pd.produit_id'))
             ->innerJoin('pd', 'gestion_devis', 'd', $query->expr()->eq('d.id', 'pd.devis_id'))
+            ->innerJoin('d', 'gestion_configuration', 'c', $query->expr()->eq('c.id', 'd.id_configuration'))
             ->where($query->expr()->eq('d.id', $query->createNamedParameter($numdevis)))
+            ->andWhere($query->expr()->eq('pd.id_configuration', 'd.id_configuration'))
             ->andWhere($query->expr()->eq('d.id_configuration', $query->createNamedParameter($idNextcloud)))
             ->andWhere($query->expr()->eq('p.id_configuration', $query->createNamedParameter($idNextcloud)))
             ->orderBy('pd.order', 'ASC');
 
         $rows = $this->fetchAll($query);
+        $catalog = CompanyTaxes::catalog($rows[0]['tax_catalog'] ?? null);
         foreach ($rows as &$row) {
+            $row['product_tax_ids'] = json_decode($row['product_tax_ids'] ?? '[]', true, 16, JSON_THROW_ON_ERROR);
+            $row['quote_tax_ids'] = json_decode($row['quote_tax_ids'] ?? '[]', true, 16, JSON_THROW_ON_ERROR);
+            $row['custom_taxes'] = [];
+            if (CompanyTaxes::supported($row['billing_mode']) && !$row['header']) {
+                $row['custom_taxes'] = $row['custom_tax_snapshot'] === null
+                    ? CompanyTaxes::forLine($row, $catalog)
+                    : json_decode($row['custom_tax_snapshot'], true, 16, JSON_THROW_ON_ERROR);
+            }
             if ($row['billing_mode'] === 'canada' && !$row['header']) {
                 $row['tax_detail'] = $row['tax_snapshot'] === null
                     ? QuebecTaxes::forLine($row)
                     : json_decode($row['tax_snapshot'], true, 16, JSON_THROW_ON_ERROR);
             }
-            unset($row['tax_snapshot']);
+            unset($row['tax_catalog'], $row['tax_snapshot'], $row['custom_tax_snapshot']);
         }
         return $this->rowsToJson($rows);
     }
@@ -615,6 +680,7 @@ class Bdd {
                     BillingMode::check($targetMode);
                     if ($company['billing_mode'] !== $targetMode) throw new \DomainException('The company mode changed.');
                     $res[0]['billing_mode'] = $targetMode;
+                    if (!CompanyTaxes::supported($targetMode)) $res[0]['custom_tax_ids'] = null;
                     $res[0]['quebec_tax'] = $company['quebec_tax'];
                 }
             }
@@ -631,7 +697,7 @@ class Bdd {
                 $id_devis = $createdId;
 
                 foreach ($res_produit_devis as $line) {
-                    unset($line['id'], $line['tax_snapshot']);
+                    unset($line['id'], $line['tax_snapshot'], $line['custom_tax_snapshot']);
                     if ($targetMode !== null) $line['quebec_tax'] = 'inherit';
                     $line['devis_id'] = $id_devis;
                     $q = $this->db->getQueryBuilder();
@@ -909,6 +975,9 @@ class Bdd {
                             }
                         } elseif ($table === 'configuration' && $field === 'sender_profiles') {
                             $row[$field] = json_encode(SenderProfile::decode($value), JSON_THROW_ON_ERROR);
+                        } elseif (in_array($field, ['tax_catalog', 'custom_tax_ids', 'custom_tax_snapshot'], true)) {
+                            // BackupFormat validated these JSON fields. Preserve tax names verbatim.
+                            continue;
                         } elseif ($field === 'issuer_snapshot' && $value !== null) {
                             $snapshot = json_decode($value, true, 32, JSON_THROW_ON_ERROR);
                             $snapshot = array_intersect_key($snapshot, array_flip(self::ISSUER_FIELDS));
@@ -973,9 +1042,12 @@ class Bdd {
         try {
             $row = $this->requireRecord($table, $id, $company);
             $quote = $this->requireRecord('devis', (int)$row['id_devis'], $company);
-            if ($quote['billing_mode'] === 'canada' && !(int)$row['locked']) {
+            if (CompanyTaxes::supported($quote['billing_mode']) && !(int)$row['locked']) {
                 $lines = json_decode($this->getListProduit($quote['id'], $company), true, 512, JSON_THROW_ON_ERROR);
                 foreach ($lines as $line) {
+                    if ($line['header']) continue;
+                    $this->db->executeStatement('UPDATE ' . $this->tableprefix . 'produit_devis SET custom_tax_snapshot = ? WHERE id = ? AND id_configuration = ? AND custom_tax_snapshot IS NULL',
+                        [json_encode($line['custom_taxes'], JSON_THROW_ON_ERROR), $line['pdid'], $company]);
                     if (!isset($line['tax_detail'])) continue;
                     $this->db->executeStatement('UPDATE ' . $this->tableprefix . 'produit_devis SET tax_snapshot = ? WHERE id = ? AND id_configuration = ? AND tax_snapshot IS NULL',
                         [json_encode($line['tax_detail'], JSON_THROW_ON_ERROR), $line['pdid'], $company]);

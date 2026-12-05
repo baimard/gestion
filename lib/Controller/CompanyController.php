@@ -20,6 +20,18 @@ class CompanyController extends Controller {
         }
     }
 
+    #[\OCP\AppFramework\Http\Attribute\NoAdminRequired]
+    #[UseSession]
+    public function saveTax(int $company, string $id = '', string $name = '', string $rate = '', bool $remove = false): \OCP\AppFramework\Http\DataResponse {
+        try {
+            return new \OCP\AppFramework\Http\DataResponse(['id' => $this->companyService->saveCompanyTax($company, $id, $name, $rate, $remove)]);
+        } catch (\DomainException $e) {
+            return new \OCP\AppFramework\Http\DataResponse(['message' => $e->getMessage()], 409);
+        } catch (\InvalidArgumentException $e) {
+            return new \OCP\AppFramework\Http\DataResponse(['message' => $e->getMessage()], 400);
+        }
+    }
+
     private CompanyService $companyService;
 
 	public function __construct($AppName, IRequest $request, CompanyService $companyService) {

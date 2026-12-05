@@ -37,8 +37,10 @@ final class BackupFormat {
             if (!in_array($name, self::TABLES, true)) throw new \InvalidArgumentException('Unknown backup table.');
             $indices[$name] = array_column($rows, null, 'id');
         }
+        $catalogs = [];
         $senderProfiles = [];
         foreach ($tables['configuration'] as $row) {
+            $catalogs[$row['id']] = CompanyTaxes::catalog($row['tax_catalog'] ?? null);
             $stored = $row['sender_profiles'] ?? null;
             if ($stored !== null && !is_string($stored)) throw new \InvalidArgumentException('Invalid sender profiles.');
             $senderProfiles[$row['id']] = SenderProfile::decode($stored);
@@ -47,6 +49,22 @@ final class BackupFormat {
             if ($name === 'configuration') continue;
             $company = $row['id_configuration'] ?? 0;
             if (!isset($indices['configuration'][$company])) throw new \InvalidArgumentException('Missing company.');
+            if (isset($row['custom_tax_ids'])) {
+                $ids = json_decode($row['custom_tax_ids'], true, 16, JSON_THROW_ON_ERROR);
+                if (!is_array($ids)) throw new \InvalidArgumentException('Invalid tax selection.');
+                CompanyTaxes::selection($ids, $catalogs[$company]);
+            }
+            if (isset($row['custom_tax_snapshot'])) {
+                $taxes = json_decode($row['custom_tax_snapshot'], true, 16, JSON_THROW_ON_ERROR);
+                if (!is_array($taxes) || !array_is_list($taxes)) throw new \InvalidArgumentException('Invalid tax snapshot.');
+                foreach ($taxes as $tax) {
+                    if (!is_string($tax['id'] ?? null) || !isset($catalogs[$company][$tax['id']])
+                        || !is_string($tax['name'] ?? null) || !is_string($tax['rate'] ?? null) || !is_int($tax['cents'] ?? null)) {
+                        throw new \InvalidArgumentException('Invalid tax snapshot.');
+                    }
+                    CompanyTaxes::definition($tax['name'], $tax['rate']);
+                }
+            }
             $profile = $row['sender_profile'] ?? '';
             if ($name === 'devis' && $profile !== '' && (!is_string($profile) || !isset($senderProfiles[$company][$profile]))) {
                 throw new \InvalidArgumentException('Invalid sender profile reference.');

@@ -52,6 +52,11 @@ class CompanyService {
         return (int)$id;
 	}
 
+    public function saveCompanyTax(int $company, string $id, string $name, string $rate, bool $remove): string {
+        if ($company !== (int)$this->getCurrentCompany()) throw new \DomainException('The selected company changed.');
+        return $this->myDb->saveCompanyTax($company, (string)$this->userId, $id, $name, $rate, $remove);
+    }
+
     public function setBillingMode(int $company, string $mode, string $tax): void {
         if ($company !== (int)$this->getCurrentCompany()) throw new \DomainException('The selected company changed.');
         $this->myDb->setBillingMode($company, (string)$this->userId, $mode, $tax);

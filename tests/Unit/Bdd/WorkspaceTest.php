@@ -65,6 +65,71 @@ class WorkspaceTest extends TestCase {
         return [[null, 'france'], ['legacy', 'france'], ['global', 'global'], ['canada', 'canada']];
     }
 
+    /** @dataProvider customTaxModes */
+    public function testCustomTaxUnionAndFrozenInvoice(string $mode): void {
+        $this->db->setBillingMode($this->company, $this->owner, $mode, 'both');
+        $f = $this->fixture();
+        $local = $this->db->saveCompanyTax($this->company, $this->owner, '', 'Local & city', '7.125');
+        $other = $this->db->saveCompanyTax($this->company, $this->owner, '', 'Levy', '2');
+        $this->db->gestion_update('produit', 'prix_unitaire', '100', $f['product'], $this->company);
+        $this->db->gestion_update('produit_devis', 'discount', '10', $f['line'], $this->company);
+        $this->db->selectCompanyTaxes($this->company, 'produit', $f['product'], [$local]);
+        $this->db->selectCompanyTaxes($this->company, 'devis', $f['quote'], [$other, $local]);
+        $read = fn () => json_decode($this->db->getListProduit($f['quote'], $this->company), true)[0]['custom_taxes'];
+        $this->assertSame([641, 180], array_column($read(), 'cents'));
+        $this->db->saveCompanyTax($this->company, $this->owner, $local, 'Revised <local>', '7.5');
+        $expected = $read();
+        $this->assertSame([675, 180], array_column($expected, 'cents'));
+        $invoice = $this->db->insertFacture($this->company, $f['quote']);
+        $this->db->lockDocument('facture', $invoice['id'], $this->company);
+        $this->db->saveCompanyTax($this->company, $this->owner, $local, 'New name', '0');
+        $this->assertSame($expected, $read());
+        $restored = $this->db->restoreBackup(BackupFormat::decode(json_encode($this->db->exportBackup($this->owner))), $this->owner)[0];
+        $quote = json_decode($this->db->getDevis($restored), true)[0]['id'];
+        $this->assertSame($expected, json_decode($this->db->getListProduit($quote, $restored), true)[0]['custom_taxes']);
+        $this->expectException(\DomainException::class);
+        $this->db->selectCompanyTaxes($this->company, 'devis', $f['quote'], []);
+    }
+
+    public static function customTaxModes(): array { return [['global'], ['canada']]; }
+
+    public function testFrenchQuoteKeepsItsVatWhenTheProductHasLocalTaxes(): void {
+        $f = $this->fixture();
+        $tax = $this->db->saveCompanyTax($this->company, $this->owner, '', 'Local tax', '7');
+        $this->db->selectCompanyTaxes($this->company, 'produit', $f['product'], [$tax]);
+        $this->db->setBillingMode($this->company, $this->owner, 'france', 'both');
+        $this->db->insertDevis($this->company);
+        $quotes = json_decode($this->db->getDevis($this->company), true);
+        $newQuote = max(array_column($quotes, 'id'));
+        $this->db->insertProduitDevis($newQuote, $this->company);
+        $read = fn ($id) => json_decode($this->db->getListProduit($id, $this->company), true)[0]['custom_taxes'];
+        $this->assertSame([$tax], array_column($read($f['quote']), 'id'));
+        $this->assertSame([], $read($newQuote));
+        $this->expectException(\DomainException::class);
+        $this->db->selectCompanyTaxes($this->company, 'devis', $newQuote, [$tax]);
+    }
+
+    public function testTaxSelectionCannotReferenceAnotherCompany(): void {
+        $f = $this->fixture();
+        $other = $this->db->createCompany($this->owner);
+        $id = $this->db->saveCompanyTax($other, $this->owner, '', 'Local tax', '1');
+        $this->expectException(\InvalidArgumentException::class);
+        $this->db->selectCompanyTaxes($this->company, 'produit', $f['product'], [$id]);
+    }
+
+    public function testOnlyOwnerCanChangeTaxCatalog(): void {
+        $this->expectException(\DomainException::class);
+        $this->db->saveCompanyTax($this->company, 'other-user', '', 'Local tax', '1');
+    }
+
+    public function testRemovalOfTaxReferencedByProductIsRefused(): void {
+        $f = $this->fixture();
+        $id = $this->db->saveCompanyTax($this->company, $this->owner, '', 'Local tax', '0.000001');
+        $this->db->selectCompanyTaxes($this->company, 'produit', $f['product'], [$id]);
+        $this->expectException(\DomainException::class);
+        $this->db->saveCompanyTax($this->company, $this->owner, $id, '', '', true);
+    }
+
     public function testCanadianInvoiceKeepsItsTaxesThroughModeChangesAndRestore(): void {
         $this->assertSame('global', $this->db->requireRecord('configuration', $this->company, $this->company)['billing_mode']);
         $this->db->setBillingMode($this->company, $this->owner, 'canada', 'both');

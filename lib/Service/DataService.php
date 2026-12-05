@@ -26,6 +26,11 @@ class DataService {
         $this->myDb->lockDocument($table, $id, (int)$this->currentCompany());
     }
 
+    public function selectTaxes(int $company, string $table, int $id, array $taxes): void {
+        if ($company !== (int)$this->currentCompany()) throw new \DomainException('The selected company changed.');
+        $this->myDb->selectCompanyTaxes($company, $table, $id, $taxes);
+    }
+
     public function previewQuoteCopy(int $id, string $targetMode): array {
         BillingMode::check($targetMode);
         $quote = json_decode($this->getOneDevis($id))[0] ?? null;
@@ -34,17 +39,24 @@ class DataService {
         if ($company->billing_mode !== $targetMode) throw new \DomainException('The company mode changed.');
         $lines = json_decode($this->getProduitsById($id), true, 512, JSON_THROW_ON_ERROR);
         $current = $this->quoteGross($lines, $quote->billing_mode, null);
+        $catalog = CompanyTaxes::catalog($company->tax_catalog ?? null);
+        foreach ($lines as &$line) {
+            $line['custom_taxes'] = CompanyTaxes::supported($targetMode) && !$line['header']
+                ? CompanyTaxes::forLine($line, $catalog) : [];
+        }
+        unset($line);
         $copy = $this->quoteGross($lines, $targetMode, $company->quebec_tax);
         $issuer = json_decode($this->getConfiguration($quote))[0];
         return ['original' => $current, 'copy' => $copy, 'originalCurrency' => FacturXService::currency($issuer), 'currency' => FacturXService::currency($company)];
     }
 
     private function quoteGross(array $lines, string $mode, ?string $copyDefault): float {
+        $cents = 0;
+        foreach ($lines as $row) $cents += array_sum(array_column($row['custom_taxes'] ?? [], 'cents'));
         if ($mode !== 'canada') {
             $products = array_map(static fn (array $row) => (object)$row, $lines);
-            return (new FacturXService())->calculateTotals($products)['totalTTC'];
+            return (new FacturXService())->calculateTotals($products)['totalTTC'] + $cents / 100;
         }
-        $cents = 0;
         foreach ($lines as $row) {
             if ($row['header']) continue;
             $detail = $row['tax_detail'] ?? null;

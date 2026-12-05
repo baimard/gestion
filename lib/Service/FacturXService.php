@@ -331,7 +331,7 @@ XML;
 
     /** Older company, product and customer records contain HTML-encoded text. */
     private static function xmlText(string $value): string {
-        return htmlspecialchars(html_entity_decode($value, ENT_QUOTES, 'UTF-8'), ENT_XML1 | ENT_SUBSTITUTE, 'UTF-8');
+        return htmlspecialchars(StoredText::decode($value), ENT_XML1 | ENT_SUBSTITUTE, 'UTF-8');
     }
 
     public static function currency(object $company): string {

@@ -11,7 +11,7 @@
         <select name="CurrentCompany" id="CurrentCompany-select">
             <?php foreach ($_['CompaniesList'] as $value): ?>
                 <option value="<?php p($value['id']); ?>" <?php if ((int)$value['id'] === (int)$_['CurrentCompany']) echo 'selected'; ?>>
-                    <?php p('id : ' . $value['id'] . ' - ' . ($value['entreprise'] ?: $l->t('New company'))); ?>
+                    <?php p('id : ' . $value['id'] . ' - ' . (\OCA\Gestion\Service\StoredText::decode((string)$value['entreprise']) ?: $l->t('New company'))); ?>
                 </option>
             <?php endforeach; ?>
         </select>

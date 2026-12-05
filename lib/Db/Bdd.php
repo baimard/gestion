@@ -6,6 +6,7 @@ use OCP\IDBConnection;
 use OCP\IL10N;
 use OCA\Gestion\Service\BillingMode;
 use OCA\Gestion\Service\QuebecTaxes;
+use OCA\Gestion\Service\StoredText;
 use OCA\Gestion\Service\CompanyTaxes;
 use OCA\Gestion\Service\CommercialMath;
 use OCA\Gestion\Service\BackupFormat;
@@ -616,7 +617,7 @@ class Bdd {
         }
 
         $this->freezeLegacyIssuers((int)$idConfiguration);
-        $safeData = $this->normalizeColumnData($column, htmlentities(rtrim($data)));
+        $safeData = $this->normalizeColumnData($column, htmlspecialchars(rtrim($data), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
         $sql = "UPDATE ".$this->tableprefix."configuration SET $column = ? WHERE id = ?";
         $this->execSQLNoData($sql, array($safeData, $idConfiguration));
         return true;
@@ -635,11 +636,11 @@ class Bdd {
         }
         if (in_array($column, ['quantite','prix_unitaire','vat'], true) && (!is_numeric($data) || !is_finite((float)$data) || (float)$data < 0 || ($column === 'vat' && (float)$data > 100))) throw new \InvalidArgumentException('Invalid numeric value.');
         if ($column === 'zip_code') {
-            return substr($data, 0, 20);
+            return mb_substr($data, 0, 20);
         }
 
         if ($column === 'country_code') {
-            return substr($data, 0, 5);
+            return mb_substr($data, 0, 5);
         }
 
         if (in_array($column, ['logo_height', 'logo_header_height', 'logo_footer_height'], true)) {
@@ -1193,6 +1194,14 @@ class Bdd {
     }
 
     private function rowsToJson(array $rows): string {
+        foreach ($rows as &$row) {
+            foreach (['nom', 'prenom', 'entreprise', 'adresse', 'city_name', 'legal_one', 'num', 'dnum',
+                'reference', 'description', 'comment', 'delay', 'mentions', 'status_paiement'] as $field) {
+                if (isset($row[$field]) && is_string($row[$field])) {
+                    $row[$field] = StoredText::recoverLetters($row[$field]);
+                }
+            }
+        }
         return json_encode($rows);
     }
 

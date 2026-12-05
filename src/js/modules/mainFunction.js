@@ -1,4 +1,3 @@
-import { plainText } from "./text.js";
 import { showSuccess } from "@nextcloud/dialogs";
 import { translate as t } from '@nextcloud/l10n'
 import { configuration, getStats, isconfig, updateEditable } from "./ajaxRequest.js";
@@ -169,19 +168,6 @@ export function getCurrency(response) {
         quantityFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: Math.max(0, Math.min(6, Number(myresp.quantity_decimals ?? 2))) });
     } catch {
         cur = new Intl.NumberFormat(defaultCurrencyLocale, { style: 'currency', currency: defaultCurrencyCode, minimumFractionDigits: 2 });
-    }
-}
-
-/**
- * 
- * @param {*} total 
- */
-export function getGlobal() {
-    const settings = document.querySelector('[data-document-settings]');
-    const mentions = document.getElementById('mentions_default');
-    if (mentions && settings) {
-        mentions.textContent = plainText(JSON.parse(settings.dataset.documentSettings).mentions_default);
-        mentions.style.whiteSpace = 'pre-line';
     }
 }
 

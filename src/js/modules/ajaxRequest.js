@@ -4,7 +4,7 @@ import { escapeHtml } from "./text.js";
 import { lineTotal } from './commercialMath.js';
 import { showMessage, showSuccess, showError } from "@nextcloud/dialogs";
 import { translate as t } from '@nextcloud/l10n'
-import { baseUrl, cur, unitCurrency, quantityFormat, getCurrency, getGlobal } from "./mainFunction.js";
+import { baseUrl, cur, unitCurrency, quantityFormat, getCurrency } from "./mainFunction.js";
 import { csrfHeaders, setCsrfRequestHeader } from "./csrf.js";
 
 /**
@@ -664,8 +664,6 @@ export function getProduitsById() {
                 <td class="document-amount">${cur.format(totalTTCGlobal)}</td>
             </tr>
         `;
-
-        return getGlobal();
     })
     .catch(error => {
         showError(error);

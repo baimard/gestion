@@ -254,10 +254,6 @@ async function saveElectronicInvoiceProvider() {
     }
 }
 
-function safeValue(value) {
-    return value ?? "";
-}
-
 function loadConfigurationDT(response) {
     const data = parseConfigurationResponse(response);
 
@@ -265,21 +261,19 @@ function loadConfigurationDT(response) {
         const textFields = [
             'entreprise', 'nom', 'prenom', 'adresse', 'legal_one', 'legal_two',
             'telephone', 'mail', 'tva_default', 'facture_prefixe', 'city_name',
-            'zip_code', 'vat_number', 'iban', 'logo_width', 'logo_header_width',
+            'zip_code', 'vat_number', 'iban', 'mentions_default', 'logo_width', 'logo_header_width',
             'logo_footer_width', 'logo_height', 'logo_header_height', 'logo_footer_height'
         ];
 
         textFields.forEach((field) => {
             const element = document.getElementById(field);
-            if (element) element.value = safeValue(myresp[field]);
+            if (element) element.value = myresp[field] ?? '';
         });
 
         setCurrencyList(myresp.devise, document.getElementById("currency"));
         setFormatList(myresp.format, document.getElementById("format"));
 
-        document.getElementById("mentions_default").value = safeValue(myresp.mentions_default).replace(/\&amp;/g, "&");
-
-        [...textFields, 'currency', 'format', 'mentions_default'].forEach(function (field) {
+        [...textFields, 'currency', 'format'].forEach(function (field) {
             const element = document.getElementById(field);
             if (element) element.setAttribute("data-id", myresp.id);
         });

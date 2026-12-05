@@ -14,7 +14,7 @@ final class QuebecTaxes {
             ['legal_one', $l->t('GST'), $l->t('Company legal information line one')],
             ['legal_two', $l->t('QST'), $l->t('Company legal information line two')],
         ] as [$field, $label, $oldDefault]) {
-            $value = trim(html_entity_decode((string)($company->$field ?? ''), ENT_QUOTES, 'UTF-8'));
+            $value = trim(StoredText::decode((string)($company->$field ?? '')));
             if ($value === '' || $value === $oldDefault) continue;
             // Older companies could use these fields for free-form legal notices.
             $isUnlabelledNumber = preg_match('/\d/u', $value) && !preg_match('/\b(?:GST|QST|TPS|TVQ)\b/iu', $value);

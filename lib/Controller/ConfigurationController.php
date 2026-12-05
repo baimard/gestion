@@ -3,6 +3,7 @@ namespace OCA\Gestion\Controller;
 
 use OCA\Gestion\Service\CompanyService;
 use OCA\Gestion\Service\DataService;
+use OCA\Gestion\Service\StoredText;
 use OCA\Gestion\Service\TemplateService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\UseSession;
@@ -47,7 +48,19 @@ class ConfigurationController extends Controller {
 	 */
 	#[UseSession]
 	public function getConfiguration() {
-		return $this->dataService->getConfiguration();
+		$rows = json_decode($this->dataService->getConfiguration(), true, 512, JSON_THROW_ON_ERROR);
+		// The settings form expects plain text for human-readable fields.
+		foreach ($rows as &$row) {
+			foreach (['entreprise', 'nom', 'prenom', 'adresse', 'legal_one', 'legal_two', 'telephone',
+				'mail', 'facture_prefixe', 'city_name', 'zip_code', 'vat_number', 'iban', 'mentions_default'] as $field) {
+				if (isset($row[$field])) {
+					$row[$field] = $field === 'mentions_default'
+						? StoredText::multiline((string)$row[$field])
+						: StoredText::decode((string)$row[$field]);
+				}
+			}
+		}
+		return json_encode($rows, JSON_THROW_ON_ERROR);
 	}
 
 	/**

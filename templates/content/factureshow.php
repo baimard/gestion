@@ -1,7 +1,7 @@
 <?php
     $configuration = json_decode($_['configuration'])[0];
 ?>
-<div class="gestion-document-view" data-document-settings="<?php p(json_encode(array_intersect_key((array)json_decode($_['configuration'])[0], array_flip(['devise','format','price_decimals','quantity_decimals','mentions_default','facture_prefixe','entreprise','path'])), JSON_THROW_ON_ERROR)); ?>">
+<div class="gestion-document-view" data-document-settings="<?php p(json_encode(array_intersect_key((array)json_decode($_['configuration'])[0], array_flip(['devise','format','price_decimals','quantity_decimals','facture_prefixe','entreprise','path'])), JSON_THROW_ON_ERROR)); ?>">
     <div class="gestion-document-toolbar" data-html2canvas-ignore data-document-lock data-table="facture" data-id="<?php p($_['facture'][0]->id); ?>" data-locked="<?php p((int)($_['facture'][0]->locked ?? 0)); ?>">
         <div class="gestion-document-actions">
             <?php print_unescaped($this->inc('navigation/toggle')); ?>

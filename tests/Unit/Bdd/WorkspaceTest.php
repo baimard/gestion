@@ -24,6 +24,15 @@ class WorkspaceTest extends TestCase {
     }
     protected function tearDown(): void { $this->connection->rollBack(); }
 
+    public function testCompanyNoticeStoresUnicodeAndRoundTripsReservedCharacters(): void {
+        $value = "Délai et pénalité de 5 %\n\n<em>Été & Noël</em>";
+        $this->db->gestion_updateConfiguration('mentions_default', $value, $this->company);
+        $stored = $this->db->requireRecord('configuration', $this->company, $this->company)['mentions_default'];
+        $this->assertStringContainsString('Délai', $stored);
+        $this->assertStringContainsString('&lt;em&gt;', $stored);
+        $this->assertSame($value, \OCA\Gestion\Service\StoredText::multiline($stored));
+    }
+
     private function fixture(): array {
         $this->db->insertClient($this->company, ['nom' => 'Test;new\nline', 'prenom' => 'Ada', 'mail' => 'ada@example.test']);
         $client = json_decode($this->db->getClients($this->company), true)[0]['id'];

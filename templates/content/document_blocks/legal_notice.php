@@ -1,1 +1,7 @@
-<div class="alert-info-custom"><p><span id="mentions_default"><?php p(isset($_['printInvoice']) ? html_entity_decode((string)(json_decode($_['configuration'])[0]->mentions_default ?? ''), ENT_QUOTES, 'UTF-8') : $l->t('Please set in global configuration')); ?></span></p></div>
+<?php $notice = \OCA\Gestion\Service\StoredText::multiline((string)(json_decode($_['configuration'])[0]->mentions_default ?? '')); ?>
+<div class="alert-info-custom"><p><span id="mentions_default"><?php
+    foreach (preg_split('/\r\n|\r|\n/', $notice) as $index => $line) {
+        if ($index > 0) echo '<br>';
+        p($line);
+    }
+?></span></p></div>

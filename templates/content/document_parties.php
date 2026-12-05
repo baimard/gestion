@@ -1,6 +1,6 @@
 <?php
     $company = json_decode($_['configuration'])[0];
-    $decodePartyValue = static fn ($value): string => trim(html_entity_decode((string)$value, ENT_QUOTES, 'UTF-8'));
+    $decodePartyValue = static fn ($value): string => trim(\OCA\Gestion\Service\StoredText::decode((string)$value));
     $sender = $_['senderProfile'] ?? [];
     $companyContact = ($sender['contact'] ?? '') !== ''
         ? $sender['contact'] : $decodePartyValue(($company->prenom ?? '') . ' ' . ($company->nom ?? ''));

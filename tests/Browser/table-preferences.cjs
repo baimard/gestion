@@ -25,7 +25,7 @@ const dismiss = require('./dismiss-announcement.cjs');
     try {
         const page = await login();
         const companies = {};
-        for (const [mode, label] of [['france','SIREN / SIRET'], ['canada','NEQ'], ['global','Legal Two']]) {
+        for (const [mode, label] of [['france','SIREN'], ['canada','NEQ'], ['global','Legal Two']]) {
             const created = await api(page, 'createCompany', {mode}, 'PUT');
             assert.equal(created.status, 200);
             companies[mode] = created.data.id;
@@ -34,11 +34,18 @@ const dismiss = require('./dismiss-announcement.cjs');
             const header = page.locator('#client thead th').nth(4);
             const expected = mode === 'global' ? await page.evaluate(() => t('gestion', 'Legal Two')) : label;
             assert.ok((await header.innerText()).includes(expected));
+            if (mode === 'france') {
+                const headings = page.locator('#client thead .dt-column-title');
+                assert.deepEqual((await headings.allTextContents()).slice(3, 5), ['SIRET', 'SIREN']);
+            }
             const help = page.locator('.gestion-column-guide');
             await help.waitFor({state: 'hidden'});
             await page.locator('.gestion-column-help').click();
             assert.ok(await help.evaluate(el => el.matches(':modal')));
             assert.ok(await help.locator('dd').count());
+            if (mode === 'france') {
+                assert.deepEqual((await help.locator('dt').allTextContents()).slice(3, 5), ['SIRET', 'SIREN']);
+            }
             await page.setViewportSize({width:390, height:844});
             assert.ok(await help.evaluate(el => {
                 const rect = el.getBoundingClientRect();

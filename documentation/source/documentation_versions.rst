@@ -27,9 +27,7 @@ publiée. Les guides restent consultables individuellement à partir de **3.4.0*
 La publication de **3.4.8** ajoute son guide et fait passer le choix Stable à
 cette version, sans remplacer les archives précédentes.
 
-Depuis **3.4.8**, Gestion présente l'annonce de recherche de bêta-testeurs de
-l'application Qonto, réservée à la France. Le choix **Développement** reste lié
-à la branche principale : ses évolutions peuvent précéder une publication dans
+Le choix **Développement** reste lié à la branche principale : ses évolutions peuvent précéder une publication dans
 le store Nextcloud.
 
 Versions conservées

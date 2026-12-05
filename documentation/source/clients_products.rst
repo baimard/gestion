@@ -8,8 +8,9 @@ La page **Clients** contient les informations utilisées dans les devis,
 factures et factures électroniques :
 
 * société, prénom et nom ;
-* informations légales ;
-* SIREN ou identifiant d'entreprise ;
+* en profil France, **SIRET** de l’établissement puis **SIREN** de l’entreprise,
+  dans deux colonnes facultatives à saisie libre ;
+* pour les autres profils, informations légales et identifiant d’entreprise ;
 * numéro de TVA intracommunautaire ;
 * téléphone et e-mail ;
 * adresse, code postal, ville et code pays.

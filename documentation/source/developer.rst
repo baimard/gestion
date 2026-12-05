@@ -140,15 +140,8 @@ Version et publication
 Annonce à tous les utilisateurs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-La version ``3.4.8`` introduit un appel à bêta-testeurs pour l'application Qonto,
-en vue d'une intégration complète avec Gestion. Les bêta-tests sont réservés à la
-France. Le texte source est en anglais et passe par ``$l->t()`` pour Transifex.
-L'annonce est intégrée à la fenêtre habituelle ``modalConfig`` de bienvenue,
-newsletter et historique des versions, et reste consultable via **À propos**.
-Cette fenêtre apparaît automatiquement à l'ouverture
-de Gestion dès cette version, pour chaque utilisateur authentifié, même lorsque
-plusieurs personnes partagent la même société. Le bouton de participation ouvre
-le logiciel de messagerie ; Gestion n'envoie pas d'e-mail automatiquement.
+La fenêtre des nouveautés s’affiche pour chaque utilisateur authentifié,
+y compris lorsque plusieurs personnes partagent la même société.
 
 Le déclencheur est ``AnnouncementService::VERSION``. Pour une future annonce,
 choisissez une nouvelle version, adaptez le texte traduisible dans

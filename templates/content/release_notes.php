@@ -28,11 +28,4 @@
         </ul>
         <p><a href="https://github.com/baimard/gestion/releases"><?php p($l->t('Previous releases on GitHub')); ?></a></p>
     </details>
-    <section class="gestion-card" id="gestion-announcement" aria-labelledby="gestion-announcement-title">
-        <h2 id="gestion-announcement-title"><?php p($l->t('Qonto application: beta testers wanted')); ?></h2>
-        <p><?php p($l->t('I am looking for beta testers for the Qonto application, with the aim of fully integrating it with Gestion.')); ?></p>
-        <p><strong><?php p($l->t('Beta testing is open only to users based in France.')); ?></strong></p>
-        <p><?php p($l->t('Your feedback will help shape the integration and test real-world workflows. If you would like to take part, contact me and tell me how you use Qonto and Gestion.')); ?></p>
-        <p><a href="mailto:contact@cybercorp.fr?subject=Gestion%20-%20Qonto%20beta%20testing"><?php p($l->t('Join the beta testing')); ?></a></p>
-    </section>
 </div>

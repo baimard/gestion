@@ -367,9 +367,6 @@ msgstr ""
 msgid "Best regards,"
 msgstr ""
 
-msgid "Beta testing is open only to users based in France."
-msgstr ""
-
 msgid "Bhutanese Ngultrum"
 msgstr ""
 
@@ -1156,9 +1153,6 @@ msgstr ""
 msgid "France mode can generate a Factur-X PDF with embedded invoice data. If a transaction is covered by the electronic invoicing mandate, send it through an approved platform. Emailing the PDF alone does not fulfil that requirement."
 msgstr ""
 
-msgid "Free text. For Factur-X, enter the nine-digit SIREN or fourteen-digit SIRET when available."
-msgstr ""
-
 msgid "French VAT and Factur-X electronic invoices"
 msgstr ""
 
@@ -1297,9 +1291,6 @@ msgid "How to declare and pay contributions"
 msgstr ""
 
 msgid "Hungarian Forint"
-msgstr ""
-
-msgid "I am looking for beta testers for the Qonto application, with the aim of fully integrating it with Gestion."
 msgstr ""
 
 msgid "IBAN"
@@ -1505,9 +1496,6 @@ msgid "January"
 msgstr ""
 
 msgid "Japanese Yen"
-msgstr ""
-
-msgid "Join the beta testing"
 msgstr ""
 
 msgid "Jordanian Dinar"
@@ -1876,6 +1864,12 @@ msgstr ""
 msgid "Open this section"
 msgstr ""
 
+msgid "Optional free text. Enter the 14-digit SIRET of the customer establishment, if available."
+msgstr ""
+
+msgid "Optional free text. Enter the nine-digit SIREN of the customer company, if available."
+msgstr ""
+
 msgid "Optional tax registration information supplied by the customer."
 msgstr ""
 
@@ -2018,9 +2012,6 @@ msgid "Qatari Riyal"
 msgstr ""
 
 msgid "Qonto API login"
-msgstr ""
-
-msgid "Qonto application: beta testers wanted"
 msgstr ""
 
 msgid "Qonto documentation"
@@ -3003,9 +2994,6 @@ msgid "Your company phone"
 msgstr ""
 
 msgid "Your company vat number"
-msgstr ""
-
-msgid "Your feedback will help shape the integration and test real-world workflows. If you would like to take part, contact me and tell me how you use Qonto and Gestion."
 msgstr ""
 
 msgid "Your given names and surname, followed by “micro-entreprise”, “entreprise individuelle” or “EI”, and your trading name if you have one."

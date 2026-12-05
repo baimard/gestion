@@ -1,0 +1,357 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuration des entreprises &mdash; Gestion 4.0 bêta 1</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/my_theme.css?v=1b391ab7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=6a99879a"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=e6b791cb"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Recherche" href="search.html" />
+    <link rel="next" title="Modèles de devis et de factures" href="document_templates.html" />
+    <link rel="prev" title="Démarrage rapide" href="quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Gestion pour Nextcloud
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Guide utilisateur</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation et mise à jour</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#compatibilite">Compatibilité</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#installation-depuis-le-store">Installation depuis le store</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#installation-manuelle">Installation manuelle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#mise-a-jour">Mise à jour</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Démarrage rapide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#configurer-l-entreprise">1. Configurer l’entreprise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#creer-un-client">2. Créer un client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#creer-un-produit-ou-un-service">3. Créer un produit ou un service</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#creer-le-devis">4. Créer le devis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#creer-la-facture">5. Créer la facture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#verifier-puis-finaliser">6. Vérifier puis finaliser</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Configuration des entreprises</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#creer-et-selectionner-une-entreprise">Créer et sélectionner une entreprise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#informations-generales">Informations générales</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#identifiants-francais">Identifiants français</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dossier-de-sauvegarde">Dossier de sauvegarde</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#logos">Logos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#profils-d-emetteur">Profils d’émetteur</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#partage">Partage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#suppression">Suppression</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="document_templates.html">Modèles de devis et de factures</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="document_templates.html#organisation-des-blocs">Organisation des blocs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="document_templates.html#css-personnalise">CSS personnalisé</a></li>
+<li class="toctree-l2"><a class="reference internal" href="document_templates.html#securite-et-limites">Sécurité et limites</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="clients_products.html">Clients, produits et TVA</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="clients_products.html#clients">Clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clients_products.html#produits-et-services">Produits et services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clients_products.html#france-facturer-une-offre-a-deux-taux-de-tva">France · Facturer une offre à deux taux de TVA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clients_products.html#categories-de-tva">Catégories de TVA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clients_products.html#motif-d-exoneration-pour-la-categorie-e">Motif d’exonération pour la catégorie E</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clients_products.html#importer-depuis-les-contacts-nextcloud">Importer depuis les contacts Nextcloud</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quotes_invoices.html">Devis, factures, PDF et e-mails</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quotes_invoices.html#devis">Devis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quotes_invoices.html#taxes-personnalisees">Taxes personnalisées</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quotes_invoices.html#factures">Factures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quotes_invoices.html#coordonnees-sur-les-documents">Coordonnées sur les documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quotes_invoices.html#generer-un-pdf">Générer un PDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quotes_invoices.html#envoyer-par-e-mail">Envoyer par e-mail</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quotes_invoices.html#conservation">Conservation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quotes_invoices.html#remises-commerciales">Remises commerciales</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quotes_invoices.html#verrouillage-des-documents">Verrouillage des documents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="document_lifecycle.html">Verrouillage et cycle de vie des documents</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="document_lifecycle.html#devis-et-factures">Devis et factures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="document_lifecycle.html#barre-d-actions-et-telechargement">Barre d’actions et téléchargement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="document_lifecycle.html#verrouiller-une-facture">Verrouiller une facture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="document_lifecycle.html#envoyer-par-e-mail">Envoyer par e-mail</a></li>
+<li class="toctree-l2"><a class="reference internal" href="document_lifecycle.html#ce-que-protege-le-verrouillage">Ce que protège le verrouillage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="document_lifecycle.html#modifier-une-nouvelle-offre-sans-toucher-a-l-original">Modifier une nouvelle offre sans toucher à l’original</a></li>
+<li class="toctree-l2"><a class="reference internal" href="document_lifecycle.html#comprendre-les-messages-de-refus">Comprendre les messages de refus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="document_lifecycle.html#historique-et-conservation">Historique et conservation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="document_lifecycle.html#verrouiller-depuis-la-liste-des-factures">Verrouiller depuis la liste des factures</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="electronic_invoicing.html">Facturation électronique et Factur-X</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="electronic_invoicing.html#vue-d-ensemble">Vue d’ensemble</a></li>
+<li class="toctree-l2"><a class="reference internal" href="electronic_invoicing.html#preparer-les-donnees">Préparer les données</a></li>
+<li class="toctree-l2"><a class="reference internal" href="electronic_invoicing.html#generer-les-fichiers">Générer les fichiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="electronic_invoicing.html#configurer-qonto">Configurer Qonto</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="other_features.html">Statistiques, sauvegardes et informations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="other_features.html#statistiques">Statistiques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="other_features.html#sauvegarde-et-restauration">Sauvegarde et restauration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="other_features.html#historique-des-modifications">Historique des modifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="other_features.html#reglage-des-decimales">Réglage des décimales</a></li>
+<li class="toctree-l2"><a class="reference internal" href="other_features.html#notice-legale">Notice légale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="other_features.html#a-propos-et-version">À propos et version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Dépannage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#un-champ-n-est-pas-enregistre">Un champ n’est pas enregistré</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#le-pdf-n-est-pas-enregistre">Le PDF n’est pas enregistré</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#les-logos-n-apparaissent-pas">Les logos n’apparaissent pas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#la-facture-factur-x-est-refusee">La facture Factur-X est refusée</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#l-envoi-d-e-mail-echoue">L’envoi d’e-mail échoue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#qonto-manque-sur-une-facture">Qonto manque sur une facture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#mode-maintenance-nextcloud">Mode maintenance Nextcloud</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#obtenir-de-l-aide">Obtenir de l’aide</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="documentation_versions.html">Choisir la version de la documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="documentation_versions.html#versions-actuelles">Versions actuelles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation_versions.html#versions-conservees">Versions conservées</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation_versions.html#publication-pour-les-mainteneurs">Publication pour les mainteneurs</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Développement</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="developer.html">Documentation développeur</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="developer.html#architecture">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer.html#environnement">Environnement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer.html#commandes-courantes">Commandes courantes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer.html#tests-panther">Tests Panther</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer.html#base-de-donnees">Base de données</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer.html#traductions">Traductions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer.html#version-et-publication">Version et publication</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="developer.html#annonce-a-tous-les-utilisateurs">Annonce à tous les utilisateurs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="developer.html#tests-du-nouvel-espace-de-gestion">Tests du nouvel espace de gestion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer.html#messages-et-confirmations-de-verrouillage">Messages et confirmations de verrouillage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="developer.html#controles-de-securite">Contrôles de sécurité</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Gestion pour Nextcloud</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Configuration des entreprises</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/configuration.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="configuration-des-entreprises">
+<span id="id1"></span><h1>Configuration des entreprises<a class="headerlink" href="#configuration-des-entreprises" title="Lien vers cette rubrique"></a></h1>
+<p>Gestion permet à un même utilisateur de gérer plusieurs entreprises. Le
+sélecteur situé en haut de la navigation définit l’entreprise courante ; les
+clients, produits, devis, factures et réglages affichés lui appartiennent.
+La section <strong>Gestion</strong> regroupe les clients, devis, factures et produits.
+La section <strong>Information</strong> donne accès aux statistiques et aux mentions
+légales.</p>
+<p>Le lien <strong>Modèles</strong>, situé entre <strong>Mon entreprise</strong> et <strong>À propos</strong>, configure
+l’ordre des blocs et le style des devis et factures. Consultez
+<a class="reference internal" href="document_templates.html"><span class="doc">Modèles de devis et de factures</span></a>.</p>
+<p>Sur mobile, le bouton de navigation ouvre le menu latéral. Choisissez ensuite
+la rubrique souhaitée. La croix, une pression sur la zone assombrie ou la
+touche Échap referment le menu. Le contenu du menu peut défiler pour atteindre
+les réglages situés en bas. Ce comportement est corrigé à partir de la version
+3.4.3 pour que le menu reste visible avec les styles mobiles de Nextcloud.</p>
+<section id="creer-et-selectionner-une-entreprise">
+<h2>Créer et sélectionner une entreprise<a class="headerlink" href="#creer-et-selectionner-une-entreprise" title="Lien vers cette rubrique"></a></h2>
+<p>Ouvrez <strong>Mon entreprise</strong>, puis utilisez <strong>Créer une nouvelle entreprise</strong>.
+Sélectionnez ensuite l’entreprise souhaitée dans <strong>Mon entreprise → Paramètres → Facturation</strong>.</p>
+</section>
+<section id="informations-generales">
+<h2>Informations générales<a class="headerlink" href="#informations-generales" title="Lien vers cette rubrique"></a></h2>
+<p>Le bouton <strong>Modifier les informations de l’entreprise courante</strong> ouvre la
+fenêtre de configuration :</p>
+<ul class="simple">
+<li><p>raison sociale, prénom et nom du contact ;</p></li>
+<li><p>adresse, code postal et ville ;</p></li>
+<li><p>téléphone et adresse électronique ;</p></li>
+<li><p>deux lignes d’informations légales ;</p></li>
+<li><p>taux de TVA par défaut ;</p></li>
+<li><p>numéro de TVA ;</p></li>
+<li><p>IBAN ;</p></li>
+<li><p>préfixe des numéros de facture ;</p></li>
+<li><p>devise et format d’affichage ;</p></li>
+<li><p>mentions affichées au bas des documents.</p></li>
+</ul>
+</section>
+<section id="identifiants-francais">
+<h2>Identifiants français<a class="headerlink" href="#identifiants-francais" title="Lien vers cette rubrique"></a></h2>
+<p>Pour inclure les identifiants qualifiés dans Factur-X :</p>
+<ul class="simple">
+<li><p>saisissez <code class="docutils literal notranslate"><span class="pre">SIRET:</span> <span class="pre">12345678901234</span></code> dans <strong>Informations légales 1</strong> ;</p></li>
+<li><p>saisissez <code class="docutils literal notranslate"><span class="pre">SIREN:</span> <span class="pre">123456789</span></code> dans <strong>Informations légales 2</strong>.</p></li>
+</ul>
+<p>Les espaces et séparateurs sont tolérés, mais le SIRET doit contenir 14 chiffres
+et le SIREN 9 chiffres. Si seul un SIRET valide est fourni, Gestion peut en
+déduire le SIREN.</p>
+</section>
+<section id="dossier-de-sauvegarde">
+<h2>Dossier de sauvegarde<a class="headerlink" href="#dossier-de-sauvegarde" title="Lien vers cette rubrique"></a></h2>
+<p>Le champ <strong>Dossier de sauvegarde</strong> des paramètres de <strong>Mon entreprise</strong> ouvre le sélecteur de
+dossiers Nextcloud. Les PDF et fichiers Factur-X sont enregistrés sous ce
+dossier, dans un sous-dossier propre au document.</p>
+</section>
+<section id="logos">
+<h2>Logos<a class="headerlink" href="#logos" title="Lien vers cette rubrique"></a></h2>
+<p>Dans <strong>Mon entreprise → Modifier les informations → Logos</strong>, choisissez le logo
+principal, d’en-tête ou de pied de page. Le propriétaire peut y importer un
+PNG ou un JPEG de 5 Mio maximum et de 20 mégapixels au plus. Gestion prépare un
+PNG de 1 200 pixels de côté au maximum et de 256 Kio au plus, en conservant
+les proportions et la transparence. Pour les nouveaux imports, le côté le
+plus long doit mesurer au moins 64 pixels et le plus court au moins 16 pixels,
+y compris après redimensionnement.</p>
+<p>Les logos sont enregistrés dans le dossier caché <code class="docutils literal notranslate"><span class="pre">.gestion</span></code> de Nextcloud
+Files. Les fichiers déposés manuellement restent utilisables dans la limite de
+5 Mio et de 20 mégapixels. Gestion prépare leur version optimisée à l’affichage
+et conserve le fichier original. Les anciens petits logos restent affichés.
+Les noms reconnus pour une entreprise d’identifiant <code class="docutils literal notranslate"><span class="pre">2</span></code> sont par exemple
+<code class="docutils literal notranslate"><span class="pre">2logo.png</span></code>, <code class="docutils literal notranslate"><span class="pre">2logo_header.png</span></code> et <code class="docutils literal notranslate"><span class="pre">2logo_footer.png</span></code>.</p>
+<p>Dans <strong>Mon entreprise → Modifier les informations → Logos</strong>, réglez la largeur
+souhaitée pour chacun des trois logos, entre 40 et 600 pixels, et sa hauteur
+maximale entre 0 et 600 pixels. <strong>0</strong> conserve une hauteur automatique. Si une
+hauteur maximale est définie, le logo est ajusté aux deux limites sans être
+déformé ; sa largeur affichée peut donc être réduite. Le logo
+principal est limité à 300 pixels de large et 240 pixels de haut pour tenir
+entre les deux blocs d’adresse du PDF.</p>
+<p>Le logo principal est centré entre l’émetteur et le destinataire, sur le
+document et dans le PDF. Sur un écran étroit, le logo s’affiche entre les deux
+blocs d’adresse empilés. Les logos se réduisent à la place disponible.
+Les logos d’en-tête et de pied de page sont facultatifs. Lorsqu’ils sont
+absents, l’espace reste libre
+pour les coordonnées et les autres sections. Les réglages s’appliquent
+aux devis, factures et PDF.</p>
+</section>
+<section id="profils-d-emetteur">
+<h2>Profils d’émetteur<a class="headerlink" href="#profils-d-emetteur" title="Lien vers cette rubrique"></a></h2>
+<p>Dans <strong>Mon entreprise</strong>, ouvrez <strong>Profils d’émetteur</strong> pour créer, par exemple,
+un profil <strong>Expert de justice</strong> et un profil <strong>Cybercorp</strong>. Le propriétaire de
+l’entreprise renseigne un nom de profil, puis les coordonnées de
+correspondance et le logo souhaités. Les mêmes formats, limites et règles de
+redimensionnement automatique s’appliquent. Les champs laissés vides reprennent
+les valeurs de l’entreprise. Un logo de profil remplace les logos habituels
+du document. La ligne de chaque profil indique s’il possède un logo
+personnalisé, utilise ceux de l’entreprise ou s’affiche sans logo. Ouvrez le
+profil pour voir l’aperçu du logo enregistré. Pour le retirer, cochez <strong>Remove profile logo</strong>
+(retirer le logo du profil), puis cliquez sur <strong>Enregistrer</strong>. Le profil est
+conservé et ses documents modifiables reprennent les logos de l’entreprise.
+Pour masquer ces derniers, cochez aussi <strong>Hide company logos when this profile
+has no logo</strong>, puis enregistrez.</p>
+<p>Dans la barre d’actions d’un devis, choisissez le profil puis cliquez sur
+<strong>Appliquer</strong>. Les factures liées reprennent le profil et l’indiquent dans
+leur barre d’actions. Les coordonnées de correspondance apparaissent sur
+l’aperçu et dans le PDF. Le nom légal, les identifiants de l’entreprise et les
+données légales du XML Factur-X proviennent de la fiche entreprise. Le client
+reste sélectionné dans le devis.</p>
+<p>Les utilisateurs qui ont accès à l’entreprise peuvent choisir les profils
+existants. Une fois qu’une facture est finalisée, le profil utilisé et le
+devis lié sont protégés. Créez un autre profil pour utiliser de nouvelles
+coordonnées sur vos prochains devis. Un profil doit être détaché de tous les
+devis avant de pouvoir être supprimé.</p>
+<p>Les sauvegardes JSON incluent les profils, leurs logos et leur association
+aux devis.</p>
+</section>
+<section id="partage">
+<h2>Partage<a class="headerlink" href="#partage" title="Lien vers cette rubrique"></a></h2>
+<p>Dans <strong>Mon entreprise</strong>, recherchez un utilisateur Nextcloud et cliquez sur
+<strong>Ajouter</strong>. L’utilisateur partagé peut alors sélectionner cette entreprise et
+accéder à ses données Gestion. Le propriétaire peut retirer cet accès depuis la
+même page.</p>
+<div class="admonition warning">
+<p class="admonition-title">Avertissement</p>
+<p>Le partage donne accès aux données commerciales de l’entreprise. Vérifiez
+les droits et la politique interne avant d’ajouter un utilisateur.</p>
+</div>
+</section>
+<section id="suppression">
+<h2>Suppression<a class="headerlink" href="#suppression" title="Lien vers cette rubrique"></a></h2>
+<p>Le bouton <strong>Supprimer l’entreprise</strong> efface l’entreprise et les données Gestion
+qui lui sont rattachées. Effectuez une sauvegarde avant cette opération.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="quickstart.html" class="btn btn-neutral float-left" title="Démarrage rapide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="document_templates.html" class="btn btn-neutral float-right" title="Modèles de devis et de factures" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Droits d'auteur 2021-2026, Benjamin AIMARD.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

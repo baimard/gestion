@@ -1,0 +1,67 @@
+Gestion 4.0 bêta 1 pour Nextcloud
+=================================
+
+**Gestion** est une application de gestion commerciale et de facturation pour
+Nextcloud. Elle s'adresse principalement aux indépendants, micro-entreprises et
+petites structures qui souhaitent conserver leurs clients, produits, devis,
+factures et documents dans leur propre instance Nextcloud.
+
+Ce guide présente les fonctionnalités de la v4 bêta 1. Pour facturer une
+offre dont le prix relève de deux taux de TVA en mode France, consultez
+:ref:`france-deux-taux-tva`.
+
+Fonctionnalités principales
+---------------------------
+
+* gestion de plusieurs entreprises et partage d'une entreprise avec d'autres
+  utilisateurs Nextcloud ;
+* fiches clients avec adresse, SIREN et numéro de TVA intracommunautaire ;
+* catalogue de produits ou services avec taux et catégorie de TVA ;
+* création, duplication et suivi des devis et factures ;
+* génération et enregistrement de PDF dans Nextcloud Files ;
+* envoi des documents par e-mail via le compte personnel Nextcloud Mail ;
+* génération de factures électroniques Factur-X au profil EN 16931 ;
+* export du XML Factur-X et envoi optionnel via Qonto ;
+* statistiques mensuelles de chiffre d'affaires hors taxes ;
+* sauvegarde et restauration JSON des entreprises détenues par l'utilisateur ;
+* verrouillage définitif des documents et protection des données liées ;
+* remises commerciales par ligne et réglage de la précision d'affichage ;
+* historique des modifications et import depuis les contacts Nextcloud.
+
+.. note::
+
+   Gestion aide à produire des documents commerciaux, mais ne remplace pas les
+   conseils d'un expert-comptable ou d'un juriste. Les obligations fiscales et
+   les mentions légales dépendent de votre activité et de votre pays.
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Guide utilisateur
+
+   installation
+   quickstart
+   configuration
+   document_templates
+   clients_products
+   quotes_invoices
+   document_lifecycle
+   electronic_invoicing
+   other_features
+   troubleshooting
+   documentation_versions
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Développement
+
+   developer
+
+Liens utiles
+------------
+
+* `Application dans le store Nextcloud
+  <https://apps.nextcloud.com/apps/gestion>`_
+* `Dépôt GitHub <https://github.com/baimard/gestion>`_
+* `Signaler un problème <https://github.com/baimard/gestion/issues>`_
+* `Discussions de la communauté
+  <https://github.com/baimard/gestion/discussions>`_

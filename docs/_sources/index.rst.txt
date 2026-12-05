@@ -6,7 +6,8 @@ Nextcloud. Elle s'adresse principalement aux indépendants, micro-entreprises et
 petites structures qui souhaitent conserver leurs clients, produits, devis,
 factures et documents dans leur propre instance Nextcloud.
 
-La documentation correspond à la version |release|.
+La documentation correspond à la version |release|. Si vous testez la v4,
+consultez le `guide de Gestion 4.0 bêta 1 <v4-beta/index.html>`_.
 
 .. important::
 

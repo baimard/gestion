@@ -99,7 +99,7 @@ const assert = require('node:assert/strict');
         await page.setViewportSize({width: 390, height: 844});
         await page.locator('.gestion-navigation-toggle[aria-expanded="false"]').waitFor();
         await open();
-        await navigation.locator('#about').tap();
+        await navigation.locator('#about [aria-hidden=true]').tap();
         await page.locator('dialog[open], .modal[style*="display: block"]').first().waitFor();
         await assertClosed();
         await page.keyboard.press('Escape');

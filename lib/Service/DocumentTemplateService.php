@@ -46,9 +46,9 @@ final class DocumentTemplateService {
         return $this->decode($type, $this->db->getDocumentTemplateConfiguration($company));
     }
 
-    public function save(string $type, array $layout, string $css): array {
+    public function save(string $type, array $layout, string $css, ?int $expectedCompany = null): array {
         $company = (int)$this->companyService->getCurrentCompany();
-        if ($company < 1 || !$this->companyService->ownsCompany($company) || !is_string($this->UserId) || $this->UserId === '') {
+        if (($expectedCompany !== null && $expectedCompany !== $company) || $company < 1 || !$this->companyService->ownsCompany($company) || !is_string($this->UserId) || $this->UserId === '') {
             throw new \DomainException('Only the company owner can manage document templates.');
         }
         $layout = DocumentTemplatePolicy::normalizeLayout($type, $layout);

@@ -256,7 +256,7 @@
 #app-navigation .gestion-nav .gestion-nav-link {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 8px;
     box-sizing: border-box;
     width: 100%;
@@ -272,8 +272,8 @@
     font-weight: 500;
     text-align: start;
 }
-#app-navigation .gestion-nav .gestion-nav-templates {
-    justify-content: flex-start;
+#app-navigation .gestion-nav .gestion-nav-count {
+    margin-inline-start: auto;
 }
 .gestion-beta-badge {
     padding: 2px 7px;
@@ -1560,3 +1560,21 @@ button.electronic-invoice-help:focus-visible {
 .gestion-legal-detail :is(h2, h3, h4) { margin-block: 1.3em 0.4em; line-height: 1.4; }
 .gestion-legal-detail :is(p, ul) { margin-block: 0.6em; }
 .gestion-legal-detail ul { padding-inline-start: 1.5em; list-style: disc; }
+
+#qonto-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+#qonto-filters label { display: grid; gap: 4px; }
+#qonto-page [data-results] { overflow-x: auto; }
+#qonto-page table { width: 100%; border-collapse: collapse; }
+#qonto-page th, #qonto-page td {
+    padding: 8px;
+    text-align: start;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.gestion-nav-section[data-qonto-menu][hidden] { display: none; }

@@ -45,13 +45,10 @@ class Bdd {
         $rows = $this->execSQLNoJsonReturn($sql, array($idNextcloud));
         foreach ($rows as &$row) {
             $credentials = json_decode((string)($row['einvoice_provider_config'] ?? ''), true);
-            $row['einvoice_configured'] = ($row['einvoice_provider'] ?? '') === 'iopole' && is_array($credentials);
-            foreach (['client_id', 'client_secret', 'customer_id', 'base_url', 'auth_url'] as $key) {
-                if (!is_string($credentials[$key] ?? null) || trim($credentials[$key]) === '') $row['einvoice_configured'] = false;
-            }
             $row['qonto_configured'] = ($row['einvoice_provider'] ?? '') === 'qonto'
                 && !empty($credentials['login']) && !empty($credentials['client_secret'])
                 && ($credentials['secret_encrypted'] ?? false) === true;
+            $row['qonto_bank_read'] = $row['qonto_configured'] && ($credentials['bank_read'] ?? false) === true;
             unset($row['einvoice_provider_config'], $row['sender_profiles']);
         }
         return json_encode($rows);

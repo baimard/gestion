@@ -7,8 +7,8 @@
 			<nav class="configuration-section-navigation" aria-label="<?php p($l->t('Company settings sections'));?>">
 				<a class="configuration-section-link active" href="#configuration-general"><?php p($l->t('General'));?></a>
 				<a class="configuration-section-link" href="#configuration-invoicing"><?php p($l->t('Invoicing'));?></a>
-                <?php if ($french): ?>
-				<a class="configuration-section-link" href="#configuration-electronic-invoicing"><?php p($l->t('Electronic invoicing'));?></a>
+                <?php if (($_['companyMode'] ?? '') === 'france'): ?>
+                <a class="configuration-section-link" href="#configuration-electronic-invoicing"><?php p($l->t('Electronic invoicing'));?></a>
                 <?php endif; ?>
 				<a class="configuration-section-link" href="#configuration-logos"><?php p($l->t('Logos'));?></a>
 			</nav>
@@ -39,34 +39,29 @@
                 <?php if ($_['companyMode'] !== 'canada'): ?>
 					<div class="configuration-global"><label class="configuration" for="tva_default"><?php p($l->t('VAT Default'));?></label><input type="number" id="tva_default" class="configuration-content editableConfiguration" data-table="configuration" data-column="tva_default" data-id="" /> %</div>
                 <?php endif; ?>
-					<div class="configuration-global"><label class="configuration" for="facture_prefixe"><?php p($l->t('Invoice prefix'));?></label><input type="text" id="facture_prefixe" class="configuration-content editableConfiguration" data-table="configuration" data-column="facture_prefixe" data-id="" /></div>
+					<div class="configuration-global">
+                        <label class="configuration" for="theFolder"><?php p($l->t('Save folder')); ?></label>
+                        <input readonly id="theFolder" data-company="<?php p($_['CurrentCompany']); ?>" placeholder="<?php p($l->t('Please choose a folder')); ?>">
+                    </div>
+                    <a href="<?php p($_['url']['templates']); ?>"><?php p($l->t('Document templates')); ?></a>
+                    <div class="configuration-global"><label class="configuration" for="facture_prefixe"><?php p($l->t('Invoice prefix'));?></label><input type="text" id="facture_prefixe" class="configuration-content editableConfiguration" data-table="configuration" data-column="facture_prefixe" data-id="" /></div>
 					<div class="configuration-global"><label class="configuration" for="currency"><?php p($l->t('Currency Select'));?></label><select id="currency" class="configuration-content editableConfigurationSelect" data-table="configuration" data-column="devise" data-id=""></select></div>
 					<div class="configuration-global"><label class="configuration" for="format"><?php p($l->t('Format Select'));?></label><select id="format" class="configuration-content editableConfigurationSelect" data-table="configuration" data-column="format" data-id=""></select></div>
 					<div class="configuration-global"><label class="configuration" for="mentions_default"><?php p($l->t('Mentions Default'));?></label><textarea id="mentions_default" class="configuration-content editableConfiguration" data-table="configuration" data-column="mentions_default" data-id="" rows="5"></textarea></div>
 				</section>
-                <?php if ($french): ?>
-				<section id="configuration-electronic-invoicing" class="configuration-section" tabindex="-1">
+                <?php if (($_['companyMode'] ?? '') === 'france'): ?>
+                <section id="configuration-electronic-invoicing" class="configuration-section" tabindex="-1">
 					<h2><?php p($l->t('Electronic invoicing platform'));?></h2>
 					<p><?php p($l->t('Electronic invoicing is only for businesses in France. If your business is not based in France, you can still generate and download simple PDF invoices.'));?></p>
-					<p><?php p($l->t('Factur-X generation and download remain available even when no platform is selected. You can chose your preferred platform.'));?></p>
-					<div class="configuration-global"><label class="configuration" for="einvoice_provider"><?php p($l->t('Approved platform'));?></label><select id="einvoice_provider" class="configuration-content"><option value=""><?php p($l->t('No platform'));?></option><option value="iopole">Iopole</option><?php if (($_['companyMode'] ?? null) === 'france'): ?><option value="qonto">Qonto</option><?php endif; ?></select></div>
-                    <?php if (($_['companyMode'] ?? null) === 'france'): ?>
+					<p><?php p($l->t('Factur-X generation and download remain available without Qonto.'));?></p>
+					<div class="configuration-global"><label class="configuration" for="einvoice_provider"><?php p($l->t('Approved platform'));?></label><select id="einvoice_provider" class="configuration-content"><option value=""><?php p($l->t('No platform'));?></option><option value="qonto">Qonto</option></select></div>
                     <div id="einvoice-provider-qonto" hidden data-company="<?php p($_['CurrentCompany']); ?>">
                         <p><?php p($l->t('Qonto may link or create the invoice recipient during import.')); ?></p>
                         <label><?php p($l->t('Qonto API login')); ?> <input id="qonto-login" autocomplete="off"></label>
                         <label><?php p($l->t('Organization API key')); ?> <input id="qonto-key" type="password" autocomplete="new-password"></label>
                         <label><input type="checkbox" id="qonto-bank"> <?php p($l->t('Allow read-only access to bank transactions')); ?></label>
                         <p><?php p($l->t('This option controls what Gestion displays. The organization API key keeps its Qonto permissions.')); ?></p>
-                        <div id="qonto-reads"></div>
                     </div>
-                    <?php endif; ?>
-					<div id="einvoice-provider-iopole" style="display:none;">
-						<div class="configuration-global"><label class="configuration" for="iopole_client_id"><?php p($l->t('Client ID'));?></label><input type="text" id="iopole_client_id" class="einvoice-provider-field" autocomplete="off" /></div>
-						<div class="configuration-global"><label class="configuration" for="iopole_client_secret"><?php p($l->t('Client secret'));?></label><input type="password" id="iopole_client_secret" class="einvoice-provider-field" autocomplete="new-password" /></div>
-						<div class="configuration-global"><label class="configuration" for="iopole_customer_id"><?php p($l->t('Customer ID'));?></label><input type="text" id="iopole_customer_id" class="einvoice-provider-field" autocomplete="off" /></div>
-						<div class="configuration-global"><label class="configuration" for="iopole_base_url"><?php p($l->t('API URL'));?></label><input type="url" id="iopole_base_url" class="einvoice-provider-field" placeholder="https://…" /></div>
-						<div class="configuration-global"><label class="configuration" for="iopole_auth_url"><?php p($l->t('Authentication URL'));?></label><input type="url" id="iopole_auth_url" class="einvoice-provider-field" placeholder="https://…" /></div>
-					</div>
 					<p><button type="button" id="save_einvoice_provider"><?php p($l->t('Save electronic invoicing platform'));?></button> <span id="einvoice_provider_status"></span></p>
 				</section>
                 <?php endif; ?>

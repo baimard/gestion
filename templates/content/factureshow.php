@@ -1,6 +1,5 @@
 <?php
     $configuration = json_decode($_['configuration'])[0];
-    $iopoleConfigured = (bool)($configuration->einvoice_configured ?? false);
 ?>
 <div class="gestion-document-view" data-document-settings="<?php p(json_encode(array_intersect_key((array)json_decode($_['configuration'])[0], array_flip(['devise','format','price_decimals','quantity_decimals','mentions_default','facture_prefixe','entreprise','path'])), JSON_THROW_ON_ERROR)); ?>">
     <div class="gestion-document-toolbar" data-html2canvas-ignore data-document-lock data-table="facture" data-id="<?php p($_['facture'][0]->id); ?>" data-locked="<?php p((int)($_['facture'][0]->locked ?? 0)); ?>">
@@ -19,7 +18,6 @@
                     <output aria-live="polite"></output>
                 </span>
             <?php endif; ?>
-            <?php if ($iopoleConfigured): ?><button id="facturx-iopole" type="button" class="btn btn-outline-warning" data-html2canvas-ignore data-name="" data-factureid="<?php p((string)$_['facture'][0]->id); ?>"><?php p($l->t('Send to Iopole')); ?></button><?php endif; ?>
             <?php endif; ?>
             <button type="button" data-open-history title="<?php p($l->t('Change history')); ?>" aria-label="<?php p($l->t('Change history')); ?>"><span class="material-symbols-outlined" aria-hidden="true">history</span></button>
             <button type="button" class="primary" id="lock-document"><?php p($l->t('Finalize and lock')); ?></button>

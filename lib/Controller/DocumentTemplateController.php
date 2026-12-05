@@ -38,9 +38,9 @@ final class DocumentTemplateController extends Controller {
      * @UseSession
      */
     #[UseSession]
-    public function save(string $type, array $layout, string $css = ''): DataResponse {
+    public function save(string $type, array $layout, int $company, string $css = ''): DataResponse {
         try {
-            return new DataResponse($this->documentTemplateService->save($type, $layout, $css));
+            return new DataResponse($this->documentTemplateService->save($type, $layout, $css, $company));
         } catch (\DomainException) {
             return new DataResponse(['message' => $this->l->t('Only the company owner can manage document templates.')], 403);
         } catch (\InvalidArgumentException | \JsonException) {

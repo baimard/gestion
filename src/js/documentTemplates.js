@@ -72,6 +72,7 @@ async function saveEditor(editor) {
             method: 'POST',
             headers: csrfHeaders({ 'Accept': 'application/json', 'Content-Type': 'application/json' }),
             body: JSON.stringify({
+                company: Number(editor.dataset.company),
                 layout: readLayout(editor),
                 css: editor.querySelector('[data-template-css]').value,
             }),

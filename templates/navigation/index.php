@@ -17,53 +17,56 @@
         </select>
     </div>
 
-    <div class="gestion-nav-section">
-        <h2 class="gestion-nav-heading" id="gestion-nav-documents"><?php p($l->t('Gestion')); ?></h2>
-        <ul class="gestion-nav-list" aria-labelledby="gestion-nav-documents">
-            <?php
-                $links = [
-                    'index' => [$l->t('Customers'), 'statsclient'],
-                    'devis' => [$l->t('Quotes'), 'statsdevis'],
-                    'facture' => [$l->t('Invoices'), 'statsfacture'],
-                    'produit' => [$l->t('Products'), 'statsproduit'],
-                ];
-            ?>
-            <?php foreach ($links as $route => [$label, $counter]): ?>
-                <li>
-                    <a class="gestion-nav-link" href="<?php p($_['url'][$route]); ?>" <?php if (in_array($route, ['devis', 'facture'], true)) echo 'data-navigation-descendants'; ?>>
-                        <?php p($label); ?>
-                        <span class="gestion-nav-count" id="<?php p($counter); ?>"></span>
-                    </a>
-                </li>
-            <?php endforeach; ?>
-        </ul>
-    </div>
-
-    <div class="gestion-nav-section">
-        <h2 class="gestion-nav-heading" id="gestion-nav-information"><?php p($l->t('INFORMATION')); ?></h2>
-        <ul class="gestion-nav-list" aria-labelledby="gestion-nav-information">
-            <li><a class="gestion-nav-link" href="<?php p($_['url']['statistique']); ?>"><?php p($l->t('Statistics')); ?></a></li>
-            <li><a class="gestion-nav-link" href="<?php p($_['url']['legalnotice']); ?>"><?php p($l->t('Legal notice')); ?></a></li>
-        </ul>
-    </div>
-
-    <div class="gestion-nav-section">
-        <label class="gestion-nav-heading" for="theFolder"><?php p($l->t('Save folder')); ?></label>
-        <input id="theFolder" type="text" placeholder="<?php p($l->t('Please choose a folder')); ?>">
-    </div>
-
-    <div class="gestion-nav-footer">
-        <a class="gestion-nav-link" href="<?php p($_['url']['config']); ?>"><?php p($l->t('My company')); ?></a>
-        <a class="gestion-nav-link gestion-nav-templates" href="<?php p($_['url']['templates']); ?>">
-            <?php p($l->t('Templates')); ?>
-            <span class="gestion-beta-badge"><?php p($l->t('Beta')); ?></span>
-        </a>
-        <button class="gestion-nav-link" type="button" data-start-guide><?php p($l->t('Guided tour')); ?></button>
-        <button class="gestion-nav-link" type="button" id="about"><?php p($l->t('About')); ?></button>
-        <a class="gestion-nav-link" href="<?php p($_['url']['support']); ?>"><?php p($l->t('Support the project')); ?><span aria-hidden="true">☕</span></a>
-        <a class="gestion-nav-link" href="<?php p($_['url']['help']); ?>"><?php p($l->t('Help')); ?></a>
-        <a class="gestion-nav-link" href="<?php p($_['url']['releaseNotes']); ?>"><?php p($l->t('Release notes')); ?></a>
-    </div>
+    <?php
+        $sections = [
+            [$l->t('Gestion'), [
+                ['config', '🏢', $l->t('My company')],
+                ['index', '👥', $l->t('Customers'), 'statsclient'],
+                ['devis', '📝', $l->t('Quotes'), 'statsdevis'],
+                ['facture', '🧾', $l->t('Invoices'), 'statsfacture'],
+                ['produit', '📦', $l->t('Products'), 'statsproduit'],
+            ]],
+            [$l->t('INFORMATION'), [
+                ['statistique', '📊', $l->t('Statistics')],
+                ['legalnotice', '⚖️', $l->t('Legal notice')],
+            ]],
+        ];
+        if (!empty($_['qontoOwner'])) {
+            $sections[] = [$l->t('Bank'), [
+                ['electronicInvoices', '📨', $l->t('Electronic invoicing')],
+                ['bankTransactions', '🏦', $l->t('Bank transactions')],
+            ]];
+        }
+        $sections[] = [$l->t('Help and project'), [
+            ['guide', '🧭', $l->t('Guided tour')],
+            ['about', 'ℹ️', $l->t('About')],
+            ['support', '☕', $l->t('Support the project')],
+            ['help', '❓', $l->t('Help')],
+            ['releaseNotes', '🗒️', $l->t('Release notes')],
+        ]];
+    ?>
+    <?php foreach ($sections as $index => [$title, $entries]): ?>
+        <section class="gestion-nav-section" <?php if ($entries[0][0] === 'electronicInvoices'): ?>data-qonto-menu <?php if (empty($_['qontoConfigured'])) echo 'hidden'; ?><?php endif; ?> aria-labelledby="gestion-group-<?php p($index); ?>">
+            <h2 class="gestion-nav-heading" id="gestion-group-<?php p($index); ?>"><?php p($title); ?></h2>
+            <ul class="gestion-nav-list">
+                <?php foreach ($entries as $entry): ?>
+                    <?php [$route, $emoji, $label] = $entry; ?>
+                    <li>
+                        <?php if (isset($_['url'][$route])): ?>
+                            <a class="gestion-nav-link" href="<?php p($_['url'][$route]); ?>" <?php if (in_array($route, ['devis', 'facture'], true)) echo 'data-navigation-descendants'; ?>>
+                                <span aria-hidden="true"><?php p($emoji); ?></span><?php p($label); ?>
+                                <?php if (isset($entry[3])): ?><span class="gestion-nav-count" id="<?php p($entry[3]); ?>"></span><?php endif; ?>
+                            </a>
+                        <?php else: ?>
+                            <button type="button" class="gestion-nav-link" <?php echo $route === 'guide' ? 'data-start-guide' : 'id="about"'; ?>>
+                                <span aria-hidden="true"><?php p($emoji); ?></span><?php p($label); ?>
+                            </button>
+                        <?php endif; ?>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </section>
+    <?php endforeach; ?>
     <p class="gestion-version"><?php p($l->t('Gestion version')); ?> <?php p($_['appVersion']); ?></p>
 </nav>
 <template id="gestion-guide-template">

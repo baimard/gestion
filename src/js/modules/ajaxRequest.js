@@ -667,9 +667,8 @@ export function saveNextcloud(myData) {
     })
     .then(response => {
         if (response.ok) {
-            const folder = document.getElementById("theFolder").value;
-            const pdfFolder = document.getElementById("pdf").dataset.folder;
-            showMessage(t('gestion', 'Save in') + " " + folder + "/" + pdfFolder);
+            const folder = myData.folder;
+            showMessage(t('gestion', 'Save in') + " " + folder);
         } else {
             throw new Error('There is an error');
         }

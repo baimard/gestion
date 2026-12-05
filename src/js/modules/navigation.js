@@ -71,7 +71,7 @@ export function initializeNavigationToggle() {
     closeButton?.addEventListener('click', () => setMobileOpen(false, true));
     backdrop.addEventListener('click', () => setMobileOpen(false, true));
     navigation.addEventListener('click', event => {
-        if (mobileQuery.matches && event.target.closest('a[href], #about, #theFolder, [data-start-guide]')) {
+        if (mobileQuery.matches && event.target.closest('a[href], #about, [data-start-guide]')) {
             setMobileOpen(false);
         }
     });

@@ -75,58 +75,79 @@ export function bindQontoDelivery() {
     };
 }
 
-export function renderQontoReads(panel, config) {
-    const root = panel.querySelector('#qonto-reads');
-    root.replaceChildren();
-    if (config.provider !== 'qonto' || !config.configured || !config.canConfigure) return;
-    const controls = document.createElement('div');
-    const result = document.createElement('div');
-    result.setAttribute('aria-live', 'polite');
-    root.append(controls, result);
-    const call = (action, params) => request(panel.dataset.company, action, params);
-    async function list(action, params, page = 1) {
+export async function initializeQontoPage() {
+    const panel = document.getElementById('qonto-page');
+    if (!panel) return;
+    const action = panel.dataset.action;
+    const result = panel.querySelector('[data-results]');
+    const call = (operation, params) => request(panel.dataset.company, operation, params);
+    let revision = 0;
+    async function list(params, page = 1) {
+        const current = ++revision;
         const data = await call(action, { ...params, page });
+        if (current !== revision) return;
         result.replaceChildren();
-        const ul = document.createElement('ul');
-        result.append(ul);
-        for (const row of data.items) {
-            const li = document.createElement('li');
-            li.textContent = action === 'suppliers'
-                ? [row.supplier, row.number, label(row.status), row.network ? t('gestion', 'Received via e-invoicing') : t('gestion', 'Other source')].join(' · ')
-                : [row.settled_at, row.label, label(row.side), row.amount, row.currency, label(row.status)].join(' · ');
-            if (row.attachment) button(li, t('gestion', 'Open attachment'), async () => {
-                const { url } = await call('attachment', { invoice: row.id });
-                window.location.assign(url);
-            }, result);
-            ul.append(li);
+        if (data.items.length) {
+            const suppliers = action === 'suppliers';
+            const headings = suppliers
+                ? [t('gestion', 'Supplier'), t('gestion', 'Invoice number'), t('gestion', 'Status'), t('gestion', 'Source'), t('gestion', 'Attachment')]
+                : [t('gestion', 'Date'), t('gestion', 'Description'), t('gestion', 'Debit / Credit'), t('gestion', 'Amount'), t('gestion', 'Status')];
+            const table = document.createElement('table');
+            const header = table.createTHead().insertRow();
+            for (const heading of headings) {
+                const cell = document.createElement('th');
+                cell.scope = 'col';
+                cell.textContent = heading;
+                header.append(cell);
+            }
+            const body = table.createTBody();
+            for (const item of data.items) {
+                const row = body.insertRow();
+                const values = suppliers
+                    ? [item.supplier, item.number, label(item.status), item.network ? t('gestion', 'Received via e-invoicing') : t('gestion', 'Other source')]
+                    : [item.settled_at?.slice(0, 10), item.label, label(item.side), [item.amount, item.currency].join(' '), label(item.status)];
+                for (const value of values) row.insertCell().textContent = value ?? '';
+                if (suppliers) {
+                    const cell = row.insertCell();
+                    if (item.attachment) button(cell, t('gestion', 'Open attachment'), async () => {
+                        const { url } = await call('attachment', { invoice: item.id });
+                        window.location.assign(url);
+                    }, result);
+                }
+            }
+            result.append(table);
+        } else {
+            result.textContent = t('gestion', 'No results');
         }
-        if (!data.items.length) result.append(t('gestion', 'No results'));
-        if (page > 1) button(result, t('gestion', 'Previous'), () => list(action, params, page - 1), result);
-        if (data.next) button(result, t('gestion', 'Next'), () => list(action, params, Number(data.next)), result);
+        if (page > 1) button(result, t('gestion', 'Previous'), () => list(params, page - 1), result);
+        if (data.next) button(result, t('gestion', 'Next'), () => list(params, Number(data.next)), result);
     }
-    button(controls, t('gestion', 'Supplier invoices'), () => list('suppliers', {}), result);
-    if (!config.credentials.bank_read) return;
-    button(controls, t('gestion', 'Bank transactions'), async () => {
-        const accounts = await call('accounts');
-        result.replaceChildren();
-        const form = document.createElement('div');
-        controls.querySelector('[data-bank-form]')?.remove();
-        form.dataset.bankForm = '';
-        controls.append(form);
-        const field = (tag, label) => {
-            const wrapper = document.createElement('label');
-            wrapper.textContent = label;
-            const input = document.createElement(tag);
-            wrapper.append(input);
-            form.append(wrapper);
-            return input;
+    try {
+        if (action === 'suppliers') {
+            await list({});
+            return;
+        }
+        const form = panel.querySelector('form');
+        const month = form.elements.month;
+        const account = form.elements.account;
+        const setCurrentMonth = () => {
+            const now = new Date();
+            month.value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
         };
-        const select = field('select', t('gestion', 'Bank account'));
-        for (const account of accounts) select.add(new Option(account.name, account.id));
-        const from = field('input', t('gestion', 'From'));
-        const to = field('input', t('gestion', 'To'));
-        from.type = to.type = 'date';
-        from.value = to.value = new Date().toISOString().slice(0, 10);
-        button(form, t('gestion', 'Show transactions'), () => list('transactions', { account: select.value, from: from.value, to: to.value }), result);
-    }, result);
+        const refresh = async () => {
+            if (!form.reportValidity()) return;
+            const [year, selected] = month.value.split('-').map(Number);
+            const end = new Date(year, selected, 0).getDate();
+            try {
+                await list({ account: account.value, from: month.value + '-01', to: month.value + '-' + end });
+            } catch (error) { result.textContent = error.message; }
+        };
+        setCurrentMonth();
+        form.onsubmit = event => { event.preventDefault(); refresh(); };
+        form.querySelector('[data-current-month]').onclick = () => { setCurrentMonth(); refresh(); };
+        const accounts = await call('accounts');
+        for (const row of accounts) account.add(new Option(row.name, row.id));
+        if (accounts.length) await refresh();
+        else result.textContent = t('gestion', 'No results');
+    } catch (error) { result.textContent = error.message; }
 }

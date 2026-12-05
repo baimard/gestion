@@ -43,7 +43,7 @@ class ProviderSecurityTest extends TestCase {
             ->executeQuery()->fetchOne();
     }
 
-    public function testLegacySecretIsMigratedOnceAndStillWorks(): void {
+    public function testObsoleteProviderIsRemovedOnUpgrade(): void {
         $q = $this->connection->getQueryBuilder();
         $q->update('gestion_configuration')
             ->set('einvoice_provider', $q->createNamedParameter('iopole'))
@@ -56,23 +56,12 @@ class ProviderSecurityTest extends TestCase {
         $this->assertStringNotContainsString($this->credentials['client_secret'], $encrypted);
         $migration->postSchemaChange($output, static fn () => null, []);
         $this->assertSame($encrypted, $this->storedConfiguration());
-        $this->assertSame($this->credentials, $this->provider($this->owner)->requireProvider('iopole'));
+        $cleanup = new \OCA\Gestion\Migration\Version40000Date20261205010000($this->connection);
+        $cleanup->postSchemaChange($output, static fn () => null, []);
+        self::assertSame('', $this->storedConfiguration());
+        $this->assertFalse($this->provider($this->owner)->getCurrentConfiguration()['configured']);
     }
 
-    public function testSecretIsNeverExposedAndEmptyInputPreservesIt(): void {
-        $service = $this->provider($this->owner);
-        $response = $service->saveCurrentConfiguration('iopole', $this->credentials);
-        $this->assertTrue($response['configured']);
-        $this->assertTrue($response['secretStored']);
-        $this->assertStringNotContainsString($this->credentials['client_secret'], $this->storedConfiguration());
-        $this->assertArrayNotHasKey('client_secret', $response['credentials']);
-        $this->assertStringNotContainsString('never-return-this-secret', $this->db->getConfiguration($this->company));
-        $this->assertArrayNotHasKey('einvoice_provider_config', json_decode($this->db->getConfiguration($this->company), true)[0]);
-        $service->saveCurrentConfiguration('iopole', array_merge($this->credentials, ['client_secret'=>'']));
-        $this->assertSame($this->credentials, $service->requireProvider('iopole'));
-        $service->saveCurrentConfiguration('', []);
-        $this->assertFalse($service->getCurrentConfiguration()['secretStored']);
-    }
     public function testQontoKeyIsRedactedAndBoundToCurrentFranceCompany(): void {
         $service = $this->provider($this->owner);
         $response = $service->saveCurrentConfiguration('qonto', ['login'=>'fixture-org', 'client_secret'=>'fixture-only-key'], $this->company);
@@ -86,7 +75,7 @@ class ProviderSecurityTest extends TestCase {
         $this->db->addShareUser($this->company, 'fixture-member');
         self::assertSame([], $this->provider('fixture-member')->getCurrentConfiguration()['credentials']);
         $this->expectException(\DomainException::class);
-        $this->provider('fixture-member')->requireProvider('qonto');
+        $this->provider('fixture-member')->requireQontoAccess($this->company);
     }
 
     public function testForeignLockedInvoiceCannotBeSentOrReadThroughQonto(): void {
@@ -115,25 +104,6 @@ class ProviderSecurityTest extends TestCase {
         $service->saveCurrentConfiguration('qonto', ['login'=>'fixture-org', 'client_secret'=>'fixture-only-key'], $this->company + 1);
     }
 
-    public function testSharedUserCanSendWithoutReadingCredentialsOrChangingPlatform(): void {
-        $this->provider($this->owner)->saveCurrentConfiguration('iopole', $this->credentials);
-        $this->db->addShareUser($this->company, 'shared-security-user');
-        $service = $this->provider('shared-security-user');
-        $response = $service->getCurrentConfiguration();
-        $this->assertTrue($response['configured']);
-        $this->assertFalse($response['canConfigure']);
-        $this->assertSame([], $response['credentials']);
-        $this->assertSame($this->credentials, $service->requireProvider('iopole'));
-        $this->expectException(\DomainException::class);
-        $service->saveCurrentConfiguration('', []);
-    }
-    public function testRevokedShareCannotUseStaleSessionToReadCredentials(): void {
-        $this->db->addShareUser($this->company, 'revoked-security-user');
-        $service = $this->provider('revoked-security-user');
-        $this->db->delShareUser($this->company, 'revoked-security-user');
-        $this->expectException(\DomainException::class);
-        $service->requireProvider('iopole');
-    }
     public function testDataAccessWithoutIdentityFailsClosed(): void {
         $service = new DataService($this->db, $this->session());
         $this->expectException(\DomainException::class);
@@ -143,9 +113,5 @@ class ProviderSecurityTest extends TestCase {
         $service = new CompanyService($this->db, 'revoked-security-user', $this->session(), $this->createMock(IUserManager::class));
         $this->expectException(\DomainException::class);
         $service->getShareUsers();
-    }
-    public function testUnsafeUrlCannotBeSavedEvenByOwner(): void {
-        $this->expectException(\InvalidArgumentException::class);
-        $this->provider($this->owner)->saveCurrentConfiguration('iopole', array_merge($this->credentials, ['auth_url'=>'http://127.0.0.1']));
     }
 }

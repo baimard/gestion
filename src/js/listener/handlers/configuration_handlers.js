@@ -96,6 +96,7 @@ async function updateSelectedFolder(nodes) {
             }),
             body: JSON.stringify({
                 column: 'path',
+                id: Number(theFolder.dataset.company),
                 data: selectedFolder
             })
         });

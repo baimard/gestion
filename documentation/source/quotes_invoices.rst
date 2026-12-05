@@ -51,7 +51,7 @@ Générer un PDF
 
 Depuis un devis ou une facture :
 
-#. vérifiez le dossier de sauvegarde dans la navigation ;
+#. vérifiez le dossier de sauvegarde dans les paramètres de **Mon entreprise** ;
 #. ouvrez le document ;
 #. contrôlez les lignes, les totaux, les coordonnées et les mentions ;
 #. cliquez sur **Enregistrer dans Nextcloud (PDF)**.
@@ -111,7 +111,7 @@ facture liée n'est finalisée. Le cadenas de la liste des devis permet d'ouvrir
 le document et reflète cet état ; un message rouge indique le verrouillage lié
 à une facture.
 
-Les envois d'une facture par e-mail ou à Iopole la verrouillent avant la tentative
+Les envois d'une facture par e-mail la verrouillent avant la tentative
 de livraison. Un échec ne lève pas cette protection. Les envois d'un devis ne le
 verrouillent pas. Le téléchargement des PDF reste disponible dans tous les cas.
 

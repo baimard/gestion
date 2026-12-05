@@ -51,29 +51,6 @@ class LockInformationTest extends TestCase {
         $response = $controller->sendPersonalMail('html','invoice.pdf','subject','body','test@example.test','facture',12);
         $this->assertFalse($response->getData()['documentLocked']);
     }
-    public function testIopoleRejectionPreservesTheLockedInformation(): void {
-        $data = $this->createMock(DataService::class);
-        $data->method('getOneFacture')->willReturn('[{"billing_mode":"france"}]');
-        $data->expects($this->once())->method('lockDocument')->with('facture',12);
-        $pdf = $this->createMock(PdfService::class);
-        $pdf->method('sendFacturXToIopole')->willReturn(new DataResponse(['message' => 'Platform rejected document.'], 400));
-        $controller = new PdfController('gestion', $this->createMock(IRequest::class), $pdf, $this->createMock(PersonalMailService::class), $data);
-        $response = $controller->sendFacturXToIopole('invoice.pdf',12);
-        $this->assertSame(400, $response->getStatus());
-        $this->assertTrue($response->getData()['documentLocked']);
-    }
-    public function testCanadianInvoiceCannotBeLockedOrSentByThePlatformEndpoint(): void {
-        $data = $this->createMock(DataService::class);
-        $data->method('getOneFacture')->willReturn('[{"billing_mode":"canada"}]');
-        $data->expects($this->never())->method('lockDocument');
-        $pdf = $this->createMock(PdfService::class);
-        $pdf->expects($this->never())->method('sendFacturXToIopole');
-        $controller = new PdfController('gestion', $this->createMock(IRequest::class), $pdf, $this->createMock(PersonalMailService::class), $data);
-        $response = $controller->sendFacturXToIopole('invoice.pdf',12);
-        $this->assertSame(409, $response->getStatus());
-        $this->assertFalse($response->getData()['documentLocked']);
-    }
-
     public function testLockedActionsReturnAnExplanatoryConflict(): void {
         $data = $this->createMock(DataService::class);
         foreach (['reorderProducts','insertProduitDevis','updateProductVatExemptionReason'] as $method) $data->method($method)->willThrowException(new \DomainException('This record is used by a locked document.'));

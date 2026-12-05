@@ -15,21 +15,18 @@ class PdfService {
 	private IMailer $mailer;
 	private FileService $fileService;
 	private DataService $dataService;
-	private IopoleService $iopoleService;
 	private FacturXService $facturXService;
 
 	public function __construct(
 		IMailer $mailer,
 		FileService $fileService,
 		DataService $dataService,
-		IopoleService $iopoleService,
 		FacturXService $facturXService,
 		private TemplateService $templates
 	) {
 		$this->mailer = $mailer;
 		$this->fileService = $fileService;
 		$this->dataService = $dataService;
-		$this->iopoleService = $iopoleService;
 		$this->facturXService = $facturXService;
 	}
 
@@ -132,38 +129,6 @@ class PdfService {
 				$cleanName,
 				'application/pdf'
 			);
-
-		} catch (Exception $e) {
-
-			return new DataResponse([
-				'status' => 'error',
-				'message' => $e->getMessage(),
-			], 500);
-		}
-	}
-
-	public function sendFacturXToIopole(
-		string $name,
-		int $factureId
-	): DataResponse {
-
-		try {
-
-			$facturxPdfContent = $this->buildFacturX($factureId, true);
-			if ($facturxPdfContent instanceof DataResponse) {
-				return $facturxPdfContent;
-			}
-
-			$payload = $this->iopoleService->sendInvoice(
-				$facturxPdfContent,
-				html_entity_decode($name)
-			);
-
-			return new DataResponse([
-				'status' => 'success',
-				'iopoleInvoiceId' => $payload['id'],
-				'iopoleResponse' => $payload,
-			]);
 
 		} catch (Exception $e) {
 

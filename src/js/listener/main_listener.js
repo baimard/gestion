@@ -99,7 +99,7 @@ function handleBodyClick(event) {
         return;
     }
 
-    if (target && target.id === 'about') {
+    if (target.closest?.('#about')) {
         openAboutModal();
     }
 

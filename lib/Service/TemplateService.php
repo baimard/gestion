@@ -40,8 +40,13 @@ class TemplateService {
 		$companies = $this->companyService->getCompaniesList();
         $current = $this->companyService->getCurrentCompany();
         $company = array_column($companies, null, 'id')[$current] ?? [];
+        $qontoOwner = ($company['billing_mode'] ?? '') === 'france' && $this->companyService->ownsCompany((int)$current);
+        $config = $qontoOwner ? json_decode($this->db->getConfiguration((int)$current), true, 512, JSON_THROW_ON_ERROR)[0] : [];
         return [
             'companyMode' => $company['billing_mode'] ?? 'global',
+            'qontoOwner' => $qontoOwner,
+            'qontoConfigured' => !empty($config['qonto_configured']),
+            'qontoBankRead' => !empty($config['qonto_bank_read']),
 			'path' => $this->userId,
 			'appVersion' => $this->appManager->getAppVersion('gestion'),
             'announcementVersion' => $this->announcementService->pendingVersion(),
@@ -80,7 +85,18 @@ class TemplateService {
 		return $response;
 	}
 
-	public function documentTemplates(): TemplateResponse {
+	public function bankPage(string $section): TemplateResponse {
+        $params = $this->baseParams();
+        if (!$params['qontoOwner']) {
+            return $this->config();
+        }
+        return new TemplateResponse('gestion', 'information', $params + [
+            'page' => 'content/qonto',
+            'section' => $section,
+        ]);
+    }
+
+    public function documentTemplates(): TemplateResponse {
         $params = $this->baseParams();
         if (empty($params['CurrentCompany'])) return $this->config();
 		$response = new TemplateResponse('gestion', 'document_templates', array_merge(

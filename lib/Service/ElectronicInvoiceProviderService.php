@@ -11,10 +11,6 @@ class ElectronicInvoiceProviderService {
     private const TABLE = 'gestion_configuration';
     private const PROVIDERS = [
         'qonto' => ['label' => 'Qonto', 'required' => ['login', 'client_secret']],
-        'iopole' => [
-            'label' => 'Iopole',
-            'required' => ['client_id', 'client_secret', 'customer_id', 'base_url', 'auth_url'],
-        ],
     ];
 
     public function __construct(
@@ -50,6 +46,7 @@ class ElectronicInvoiceProviderService {
             ->where($qb->expr()->eq('id', $qb->createNamedParameter($companyId)))
             ->executeQuery()->fetch();
         $provider = trim((string)($row['einvoice_provider'] ?? ''));
+        if (!isset(self::PROVIDERS[$provider])) return ['provider' => '', 'credentials' => [], 'configured' => false];
         $credentials = json_decode((string)($row['einvoice_provider_config'] ?? ''), true);
         if (!is_array($credentials)) $credentials = [];
         return ['provider' => $provider, 'credentials' => $credentials, 'configured' => $this->isComplete($provider, $credentials)];
@@ -104,9 +101,6 @@ class ElectronicInvoiceProviderService {
                 }
             }
             $sanitized = ProviderSecret::protect($sanitized, $this->crypto);
-            foreach (['base_url', 'auth_url'] as $key) {
-                if (!empty($sanitized[$key])) ProviderUrlPolicy::validate($sanitized[$key]);
-            }
         }
         $qb = $this->db->getQueryBuilder();
         $qb->update(self::TABLE)
@@ -124,12 +118,6 @@ class ElectronicInvoiceProviderService {
             throw new \DomainException('Company access denied.');
         }
         return $this->credentialsFor($company, 'qonto');
-    }
-
-    public function requireProvider(string $provider): array {
-        $company = $this->currentCompany();
-        if ($provider === 'qonto') return $this->requireQontoAccess($company);
-        return $this->credentialsFor($company, $provider);
     }
 
     private function credentialsFor(int $company, string $provider): array {

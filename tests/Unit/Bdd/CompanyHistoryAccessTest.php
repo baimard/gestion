@@ -47,6 +47,29 @@ class CompanyHistoryAccessTest extends TestCase {
         self::assertSame([], $this->db->getCompaniesOwner($owner));
     }
 
+    public function testSaveFolderAndTemplatesBelongToTheSelectedCompany(): void {
+        $service = $this->service($this->owner, $this->company);
+        $foreign = $this->db->requireRecord('configuration', $this->foreignCompany, $this->foreignCompany);
+        $service->updateConfiguration('path', '/company-documents', $this->company);
+        self::assertSame('/company-documents', $this->db->requireRecord('configuration', $this->company, $this->company)['path']);
+        try {
+            $service->updateConfiguration('path', '/stale', $this->foreignCompany);
+            self::fail('Expected stale company rejection.');
+        } catch (\DomainException) {}
+        $companies = $this->createMock(\OCA\Gestion\Service\CompanyService::class);
+        $companies->method('getCurrentCompany')->willReturn($this->company);
+        $companies->method('ownsCompany')->with($this->company)->willReturn(true);
+        $templates = new \OCA\Gestion\Service\DocumentTemplateService($this->db, $companies, $this->createMock(IL10N::class), $this->owner);
+        $layout = \OCA\Gestion\Service\DocumentTemplatePolicy::defaultLayout('quote');
+        $templates->save('quote', $layout, '', $this->company);
+        try {
+            $templates->save('invoice', $layout, '', $this->foreignCompany);
+            self::fail('Expected stale company rejection.');
+        } catch (\DomainException) {}
+        self::assertEquals($layout, $templates->forDocument('quote')['layout']);
+        self::assertSame($foreign, $this->db->requireRecord('configuration', $this->foreignCompany, $this->foreignCompany));
+    }
+
     public function testHistoryContainsOnlyTheCurrentAuthorizedCompany(): void {
         $history = $this->service($this->owner, $this->company)->history();
         $this->assertNotEmpty($history);

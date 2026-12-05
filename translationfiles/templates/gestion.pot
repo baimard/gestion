@@ -32,7 +32,7 @@ msgid ""
 "\n"
 "✨ Electronic invoicing is supported in France. Gestion can generate Factur-X invoices that combine a human-readable PDF with structured electronic invoice data.\n"
 "\n"
-"Factur-X files can always be generated and downloaded without using an external platform. Each company can also select and configure a compatible approved electronic invoicing platform.\n"
+"Factur-X files can always be generated and downloaded without using an external platform. Companies using the France profile can connect Qonto for electronic invoicing and optionally view monthly bank transactions.\n"
 "\n"
 "The PDF generation system has also been redesigned to improve document layout, styling, and compatibility.\n"
 "\n"
@@ -139,9 +139,6 @@ msgstr ""
 msgid "ADB Unit of Account"
 msgstr ""
 
-msgid "API URL"
-msgstr ""
-
 msgid "About"
 msgstr ""
 
@@ -203,6 +200,9 @@ msgid "Allow read-only access to bank transactions"
 msgstr ""
 
 msgid "Allowed CSS selectors and properties"
+msgstr ""
+
+msgid "Amount"
 msgstr ""
 
 msgid "Amounts excluding VAT, grouped by settlement month."
@@ -277,6 +277,9 @@ msgstr ""
 msgid "Attached to this email you will find a new document."
 msgstr ""
 
+msgid "Attachment"
+msgstr ""
+
 msgid "Attachment unavailable."
 msgstr ""
 
@@ -284,9 +287,6 @@ msgid "August"
 msgstr ""
 
 msgid "Australian Dollar"
-msgstr ""
-
-msgid "Authentication URL"
 msgstr ""
 
 msgid "Automatically generated invoice number"
@@ -325,6 +325,9 @@ msgstr ""
 msgid "Bangladeshi Taka"
 msgstr ""
 
+msgid "Bank"
+msgstr ""
+
 msgid "Bank access disabled."
 msgstr ""
 
@@ -359,9 +362,6 @@ msgid "Bermudian Dollar"
 msgstr ""
 
 msgid "Best regards,"
-msgstr ""
-
-msgid "Beta"
 msgstr ""
 
 msgid "Beta testing is open only to users based in France."
@@ -567,12 +567,6 @@ msgstr ""
 msgid "Click here to change the product"
 msgstr ""
 
-msgid "Client ID"
-msgstr ""
-
-msgid "Client secret"
-msgstr ""
-
 msgid "Close"
 msgstr ""
 
@@ -645,6 +639,9 @@ msgstr ""
 msgid "Configuration help"
 msgstr ""
 
+msgid "Configure Qonto for this company to continue."
+msgstr ""
+
 msgid "Congolese Franc"
 msgstr ""
 
@@ -714,6 +711,9 @@ msgstr ""
 msgid "Currency Select"
 msgstr ""
 
+msgid "Current month"
+msgstr ""
+
 msgid "Custom document CSS"
 msgstr ""
 
@@ -723,7 +723,7 @@ msgstr ""
 msgid "Customer"
 msgstr ""
 
-msgid "Customer ID"
+msgid "Customer invoices"
 msgstr ""
 
 msgid "Customer quote"
@@ -738,6 +738,9 @@ msgstr ""
 msgid "Danish Krone"
 msgstr ""
 
+msgid "Date"
+msgstr ""
+
 msgid "Date of service"
 msgstr ""
 
@@ -748,6 +751,9 @@ msgid "Dear,"
 msgstr ""
 
 msgid "Debit"
+msgstr ""
+
+msgid "Debit / Credit"
 msgstr ""
 
 msgid "December"
@@ -769,6 +775,9 @@ msgid "Delete this sender profile?"
 msgstr ""
 
 msgid "Deletion is permanent. Companies with finalized documents are protected. Download a backup before deleting a company."
+msgstr ""
+
+msgid "Description"
 msgstr ""
 
 msgid "Designation"
@@ -969,9 +978,6 @@ msgstr ""
 msgid "Error generating the electronic invoice: "
 msgstr ""
 
-msgid "Error sending to Iopole: "
-msgstr ""
-
 msgid "Error when creating PDF."
 msgstr ""
 
@@ -1014,7 +1020,7 @@ msgstr ""
 msgid "Factur-X XML file generated and saved."
 msgstr ""
 
-msgid "Factur-X generation and download remain available even when no platform is selected. You can chose your preferred platform."
+msgid "Factur-X generation and download remain available without Qonto."
 msgstr ""
 
 msgid "Falkland Islands Pound"
@@ -1030,12 +1036,6 @@ msgid "File a European Declaration of Services (DES) on the French customs websi
 msgstr ""
 
 msgid "Finalize and lock"
-msgstr ""
-
-msgid "Finalize and send"
-msgstr ""
-
-msgid "Finalize and send to Iopole?"
 msgstr ""
 
 msgid "Finalize documents and protect linked customer, product and company data."
@@ -1245,6 +1245,9 @@ msgstr ""
 msgid "Help"
 msgstr ""
 
+msgid "Help and project"
+msgstr ""
+
 msgid "Hide company logos when this profile has no logo"
 msgstr ""
 
@@ -1400,9 +1403,6 @@ msgid "Invoice number"
 msgstr ""
 
 msgid "Invoice prefix"
-msgstr ""
-
-msgid "Invoice sent to Iopole! Identifier: "
 msgstr ""
 
 msgid "Invoice template"
@@ -1663,6 +1663,9 @@ msgstr ""
 msgid "Mongolian Tögrög"
 msgstr ""
 
+msgid "Month"
+msgstr ""
+
 msgid "Monthly turnover without VAT"
 msgstr ""
 
@@ -1799,6 +1802,9 @@ msgid "Only the company owner can manage sender profiles."
 msgstr ""
 
 msgid "Open"
+msgstr ""
+
+msgid "Open a finalized invoice to send it via Qonto or refresh its delivery status."
 msgstr ""
 
 msgid "Open a ticket"
@@ -2194,9 +2200,6 @@ msgstr ""
 msgid "Send document by email"
 msgstr ""
 
-msgid "Send to Iopole"
-msgstr ""
-
 msgid "Send via Qonto"
 msgstr ""
 
@@ -2216,9 +2219,6 @@ msgid "Sending a quote does not lock it. It remains editable unless a linked inv
 msgstr ""
 
 msgid "Sending finalizes and permanently locks the invoice and its linked quote before the delivery attempt. If delivery fails, they remain locked and you can retry sending. Canceling does not lock or send anything."
-msgstr ""
-
-msgid "Sending the electronic invoice to Iopole"
 msgstr ""
 
 msgid "Separate multiple recipients by \";\""
@@ -2305,6 +2305,9 @@ msgstr ""
 msgid "Some required fields are missing"
 msgstr ""
 
+msgid "Source"
+msgstr ""
+
 msgid "South African Rand"
 msgstr ""
 
@@ -2348,6 +2351,9 @@ msgid "Subtotal €100.00 · VAT €20.00 · Total €120.00"
 msgstr ""
 
 msgid "Sudanese Pound"
+msgstr ""
+
+msgid "Supplier"
 msgstr ""
 
 msgid "Supplier invoices"
@@ -2419,13 +2425,13 @@ msgstr ""
 msgid "Template saved."
 msgstr ""
 
-msgid "Templates"
-msgstr ""
-
 msgid "Templates never execute HTML, JavaScript or PHP. CSS is limited to approved selectors, visual properties and local document content. External resources are forbidden."
 msgstr ""
 
 msgid "Thai Baht"
+msgstr ""
+
+msgid "The Bank menu opens electronic invoicing and monthly bank transactions for Qonto."
 msgstr ""
 
 msgid "The French government provides an online tool to help determine whether your business must use cash register software."
@@ -2514,6 +2520,9 @@ msgid "The quote cannot be edited. Check company access and document status."
 msgstr ""
 
 msgid "The quote or sender profile could not be found in this company."
+msgstr ""
+
+msgid "The save folder and document templates are in My company settings."
 msgstr ""
 
 msgid "The selected company changed."

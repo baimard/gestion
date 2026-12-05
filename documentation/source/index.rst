@@ -25,7 +25,7 @@ Fonctionnalités principales
 * génération et enregistrement de PDF dans Nextcloud Files ;
 * envoi des documents par e-mail via le compte personnel Nextcloud Mail ;
 * génération de factures électroniques Factur-X au profil EN 16931 ;
-* export du XML Factur-X et envoi optionnel vers Iopole ;
+* export du XML Factur-X et envoi optionnel via Qonto ;
 * statistiques mensuelles de chiffre d'affaires hors taxes ;
 * sauvegarde et restauration JSON des entreprises détenues par l'utilisateur ;
 * verrouillage définitif des documents et protection des données liées ;

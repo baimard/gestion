@@ -87,7 +87,7 @@ export function globalConfiguration(checkConfig=true){
     }
 
     configuration(getCurrency);
-    configuration(path);
+    if (document.getElementById("theFolder")) configuration(path);
 }
 
 /**

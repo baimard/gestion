@@ -24,7 +24,7 @@ Créer et sélectionner une entreprise
 ------------------------------------
 
 Ouvrez **Mon entreprise**, puis utilisez **Créer une nouvelle entreprise**.
-Sélectionnez ensuite l'entreprise souhaitée dans la navigation latérale.
+Sélectionnez ensuite l'entreprise souhaitée dans **Mon entreprise → Paramètres → Facturation**.
 
 Informations générales
 -----------------------
@@ -58,7 +58,7 @@ déduire le SIREN.
 Dossier de sauvegarde
 ---------------------
 
-Le champ **Dossier de sauvegarde** de la navigation ouvre le sélecteur de
+Le champ **Dossier de sauvegarde** des paramètres de **Mon entreprise** ouvre le sélecteur de
 dossiers Nextcloud. Les PDF et fichiers Factur-X sont enregistrés sous ce
 dossier, dans un sous-dossier propre au document.
 

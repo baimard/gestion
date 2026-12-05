@@ -1,3 +1,4 @@
+import { translate as t } from '@nextcloud/l10n';
 import { updateEditable } from "../../modules/ajaxRequest.js";
 import { updateNumerical } from "../../modules/mainFunction.js";
 
@@ -28,12 +29,31 @@ export function shouldSkipInlineEdit(element) {
 }
 
 export function enableInlineEdit(element) {
+    if (element.isContentEditable) return;
     if (element.hasAttribute('data-raw-value')) element.textContent = element.dataset.rawValue;
     element.setAttribute('contenteditable', 'true');
     element.focus();
+    const oldClientHint = element.dataset.table === 'client' ? {
+        legal_one: t('gestion', 'Limited company'),
+        city_name: t('gestion', 'city_name'),
+        zip_code: t('gestion', 'zip_code'),
+    }[element.dataset.column] : undefined;
+    if (element.textContent && (element.textContent === element.dataset.placeholder || element.textContent === oldClientHint)) {
+        element.dataset.originalHint = element.textContent;
+        element.textContent = '';
+    }
 }
 
 export function saveEditableElement(element, ignoreComment = false) {
+    if (element.hasAttribute('data-original-hint')) {
+        const original = element.dataset.originalHint;
+        delete element.dataset.originalHint;
+        if (!element.textContent) {
+            element.textContent = original;
+            element.removeAttribute('contenteditable');
+            return;
+        }
+    }
     const targetClass = element.className;
 
     if (targetClass.includes("editableNumber") || targetClass.includes("editableNumeric")) {

@@ -96,6 +96,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function callUpdateDBConfiguration(e){
         if (e.target.classList.contains('editableConfiguration') || e.target.classList.contains('editableConfigurationSelect')) {
+            if (e.target.hasAttribute('data-original-hint')) {
+                const original = e.target.dataset.originalHint;
+                delete e.target.dataset.originalHint;
+                if (!e.target.value) {
+                    e.target.value = original;
+                    return;
+                }
+            }
             updateDBConfiguration(
                 e.target.getAttribute('data-table'),
                 e.target.getAttribute('data-column'),
@@ -132,6 +140,12 @@ function initializeCompanySettings() {
         });
     }
     selector.addEventListener('change', () => selectSection(selector.value));
+    dialog.addEventListener('focusin', ({ target }) => {
+        if (target.value && (target.value === target.placeholder || target.value === target.dataset.legacyHint)) {
+            target.dataset.originalHint = target.value;
+            target.value = '';
+        }
+    });
     dialog.querySelector('.modalClose').addEventListener('click', () => dialog.close());
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && dialog.open && !dialog.querySelector('[role="dialog"], dialog[open]')) {
@@ -239,7 +253,7 @@ async function saveElectronicInvoiceProvider() {
 }
 
 function safeValue(value) {
-    return value === null || value === undefined || value === "" ? "-" : value;
+    return value ?? "";
 }
 
 function loadConfigurationDT(response) {

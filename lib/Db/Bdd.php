@@ -199,16 +199,18 @@ class Bdd {
     }
 
     public function getFactures($idNextcloud){
-        $sql = "SELECT ".$this->tableprefix."facture.id, ".$this->tableprefix."facture.locked, ".$this->tableprefix."facture.user_id, ".$this->tableprefix."facture.num, ".$this->tableprefix."facture.date, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.num as dnum, date_paiement, type_paiement, id_devis, nom, prenom, entreprise, ".$this->tableprefix."facture.version, status_paiement FROM (".$this->tableprefix."facture LEFT JOIN ".$this->tableprefix."devis on ".$this->tableprefix."facture.id_devis = ".$this->tableprefix."devis.id AND ".$this->tableprefix."facture.id_configuration = ".$this->tableprefix."devis.id_configuration) LEFT JOIN ".$this->tableprefix."client on ".$this->tableprefix."devis.id_client = ".$this->tableprefix."client.id AND ".$this->tableprefix."devis.id_configuration = ".$this->tableprefix."client.id_configuration  WHERE ".$this->tableprefix."facture.id_configuration = ?";
+        $sql = "SELECT ".$this->tableprefix."facture.id, ".$this->tableprefix."facture.locked, ".$this->tableprefix."facture.user_id, ".$this->tableprefix."facture.num, ".$this->tableprefix."facture.date, ".$this->tableprefix."facture.issued_on, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.num as dnum, date_paiement, type_paiement, id_devis, nom, prenom, entreprise, ".$this->tableprefix."facture.version, status_paiement FROM (".$this->tableprefix."facture LEFT JOIN ".$this->tableprefix."devis on ".$this->tableprefix."facture.id_devis = ".$this->tableprefix."devis.id AND ".$this->tableprefix."facture.id_configuration = ".$this->tableprefix."devis.id_configuration) LEFT JOIN ".$this->tableprefix."client on ".$this->tableprefix."devis.id_client = ".$this->tableprefix."client.id AND ".$this->tableprefix."devis.id_configuration = ".$this->tableprefix."client.id_configuration  WHERE ".$this->tableprefix."facture.id_configuration = ?";
         $rows = $this->execSQLNoJsonReturn($sql, [$idNextcloud]);
         foreach ($rows as &$row) {
-            $row['type_paiement'] = InvoicePaymentMeans::normalizeTransfer((string)$row['type_paiement']);
+            if (!$row['locked']) {
+                $row['type_paiement'] = InvoicePaymentMeans::normalizeTransfer((string)$row['type_paiement'], $row['billing_mode']);
+            }
         }
         return $this->rowsToJson($rows);
     }
 
     public function getOneFacture($numfacture, $idNextcloud){
-        $sql = "SELECT ".$this->tableprefix."facture.id," . $this->tableprefix . "facture.issuer_snapshot," . $this->tableprefix . "facture.locked," . $this->tableprefix . "facture.version," . $this->tableprefix . "facture.num, ".$this->tableprefix."facture.date, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.num as dnum, ".$this->tableprefix."devis.sender_profile, comment, date_paiement, type_paiement, id_devis, nom, prenom, entreprise, legal_one, mail, telephone, adresse, zip_code, city_name, country_code, company_identification, vat_number FROM (".$this->tableprefix."facture LEFT JOIN ".$this->tableprefix."devis on ".$this->tableprefix."facture.id_devis = ".$this->tableprefix."devis.id AND ".$this->tableprefix."facture.id_configuration = ".$this->tableprefix."devis.id_configuration) LEFT JOIN ".$this->tableprefix."client on ".$this->tableprefix."devis.id_client = ".$this->tableprefix."client.id AND ".$this->tableprefix."devis.id_configuration = ".$this->tableprefix."client.id_configuration WHERE ".$this->tableprefix."facture.id = ? AND ".$this->tableprefix."facture.id_configuration = ?";
+        $sql = "SELECT ".$this->tableprefix."facture.id," . $this->tableprefix . "facture.issuer_snapshot," . $this->tableprefix . "facture.locked," . $this->tableprefix . "facture.version," . $this->tableprefix . "facture.num, ".$this->tableprefix."facture.date, ".$this->tableprefix."facture.issued_on, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.num as dnum, ".$this->tableprefix."devis.sender_profile, comment, date_paiement, type_paiement, id_devis, nom, prenom, entreprise, legal_one, mail, telephone, adresse, zip_code, city_name, country_code, company_identification, vat_number FROM (".$this->tableprefix."facture LEFT JOIN ".$this->tableprefix."devis on ".$this->tableprefix."facture.id_devis = ".$this->tableprefix."devis.id AND ".$this->tableprefix."facture.id_configuration = ".$this->tableprefix."devis.id_configuration) LEFT JOIN ".$this->tableprefix."client on ".$this->tableprefix."devis.id_client = ".$this->tableprefix."client.id AND ".$this->tableprefix."devis.id_configuration = ".$this->tableprefix."client.id_configuration WHERE ".$this->tableprefix."facture.id = ? AND ".$this->tableprefix."facture.id_configuration = ?";
         return $this->execSQL($sql, array($numfacture, $idNextcloud));
     }
 
@@ -289,15 +291,15 @@ class Bdd {
     public function insertClient($idNextcloud, array $client = []){
         $sql = "INSERT INTO ".$this->tableprefix."client (id_configuration,nom,prenom,legal_one,entreprise,telephone,mail,adresse,zip_code,city_name,country_code,company_identification,vat_number) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)";
         $this->execSQLNoData($sql,array($idNextcloud,
-                                            $client['nom'] ?? $this->l->t('Last name'),
-                                            $client['prenom'] ?? $this->l->t('First name'),
-                                            $this->l->t('Limited company'),
-                                            $client['entreprise'] ?? $this->l->t('Company'),
-                                            $client['telephone'] ?? $this->l->t('Phone number'),
-                                            $client['mail'] ?? $this->l->t('Email'),
-                                            $client['adresse'] ?? $this->l->t('Address'),
-                                            $client['zip_code'] ?? $this->l->t('zip_code'),
-                                            $client['city_name'] ?? $this->l->t('city_name'),
+                                            $client['nom'] ?? '',
+                                            $client['prenom'] ?? '',
+                                            '',
+                                            $client['entreprise'] ?? '',
+                                            $client['telephone'] ?? '',
+                                            $client['mail'] ?? '',
+                                            $client['adresse'] ?? '',
+                                            $client['zip_code'] ?? '',
+                                            $client['city_name'] ?? '',
                                             $client['country_code'] ?? $this->defaultClientCountry((int)$idNextcloud),
                                             '',
                                             ''
@@ -332,13 +334,13 @@ class Bdd {
                                                             delay, billing_mode, quebec_tax
                                                         )
                                                 VALUES (?,?,?,0,'0.1',?,?,?,?,?,?);";
-        $this->execSQLNoData($sql, array((new \DateTimeImmutable())->format('Y-m-d'),$idNextcloud,$this->l->t('Quote number'),$this->l->t('New'),$this->l->t('Comment'),$last,$this->l->t('Offer valid for 1 month from: '), $company['billing_mode'], $company['quebec_tax']));
+        $this->execSQLNoData($sql, array((new \DateTimeImmutable())->format('Y-m-d'),$idNextcloud,$this->l->t('Quote number'),$this->l->t('New'),'',$last,$this->l->t('Offer valid for 1 month from: '), $company['billing_mode'], $company['quebec_tax']));
         return true;
     }
 
     private function mutateInsertFacture($idNextcloud, int $devisId, $datePaiement = null): array {
         $quotes = $this->execSQLNoJsonReturn(
-            "SELECT id, date FROM ".$this->tableprefix."devis WHERE id = ? AND id_configuration = ?",
+            "SELECT id, date, billing_mode FROM ".$this->tableprefix."devis WHERE id = ? AND id_configuration = ?",
             [$devisId, $idNextcloud]
         );
         if (empty($quotes)) {
@@ -357,18 +359,19 @@ class Bdd {
         $paymentDate = $datePaiement ?: $date->modify('+1 month')->format('Y-m-d');
 
         $sql = "INSERT INTO ".$this->tableprefix."facture
-        (date,id_configuration,num,date_paiement,type_paiement,id_devis,user_id)
+        (date,issued_on,id_configuration,num,date_paiement,type_paiement,id_devis,user_id)
         VALUES
-        (?, ?, ?, ?, ?, ?, ?);";
+        (?, ?, ?, ?, ?, ?, ?, ?);";
 
         $this->execSQLNoData(
             $sql,
             array(
                 $quotes[0]['date'],
+                $date->format('Y-m-d'),
                 $idNextcloud,
                 $pref[0]['facture_prefixe']."-".$last,
                 $paymentDate,
-                InvoicePaymentMeans::SEPA,
+                $quotes[0]['billing_mode'] === 'canada' ? '30' : InvoicePaymentMeans::SEPA,
                 $devisId,
                 $last
             )
@@ -398,8 +401,8 @@ class Bdd {
 
         $this->execSQLNoData($sql, array(
             $idNextcloud,
-            $this->l->t('Reference'),
-            $this->l->t('Designation'),
+            '',
+            '',
             $vat,
             $vatCategory,
             $exemptionReasonCode,
@@ -459,7 +462,12 @@ class Bdd {
             $safeData = rtrim($safeData);
             $safeData = $this->normalizeColumnData($column, $safeData);
             if ($table === 'facture' && $column === 'type_paiement') {
-                $safeData = InvoicePaymentMeans::normalizeTransfer($safeData);
+                $invoice = $this->requireRecord('facture', (int)$id, (int)$id_configuration);
+                $quote = $this->requireRecord('devis', (int)$invoice['id_devis'], (int)$id_configuration);
+                if ($safeData === 'interac' && $quote['billing_mode'] !== 'canada') {
+                    throw new \InvalidArgumentException('Interac requires a Canadian invoice.');
+                }
+                $safeData = InvoicePaymentMeans::normalizeTransfer($safeData, $quote['billing_mode']);
             }
 
             $sql = "UPDATE " . $this->tableprefix . $table . " SET $column = ? WHERE id = ? AND id_configuration = ?";
@@ -729,20 +737,12 @@ class Bdd {
     public function createCompany($idNextcloud, string $mode = 'global'){
         BillingMode::check($mode);
         $sql = "INSERT INTO ".$this->tableprefix."configuration (entreprise, nom, prenom, legal_one, legal_two, mail, telephone, adresse, path, id_nextcloud,mentions_default,tva_default,devise,facture_prefixe, vat_number, city_name, zip_code, billing_mode, format, changelog) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, '0',?,?,?,?,?,?,?,30200);";
-        $id = $this->execSQLNoData($sql, array( $this->l->t('Your company name'),
-                                         $this->l->t('Your company contact last name'),
-                                         $this->l->t('Your company contact first name'),
-                                         $this->l->t('Company legal information line one'),
-                                         $this->l->t('Company legal information line two'),
-                                         $this->l->t('Your company email'),
-                                         $this->l->t('Your company phone'),
-                                         $this->l->t('Your company address'),
-                                         $idNextcloud, $this->l->t('All Legal mentions, disclaimer or everything you want to place in the footer.'),
-                                         $mode === 'canada' ? 'CAD' : $this->l->t('EUR'),
-                                         $this->l->t('INVOICE'),
-                                         $this->l->t('Your company vat number'),
-                                         $this->l->t('Your company city name'),
-                                         '', $mode, $mode === 'canada' ? (str_starts_with((string)$this->l->getLanguageCode(), 'fr') ? 'fr-CA' : 'en-CA') : 'en-EN'));
+        $format = $mode === 'canada'
+            ? (str_starts_with((string)$this->l->getLanguageCode(), 'fr') ? 'fr-CA' : 'en-CA') : 'en-EN';
+        $id = $this->execSQLNoData($sql, [
+            '', '', '', '', '', '', '', '', $idNextcloud, '',
+            $mode === 'canada' ? 'CAD' : $this->l->t('EUR'), $this->l->t('INVOICE'), '', '', '', $mode, $format,
+        ]);
         return $id;
     }
 
@@ -987,7 +987,7 @@ class Bdd {
             }
             if ((int)$row['locked'] === 0) {
                 $paymentMeans = (string)$row['type_paiement'];
-                $normalized = InvoicePaymentMeans::normalizeTransfer($paymentMeans);
+                $normalized = InvoicePaymentMeans::normalizeTransfer($paymentMeans, $quote['billing_mode']);
                 if ($normalized !== $paymentMeans) {
                     $this->execSQLNoData(
                         'UPDATE ' . $this->tableprefix . 'facture SET type_paiement = ? WHERE id = ? AND id_configuration = ?',

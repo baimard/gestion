@@ -250,6 +250,24 @@ class WorkspaceTest extends TestCase {
         $this->db->gestion_update('facture', 'status_paiement', 'Pending', $invoice['id'], $otherCompany);
     }
 
+    public function testQuebecInvoiceKeepsIssueDateAndLocalPaymentMeansWithItsQuote(): void {
+        $this->db->setBillingMode($this->company, $this->owner, 'canada', 'both');
+        $f = $this->fixture();
+        $this->db->gestion_update('devis', 'date', '2020-02-29', $f['quote'], $this->company);
+        $this->db->setBillingMode($this->company, $this->owner, 'france', 'both');
+        $id = $this->db->insertFacture($this->company, $f['quote'], '2030-01-15')['id'];
+        $invoice = json_decode($this->db->getOneFacture($id, $this->company))[0];
+        $this->assertSame((new \DateTimeImmutable())->format('Y-m-d'), $invoice->issued_on);
+        $this->assertSame('2020-02-29', $invoice->date);
+        $this->assertSame('2030-01-15', $invoice->date_paiement);
+        $this->assertSame('30', $invoice->type_paiement);
+        $this->db->gestion_update('facture', 'type_paiement', 'interac', $id, $this->company);
+        $this->db->lockDocument('facture', $id, $this->company);
+        $this->assertSame('interac', json_decode($this->db->getFactures($this->company))[0]->type_paiement);
+        $this->assertSame('', $this->db->requireRecord('produit', $f['product'], $this->company)['description']);
+        $this->assertSame('', $this->db->requireRecord('client', $f['client'], $this->company)['legal_one']);
+    }
+
     public function testTransfersUseSepaWithHistoricalInvoiceCodesPreserved(): void {
         $f = $this->fixture();
         $invoice = $this->db->insertFacture($this->company, $f['quote'])['id'];

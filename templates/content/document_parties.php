@@ -13,7 +13,9 @@
             ($sender['email'] ?? '') !== '' ? $sender['email'] : $decodePartyValue($company->mail ?? ''),
             ($sender['phone'] ?? '') !== '' ? $sender['phone'] : $decodePartyValue($company->telephone ?? ''),
         ],
-        array_map($decodePartyValue, [$company->legal_one ?? '', $company->legal_two ?? '', $company->vat_number ?? '']),
+        ($_['documentMode'] ?? '') === 'canada'
+            ? \OCA\Gestion\Service\QuebecTaxes::registrationLines($company, $l)
+            : array_map($decodePartyValue, [$company->legal_one ?? '', $company->legal_two ?? '', $company->vat_number ?? '']),
     ];
     $logo = $_['logo'] ?? 'nothing';
     $hasMainLogo = !empty($_['showMainLogo']) && $logo !== 'nothing' && $logo !== '';

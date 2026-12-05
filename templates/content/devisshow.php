@@ -3,6 +3,7 @@
         <div class="gestion-document-actions">
             <?php print_unescaped($this->inc('navigation/toggle')); ?>
             <?php print_unescaped($this->inc('content/document_mode')); ?>
+            <span class="gestion-status" data-document-status><?php p(!empty($_['devis'][0]->locked) ? $l->t('Locked document') : $l->t('Draft')); ?></span>
             <?php if ($_['documentMode'] === 'canada' && !($_['devis'][0]->locked ?? false)): ?>
             <label><?php p($l->t('Default taxes')); ?><select class="quebec-document-tax" data-id="<?php p($_['devis'][0]->devisid); ?>">
                 <?php print_unescaped($this->inc('content/quebec_options', ['selected' => $_['devis'][0]->quebec_tax])); ?>

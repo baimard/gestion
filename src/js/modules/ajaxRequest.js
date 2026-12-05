@@ -763,5 +763,9 @@ export function delShareUser(uid){
 
 async function showResponseError(response) {
     const result = await response.json().catch(() => ({}));
-    showError(result.message || t('gestion', 'The operation could not be completed. Check whether the document or its linked data is locked.'));
+    if (result.message === 'This record is still referenced by another document.') {
+        showError(t('gestion', 'This record is still referenced by another document.'));
+    } else {
+        showError(result.message || t('gestion', 'The operation could not be completed. Check whether the document or its linked data is locked.'));
+    }
 }

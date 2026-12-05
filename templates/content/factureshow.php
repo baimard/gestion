@@ -6,7 +6,7 @@
         <div class="gestion-document-actions">
             <?php print_unescaped($this->inc('navigation/toggle')); ?>
             <?php print_unescaped($this->inc('content/document_mode')); ?>
-            <span class="gestion-status"><?php p($l->t('Draft')); ?></span>
+            <span class="gestion-status" data-document-status><?php p(!empty($_['facture'][0]->locked) ? $l->t('Locked document') : $l->t('Draft')); ?></span>
             <button id="pdf" type="button" class="btn btn-outline-success" data-html2canvas-ignore data-name=""><?php p($l->t('Save PDF')); ?></button>
             <?php if (\OCA\Gestion\Service\BillingMode::allowsFacturX($_['facture'][0]->billing_mode ?? null)): ?>
             <button id="facturx" type="button" class="btn btn-outline-primary" data-html2canvas-ignore data-name="" data-factureid="<?php p((string)$_['facture'][0]->id); ?>"><?php p($l->t('Factur-X PDF + XML')); ?></button>

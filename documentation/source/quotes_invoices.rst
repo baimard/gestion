@@ -18,20 +18,20 @@ si nécessaire. Les flèches permettent de réordonner les lignes.
 Factures
 --------
 
-Une facture est associée à un devis. La liste permet de définir le numéro, la
-date de prestation, la date d'échéance, le moyen de paiement, le devis associé,
-la version et le statut de paiement.
+La conversion d’un devis crée une facture datée du jour. Le document affiche
+séparément la date de facture, la date de prestation et l’échéance au format
+AAAA-MM-JJ. Pour une facture créée avant cette évolution, Gestion reprend la
+date de facture utilisée jusque-là pour les exports.
 
-Moyens de paiement structurés :
+Le profil **Canada — Québec** propose le dépôt direct, le virement Interac, le
+chèque, les espèces et la carte. Dans **Mon entreprise**, les deux champs
+d’inscription correspondent respectivement à la TPS et à la TVQ. Chaque numéro
+renseigné apparaît avec son libellé dans les coordonnées de l’émetteur et son
+pied de page, à l’écran et dans le PDF.
 
-* espèces ;
-* chèque ;
-* carte ;
-* virement SEPA.
-
-Les anciens choix **Virement** et **Virement SEPA** sont regroupés dans
-la liste. Les brouillons utilisent le code virement SEPA dans Factur-X.
-Les factures déjà finalisées conservent leur code d'origine dans les exports.
+Le profil **France** propose le virement SEPA, le chèque, les espèces et la
+carte. Les brouillons utilisent le code du virement SEPA dans Factur-X. Les
+factures déjà finalisées conservent leur code d’origine dans les exports.
 
 .. video:: _static/videos/facture.webm
    :width: 800

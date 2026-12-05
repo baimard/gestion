@@ -8,6 +8,21 @@ final class QuebecTaxes {
     // Rates in thousandths of one percent. Amounts in integer Canadian cents.
     private const RATES = ['GST' => 5000, 'QST' => 9975];
 
+    public static function registrationLines(object $company, \OCP\IL10N $l): array {
+        $lines = [];
+        foreach ([
+            ['legal_one', $l->t('GST'), $l->t('Company legal information line one')],
+            ['legal_two', $l->t('QST'), $l->t('Company legal information line two')],
+        ] as [$field, $label, $oldDefault]) {
+            $value = trim(html_entity_decode((string)($company->$field ?? ''), ENT_QUOTES, 'UTF-8'));
+            if ($value === '' || $value === $oldDefault) continue;
+            // Older companies could use these fields for free-form legal notices.
+            $isUnlabelledNumber = preg_match('/\d/u', $value) && !preg_match('/\b(?:GST|QST|TPS|TVQ)\b/iu', $value);
+            $lines[] = $isUnlabelledNumber ? '№ ' . $label . ' : ' . $value : $value;
+        }
+        return $lines;
+    }
+
     public static function forLine(array $row): array {
         $treatment = $row['quebec_tax'];
         if ($treatment === 'inherit') $treatment = $row['product_tax'];

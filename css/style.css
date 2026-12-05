@@ -1181,7 +1181,14 @@ button.electronic-invoice-help:focus-visible {
     .gestion-document-toolbar button { flex: 1 1 auto; }
 }
 @media (prefers-reduced-motion: reduce) { #app button { transition: none; } }
-#app { margin-right: 0; }
+#app { margin-right: 0; height: 100%; min-height: 0; }
+#app > #app-content { min-height: 0; overflow: auto; }
+:is(.editable, .editableComment)[data-placeholder] { min-height: 1.5em; min-width: 2ch; }
+:is(.editable, .editableComment)[data-placeholder]:empty:not(:focus)::before {
+    content: attr(data-placeholder);
+    color: var(--color-text-maxcontrast);
+}
+#configuration_modal :focus::placeholder { opacity: 0; }
 #app-content { flex: 1 1 0; min-width: 0; }
 #app-content-wrapper { display: block !important; width: 100%; min-width: 0; }
 #app .material-symbols[data-local-icon], #app .material-symbols-outlined[data-local-icon] { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: 0 4px; font-size: 0; vertical-align: middle; }

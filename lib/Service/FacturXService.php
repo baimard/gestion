@@ -56,7 +56,7 @@ class FacturXService
 
         $totals = $this->calculateTotals($products);
 
-        $invoiceDate = new DateTime($invoice->date);
+        $invoiceDate = new DateTime($invoice->issued_on ?? $invoice->date);
         $dueDate     = new DateTime($invoice->date_paiement);
 
         $lineItemsXml = $this->buildLineItems($products);
@@ -414,6 +414,7 @@ XML;
 
         $invoiceDateFormatted = $invoiceDate->format('Ymd');
         $dueDateFormatted = $dueDate->format('Ymd');
+        $serviceDateFormatted = (new DateTime($invoice->date))->format('Ymd');
 		$profileId = self::PROFILE_ID;
 		$businessProcessId = self::BUSINESS_PROCESS_ID;
 		$invoiceNotesXml = $this->buildFrenchInvoiceNotes();
@@ -506,7 +507,7 @@ XML;
         <ram:ApplicableHeaderTradeDelivery>
             <ram:ActualDeliverySupplyChainEvent>
                 <ram:OccurrenceDateTime>
-                    <udt:DateTimeString format="102">{$invoiceDateFormatted}</udt:DateTimeString>
+                    <udt:DateTimeString format="102">{$serviceDateFormatted}</udt:DateTimeString>
                 </ram:OccurrenceDateTime>
             </ram:ActualDeliverySupplyChainEvent>
         </ram:ApplicableHeaderTradeDelivery>

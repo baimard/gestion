@@ -15,7 +15,7 @@
                 <th><?php p($l->t('Company')); ?></th>
                 <th><?php p($l->t('First name')); ?></th>
                 <th><?php p($l->t('Last name')); ?></th>
-                <th><?php p($l->t('Legal information')); ?></th>
+                <th title="<?php p($l->t('Enter the registered legal form, for example a corporation or sole proprietorship.')); ?>"><?php p($l->t('Legal information')); ?></th>
                 <th><?php p($l->t('Business identifier')); ?></th>
                 <th><?php p($l->t('Tax registration number')); ?></th>
                 <th><?php p($l->t('Phone number')); ?></th>

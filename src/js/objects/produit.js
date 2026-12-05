@@ -24,8 +24,8 @@ export class Produit {
    */
   constructor(myresp) {
     this.id = myresp.id;
-    this.reference = ((myresp.reference.length === 0) ? '-' : myresp.reference);
-    this.description = ((myresp.description.length === 0) ? '-' : myresp.description);
+    this.reference = myresp.reference ?? '';
+    this.description = myresp.description ?? '';
     this.prix_unitaire = ((myresp.prix_unitaire.length === 0) ? '-' : myresp.prix_unitaire);
     this.vat = myresp.vat ?? '-';
     this.vat_category = myresp.vat_category ?? (Number(this.vat) === 0 ? 'E' : 'S');

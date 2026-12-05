@@ -139,6 +139,7 @@ class TemplateService {
             'configuration' => json_encode([$company], JSON_THROW_ON_ERROR),
             'facture' => [$invoice],
             'printInvoice' => $invoice,
+            'documentMode' => $invoice->billing_mode ?? 'global',
             'printRows' => InvoicePrintRows::fromInvoice($company, $products, $totals),
         ]);
         $response = new TemplateResponse('gestion', 'content/document_layout', $params, TemplateResponse::RENDER_AS_BLANK);

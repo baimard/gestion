@@ -399,7 +399,6 @@ OC.L10N.register(
     "Mail" : "Correo",
     "VAT number" : "Número de IVE",
     "VAT Default" : "IVE predeterminado",
-    "Invoice prefixe" : "Prefixo de factura",
     "Currency Select" : "Seleccionar moeda",
     "Format Select" : "Seleccione Formato",
     "Mentions Default" : "Avisos/citacións predeterminadas",

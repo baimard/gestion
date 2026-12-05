@@ -399,7 +399,6 @@ OC.L10N.register(
     "Mail" : "ایمیل",
     "VAT number" : "شماره مالیات بر ارزش افزوده",
     "VAT Default" : "پیش‌فرض مالیات بر ارزش افزوده",
-    "Invoice prefixe" : "پیشوند فاکتور",
     "Currency Select" : "انتخاب واحد پول",
     "Format Select" : "انتخاب فرمت",
     "Mentions Default" : "پیش‌فرض ذکر موارد",

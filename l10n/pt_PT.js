@@ -388,7 +388,6 @@ OC.L10N.register(
     "Mail" : "Correio",
     "VAT number" : "Número de identificação fiscal",
     "VAT Default" : "IVA Padrão",
-    "Invoice prefixe" : "Prefixo da fatura",
     "Currency Select" : "Seleção da Moeda",
     "Format Select" : "Seleção de Formato",
     "Mentions Default" : "Menções Padrão",

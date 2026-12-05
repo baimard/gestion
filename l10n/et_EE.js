@@ -537,7 +537,6 @@ OC.L10N.register(
     "VAT number" : "Käibemaksukohuslase number",
     "IBAN" : "IBAN-konto",
     "VAT Default" : "Vaikimisi käibemaks",
-    "Invoice prefixe" : "Arve prefiks",
     "Currency Select" : "Vali valuuta",
     "Format Select" : "Vali vorming",
     "Mentions Default" : "Mainib vaikimisi",

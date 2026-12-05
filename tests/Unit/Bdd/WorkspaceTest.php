@@ -33,6 +33,37 @@ class WorkspaceTest extends TestCase {
         $this->assertSame($value, \OCA\Gestion\Service\StoredText::multiline($stored));
     }
 
+    public function testLegalFieldsRemainFreeTextWhenChoosingABillingProfile(): void {
+        $this->db->insertClient($this->company);
+        $client = (int)json_decode($this->db->getClients($this->company), true)[0]['id'];
+        $this->connection->executeStatement(
+            'UPDATE *PREFIX*gestion_configuration SET billing_mode = ? WHERE id = ?', ['legacy', $this->company]
+        );
+        foreach (['legacy', 'france', 'canada', 'global'] as $mode) {
+            if ($mode !== 'legacy') {
+                $this->db->setBillingMode($this->company, $this->owner, $mode, 'both');
+                $this->assertSame($storedCompany, array_intersect_key($this->db->requireRecord('configuration', $this->company, $this->company), $storedCompany));
+                $this->assertSame($storedClient, array_intersect_key($this->db->requireRecord('client', $client, $this->company), $storedClient));
+            }
+            $companyValues = ['legal_one' => "Coopérative & associés ($mode)", 'legal_two' => 'Dossier 007-B', 'vat_number' => ''];
+            $clientValues = ['legal_one' => '', 'company_identification' => "Registre 00-A ($mode)", 'vat_number' => 'En cours'];
+            foreach ($companyValues as $field => $value) {
+                $this->db->gestion_updateConfiguration($field, $value, $this->company);
+            }
+            foreach ($clientValues as $field => $value) {
+                $this->db->gestion_update('client', $field, $value, $client, $this->company);
+            }
+            $storedCompany = array_intersect_key($this->db->requireRecord('configuration', $this->company, $this->company), $companyValues);
+            $storedClient = array_intersect_key($this->db->requireRecord('client', $client, $this->company), $clientValues);
+            foreach ($companyValues as $field => $value) {
+                $this->assertSame($value, \OCA\Gestion\Service\StoredText::decode($storedCompany[$field]));
+            }
+            foreach ($clientValues as $field => $value) {
+                $this->assertSame($value, \OCA\Gestion\Service\StoredText::decode($storedClient[$field]));
+            }
+        }
+    }
+
     private function fixture(): array {
         $this->db->insertClient($this->company, ['nom' => 'Test;new\nline', 'prenom' => 'Ada', 'mail' => 'ada@example.test']);
         $client = json_decode($this->db->getClients($this->company), true)[0]['id'];

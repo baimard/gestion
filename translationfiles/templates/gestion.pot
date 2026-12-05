@@ -939,9 +939,6 @@ msgstr ""
 msgid "Enter email"
 msgstr ""
 
-msgid "Enter the 14 digits of your SIRET and the 9 digits of your SIREN."
-msgstr ""
-
 msgid "Enter the actual delivery date or the date on which the service was completed. This date is mandatory on French invoices."
 msgstr ""
 
@@ -984,10 +981,7 @@ msgstr ""
 msgid "Enter the invoice number. In France, it is mandatory and must be unique within a chronological, continuous and gap-free sequence."
 msgstr ""
 
-msgid "Enter the legal business name, address and VAT number where applicable. Enter your 14-digit SIRET and 9-digit SIREN in the corresponding company fields."
-msgstr ""
-
-msgid "Enter the nine-digit SIREN or the fourteen-digit SIRET of a French establishment."
+msgid "Enter the legal business name, address and VAT number where applicable. The company identification fields accept free text. For Factur-X, enter your 14-digit SIRET and 9-digit SIREN when available."
 msgstr ""
 
 msgid "Enter the organization API key for this login."
@@ -1063,6 +1057,9 @@ msgid "Factur-X XML"
 msgstr ""
 
 msgid "Factur-X XML file generated and saved."
+msgstr ""
+
+msgid "Factur-X can use a 14-digit SIRET and a 9-digit SIREN entered here."
 msgstr ""
 
 msgid "Factur-X generation and download remain available without Qonto."
@@ -1157,6 +1154,9 @@ msgid "France"
 msgstr ""
 
 msgid "France mode can generate a Factur-X PDF with embedded invoice data. If a transaction is covered by the electronic invoicing mandate, send it through an approved platform. Emailing the PDF alone does not fulfil that requirement."
+msgstr ""
+
+msgid "Free text. For Factur-X, enter the nine-digit SIREN or fourteen-digit SIRET when available."
 msgstr ""
 
 msgid "French VAT and Factur-X electronic invoices"
@@ -2637,6 +2637,9 @@ msgid "There is an error."
 msgstr ""
 
 msgid "These taxes are added to the selected products or quotes. Changes to a rate apply to drafts."
+msgstr ""
+
+msgid "These two fields accept free text and can be left blank."
 msgstr ""
 
 msgid "They may give up both the simplified micro-enterprise tax regime and the VAT exemption and choose the simplified or standard actual-profit regime. They can then charge VAT and deduct VAT billed by suppliers. Send a letter stating the option to the business tax office responsible for the business."

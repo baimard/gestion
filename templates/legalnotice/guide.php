@@ -20,7 +20,7 @@
         <header><h1><span aria-hidden="true">🇫🇷</span> <?php p($l->t('France')); ?></h1><p><?php p($l->t('French VAT and Factur-X electronic invoices')); ?></p></header>
         <section>
             <h2><?php p($l->t('Set up your company')); ?></h2>
-            <p><?php p($l->t('Enter the legal business name, address and VAT number where applicable. Enter your 14-digit SIRET and 9-digit SIREN in the corresponding company fields.')); ?></p>
+            <p><?php p($l->t('Enter the legal business name, address and VAT number where applicable. The company identification fields accept free text. For Factur-X, enter your 14-digit SIRET and 9-digit SIREN when available.')); ?></p>
         </section>
         <section>
             <h2><?php p($l->t('Before issuing an invoice')); ?></h2>

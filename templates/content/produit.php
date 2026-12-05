@@ -6,7 +6,9 @@
         <span class="material-symbols-outlined">chevron_right</span>
         <span><?php p($l->t('Product'));?></span>
         <span class="material-symbols-outlined">chevron_right</span>
-        <button style="margin-left:3px;" type="button"  id="newProduit"><?php p($l->t('Add product'));?></button>
+        <span class="gestion-table-help-actions">
+            <button style="margin-left:3px;" type="button"  id="newProduit"><?php p($l->t('Add product'));?></button>
+        </span>
     </div>
 	<table data-billing-mode="<?php p($_['companyMode']); ?>" id="produit" class="display tabledt">
         <thead>

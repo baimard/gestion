@@ -94,6 +94,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function callUpdateDBConfiguration(e){
         if (e.target.readOnly || e.target.disabled) return;
+        // A displayed legacy identifier can differ from its stored spelling. Only save edits.
+        if (e.target.hasAttribute('data-french-registration') && e.type !== 'change') {
+            if (e.key === 'Enter') e.target.blur();
+            return;
+        }
         if (e.target.classList.contains('editableConfiguration') || e.target.classList.contains('editableConfigurationSelect')) {
             if (e.target.hasAttribute('data-original-hint')) {
                 const original = e.target.dataset.originalHint;

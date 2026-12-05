@@ -873,9 +873,6 @@ msgstr ""
 msgid "Egyptian Pound"
 msgstr ""
 
-msgid "Electronic invoice"
-msgstr ""
-
 msgid "Electronic invoice VAT category"
 msgstr ""
 
@@ -1054,9 +1051,6 @@ msgid "Factur-X XML"
 msgstr ""
 
 msgid "Factur-X XML file generated and saved."
-msgstr ""
-
-msgid "Factur-X can use a 14-digit SIRET and a 9-digit SIREN entered here."
 msgstr ""
 
 msgid "Factur-X generation and download remain available without Qonto."

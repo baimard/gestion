@@ -7,6 +7,7 @@ $projectDirectory = dirname(__DIR__);
 require $projectDirectory . '/vendor/autoload.php';
 require $projectDirectory . '/lib/Service/ElectronicInvoiceIdentifiers.php';
 require $projectDirectory . '/lib/Service/CommercialMath.php';
+require $projectDirectory . '/lib/Service/StoredText.php';
 require $projectDirectory . '/lib/Service/InvoicePaymentMeans.php';
 require $projectDirectory . '/lib/Service/FacturXService.php';
 
@@ -34,8 +35,8 @@ $company = (object)[
 	'mail' => 'billing@gestion.example',
 	'vat_number' => 'FR40303265045',
 	'iban' => 'FR7630006000011234567890189',
-	'legal_one' => 'SIRET: 30326504500018',
-	'legal_two' => 'SIREN: 303265045',
+	'legal_one' => '30326504500018',
+	'legal_two' => '303265045',
 ];
 $customer = (object)[
 	'adresse' => '10 avenue de Lyon',
@@ -43,6 +44,7 @@ $customer = (object)[
 	'city_name' => 'Lyon',
 	'country_code' => 'FR',
 	'mail' => 'accounting@customer.example',
+	'legal_one' => '55210055400013',
 	'company_identification' => '552100554',
 	'vat_number' => 'FR82552100554',
 ];

@@ -6,7 +6,9 @@
         <span class="material-symbols-outlined">chevron_right</span>
         <span><?php p($l->t('Quote'));?></span>
         <span class="material-symbols-outlined">chevron_right</span>
-        <button style="margin-left:3px;" type="button"  id="newDevis"><?php p($l->t('Add quote'));?></button>
+        <span class="gestion-table-help-actions">
+            <button style="margin-left:3px;" type="button"  id="newDevis"><?php p($l->t('Add quote'));?></button>
+        </span>
     </div>
     <table id="devis" class="display tabledt">
         <thead>

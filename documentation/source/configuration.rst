@@ -46,14 +46,14 @@ fenêtre de configuration :
 Identifiants français
 ---------------------
 
-Pour inclure les identifiants qualifiés dans Factur-X :
+Dans **Mon entreprise**, avec le profil **France**, entrez uniquement les numéros :
 
-* saisissez ``SIRET: 12345678901234`` dans **Informations légales 1** ;
-* saisissez ``SIREN: 123456789`` dans **Informations légales 2**.
+* saisissez ``12345678901234`` dans **SIRET** ;
+* saisissez ``123456789`` dans **SIREN**.
 
 Les espaces et séparateurs sont tolérés, mais le SIRET doit contenir 14 chiffres
 et le SIREN 9 chiffres. Si seul un SIRET valide est fourni, Gestion peut en
-déduire le SIREN.
+déduire le SIREN. Les anciennes valeurs préfixées restent utilisables.
 
 Dossier de sauvegarde
 ---------------------

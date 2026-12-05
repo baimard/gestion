@@ -13,6 +13,14 @@ class ElectronicInvoiceIdentifiersTest extends TestCase {
 		$this->assertSame('', ElectronicInvoiceIdentifiers::extractDigits('12345678901234', 'SIREN'));
 	}
 
+	public function testOnlyCompleteFrenchRegistrationFieldsAreReformatted(): void {
+		$this->assertSame('01234567800019', ElectronicInvoiceIdentifiers::fieldDigits("SIRET : 012 345 678 00019", 'SIRET'));
+		$this->assertSame('', ElectronicInvoiceIdentifiers::fieldDigits('SIRET : dossier 01234567800019', 'SIRET'));
+		$this->assertSame('SIREN : 012345678', ElectronicInvoiceIdentifiers::documentLine('012345678', 'SIREN'));
+		$this->assertSame('SIREN: 012 345 678', ElectronicInvoiceIdentifiers::documentLine('SIREN: 012 345 678', 'SIREN'));
+		$this->assertSame('Association loi 1901', ElectronicInvoiceIdentifiers::documentLine('Association loi 1901', 'SIRET'));
+	}
+
 	public function testExtractsOnlySiretDigits(): void {
 		$this->assertSame(
 			'12345678901234',

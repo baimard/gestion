@@ -9,8 +9,11 @@
                 <p class="mentions-ligne"><?php p($line); ?></p>
             <?php endforeach; ?>
         <?php else: ?>
-            <p class="mentions-ligne"><?php p(\OCA\Gestion\Service\StoredText::decode((string)$documentCompany->legal_one)); ?></p>
-            <p class="mentions-ligne"><?php p(\OCA\Gestion\Service\StoredText::decode((string)$documentCompany->legal_two)); ?></p>
+            <?php foreach (['legal_one' => 'SIRET', 'legal_two' => 'SIREN'] as $field => $label):
+                $value = \OCA\Gestion\Service\StoredText::decode((string)($documentCompany->$field ?? '')); ?>
+                <p class="mentions-ligne"><?php p(\OCA\Gestion\Service\BillingMode::allowsFacturX($_['documentMode'] ?? null)
+                    ? \OCA\Gestion\Service\ElectronicInvoiceIdentifiers::documentLine($value, $label) : $value); ?></p>
+            <?php endforeach; ?>
         <?php endif; ?>
     </td></tr>
 </table>

@@ -29,6 +29,19 @@ const dismiss = require('./dismiss-announcement.cjs');
             const created = await api(page, 'createCompany', {mode}, 'PUT');
             assert.equal(created.status, 200);
             companies[mode] = created.data.id;
+            const legacy = 'SIRET : 303 265 045 00018';
+            assert.equal((await api(page, 'updateConfiguration', {id: created.data.id, column: 'legal_one', data: legacy})).status, 200);
+            await page.goto(base + '/config');
+            await page.locator('#open_configuration_modal').click();
+            const registration = page.locator('#configuration_modal #legal_one');
+            assert.equal(await registration.inputValue(), mode === 'france' ? '30326504500018' : legacy);
+            if (mode === 'france') {
+                const saved = page.waitForResponse(r => r.url().endsWith('/updateConfiguration') && r.request().postDataJSON().column === 'legal_two');
+                await page.locator('#legal_two').fill('303265045');
+                await page.locator('#legal_two').press('Enter');
+                assert.equal((await saved).status(), 200);
+                assert.equal(JSON.parse((await api(page, 'getConfiguration', null, 'PROPFIND')).data)[0].legal_two, '303265045');
+            }
             await page.goto(base + '/');
             await page.locator('.dt-search input').waitFor();
             const header = page.locator('#client thead th').nth(4);
@@ -40,7 +53,7 @@ const dismiss = require('./dismiss-announcement.cjs');
             }
             const help = page.locator('.gestion-column-guide');
             await help.waitFor({state: 'hidden'});
-            await page.locator('.gestion-column-help').click();
+            await page.locator('.menu-content #importContact + .gestion-column-help').click();
             assert.ok(await help.evaluate(el => el.matches(':modal')));
             assert.ok(await help.locator('dd').count());
             if (mode === 'france') {
@@ -56,8 +69,19 @@ const dismiss = require('./dismiss-announcement.cjs');
             await page.keyboard.press('Escape');
             await help.waitFor({state: 'hidden'});
             await page.waitForFunction(() => document.activeElement.matches('.gestion-column-help'));
+            assert.ok(await page.locator('#importContact').evaluate(button => {
+                const action = button.getBoundingClientRect();
+                const help = button.nextElementSibling.getBoundingClientRect();
+                return help.left >= action.right && Math.abs((help.top + help.bottom) - (action.top + action.bottom)) < 3;
+            }));
             await page.setViewportSize({width:1280, height:800});
             assert.equal(await page.locator('#client thead .dt-column-order').last().getAttribute('tabindex'), null);
+        }
+        for (const [path, action] of [['produit', 'newProduit'], ['devis', 'newDevis'], ['facture', 'newInvoice']]) {
+            await page.goto(base + '/' + path);
+            await page.locator('.menu-content #' + action + ' + .gestion-column-help').click();
+            assert.ok(await page.locator('.gestion-column-guide').evaluate(el => el.matches(':modal')));
+            await page.keyboard.press('Escape');
         }
         for (const price of ['10.90', '2.10']) {
             assert.equal((await api(page, 'produit/insert', {})).status, 200);

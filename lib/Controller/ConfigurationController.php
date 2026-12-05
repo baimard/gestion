@@ -1,7 +1,9 @@
 <?php
 namespace OCA\Gestion\Controller;
 
+use OCA\Gestion\Service\BillingMode;
 use OCA\Gestion\Service\CompanyService;
+use OCA\Gestion\Service\ElectronicInvoiceIdentifiers;
 use OCA\Gestion\Service\DataService;
 use OCA\Gestion\Service\StoredText;
 use OCA\Gestion\Service\TemplateService;
@@ -57,6 +59,12 @@ class ConfigurationController extends Controller {
 					$row[$field] = $field === 'mentions_default'
 						? StoredText::multiline((string)$row[$field])
 						: StoredText::decode((string)$row[$field]);
+				}
+			}
+			if (BillingMode::allowsFacturX($row['billing_mode'] ?? null)) {
+				foreach (['legal_one' => 'SIRET', 'legal_two' => 'SIREN'] as $field => $label) {
+					$digits = ElectronicInvoiceIdentifiers::fieldDigits((string)($row[$field] ?? ''), $label);
+					if ($digits !== '') $row[$field] = $digits;
 				}
 			}
 		}

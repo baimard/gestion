@@ -147,7 +147,8 @@ export var optionDatatable = {
             }
         });
         dialog.addEventListener('close', () => help.focus());
-        table.closest('.dt-container').before(help, dialog);
+        table.closest('#contentTable').querySelector('.gestion-table-help-actions').append(help);
+        table.closest('.dt-container').before(dialog);
     },
     drawCallback(settings) {
         configureDT(settings.nTable);

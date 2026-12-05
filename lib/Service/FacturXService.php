@@ -381,8 +381,9 @@ XML;
         $buyerCountry = htmlspecialchars($customer->country_code ?? 'FR', ENT_XML1);
 		$buyerCompanyId = trim($customer->company_identification ?? '');
 		$buyerVatId = htmlspecialchars(trim($customer->vat_number ?? ''), ENT_XML1);
-		$buyerSiret = ElectronicInvoiceIdentifiers::siretFrom($buyerCompanyId);
-		$buyerSiren = ElectronicInvoiceIdentifiers::sirenFrom($buyerCompanyId);
+		$buyerSiret = ElectronicInvoiceIdentifiers::fieldDigits((string)($customer->legal_one ?? ''), 'SIRET')
+			?: ElectronicInvoiceIdentifiers::siretFrom($buyerCompanyId);
+		$buyerSiren = ElectronicInvoiceIdentifiers::sirenFrom($buyerCompanyId) ?: ElectronicInvoiceIdentifiers::sirenFrom($buyerSiret);
 		$buyerEndpointXml = $this->buildElectronicAddress(
 			$buyerSiren,
 			(string)($customer->mail ?? '')

@@ -25,9 +25,10 @@ class FacturXDeliveryTest extends TestCase {
     public function testSavedInvoiceAppearsInThePdfAndEmbeddedXml(): void {
         $invoice = ['billing_mode' => 'france', 'id' => 17, 'id_devis' => 9, 'num' => 'INV-17', 'dnum' => 'Q-9', 'version' => '1',
             'entreprise' => 'Customer Test', 'date' => '2026-11-21', 'date_paiement' => '2026-12-21',
-            'type_paiement' => '58', 'comment' => 'Invoice comment'];
+            'type_paiement' => '58', 'comment' => 'Invoice comment',
+            'legal_one' => '55210055400013', 'company_identification' => '552100554'];
         $company = ['entreprise' => 'Seller Test', 'devise' => 'USD', 'format' => 'en-US', 'adresse' => '123 Test St',
-            'legal_one' => '', 'legal_two' => '', 'mentions_default' => 'Legal notice'];
+            'legal_one' => '30326504500018', 'legal_two' => '303265045', 'mentions_default' => 'Legal notice'];
         $lines = [['reference' => 'REF', 'description' => 'Saved product &amp; service', 'comment' => '', 'prix_unitaire' => 50,
             'quantite' => 2, 'discount' => 10, 'vat' => 20]];
         $data = $this->createMock(DataService::class);
@@ -43,6 +44,16 @@ class FacturXDeliveryTest extends TestCase {
         foreach (['INV-17', 'Customer Test', 'Saved product', '108.00'] as $field) {
             self::assertStringContainsString($field, $text);
             self::assertStringContainsString($field, $xml);
+        }
+        foreach (['SIRET : 30326504500018', 'SIREN : 303265045'] as $label) self::assertStringContainsString($label, $text);
+        $dom = new \DOMDocument();
+        self::assertTrue($dom->loadXML($xml));
+        $xpath = new \DOMXPath($dom);
+        $xpath->registerNamespace('ram', 'urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100');
+        foreach (['Seller' => ['30326504500018','303265045'], 'Buyer' => ['55210055400013','552100554']] as $party => [$siret, $siren]) {
+            $path = '//ram:' . $party . 'TradeParty';
+            self::assertSame($siret, $xpath->evaluate('string(' . $path . '/ram:GlobalID[@schemeID="0009"])'));
+            self::assertSame($siren, $xpath->evaluate('string(' . $path . '/ram:SpecifiedLegalOrganization/ram:ID[@schemeID="0002"])'));
         }
         self::assertStringContainsString('Saved product & service', $text);
         self::assertStringContainsString('Saved product &amp; service</ram:Name>', $xml);

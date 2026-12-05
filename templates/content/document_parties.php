@@ -4,6 +4,10 @@
     $sender = $_['senderProfile'] ?? [];
     $companyContact = ($sender['contact'] ?? '') !== ''
         ? $sender['contact'] : $decodePartyValue(($company->prenom ?? '') . ' ' . ($company->nom ?? ''));
+    $legalLines = array_map($decodePartyValue, [$company->legal_one ?? '', $company->legal_two ?? '']);
+    if (\OCA\Gestion\Service\BillingMode::allowsFacturX($_['documentMode'] ?? null)) {
+        $legalLines = array_map([\OCA\Gestion\Service\ElectronicInvoiceIdentifiers::class, 'documentLine'], $legalLines, ['SIRET', 'SIREN']);
+    }
     $companySections = [
         ($sender['address'] ?? '') !== '' ? [$l->t('Correspondence address'), $sender['address']] : [
             $decodePartyValue($company->adresse ?? ''),
@@ -15,7 +19,7 @@
         ],
         ($_['documentMode'] ?? '') === 'canada'
             ? \OCA\Gestion\Service\QuebecTaxes::registrationLines($company, $l)
-            : array_map($decodePartyValue, [$company->legal_one ?? '', $company->legal_two ?? '', $company->vat_number ?? '']),
+            : [...$legalLines, $decodePartyValue($company->vat_number ?? '')],
     ];
     $logo = $_['logo'] ?? 'nothing';
     $hasMainLogo = !empty($_['showMainLogo']) && $logo !== 'nothing' && $logo !== '';

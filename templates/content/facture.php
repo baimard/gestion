@@ -6,7 +6,9 @@
         <span class="material-symbols-outlined">chevron_right</span>
         <span><?php p($l->t('Invoice'));?></span>
         <span class="material-symbols-outlined">chevron_right</span>
-        <button style="margin-left:3px;" type="button" id="newInvoice"><?php p($l->t('Add invoice'));?></button>
+        <span class="gestion-table-help-actions">
+            <button style="margin-left:3px;" type="button" id="newInvoice"><?php p($l->t('Add invoice'));?></button>
+        </span>
     </div>
     <table id="facture" class="display tabledt">
         <thead>

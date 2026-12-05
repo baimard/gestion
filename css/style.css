@@ -1713,7 +1713,7 @@ button.electronic-invoice-help:focus-visible {
 }
 .gestion-legal-link .gestion-country-flag { display: grid; place-items: center; width: 40px; height: 40px; font-size: 26px; }
 
-.gestion-column-help { margin-block-end: 8px; }
+.gestion-table-help-actions { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; max-width: 100%; }
 dialog.gestion-column-guide {
     box-sizing: border-box; margin: auto; padding: 0; width: min(38rem, calc(100vw - 24px));
     max-height: min(80dvh, 46rem); overflow: auto; color: var(--color-main-text);

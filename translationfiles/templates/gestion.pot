@@ -1447,6 +1447,9 @@ msgstr ""
 msgid "Invoice number"
 msgstr ""
 
+msgid "Invoice number already exists in Qonto. Verify it there."
+msgstr ""
+
 msgid "Invoice prefix"
 msgstr ""
 
@@ -1837,6 +1840,9 @@ msgstr ""
 msgid "Only the company owner can change document templates. Shared users can view the current configuration."
 msgstr ""
 
+msgid "Only the company owner can change the IBAN."
+msgstr ""
+
 msgid "Only the company owner can configure the electronic invoice platform."
 msgstr ""
 
@@ -2135,6 +2141,9 @@ msgid "Restore into new companies"
 msgstr ""
 
 msgid "Restore the database"
+msgstr ""
+
+msgid "Restored invoice: verify delivery in Qonto."
 msgstr ""
 
 msgid "Restoring replaces all current Gestion data for every user. Changes made after the backup will be lost. Check any invoices sent to Qonto since the backup before sending them again."
@@ -2718,6 +2727,9 @@ msgid "Total with taxes"
 msgstr ""
 
 msgid "Total without VAT"
+msgstr ""
+
+msgid "Transmission awaiting confirmation"
 msgstr ""
 
 msgid "Transmitted"

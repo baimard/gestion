@@ -108,21 +108,46 @@ export var optionDatatable = {
         table.addEventListener('gestion-cell-saved', event => api.cell(event.target).invalidate('dom'));
         const hints = [...table.tHead.querySelectorAll('th[title]')];
         if (!hints.length) return;
-        const help = document.createElement('details');
-        help.className = 'gestion-column-guide';
-        const summary = document.createElement('summary');
-        summary.textContent = t('gestion', 'Help');
+        const help = document.createElement('button');
+        help.type = 'button';
+        help.className = 'gestion-column-help';
+        help.textContent = t('gestion', 'Help');
+        help.setAttribute('aria-haspopup', 'dialog');
+        const dialog = document.createElement('dialog');
+        dialog.className = 'gestion-column-guide';
+        const bar = document.createElement('header');
+        const title = document.createElement('h2');
+        title.id = table.id + '-column-guide-title';
+        const tableLabels = {client: t('gestion', 'Customers'), produit: t('gestion', 'Products'), devis: t('gestion', 'Quotes'), facture: t('gestion', 'Invoices')};
+        title.textContent = [help.textContent, tableLabels[table.id]].filter(Boolean).join(' · ');
+        dialog.setAttribute('aria-labelledby', title.id);
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.textContent = t('gestion', 'Close');
+        close.addEventListener('click', () => dialog.close());
+        bar.append(title, close);
         const list = document.createElement('dl');
         for (const header of hints) {
             const term = document.createElement('dt');
             term.textContent = header.querySelector('.dt-column-title')?.textContent || header.textContent;
             const description = document.createElement('dd');
             description.textContent = header.title;
-            list.append(term, description);
+            const entry = document.createElement('div');
+            entry.append(term, description);
+            list.append(entry);
             header.removeAttribute('title');
         }
-        help.append(summary, list);
-        table.closest('.dt-container').before(help);
+        dialog.append(bar, list);
+        help.addEventListener('click', () => dialog.showModal());
+        dialog.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                event.stopPropagation();
+                dialog.close();
+            }
+        });
+        dialog.addEventListener('close', () => help.focus());
+        table.closest('.dt-container').before(help, dialog);
     },
     drawCallback(settings) {
         configureDT(settings.nTable);

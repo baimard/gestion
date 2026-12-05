@@ -43,7 +43,7 @@ $sections['logos'] = $l->t('Logos');
                 <?php if (!$canadian): ?>
 					<div class="configuration-global"><label class="configuration" for="vat_number"><?php p($l->t('VAT number'));?></label><input type="text" id="vat_number" placeholder="<?php p($l->t('Your company vat number')); ?>" class="configuration-content editableConfiguration" data-table="configuration" data-column="vat_number" data-id="" /></div>
                 <?php endif; ?>
-					<div class="configuration-global"><label class="configuration" for="iban"><?php p($l->t('IBAN'));?></label><input type="text" id="iban" class="configuration-content editableConfiguration" data-table="configuration" data-column="iban" data-id="" /></div>
+					<div class="configuration-global"><label class="configuration" for="iban"><?php p($l->t('IBAN'));?></label><input type="text" id="iban" <?php if (empty($_['canManageSenderProfiles'])) echo 'readonly'; ?> class="configuration-content editableConfiguration" data-table="configuration" data-column="iban" data-id="" /></div>
 				</section>
 				<section id="configuration-invoicing" hidden class="configuration-section" tabindex="-1">
 					<h2><?php p($l->t('Invoicing'));?></h2>

@@ -10,6 +10,7 @@ use OCA\Gestion\Service\StoredText;
 use OCA\Gestion\Service\CompanyTaxes;
 use OCA\Gestion\Service\CommercialMath;
 use OCA\Gestion\Service\BackupFormat;
+use OCA\Gestion\Service\QontoDelivery;
 use OCA\Gestion\Service\DocumentTemplatePolicy;
 use OCA\Gestion\Service\InvoicePaymentMeans;
 use OCA\Gestion\Service\LogoImage;
@@ -234,7 +235,7 @@ class Bdd {
     }
 
     public function getClientbyiddevis($id, $idNextcloud){
-        $sql = "SELECT * FROM ".$this->tableprefix."devis as d, ".$this->tableprefix."client as c WHERE d.id_client = c.id AND d.id = ? AND d.id_configuration = ?";
+        $sql = "SELECT * FROM ".$this->tableprefix."devis as d, ".$this->tableprefix."client as c WHERE d.id_client = c.id AND d.id_configuration = c.id_configuration AND d.id = ? AND d.id_configuration = ?";
         return $this->execSQL($sql, array($id, $idNextcloud));
     }
 
@@ -273,7 +274,7 @@ class Bdd {
     }
 
     public function getOneDevis($numdevis,$idNextcloud){
-        $sql = "SELECT ".$this->tableprefix."devis.id as devisid, ".$this->tableprefix."devis.custom_tax_ids, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.quebec_tax, ".$this->tableprefix."devis.issuer_snapshot, ".$this->tableprefix."devis.sender_profile, ".$this->quoteLockExpression($this->tableprefix . 'devis')." AS locked, ".$this->tableprefix."devis.version, ".$this->tableprefix."devis.comment, date, num, id_client, ".$this->tableprefix."client.id as clientid, nom, prenom, legal_one, entreprise, telephone, mail, adresse, zip_code, city_name, country_code, company_identification, vat_number, delay FROM ".$this->tableprefix."devis left join ".$this->tableprefix."client on id_client = ".$this->tableprefix."client.id WHERE ".$this->tableprefix."devis.id = ? AND ".$this->tableprefix."devis.id_configuration = ?";
+        $sql = "SELECT ".$this->tableprefix."devis.id as devisid, ".$this->tableprefix."devis.custom_tax_ids, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.quebec_tax, ".$this->tableprefix."devis.issuer_snapshot, ".$this->tableprefix."devis.sender_profile, ".$this->quoteLockExpression($this->tableprefix . 'devis')." AS locked, ".$this->tableprefix."devis.version, ".$this->tableprefix."devis.comment, date, num, id_client, ".$this->tableprefix."client.id as clientid, nom, prenom, legal_one, entreprise, telephone, mail, adresse, zip_code, city_name, country_code, company_identification, vat_number, delay FROM ".$this->tableprefix."devis left join ".$this->tableprefix."client on id_client = ".$this->tableprefix."client.id AND ".$this->tableprefix."client.id_configuration = ".$this->tableprefix."devis.id_configuration WHERE ".$this->tableprefix."devis.id = ? AND ".$this->tableprefix."devis.id_configuration = ?";
         return $this->execSQL($sql, array($numdevis,$idNextcloud));
     }
 
@@ -616,6 +617,9 @@ class Bdd {
             return false;
         }
 
+        if ($column === 'iban' && (!$this->actor || $this->requireRecord('configuration', (int)$idConfiguration, (int)$idConfiguration)['id_nextcloud'] !== $this->actor)) {
+            throw new \DomainException($this->l->t('Only the company owner can change the IBAN.'), 403);
+        }
         $this->freezeLegacyIssuers((int)$idConfiguration);
         $safeData = $this->normalizeColumnData($column, htmlspecialchars(rtrim($data), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
         $sql = "UPDATE ".$this->tableprefix."configuration SET $column = ? WHERE id = ?";
@@ -938,6 +942,16 @@ class Bdd {
             foreach ($companies as $company) {
                 $column = $table === 'configuration' ? 'id' : 'id_configuration';
                 $rows = $this->execSQLNoJsonReturn('SELECT * FROM ' . $this->tableprefix . $table . " WHERE $column = ?", [$company['id']]);
+                if ($table === 'facture') {
+                    $tracking = array_column($this->execSQLNoJsonReturn('SELECT invoice, account_hash, marker FROM *PREFIX*gestion_qonto_delivery WHERE company = ?', [$company['id']]), null, 'invoice');
+                    foreach ($rows as &$invoice) {
+                        $record = $tracking[$invoice['id']] ?? null;
+                        if ($record && $record['account_hash'] !== '') {
+                            $invoice['qonto_tracking'] = $record['account_hash'] . ':' . $record['marker'];
+                        }
+                    }
+                    unset($invoice);
+                }
                 foreach ($rows as &$row) foreach (array_keys($row) as $key) {
                     if (preg_match('/secret|token|password|einvoice_provider_config/i', $key)) unset($row[$key]);
                 }
@@ -1007,6 +1021,15 @@ class Bdd {
                     foreach ($row as $field => $value) $q->setValue($field, $q->createNamedParameter($value));
                     $q->executeStatement();
                     $maps[$table][$oldId] = $this->db->lastInsertId('*PREFIX*gestion_' . $table);
+                    if ($table === 'facture' && !empty($row['locked'])) {
+                        $quote = $this->requireRecord('devis', (int)$row['id_devis'], (int)$row['id_configuration']);
+                        if ($quote['billing_mode'] === 'france') {
+                            // Portable archives carry a reconciliation hint, never permission to send.
+                            $known = preg_match('/^([a-f0-9]{64}):([a-f0-9]{32})$/D', (string)($source['qonto_tracking'] ?? ''), $match);
+                            $this->db->executeStatement('INSERT INTO *PREFIX*gestion_qonto_delivery (company, invoice, account_hash, marker, accepted) VALUES (?, ?, ?, ?, ?)',
+                                [$row['id_configuration'], $maps[$table][$oldId], $known ? $match[1] : '', $known ? $match[2] : '', $known ? QontoDelivery::SEND_UNCERTAIN : QontoDelivery::RESTORED_UNTRACKED]);
+                        }
+                    }
                 }
             }
             foreach ($maps['configuration'] ?? [] as $id) $this->recordHistory($id, 'restore', 'configuration', $id, ['source' => 'JSON backup']);

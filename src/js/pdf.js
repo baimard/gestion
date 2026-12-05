@@ -119,12 +119,7 @@ async function sendDocumentByMail(detailUrl) {
     const pdfName = pdfElement.getAttribute("data-name");
     const isInvoice = Boolean(sourceDocument.getElementById("factureid"));
     const type = isInvoice ? t("gestion", "Invoice") : t("gestion", "Quote");
-    const name = (isInvoice ? t("gestion", "INVOICE") : t("gestion", "QUOTE")) + "_" + pdfName + ".pdf";
     const recipient = sourceDocument.getElementById("mail")?.textContent?.trim() || "";
-    const element = sourceDocument.querySelector("#PDFcontent").cloneNode(true);
-    preparePrintTables(element);
-    element.querySelectorAll("[data-html2canvas-ignore]").forEach(node => node.remove());
-
     const email = await showMailConfirmation({
       isInvoice,
       from: status.account?.address || status.account?.label || "",
@@ -141,10 +136,8 @@ async function sendDocumentByMail(detailUrl) {
       method: "POST",
       headers: csrfHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify({
-        html: element.outerHTML,
         table: isInvoice ? 'facture' : 'devis',
         documentId: Number(sourceDocument.querySelector('[data-document-lock]').dataset.id),
-        name,
         to: email.to,
         subject: email.subject,
         body: email.body

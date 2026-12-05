@@ -34,16 +34,7 @@ class FacturXDeliveryTest extends TestCase {
         $data->expects($this->once())->method('getOneFacture')->with(17)->willReturn(json_encode([$invoice]));
         $data->expects($this->once())->method('getConfiguration')->willReturn(json_encode([$company]));
         $data->expects($this->once())->method('getProduitsById')->with(9)->willReturn(json_encode($lines));
-        $files = $this->createMock(FileService::class);
-        $files->method('getLogo')->willReturn('nothing');
-        $db = $this->createMock(Bdd::class);
-        $companies = $this->createMock(CompanyService::class);
-        $templates = new TemplateService('tester', $this->createMock(IAppManager::class), $companies, $data, $files,
-            $this->createMock(NavigationService::class), new ContentSecurityPolicy(),
-            $this->createMock(AnnouncementService::class), $db,
-            new DocumentTemplateService($db, $companies, $this->createMock(IL10N::class)),
-            new \OCA\Gestion\Service\TablePreferences($this->createMock(\OCP\IConfig::class), 'tester'));
-        $service = new PdfService($this->createMock(IMailer::class), $files, $data, new FacturXService(), $templates);
+        $service = $this->pdfService($data);
         $response = $service->generateFacturX('INV-17.pdf', '/', 17);
         self::assertInstanceOf(DataDownloadResponse::class, $response);
         $pdf = $response->render();
@@ -58,4 +49,39 @@ class FacturXDeliveryTest extends TestCase {
         self::assertStringContainsString('<ram:InvoiceCurrencyCode>USD</ram:InvoiceCurrencyCode>', $xml);
     }
 
+    /** @dataProvider mailDocuments */
+    public function testMailAttachmentUsesTheSavedDocumentAndItsTaxes(string $table, string $mode, string $total): void {
+        $document = ['num'=>'Stored-017', 'devisid'=>9, 'id_devis'=>9, 'dnum'=>'Q-9', 'version'=>'1', 'delay'=>'',
+            'billing_mode'=>$mode, 'locked'=>1, 'type_paiement'=>'30', 'entreprise'=>'Saved customer',
+            'date'=>'2026-12-01', 'date_paiement'=>'2026-12-31','comment'=>'Saved comment'];
+        $line = ['reference'=>'REF','description'=>'Saved service','comment'=>'','quantite'=>1,'prix_unitaire'=>100,
+            'discount'=>0,'vat'=>20,'custom_taxes'=>[['id'=>'fixture','name'=>'Local levy','rate'=>'3','cents'=>300]]];
+        if ($mode === 'canada') $line['tax_detail'] = ['treatment'=>'both','net'=>10000,'taxes'=>[
+            ['name'=>'GST','rate'=>5000,'cents'=>500], ['name'=>'QST','rate'=>9975,'cents'=>998]]];
+        $data = $this->createMock(DataService::class);
+        $data->expects(self::once())->method($table === 'devis' ? 'getOneDevis' : 'getOneFacture')->with(9)->willReturn(json_encode([$document]));
+        $data->method('getConfiguration')->willReturn('[{"entreprise":"Seller","devise":"CAD","format":"en-CA","legal_one":"","legal_two":""}]');
+        $data->expects(self::once())->method('getProduitsById')->with(9)->willReturn(json_encode([$line]));
+        $attachment = $this->pdfService($data)->mailAttachment($table, 9);
+        self::assertStringEndsWith('_Stored-017.pdf', $attachment['name']);
+        $text = preg_replace('/\s+/u', ' ', (new Parser())->parseContent($attachment['pdf'])->getText());
+        foreach (['Stored-017','Saved customer','Saved service','Local levy',$total] as $expected) self::assertStringContainsString($expected, $text);
+    }
+
+    public static function mailDocuments(): array {
+        return [['facture','canada','117.98'], ['devis','global','123.00']];
+    }
+
+    private function pdfService(DataService $data): PdfService {
+        $files = $this->createMock(FileService::class);
+        $files->method('getLogo')->willReturn('nothing');
+        $db = $this->createMock(Bdd::class);
+        $companies = $this->createMock(CompanyService::class);
+        $templates = new TemplateService('tester', $this->createMock(IAppManager::class), $companies, $data, $files,
+            $this->createMock(NavigationService::class), new ContentSecurityPolicy(),
+            $this->createMock(AnnouncementService::class), $db,
+            new DocumentTemplateService($db, $companies, $this->createMock(IL10N::class)),
+            new \OCA\Gestion\Service\TablePreferences($this->createMock(\OCP\IConfig::class), 'tester'));
+        return new PdfService($this->createMock(IMailer::class), $files, $data, new FacturXService(), $templates);
+    }
 }

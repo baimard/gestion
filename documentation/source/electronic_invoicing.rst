@@ -56,3 +56,8 @@ et ouvrez les pièces disponibles. Les dépôts de PDF et les factures reçues
 sur le réseau sont distingués. Pour consulter les mouvements, activez la
 lecture bancaire dans les paramètres de l’entreprise puis ouvrez **Banque →
 Opérations bancaires**. Choisissez le compte et le mois.
+
+En cas de réponse perdue après la demande de transmission, utilisez
+l’actualisation du statut. Gestion interroge la facture Qonto et ses événements
+de cycle de vie. Si la situation reste indéterminée, vérifiez-la dans Qonto
+avant toute intervention manuelle.

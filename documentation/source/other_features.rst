@@ -27,7 +27,11 @@ vous devenez propriétaire. Elle ne remplace ni ne supprime les données en plac
 Tous les identifiants et liens entre les enregistrements sont réattribués dans
 une transaction ; en cas d'échec, aucun import partiel n'est conservé. Les états
 de verrouillage des factures et la protection de leurs devis sont conservés.
-Les plateformes doivent être reconfigurées.
+Les plateformes doivent être reconfigurées. Pour une facture France déjà
+verrouillée au moment de la sauvegarde, Gestion conserve le marqueur de suivi
+Qonto lorsqu'il est disponible. Après restauration, utilisez l’actualisation
+du statut. Si l’archive ne contient aucun marqueur, vérifiez directement la
+facture dans Qonto. Gestion bloque son réimport depuis la copie restaurée.
 
 Les anciens fichiers texte séparés par des points-virgules ne peuvent pas être
 restaurés automatiquement : ils ne conservent pas de façon fiable les colonnes,

@@ -1,8 +1,8 @@
 <?php if ($_['documentKind'] === 'quote'): ?>
     <div class="titre-centre">
         <b><span id="devisid" data-placeholder="<?php p($l->t('Quote number')); ?>" class="inline editable" data-table="devis" data-column="num" data-id="<?php p((string)$_['devis'][0]->devisid); ?>"><?php p(\OCA\Gestion\Service\StoredText::decode((string)$_['devis'][0]->num)); ?></span></b>
-        <span data-html2canvas-ignore class="inline"><?php p($l->t('Version')); ?></span>
-        <span data-html2canvas-ignore id="devisversion" class="inline editable" data-table="devis" data-column="version" data-id="<?php p((string)$_['devis'][0]->devisid); ?>"><?php p(\OCA\Gestion\Service\StoredText::decode((string)$_['devis'][0]->version)); ?></span>
+        <?php if (!isset($_['printRows'])): ?><span data-html2canvas-ignore class="inline"><?php p($l->t('Version')); ?></span>
+        <span data-html2canvas-ignore id="devisversion" class="inline editable" data-table="devis" data-column="version" data-id="<?php p((string)$_['devis'][0]->devisid); ?>"><?php p(\OCA\Gestion\Service\StoredText::decode((string)$_['devis'][0]->version)); ?></span><?php endif; ?>
         <span id="delay" class="inline editable" data-table="devis" data-column="delay" data-id="<?php p((string)$_['devis'][0]->devisid); ?>"><?php p(\OCA\Gestion\Service\StoredText::decode($_['devis'][0]->delay ?: $l->t('Offer valid for 1 month from: '))); ?></span>
         <span class="inline"><?php p((new DateTime($_['devis'][0]->date))->format('d-m-Y')); ?></span>
     </div>

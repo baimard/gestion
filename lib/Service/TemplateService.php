@@ -140,15 +140,15 @@ class TemplateService {
 		], $this->documentSender($facture[0]->sender_profile ?? '', false), $this->baseParams()));
 	}
 
-    public function invoicePrintHtml(object $invoice, object $company, array $products, array $totals): string {
-        $params = array_merge($this->documentSender($invoice->sender_profile ?? '', false), [
-            'documentKind' => 'invoice',
-            'documentTemplate' => $this->documentTemplateService->forDocument('invoice'),
+    public function documentPrintHtml(string $kind, object $document, object $company, array $products, array $totals): string {
+        $params = array_merge($this->documentSender($document->sender_profile ?? '', false), [
+            'documentKind' => $kind,
+            'documentTemplate' => $this->documentTemplateService->forDocument($kind),
             'configuration' => json_encode([$company], JSON_THROW_ON_ERROR),
-            'facture' => [$invoice],
-            'printInvoice' => $invoice,
-            'documentMode' => $invoice->billing_mode ?? 'global',
-            'printRows' => InvoicePrintRows::fromInvoice($company, $products, $totals),
+            ($kind === 'quote' ? 'devis' : 'facture') => [$document],
+            'printInvoice' => $document,
+            'documentMode' => $document->billing_mode ?? 'global',
+            'printRows' => InvoicePrintRows::fromInvoice($company, $products, $totals, $document->billing_mode ?? 'global'),
         ]);
         $response = new TemplateResponse('gestion', 'content/document_layout', $params, TemplateResponse::RENDER_AS_BLANK);
         return '<div id="PDFcontent" class="gestion-document-custom">' . $response->render() . '</div>';

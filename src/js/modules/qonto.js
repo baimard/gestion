@@ -5,6 +5,9 @@ import { csrfHeaders } from './csrf.js';
 // These values are returned by the API. Literal calls keep them discoverable by Transifex.
 export function qontoMessage(message) {
     switch (message) {
+        case 'Restored invoice: verify delivery in Qonto.': return t('gestion', 'Restored invoice: verify delivery in Qonto.');
+        case 'Invoice number already exists in Qonto. Verify it there.': return t('gestion', 'Invoice number already exists in Qonto. Verify it there.');
+        case 'Transmission awaiting confirmation': return t('gestion', 'Transmission awaiting confirmation');
         case 'Imported': return t('gestion', 'Imported');
         case 'Awaiting Qonto client': return t('gestion', 'Awaiting Qonto client');
         case 'Accepted for processing': return t('gestion', 'Accepted for processing');

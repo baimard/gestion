@@ -93,6 +93,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.body.addEventListener('change', callUpdateDBConfiguration);
 
     function callUpdateDBConfiguration(e){
+        if (e.target.readOnly || e.target.disabled) return;
         if (e.target.classList.contains('editableConfiguration') || e.target.classList.contains('editableConfigurationSelect')) {
             if (e.target.hasAttribute('data-original-hint')) {
                 const original = e.target.dataset.originalHint;

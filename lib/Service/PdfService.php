@@ -30,11 +30,8 @@ class PdfService {
 		$this->facturXService = $facturXService;
 	}
 
-	public function sendPDF($content, $name, $subject, $body, $to, $Cc): DataResponse {
-		$clean_name = html_entity_decode($name);
-
+	public function sendPDF(string $data, string $name, $subject, $body, $to, $Cc): DataResponse {
 		try {
-			$data = base64_decode($content);
 
 			$message = $this->mailer->createMessage();
 			$message->setSubject($subject);
@@ -42,7 +39,7 @@ class PdfService {
 
 			$myrrCc = (array) json_decode($Cc);
 
-			if ($myrrCc[0] != "") {
+			if (!empty($myrrCc[0])) {
 				$message->setCc($myrrCc);
 			}
 
@@ -50,7 +47,7 @@ class PdfService {
 
 			$AttachementPDF = $this->mailer->createAttachment(
 				$data,
-				$clean_name . ".pdf",
+				$name,
 				"application/pdf"
 			);
 
@@ -176,6 +173,25 @@ class PdfService {
 		}
 	}
 
+    /** Render an attachment exclusively from the document in the authorized company. */
+    public function mailAttachment(string $table, int $id): array {
+        $json = match ($table) {
+            'devis' => $this->dataService->getOneDevis($id),
+            'facture' => $this->dataService->getOneFacture($id),
+            default => throw new \InvalidArgumentException('Invalid document type.'),
+        };
+        $document = json_decode($json, false, 512, JSON_THROW_ON_ERROR)[0] ?? null;
+        if (!$document) throw new \DomainException('Document unavailable.');
+        $company = json_decode($this->dataService->getConfiguration($document), false, 512, JSON_THROW_ON_ERROR)[0];
+        $quote = $table === 'devis';
+        $products = json_decode($this->dataService->getProduitsById($quote ? $id : $document->id_devis), false, 512, JSON_THROW_ON_ERROR);
+        $totals = $this->facturXService->calculateTotals($products);
+        $html = $this->templates->documentPrintHtml($quote ? 'quote' : 'invoice', $document, $company, $products, $totals);
+        $l = \OCP\Util::getL10N('gestion');
+        $number = preg_replace('~[[:cntrl:]/\\\\]+~u', '-', StoredText::decode((string)$document->num));
+        return ['pdf' => $this->renderPdf($html), 'name' => ($quote ? $l->t('QUOTE') : $l->t('INVOICE')) . '_' . $number . '.pdf'];
+    }
+
 	public function renderPdf($html): string {
         $html = PdfHtmlPolicy::sanitize($html);
 
@@ -226,7 +242,7 @@ class PdfService {
 			return $xml;
 		}
 		$totals = $this->facturXService->calculateTotals($products);
-		$html = $this->templates->invoicePrintHtml($invoice, $company, $products, $totals);
+		$html = $this->templates->documentPrintHtml('invoice', $invoice, $company, $products, $totals);
 		return $this->facturXService->generateFacturXPdf($this->renderPdf($html), $xml);
 	}
 }

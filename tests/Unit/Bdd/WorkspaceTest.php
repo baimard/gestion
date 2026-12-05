@@ -64,6 +64,45 @@ class WorkspaceTest extends TestCase {
         }
     }
 
+    public function testSharedEditorCannotChangeIbanAndLegacyJoinStaysInCompany(): void {
+        $other = $this->owner . '-shared';
+        $this->db->addShareUser($this->company, $other);
+        $this->db->gestion_updateConfiguration('iban', 'free text', $this->company);
+        $editor = new Bdd($this->connection, $this->createMock(IL10N::class), $other);
+        try {
+            $editor->gestion_updateConfiguration('iban', 'changed', $this->company);
+            self::fail('Shared editor changed payment details');
+        } catch (\DomainException $e) { self::assertSame(403, $e->getCode()); }
+        self::assertSame('free text', $this->db->requireRecord('configuration', $this->company, $this->company)['iban']);
+        $second = (int)$this->db->createCompany($other);
+        $this->db->insertClient($second, ['entreprise' => 'Second company client']);
+        $foreign = json_decode($this->db->getClients($second))[0];
+        $fixture = $this->fixture();
+        $this->connection->executeStatement('UPDATE *PREFIX*gestion_devis SET id_client = ? WHERE id = ?', [$foreign->id, $fixture['quote']]);
+        self::assertSame([], json_decode($this->db->getClientbyiddevis($fixture['quote'], $this->company)));
+        self::assertNull(json_decode($this->db->getOneDevis($fixture['quote'], $this->company))[0]->entreprise);
+    }
+
+    /** @dataProvider restoredDeliveryStates */
+    public function testPersonalRestoreQuarantinesHistoricalInvoices(bool $tracked): void {
+        $this->db->setBillingMode($this->company, $this->owner, 'france', 'both');
+        $fixture = $this->fixture();
+        $invoice = $this->db->insertFacture($this->company, $fixture['quote'])['id'];
+        $this->db->lockDocument('facture', $invoice, $this->company);
+        $marker = str_repeat('b', 32);
+        if ($tracked) {
+            $this->connection->executeStatement('INSERT INTO *PREFIX*gestion_qonto_delivery (company,invoice,account_hash,marker) VALUES (?,?,?,?)',
+                [$this->company, $invoice, str_repeat('a',64), $marker]);
+        }
+        $tables = BackupFormat::decode(json_encode($this->db->exportBackup($this->owner)));
+        $restored = $this->db->restoreBackup($tables, $this->owner)[0];
+        $state = $this->connection->executeQuery('SELECT * FROM *PREFIX*gestion_qonto_delivery WHERE company = ?', [$restored])->fetch();
+        self::assertSame($tracked ? 2 : 3, (int)$state['accepted']);
+        self::assertSame($tracked ? $marker : '', $state['marker']);
+        self::assertNull($state['remote_id']);
+    }
+    public static function restoredDeliveryStates(): array { return [[true], [false]]; }
+
     private function fixture(): array {
         $this->db->insertClient($this->company, ['nom' => 'Test;new\nline', 'prenom' => 'Ada', 'mail' => 'ada@example.test']);
         $client = json_decode($this->db->getClients($this->company), true)[0]['id'];

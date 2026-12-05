@@ -72,6 +72,7 @@ class QontoTest extends TestCase {
             }
             if (str_starts_with($path, 'client_invoices?')) {
                 self::assertStringContainsString('exclude_imported=false', $path);
+                if ($filename === null) return [200, ['client_invoices' => []]];
                 return [200, ['client_invoices'=>[['number'=>'F01', 'id'=>self::ID, 'attachment_id'=>self::OTHER]]]];
             }
             if ($path === 'attachments/' . self::OTHER) return [200, ['attachment'=>['id'=>self::OTHER,'file_name'=>$filename]]];
@@ -101,6 +102,49 @@ class QontoTest extends TestCase {
         self::assertSame('Rejected', $delivery->process(self::CONFIG, 2, 4, false)['status']);
         self::assertSame(1, $imports);
         self::assertSame(1, $sends);
+    }
+
+    public function testExistingNumberOnLaterPagePreventsNewImport(): void {
+        $api = $this->api(function ($method, $path) {
+            self::assertSame('get', $method);
+            if ($path === 'einvoicing/settings') return [200, ['sending_status'=>'enabled']];
+            self::assertStringStartsWith('client_invoices?', $path);
+            parse_str(parse_url($path, PHP_URL_QUERY), $params);
+            if ($params['page'] === '1') return [200, ['client_invoices'=>[], 'meta'=>['next_page'=>2]]];
+            self::assertSame('2', $params['page']);
+            return [200, ['client_invoices'=>[['number'=>'F01','id'=>self::ID]]]];
+        });
+        $data = $this->createMock(DataService::class);
+        $data->method('getOneFacture')->willReturn('[{"locked":1,"billing_mode":"france","num":"F01"}]');
+        $pdf = $this->createMock(PdfService::class);
+        $pdf->expects(self::never())->method('buildFacturX');
+        $delivery = new QontoDelivery($this->database(), $api, $pdf, $data);
+        self::assertSame('Invoice number already exists in Qonto. Verify it there.', $delivery->process(self::CONFIG,2,4,true)['status']);
+    }
+
+    public function testUncertainSendIsNotRepeatedAndCanBeReconciled(): void {
+        $db = $this->database();
+        $db->executeStatement('INSERT INTO *PREFIX*gestion_qonto_delivery (company,invoice,remote_id,account_hash,marker) VALUES (?,?,?,?,?)',
+            [2, 4, self::ID, hash('sha256', self::CONFIG['login']), 'fixture']);
+        $sends = 0;
+        $events = [];
+        $api = $this->api(function ($method, $path) use (&$sends, &$events, &$delivery) {
+            if ($path === 'einvoicing/settings') return [200, ['sending_status'=>'enabled']];
+            if ($path === 'client_invoices/' . self::ID) return [200, ['client_invoice'=>['id'=>self::ID,'number'=>'F01','client'=>['id'=>self::OTHER],'einvoicing_lifecycle_events'=>$events]]];
+            if ($path === 'clients/' . self::OTHER) return [200,['client'=>['id'=>self::OTHER,'e_invoicing_reachable'=>true]]];
+            self::assertSame('client_invoices/' . self::ID . '/send_by_einvoice', $path);
+            ++$sends;
+            self::assertSame('Transmission awaiting confirmation', $delivery->process(self::CONFIG,2,4,true)['status']);
+            throw new \RuntimeException('timeout');
+        });
+        $data = $this->createMock(DataService::class);
+        $data->method('getOneFacture')->willReturn('[{"locked":1,"billing_mode":"france","num":"F01"}]');
+        $delivery = new QontoDelivery($db,$api,$this->createMock(PdfService::class),$data);
+        self::assertSame('Transmission awaiting confirmation', $delivery->process(self::CONFIG,2,4,true)['status']);
+        self::assertSame('Transmission awaiting confirmation', $delivery->process(self::CONFIG,2,4,true)['status']);
+        $events[] = ['status_code'=>201];
+        self::assertSame('Transmitted', $delivery->process(self::CONFIG,2,4,false)['status']);
+        self::assertSame(1,$sends);
     }
 
     public function testErrorsAreRedacted(): void {

@@ -6,6 +6,11 @@ use OCP\IDBConnection;
 
 final class QontoDelivery {
     private const TABLE = '*PREFIX*gestion_qonto_delivery';
+    // Values 0 and 1 retain the meaning used by earlier beta versions.
+    private const ACCEPTED = 1;
+    public const SEND_UNCERTAIN = 2;
+    public const RESTORED_UNTRACKED = 3;
+
     public function __construct(private IDBConnection $db, private QontoApi $api, private PdfService $pdf, private DataService $data) {}
 
     public function process(array $config, int $company, int $invoice, bool $send): array {
@@ -16,6 +21,8 @@ final class QontoDelivery {
         $key = [$company, $invoice];
         $record = $this->db->executeQuery('SELECT * FROM ' . self::TABLE . ' WHERE company = ? AND invoice = ?', $key)->fetch();
         $account = hash('sha256', $config['login']);
+        $state = (int)($record['accepted'] ?? 0);
+        if ($state === self::RESTORED_UNTRACKED) return ['status' => 'Restored invoice: verify delivery in Qonto.'];
         if ($record && $record['account_hash'] !== $account) throw new \DomainException('Qonto organization changed.');
         if (!$record && !$send) return ['status' => 'Not imported'];
         if ($send && (!$record || !$record['accepted'])) {
@@ -24,6 +31,10 @@ final class QontoDelivery {
         }
 
         if (!$record) {
+            // Older restored companies can have lost the local tracking record.
+            if ($this->reconcile($config, null, (string)$document->num) !== null) {
+                return ['status' => 'Invoice number already exists in Qonto. Verify it there.'];
+            }
             $pdf = $this->pdf->buildFacturX($invoice, true);
             if (!is_string($pdf) || strlen($pdf) > 5000000) throw new \RuntimeException('Cannot import this Factur-X PDF.');
             $marker = bin2hex(random_bytes(16));
@@ -61,27 +72,44 @@ final class QontoDelivery {
             return $row;
         };
         $row = $read();
-        $accepted = !empty($record['accepted']);
+        $accepted = $state === self::ACCEPTED;
         $status = self::status($row, $accepted);
+        if ($state === self::SEND_UNCERTAIN && $status === 'Imported') {
+            return ['id' => $remote, 'status' => 'Transmission awaiting confirmation'];
+        }
         if ($send && $status === 'Imported') {
             if (empty($row['client']['id'])) return ['id' => $remote, 'status' => 'Awaiting Qonto client'];
             $client = $this->api->request($config, 'clients/' . QontoApi::id($row['client']['id']))['client'] ?? [];
             if (($client['id'] ?? '') !== $row['client']['id'] || ($client['e_invoicing_reachable'] ?? false) !== true) {
                 throw new \DomainException('Recipient unreachable for e-invoicing.');
             }
-            $this->api->request($config, $path . '/send_by_einvoice', [], []);
+            $claimed = $this->db->executeStatement('UPDATE ' . self::TABLE . ' SET accepted = ? WHERE company = ? AND invoice = ? AND remote_id = ? AND accepted = 0',
+                [self::SEND_UNCERTAIN, ...$key, $remote]);
+            if ($claimed !== 1) return ['id' => $remote, 'status' => 'Transmission awaiting confirmation'];
+            try {
+                $this->api->request($config, $path . '/send_by_einvoice', [], []);
+            } catch (\RuntimeException $e) {
+                if (in_array($e->getCode(), [400, 401, 403, 422, 429], true)) {
+                    $this->db->executeStatement('UPDATE ' . self::TABLE . ' SET accepted = 0 WHERE company = ? AND invoice = ? AND accepted = ?', [...$key, self::SEND_UNCERTAIN]);
+                    throw $e;
+                }
+                return ['id' => $remote, 'status' => 'Transmission awaiting confirmation'];
+            }
             $this->db->executeStatement('UPDATE ' . self::TABLE . ' SET accepted = 1 WHERE company = ? AND invoice = ?', $key);
             $status = self::status($read(), true);
         }
         return ['id' => $remote, 'status' => $status];
     }
 
-    private function reconcile(array $config, string $marker, string $number): ?string {
+    private function reconcile(array $config, ?string $marker, string $number): ?string {
         $page = 1;
         do {
             $data = $this->api->request($config, 'client_invoices', ['exclude_imported' => 'false', 'page' => $page, 'per_page' => 100]);
+            if (!is_array($data['client_invoices'] ?? null)) throw new \RuntimeException('Invalid Qonto invoice list.');
             foreach ($data['client_invoices'] as $row) {
-                if (($row['number'] ?? null) !== $number || empty($row['attachment_id'])) continue;
+                if (($row['number'] ?? null) !== $number) continue;
+                if ($marker === null) return QontoApi::id($row['id']);
+                if (empty($row['attachment_id'])) continue;
                 $attachment = $this->api->request($config, 'attachments/' . QontoApi::id($row['attachment_id']))['attachment'];
                 if (($attachment['id'] ?? '') === $row['attachment_id'] && ($attachment['file_name'] ?? '') === $marker . '.pdf') {
                     return QontoApi::id($row['id']);

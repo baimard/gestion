@@ -35,8 +35,21 @@ const dismiss = require('./dismiss-announcement.cjs');
             const expected = mode === 'global' ? await page.evaluate(() => t('gestion', 'Legal Two')) : label;
             assert.ok((await header.innerText()).includes(expected));
             const help = page.locator('.gestion-column-guide');
-            await help.locator('summary').click();
+            await help.waitFor({state: 'hidden'});
+            await page.locator('.gestion-column-help').click();
+            assert.ok(await help.evaluate(el => el.matches(':modal')));
             assert.ok(await help.locator('dd').count());
+            await page.setViewportSize({width:390, height:844});
+            assert.ok(await help.evaluate(el => {
+                const rect = el.getBoundingClientRect();
+                const pairs = [...el.querySelectorAll('dt')];
+                return rect.left >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight
+                    && el.scrollWidth <= el.clientWidth && pairs.every(term => term.getBoundingClientRect().bottom <= term.nextElementSibling.getBoundingClientRect().top + 1);
+            }));
+            await page.keyboard.press('Escape');
+            await help.waitFor({state: 'hidden'});
+            await page.waitForFunction(() => document.activeElement.matches('.gestion-column-help'));
+            await page.setViewportSize({width:1280, height:800});
             assert.equal(await page.locator('#client thead .dt-column-order').last().getAttribute('tabindex'), null);
         }
         for (const price of ['10.90', '2.10']) {

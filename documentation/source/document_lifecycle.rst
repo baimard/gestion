@@ -54,6 +54,10 @@ Verrouiller une facture
 Envoyer par e-mail
 --------------------------------
 
+Gestion génère la pièce jointe sur le serveur à partir du devis ou de la facture
+de l’entreprise sélectionnée. Pour une facture, la finalisation précède
+la génération du PDF.
+
 L'envoi d'un **devis** ne le finalise pas. Si une facture associée le verrouille
 ultérieurement, les prochains envois ne lèvent pas cette protection.
 

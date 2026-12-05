@@ -1713,12 +1713,22 @@ button.electronic-invoice-help:focus-visible {
 }
 .gestion-legal-link .gestion-country-flag { display: grid; place-items: center; width: 40px; height: 40px; font-size: 26px; }
 
-.gestion-column-guide { margin: 0 0 12px; }
-.gestion-column-guide summary { cursor: pointer; width: fit-content; font-weight: 600; }
-.gestion-column-guide dl { padding: 14px 18px; border-inline-start: 3px solid var(--color-border); }
-.gestion-column-guide dt { font-weight: 600; }
-.gestion-column-guide dd { margin: 2px 0 12px; max-width: 75ch; }
-.gestion-column-guide dd:last-child { margin-bottom: 0; }
+.gestion-column-help { margin-block-end: 8px; }
+dialog.gestion-column-guide {
+    box-sizing: border-box; margin: auto; padding: 0; width: min(38rem, calc(100vw - 24px));
+    max-height: min(80dvh, 46rem); overflow: auto; color: var(--color-main-text);
+    background: var(--color-main-background); border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-large); box-shadow: 0 8px 32px var(--color-box-shadow);
+}
+dialog.gestion-column-guide:not([open]) { display: none; }
+dialog.gestion-column-guide::backdrop { background: rgb(0 0 0 / 55%); }
+.gestion-column-guide header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; top: 0; padding: 12px 20px; background: var(--color-main-background); border-bottom: 1px solid var(--color-border); }
+.gestion-column-guide h2 { margin: 0; font-size: 1.25rem; }
+.gestion-column-guide dl { display: block; padding: 0 20px; margin: 0; }
+.gestion-column-guide dl > div { padding: 12px 0; }
+.gestion-column-guide dl > div + div { border-top: 1px solid var(--color-border); }
+.gestion-column-guide dt, .gestion-column-guide dd { display: block; float: none; margin: 0; text-align: start; width: auto; overflow-wrap: anywhere; }
+.gestion-column-guide dt { font-weight: 600; margin-bottom: 4px; }
 th .gestion-sort-button { display: inline-flex; gap: .35em; align-items: center; margin: 0; padding: 3px; border: 0; background: transparent; color: inherit; font: inherit; }
 .gestion-sort-button::after { content: '↕'; opacity: .6; }
 th[aria-sort="ascending"] .gestion-sort-button::after { content: '↑'; opacity: 1; }

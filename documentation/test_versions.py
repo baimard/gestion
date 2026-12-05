@@ -86,6 +86,23 @@ class VersionedDocumentationTest(unittest.TestCase):
         self.assertIn('Original release instructions.', (site / '3.4.0/index.html').read_text())
         self.assertIn('Future feature', (site / 'stable/new_feature.html').read_text())
 
+    def test_preview_guide_is_published_only_under_dev_while_master_is_on_v3(self):
+        self.release('3.6.4', 'Stable instructions.')
+        (self.root / 'v4-beta').mkdir()
+        (self.root / 'v4-beta/index.rst').write_text('Guide bêta\n==========\n\nTVA française en deux lignes.\n')
+        (self.root / 'source/_static').mkdir(parents=True)
+        (self.root / 'source/_static/example.txt').write_text('preview')
+        self.commit('Preview guide')
+        revision = self.git('rev-parse', 'HEAD').decode().strip()
+        self.git('update-ref', 'refs/remotes/origin/gh-pages', revision)
+        self.git('checkout', '--detach', '3.6.4')
+        site = self.build()
+        self.assertIn('TVA française en deux lignes.', (site / 'dev/index.html').read_text())
+        self.assertIn('Stable instructions.', (site / 'stable/index.html').read_text())
+        self.assertEqual(json.loads((site / 'versions.json').read_text())[-1]['commit'], revision)
+        self.release('4.0.0', 'V4 release instructions.')
+        self.assertIn('V4 release instructions.', (self.build() / 'dev/index.html').read_text())
+
     def test_mismatched_release_manifest_stops_publication(self):
         self.release('3.4.0', 'Release instructions.')
         self.git('tag', '3.4.1')

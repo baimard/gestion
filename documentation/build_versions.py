@@ -31,6 +31,16 @@ def build(source, target, version):
     ], check=True, cwd=ROOT)
 
 
+def build_archive(revision, source_dir, target, version, *extra_paths):
+    with tempfile.TemporaryDirectory(prefix='gestion-docs-') as temporary:
+        archive_path = Path(temporary) / 'sources.tar'
+        archive_path.write_bytes(git('archive', revision, source_dir, *extra_paths))
+        with tarfile.open(archive_path) as archive:
+            archive.extractall(temporary, filter='data')
+        # Execute only the configuration from the current tooling checkout.
+        build(Path(temporary) / source_dir, target, version)
+
+
 def decorate(versions, stable):
     """Render links ahead of time: no API or network dependency in the selector."""
     sites = versions + [dict(stable, path='')]
@@ -88,20 +98,21 @@ def main():
         manifest = ET.fromstring(git('show', f'{tag}:appinfo/info.xml'))
         if manifest.findtext('version') != version:
             raise ValueError(f'Tag {tag} does not match its application manifest')
-        with tempfile.TemporaryDirectory(prefix='gestion-docs-') as temporary:
-            archive_path = Path(temporary) / 'sources.tar'
-            archive_path.write_bytes(git('archive', tag, 'documentation/source'))
-            with tarfile.open(archive_path) as archive:
-                archive.extractall(temporary, filter='data')
-            # Historical conf.py is intentionally not executed. Use today's
-            # toolchain/configuration and the archived RST/media only.
-            build(Path(temporary) / 'documentation/source', OUTPUT / version, version)
+        build_archive(tag, 'documentation/source', OUTPUT / version, version)
         archives.append({'id': version, 'label': version, 'path': version + '/',
                          'commit': git('rev-parse', tag + '^{commit}').decode().strip()})
     development_version = ET.parse(ROOT / 'appinfo/info.xml').findtext('version')
-    build(SOURCE, OUTPUT / 'dev', development_version + '-dev')
-    development = {'id': 'dev', 'label': 'Développement', 'path': 'dev/',
-                   'commit': git('rev-parse', 'HEAD').decode().strip()}
+    revision = git('rev-parse', 'HEAD').decode().strip()
+    # While master is on v3, /dev/ follows the preview guide maintained on gh-pages.
+    preview_ref = 'refs/remotes/origin/gh-pages'
+    preview = git('for-each-ref', '--format=%(objectname)', preview_ref).decode().strip()
+    if (development_version.startswith('3.') and preview
+            and git('ls-tree', '--name-only', preview, 'v4-beta/index.rst').strip()):
+        build_archive(preview, 'v4-beta', OUTPUT / 'dev', '4.0 bêta 1', 'source/_static')
+        revision = preview
+    else:
+        build(SOURCE, OUTPUT / 'dev', development_version + '-dev')
+    development = {'id': 'dev', 'label': 'Développement', 'path': 'dev/', 'commit': revision}
     latest = archives[0] if archives else development
     shutil.copytree(OUTPUT / latest['path'], OUTPUT / 'stable')
     stable = dict(latest, id='stable', path='stable/', label=f"Stable ({latest['id']})" if archives else 'Documentation courante')

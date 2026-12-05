@@ -4,7 +4,7 @@ import "datatables.net-dt/css/dataTables.dataTables.css";
 import "../css/mycss.less";
 
 import DataTable from "datatables.net";
-import { globalConfiguration, optionDatatable } from "./modules/mainFunction.js";
+import { globalConfiguration, optionDatatable, refreshTableCell } from "./modules/mainFunction.js";
 import "./listener/main_listener";
 import { Produit } from "./objects/produit.js";
 import { updateDB } from "./modules/ajaxRequest.js";
@@ -30,5 +30,6 @@ window.addEventListener("DOMContentLoaded", function () {
             toggle.setAttribute("aria-pressed", nextValue === "1" ? "true" : "false");
         }
         toggle.disabled = false;
+        if (saved) refreshTableCell(toggle);
     });
 });

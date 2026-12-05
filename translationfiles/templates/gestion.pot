@@ -606,9 +606,6 @@ msgstr ""
 msgid "Company details"
 msgstr ""
 
-msgid "Company identification/Siren"
-msgstr ""
-
 msgid "Company legal information line one"
 msgstr ""
 
@@ -670,6 +667,9 @@ msgid "Could not create the company. Please try again."
 msgstr ""
 
 msgid "Could not download the backup."
+msgstr ""
+
+msgid "Could not save your table preferences."
 msgstr ""
 
 msgid "Country code"
@@ -939,19 +939,25 @@ msgstr ""
 msgid "Enter email"
 msgstr ""
 
+msgid "Enter the 14 digits of your SIRET and the 9 digits of your SIREN."
+msgstr ""
+
 msgid "Enter the actual delivery date or the date on which the service was completed. This date is mandatory on French invoices."
 msgstr ""
 
 msgid "Enter the applicable VAT rate as a number, for example 20 for 20 percent. French invoices must distinguish the applicable VAT rate and related tax amount when VAT applies."
 msgstr ""
 
-msgid "Enter the business identifier. For a French business customer, use the 9-digit SIREN. The customer SIREN is required for French electronic invoicing where applicable from 1 September 2026."
-msgstr ""
-
 msgid "Enter the city or locality of the customer address. It forms part of the mandatory buyer address on French invoices."
 msgstr ""
 
 msgid "Enter the current quote status, for example Draft, Sent, Accepted, Rejected or Expired. An accepted quote can become binding evidence of the agreement."
+msgstr ""
+
+msgid "Enter the customer business identifier, such as a Québec enterprise number (NEQ), if available."
+msgstr ""
+
+msgid "Enter the customer business identifier."
 msgstr ""
 
 msgid "Enter the customer company or legal business name. In France, the buyer identity must appear on invoices."
@@ -963,7 +969,7 @@ msgstr ""
 msgid "Enter the customer first name. Use it with the last name for an individual customer or contact."
 msgstr ""
 
-msgid "Enter the customer intra-Community VAT number when applicable. A French VAT number contains FR, a 2-digit key and the 9-digit SIREN. It is required on French invoices in particular when the business customer is liable for VAT, including reverse charge cases."
+msgid "Enter the customer intra-Community VAT number when applicable."
 msgstr ""
 
 msgid "Enter the customer last name. In France, an individual buyer must be identified by name on the invoice."
@@ -978,7 +984,10 @@ msgstr ""
 msgid "Enter the invoice number. In France, it is mandatory and must be unique within a chronological, continuous and gap-free sequence."
 msgstr ""
 
-msgid "Enter the legal business name, address and VAT number where applicable. In the two legal information fields, enter “SIRET:” followed by the SIRET and “SIREN:” followed by the SIREN for inclusion in the electronic invoice."
+msgid "Enter the legal business name, address and VAT number where applicable. Enter your 14-digit SIRET and 9-digit SIREN in the corresponding company fields."
+msgstr ""
+
+msgid "Enter the nine-digit SIREN or the fourteen-digit SIRET of a French establishment."
 msgstr ""
 
 msgid "Enter the organization API key for this login."
@@ -991,9 +1000,6 @@ msgid "Enter the payment status, for example Pending, Paid, Partially paid, Over
 msgstr ""
 
 msgid "Enter the postal code for the customer address. Use the 5-digit postal code for a standard French address."
-msgstr ""
-
-msgid "Enter the registered legal form, for example a corporation or sole proprietorship."
 msgstr ""
 
 msgid "Enter the revision number of the quote, for example 1.0 or 2.0. Increase it when issuing a materially revised quote."
@@ -1864,6 +1870,9 @@ msgstr ""
 msgid "Open this section"
 msgstr ""
 
+msgid "Optional tax registration information supplied by the customer."
+msgstr ""
+
 msgid "Ordinary Québec invoices with GST and QST"
 msgstr ""
 
@@ -2371,6 +2380,9 @@ msgstr ""
 msgid "Some required fields are missing"
 msgstr ""
 
+msgid "Sort the screen view. Click a third time to restore document order."
+msgstr ""
+
 msgid "Source"
 msgstr ""
 
@@ -2522,6 +2534,9 @@ msgid "The application of French VAT depends on the activity, the place of suppl
 msgstr ""
 
 msgid "The backup must be smaller than 20 MB."
+msgstr ""
+
+msgid "The customer tax number is optional. Enter your own GST and QST registration numbers in My company."
 msgstr ""
 
 msgid "The customer’s intra-EU VAT number if they are a taxable person established in another EU Member State (General Tax Code, Annex II, Article 242 nonies A, 2°)."
@@ -2838,9 +2853,6 @@ msgid "Use this button to turn the product into a description row in a quote."
 msgstr ""
 
 msgid "Use this column to delete the customer record. Deletion cannot be used to replace legally required invoice retention."
-msgstr ""
-
-msgid "Use “SIRET:” in Legal One and “SIREN:” in Legal Two for these identifiers to be included in the electronic invoice."
 msgstr ""
 
 msgid "User Display Name"

@@ -1,4 +1,4 @@
-<nav data-company-mode="<?php p($_['companyMode'] ?? 'global'); ?>" class="gestion-nav" aria-label="<?php p($l->t('Gestion')); ?>">
+<nav data-table-preferences="<?php p(json_encode($_['tablePreferences'] ?? [], JSON_THROW_ON_ERROR)); ?>" data-company="<?php p($_['CurrentCompany'] ?? ''); ?>" data-company-mode="<?php p($_['companyMode'] ?? 'global'); ?>" class="gestion-nav" aria-label="<?php p($l->t('Gestion')); ?>">
     <div class="gestion-mobile-navigation-controls">
         <span>Gestion</span>
         <button type="button" class="gestion-navigation-close" aria-label="<?php p($l->t('Close navigation')); ?>" title="<?php p($l->t('Close navigation')); ?>">

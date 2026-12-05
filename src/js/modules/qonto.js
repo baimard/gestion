@@ -1,3 +1,5 @@
+import { compareValues, sortTable } from './sortTable.js';
+import { preferences, remember } from './tablePreferences.js';
 import { csrfHeaders } from './csrf.js';
 
 // These values are returned by the API. Literal calls keep them discoverable by Transifex.
@@ -81,14 +83,46 @@ export async function initializeQontoPage() {
     const action = panel.dataset.action;
     const result = panel.querySelector('[data-results]');
     const call = (operation, params) => request(panel.dataset.company, operation, params);
+    const suppliers = action === 'suppliers';
+    const values = item => suppliers
+        ? [item.supplier, item.number, label(item.status), item.network ? t('gestion', 'Received via e-invoicing') : t('gestion', 'Other source')]
+        : [item.settled_at?.slice(0, 10), item.label, label(item.side), item.amount, label(item.status)];
     let revision = 0;
-    async function list(params, page = 1) {
+    async function list(params, page = 1, allItems = null) {
         const current = ++revision;
-        const data = await call(action, { ...params, page });
-        if (current !== revision) return;
+        result.textContent = t('gestion', 'Loading records …');
+        try {
+            const [column, direction] = preferences(action).order?.[0] || [];
+            let data;
+            if (Number.isInteger(column) && column >= 0 && column < (suppliers ? 4 : 5)) {
+                if (!allItems) {
+                    allItems = [];
+                    let next = 1;
+                    while (next) {
+                        const part = await call(action, {...params, page: next});
+                        if (current !== revision) return;
+                        for (const item of part.items) allItems.push(item);
+                        if (!part.next) break;
+                        if (!Number.isSafeInteger(Number(part.next)) || Number(part.next) <= next) throw new Error(t('gestion', 'Qonto request failed.'));
+                        next = Number(part.next);
+                    }
+                }
+                const sorted = allItems.map(item => ({item, key: values(item)[column] ?? ''}));
+                sorted.sort((a, b) => compareValues(a.key, b.key) * (direction === 'desc' ? -1 : 1));
+                const end = page * 25;
+                data = {items: sorted.slice(end - 25, end).map(entry => entry.item), next: end < sorted.length ? page + 1 : null};
+            } else {
+                data = await call(action, {...params, page});
+            }
+            if (current !== revision) return;
+            render(data, params, page, allItems);
+        } catch (error) {
+            if (current === revision) result.textContent = error.message;
+        }
+    }
+    function render(data, params, page, allItems) {
         result.replaceChildren();
         if (data.items.length) {
-            const suppliers = action === 'suppliers';
             const headings = suppliers
                 ? [t('gestion', 'Supplier'), t('gestion', 'Invoice number'), t('gestion', 'Status'), t('gestion', 'Source'), t('gestion', 'Attachment')]
                 : [t('gestion', 'Date'), t('gestion', 'Description'), t('gestion', 'Debit / Credit'), t('gestion', 'Amount'), t('gestion', 'Status')];
@@ -103,10 +137,9 @@ export async function initializeQontoPage() {
             const body = table.createTBody();
             for (const item of data.items) {
                 const row = body.insertRow();
-                const values = suppliers
-                    ? [item.supplier, item.number, label(item.status), item.network ? t('gestion', 'Received via e-invoicing') : t('gestion', 'Other source')]
-                    : [item.settled_at?.slice(0, 10), item.label, label(item.side), [item.amount, item.currency].join(' '), label(item.status)];
-                for (const value of values) row.insertCell().textContent = value ?? '';
+                const cells = values(item);
+                if (!suppliers) cells[3] = [item.amount, item.currency].join(' ');
+                for (const value of cells) row.insertCell().textContent = value ?? '';
                 if (suppliers) {
                     const cell = row.insertCell();
                     if (item.attachment) button(cell, t('gestion', 'Open attachment'), async () => {
@@ -116,11 +149,12 @@ export async function initializeQontoPage() {
                 }
             }
             result.append(table);
+            sortTable(table, action, suppliers ? [4] : [], () => list(params, 1, allItems));
         } else {
             result.textContent = t('gestion', 'No results');
         }
-        if (page > 1) button(result, t('gestion', 'Previous'), () => list(params, page - 1), result);
-        if (data.next) button(result, t('gestion', 'Next'), () => list(params, Number(data.next)), result);
+        if (page > 1) button(result, t('gestion', 'Previous'), () => list(params, page - 1, allItems), result);
+        if (data.next) button(result, t('gestion', 'Next'), () => list(params, Number(data.next), allItems), result);
     }
     try {
         if (action === 'suppliers') {
@@ -130,12 +164,15 @@ export async function initializeQontoPage() {
         const form = panel.querySelector('form');
         const month = form.elements.month;
         const account = form.elements.account;
+        let rolling = true;
         const setCurrentMonth = () => {
+            rolling = true;
             const now = new Date();
             month.value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
         };
         const refresh = async () => {
             if (!form.reportValidity()) return;
+            await remember(action, {account: account.value, month: rolling ? 'current' : month.value});
             const [year, selected] = month.value.split('-').map(Number);
             const end = new Date(year, selected, 0).getDate();
             try {
@@ -143,10 +180,14 @@ export async function initializeQontoPage() {
             } catch (error) { result.textContent = error.message; }
         };
         setCurrentMonth();
+        const saved = preferences(action);
+        if (saved.month && saved.month !== 'current') { month.value = saved.month; rolling = false; }
+        month.addEventListener('input', () => { rolling = false; });
         form.onsubmit = event => { event.preventDefault(); refresh(); };
         form.querySelector('[data-current-month]').onclick = () => { setCurrentMonth(); refresh(); };
         const accounts = await call('accounts');
         for (const row of accounts) account.add(new Option(row.name, row.id));
+        if (accounts.some(row => row.id === saved.account)) account.value = saved.account;
         if (accounts.length) await refresh();
         else result.textContent = t('gestion', 'No results');
     } catch (error) { result.textContent = error.message; }

@@ -27,6 +27,7 @@ export function renderTurnover(rows, formatter) {
         row.appendChild(heading);
         for (const amount of [...group.months, group.total]) {
             const cell = document.createElement('td');
+            cell.dataset.sortValue = String(amount);
             cell.textContent = formatter.format(amount);
             if (amount === 0) cell.className = 'gestion-zero-amount';
             row.appendChild(cell);

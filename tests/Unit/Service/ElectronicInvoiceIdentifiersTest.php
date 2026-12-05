@@ -6,6 +6,13 @@ use OCA\Gestion\Service\ElectronicInvoiceIdentifiers;
 use PHPUnit\Framework\TestCase;
 
 class ElectronicInvoiceIdentifiersTest extends TestCase {
+	public function testCompanyIdentifiersAcceptUnprefixedDigitsOnlyAtTheExpectedLength(): void {
+		$this->assertSame('12345678901234', ElectronicInvoiceIdentifiers::extractDigits('123 456 789 01234', 'SIRET'));
+		$this->assertSame('123456789', ElectronicInvoiceIdentifiers::extractDigits('123456789', 'SIREN'));
+		$this->assertSame('', ElectronicInvoiceIdentifiers::extractDigits('123456789', 'SIRET'));
+		$this->assertSame('', ElectronicInvoiceIdentifiers::extractDigits('12345678901234', 'SIREN'));
+	}
+
 	public function testExtractsOnlySiretDigits(): void {
 		$this->assertSame(
 			'12345678901234',

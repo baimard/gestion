@@ -31,7 +31,7 @@ export function shouldSkipInlineEdit(element) {
 export function enableInlineEdit(element) {
     if (element.isContentEditable) return;
     if (element.hasAttribute('data-raw-value')) element.textContent = element.dataset.rawValue;
-    element.setAttribute('contenteditable', 'true');
+    element.setAttribute('contenteditable', 'plaintext-only');
     element.focus();
     const oldClientHint = element.dataset.table === 'client' ? {
         legal_one: t('gestion', 'Limited company'),

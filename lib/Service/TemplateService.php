@@ -26,6 +26,7 @@ class TemplateService {
         private AnnouncementService $announcementService,
         private Bdd $db,
         private DocumentTemplateService $documentTemplateService,
+        private TablePreferences $tablePreferences,
 	) {
 		$this->userId = $UserId;
 		$this->appManager = $appManager;
@@ -44,6 +45,7 @@ class TemplateService {
         $config = $qontoOwner ? json_decode($this->db->getConfiguration((int)$current), true, 512, JSON_THROW_ON_ERROR)[0] : [];
         return [
             'companyMode' => $company['billing_mode'] ?? 'global',
+            'tablePreferences' => $this->tablePreferences->read((int)$current, $company['billing_mode'] ?? 'global', $qontoOwner && !empty($config['qonto_bank_read'])),
             'qontoOwner' => $qontoOwner,
             'qontoConfigured' => !empty($config['qonto_configured']),
             'qontoBankRead' => !empty($config['qonto_bank_read']),

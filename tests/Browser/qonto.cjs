@@ -88,6 +88,10 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
             headers: { requesttoken: OC.requestToken },
         })).status, '/apps/gestion/qonto/' + path);
         assert.equal(await httpStatus(company + '/accounts'), 403);
+        assert.equal(await page.evaluate(async company => (await fetch(OC.generateUrl('/apps/gestion/table-preferences'), {
+            method: 'POST', headers: {requesttoken: OC.requestToken, 'Content-Type': 'application/json'},
+            body: JSON.stringify({company, mode:'france', name:'transactions', state:{order:[]}}),
+        })).status, Number(company)), 403);
         assert.equal(await httpStatus((Number(company) + 1) + '/suppliers'), 403);
         assert.equal(await httpStatus(company + '/status?invoice=' + invoice), 200);
 
@@ -102,7 +106,7 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
             calls.push(action);
             const second = url.searchParams.get('page') === '2';
             const replies = {
-                suppliers: { items: [{ supplier: 'Fixture', number: 'S1', status: 'paid', network: !second }], next: second ? null : 2 },
+                suppliers: { items: [{ supplier: second ? 'Alpha' : 'Zulu', number: 'S1', status: 'paid', network: !second }], next: second ? null : 2 },
                 accounts: [{ id: 'mock-account', name: 'Test account' }],
                 transactions: { items: [{ label: 'Mock transaction', side: 'credit', amount: '5.00', currency: 'EUR' }] },
                 send: { status: 'Accepted for processing', id: 'mock-invoice' },
@@ -115,6 +119,9 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         await page.getByText(/Received via e-invoicing/).waitFor();
         await page.locator('#qonto-page').getByRole('button', { name: 'Next' }).click();
         await page.getByText(/Other source/).waitFor();
+        await page.locator('#qonto-page thead th').first().getByRole('button').click();
+        await page.waitForFunction(() => document.querySelector('#qonto-page tbody')?.rows.length === 2);
+        assert.deepEqual(await page.locator('#qonto-page tbody td:first-child').allTextContents(), ['Alpha', 'Zulu']);
         await page.locator('nav a[href$="/bank/bank-transactions"]').click();
         await page.getByText(/Mock transaction/).waitFor();
         const month = page.locator('input[type=month]');
@@ -127,6 +134,12 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         const requested = page.waitForRequest(r => r.url().includes('from=2024-02-01') && r.url().includes('to=2024-02-29'));
         await page.getByRole('button', { name: 'Show transactions' }).click();
         await requested;
+        const state = () => page.evaluate(() => JSON.parse(document.querySelector('.gestion-nav').dataset.tablePreferences));
+        await page.waitForFunction(() => !!document.querySelector('#qonto-page tbody'));
+        await page.reload();
+        await page.getByText(/Mock transaction/).waitFor();
+        assert.equal(await month.inputValue(), '2024-02');
+        assert.equal((await state()).transactions.account, 'mock-account');
         await page.getByRole('button', { name: 'Current month' }).click();
         assert.equal(await month.inputValue(), current);
         await page.goto(base + '/facture/' + invoice + '/show');

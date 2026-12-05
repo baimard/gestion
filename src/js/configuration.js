@@ -1,3 +1,4 @@
+import { sortTable } from './modules/sortTable.js';
 import { initializeTaxEditor } from './modules/companyTaxes.js';
 import { qontoMessage } from './modules/qonto.js';
 import { showError } from '@nextcloud/dialogs';
@@ -14,6 +15,7 @@ import { csrfHeaders } from "./modules/csrf.js";
 const providerUrl = () => OC.generateUrl('/apps/gestion/einvoice/provider');
 
 document.addEventListener('DOMContentLoaded', function() {
+    sortTable(document.getElementById('shareUsersTable'), 'shareUsersTable', [1]);
     initializeTaxEditor();
     initializeSenderProfiles();
     initializeCompanyLogoUpload();

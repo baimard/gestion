@@ -63,6 +63,7 @@ return [
 
         ['name' => 'globalBackup#download', 'url' => '/admin/backup', 'verb' => 'POST'],
         ['name' => 'globalBackup#restore', 'url' => '/admin/restore', 'verb' => 'POST'],
+        ['name' => 'tablePreferences#save', 'url' => '/table-preferences', 'verb' => 'POST'],
         ['name' => 'admin#backup', 'url' => '/backup', 'verb' => 'POST'],
         ['name' => 'admin#restore', 'url' => '/restore', 'verb' => 'POST'],
         ['name' => 'crud#lockDocument', 'url' => '/documents/lock', 'verb' => 'POST'],

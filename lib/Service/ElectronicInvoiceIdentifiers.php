@@ -4,6 +4,10 @@ namespace OCA\Gestion\Service;
 
 final class ElectronicInvoiceIdentifiers {
 	public static function extractDigits(string $value, string $identifier): string {
+		if (preg_match('/^[0-9\s]+$/D', $value)) {
+			$digits = preg_replace('/\D/', '', $value);
+			return self::isUsableIdentifier($digits, $identifier === 'SIRET' ? 14 : 9) ? $digits : '';
+		}
 		if (!preg_match('/^\s*' . preg_quote($identifier, '/') . '\s*:\s*(.*)$/iu', $value, $matches)) {
 			return '';
 		}

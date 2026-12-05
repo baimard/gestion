@@ -41,7 +41,8 @@ class FacturXDeliveryTest extends TestCase {
         $templates = new TemplateService('tester', $this->createMock(IAppManager::class), $companies, $data, $files,
             $this->createMock(NavigationService::class), new ContentSecurityPolicy(),
             $this->createMock(AnnouncementService::class), $db,
-            new DocumentTemplateService($db, $companies, $this->createMock(IL10N::class)));
+            new DocumentTemplateService($db, $companies, $this->createMock(IL10N::class)),
+            new \OCA\Gestion\Service\TablePreferences($this->createMock(\OCP\IConfig::class), 'tester'));
         $service = new PdfService($this->createMock(IMailer::class), $files, $data, new FacturXService(), $templates);
         $response = $service->generateFacturX('INV-17.pdf', '/', 17);
         self::assertInstanceOf(DataDownloadResponse::class, $response);

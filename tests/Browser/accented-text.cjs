@@ -58,6 +58,11 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         await description.waitFor();
         assert.equal(await description.innerText(), 'Crème brûlée');
         await api('/insertProduitDevis', { id: String(quote) });
+        await api('/insertProduitDevis', { id: String(quote) });
+        const lines = JSON.parse(await api('/getProduitsById', {numdevis: quote}));
+        for (const [i, line] of lines.entries()) {
+            await api('/update', {table:'produit_devis', column:'comment', data: i ? 'AlphaLine' : 'ZuluLine', id:line.pdid});
+        }
         const {id: invoice} = await api('/facture/insert', {devisId: Number(quote)});
         await api('/documents/lock', {table:'facture', id: invoice});
         await api('/updateConfiguration', { id: company, column: 'mentions_default', data:'Autres conditions' });
@@ -67,6 +72,10 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
             const printed = page.locator('#mentions_default');
             assert.equal(await printed.innerText(), notice);
             assert.equal(await printed.locator('em').count(), 0);
+            const comments = page.locator('#produits .document-comment');
+            assert.match(await comments.first().innerText(), /ZuluLine/);
+            await page.locator('#produits thead th').nth(kind === 'devis' ? 3 : 2).getByRole('button').click();
+            assert.match(await comments.first().innerText(), /AlphaLine/);
             const download = page.waitForEvent('download');
             await page.locator('#pdf').click();
             const file = await download;
@@ -74,6 +83,7 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
             for (const part of ['Délai de paiement', 'réception des livrables', 'une pénalité', '5 % sera appliquée', '293B du CGI.', '<em>Été & Noël</em>', 'Crème brûlée']) {
                 assert.ok(pdf.includes(part), part);
             }
+            assert.ok(pdf.indexOf('ZuluLine') >= 0 && pdf.indexOf('AlphaLine') > pdf.indexOf('ZuluLine'), 'PDF preserves authored line order');
             assert.doesNotMatch(pdf, /&(?:amp;)*eacute;/);
         }
         console.log('Accented company terms, legacy entities, literal markup and line breaks passed on screen and in both PDFs.');

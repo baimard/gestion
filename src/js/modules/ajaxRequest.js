@@ -1,10 +1,11 @@
+import { sortTable } from './sortTable.js';
 import { renderTurnover } from "./statistics.js";
 import { taxLabel, taxOptions } from './quebecTaxes.js';
 import { escapeHtml } from "./text.js";
 import { lineTotal } from './commercialMath.js';
 import { showMessage, showSuccess, showError } from "@nextcloud/dialogs";
 import { translate as t } from '@nextcloud/l10n'
-import { baseUrl, cur, unitCurrency, quantityFormat, getCurrency } from "./mainFunction.js";
+import { baseUrl, cur, unitCurrency, quantityFormat, getCurrency, refreshTableCell } from "./mainFunction.js";
 import { csrfHeaders, setCsrfRequestHeader } from "./csrf.js";
 
 /**
@@ -418,7 +419,10 @@ export function getAnnualTurnoverPerMonthNoVat(cur) {
             throw new Error('Error: ' + response.status);
         }
     })
-    .then(data => renderTurnover(JSON.parse(data), cur))
+    .then(data => {
+        renderTurnover(JSON.parse(data), cur);
+        sortTable(document.getElementById('Statistical'), 'Statistical');
+    })
     .catch(() => {
         const status = document.getElementById('statistics-status');
         status.hidden = false;
@@ -448,6 +452,7 @@ export async function updateEditable(myCase) {
 
     if (saved && myCase.hasAttribute('data-raw-value')) myCase.dataset.rawValue = value;
     myCase.removeAttribute('contenteditable');
+    if (saved) refreshTableCell(myCase);
 
     if (saved && myCase.dataset.modifier === 'getProduitsById') {
         await getProduitsById();
@@ -573,16 +578,16 @@ export function getProduitsById() {
                             ${myresp.comment.length === 0 ? '-' : myresp.comment}
                         </div>
                     </td>
-                    <td class="document-amount">
+                    <td class="document-amount" data-sort-value="${Number(myresp.quantite)}">
                         <div class="${readOnly ? '' : 'editableNumber getProduitsById'}" style="display:inline;" data-modifier="getProduitsById" data-table="produit_devis" data-column="quantite" data-raw-value="${Number(myresp.quantite)}" data-id="${myresp.pdid}">
                             ${quantityFormat.format(myresp.quantite)}
                         </div>
                     </td>
-                    <td class="document-amount">${unitCurrency.format(myresp.prix_unitaire)}</td>
-                    <td class="document-amount"><span class="${readOnly ? '' : 'editableNumber getProduitsById'}" data-modifier="getProduitsById" data-table="produit_devis" data-column="discount" data-id="${myresp.pdid}">${Number(myresp.discount || 0)}</span> %</td>
-                    <td class="document-amount">${cur.format(lineTotal(myresp))}</td>
+                    <td class="document-amount" data-sort-value="${Number(myresp.prix_unitaire)}">${unitCurrency.format(myresp.prix_unitaire)}</td>
+                    <td class="document-amount" data-sort-value="${Number(myresp.discount || 0)}"><span class="${readOnly ? '' : 'editableNumber getProduitsById'}" data-modifier="getProduitsById" data-table="produit_devis" data-column="discount" data-id="${myresp.pdid}">${Number(myresp.discount || 0)}</span> %</td>
+                    <td class="document-amount" data-sort-value="${lineTotal(myresp)}">${cur.format(lineTotal(myresp))}</td>
                     <td class="document-amount">${taxes}</td>
-                    <td class="document-amount">${cur.format(lineGross)}</td>
+                    <td class="document-amount" data-sort-value="${lineGross}">${cur.format(lineGross)}</td>
                 </tr>`;
 
                 const quantity = Number(myresp.quantite);
@@ -627,33 +632,47 @@ export function getProduitsById() {
         const totalBody = document.getElementById('totaldevis')?.querySelector('tbody');
         if (totalBody) totalBody.innerHTML = '';
 
-        for (const [label, group] of taxGroups) {
+        function addTaxRow(label, group) {
             const row = totalBody?.insertRow();
-            if (!row) continue;
-            for (const value of [group.quantity, cur.format(group.net / 100), label, cur.format(group.cents / 100)]) {
-                row.insertCell().textContent = value;
-            }
+            if (!row) return;
+            row.insertCell().textContent = group.quantity;
+            const addAmount = cents => {
+                const cell = row.insertCell();
+                cell.textContent = cur.format(cents / 100);
+                cell.dataset.sortValue = String(cents / 100);
+            };
+            addAmount(group.net);
+            row.insertCell().textContent = label;
+            addAmount(group.cents);
+            if (totalBody.closest('table').tHead.rows[0].cells.length === 5) addAmount(group.net + group.cents);
         }
-        for (const group of customGroups.values()) {
-            const row = totalBody?.insertRow();
-            if (!row) continue;
-            const cells = [group.quantity, cur.format(group.net / 100), group.label, cur.format(group.cents / 100)];
-            if (totalBody.closest('table').tHead.rows[0].cells.length === 5) cells.push(cur.format((group.net + group.cents) / 100));
-            for (const value of cells) row.insertCell().textContent = value;
-        }
+        for (const [label, group] of taxGroups) addTaxRow(label, group);
+        for (const group of customGroups.values()) addTaxRow(group.label, group);
         Object.keys(vatGroups).forEach(vat => {
             const row = `
                 <tr>
                     <td>${vatGroups[vat].quantity}</td>
-                    <td class="document-amount">${cur.format(vatGroups[vat].totalHT)}</td>
-                    <td class="document-amount">${vat} %</td>
-                    <td class="document-amount">${cur.format(vatGroups[vat].totalTVA)}</td>
-                    <td class="document-amount">${cur.format(vatGroups[vat].totalTTC)}</td>
+                    <td class="document-amount" data-sort-value="${vatGroups[vat].totalHT}">${cur.format(vatGroups[vat].totalHT)}</td>
+                    <td class="document-amount" data-sort-value="${Number(vat)}">${vat} %</td>
+                    <td class="document-amount" data-sort-value="${vatGroups[vat].totalTVA}">${cur.format(vatGroups[vat].totalTVA)}</td>
+                    <td class="document-amount" data-sort-value="${vatGroups[vat].totalTTC}">${cur.format(vatGroups[vat].totalTTC)}</td>
                 </tr>
             `;
 
             totalBody?.insertAdjacentHTML('beforeend', row);
         });
+
+        if (window.self === window.top) {
+            const lines = produitsBody.closest('table');
+            lines.dataset.documentSort = '';
+            const prefix = isInvoice ? 'invoice' : 'quote';
+            sortTable(lines, prefix + 'Lines', isInvoice ? [] : [0]);
+            if (totalBody) {
+                const totals = totalBody.closest('table');
+                totals.dataset.documentSort = '';
+                sortTable(totals, prefix + 'TaxTotals');
+            }
+        }
 
         const totalGlobalBody = document.getElementById('totalglobal').querySelector('tbody');
 

@@ -1,3 +1,4 @@
+import { preparePrintTables } from './modules/sortTable.js';
 import { sendingNotice, lockedAfterSendNotice } from './modules/documentLockMessages.js';
 import { showMessage } from "@nextcloud/dialogs";
 import { baseUrl } from "./modules/mainFunction.js";
@@ -15,6 +16,7 @@ export function capture(afterCapturefunction, sourceDocument = document) {
   
   const element = sourceDocument.querySelector("#PDFcontent");
   const clonedElement = element.cloneNode(true);
+  preparePrintTables(clonedElement);
   clonedElement.querySelectorAll('[data-html2canvas-ignore]').forEach(el => el.remove());
   const htmlContent = clonedElement.outerHTML;
   
@@ -120,6 +122,7 @@ async function sendDocumentByMail(detailUrl) {
     const name = (isInvoice ? t("gestion", "INVOICE") : t("gestion", "QUOTE")) + "_" + pdfName + ".pdf";
     const recipient = sourceDocument.getElementById("mail")?.textContent?.trim() || "";
     const element = sourceDocument.querySelector("#PDFcontent").cloneNode(true);
+    preparePrintTables(element);
     element.querySelectorAll("[data-html2canvas-ignore]").forEach(node => node.remove());
 
     const email = await showMailConfirmation({

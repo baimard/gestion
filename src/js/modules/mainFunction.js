@@ -1,3 +1,4 @@
+import { preferences, remember } from './tablePreferences.js';
 import { showSuccess } from "@nextcloud/dialogs";
 import { translate as t } from '@nextcloud/l10n'
 import { configuration, getStats, isconfig, updateEditable } from "./ajaxRequest.js";
@@ -48,12 +49,81 @@ function normalizeCurrencyCode(currencyCode) {
     return currencyCode.trim().toUpperCase();
 }
 
+// DataTables needs the selected value of an editor for searching and ordering.
+function tableCellValue(html, type) {
+    if (type === 'display' || typeof html !== 'string' || !html.includes('<')) return html;
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const cell = template.content;
+    const number = cell.querySelector('[data-raw-value]');
+    if (number) return type === 'filter' ? number.textContent : Number(number.dataset.rawValue);
+    const date = cell.querySelector('input[type=date]');
+    if (date) return date.value;
+    const select = cell.querySelector('select');
+    if (select) return (select.querySelector('option[selected]') || select.options[0])?.textContent || '';
+    const toggle = cell.querySelector('[aria-pressed]');
+    if (toggle) return Number(toggle.getAttribute('aria-pressed') === 'true');
+    const editable = cell.querySelector('.editable, .gestion-quote-number .inline');
+    if (editable) return editable.textContent.trim();
+    return cell.textContent.trim();
+}
+
 /**
  * 
  */
- export var optionDatatable = {
+export function refreshTableCell(element) {
+    const cell = element.closest('table.tabledt td');
+    if (!cell) return;
+    if (element.matches('input[type=date]')) element.defaultValue = element.value;
+    if (element.matches('select')) {
+        for (const option of element.options) option.defaultSelected = option.selected;
+    }
+    cell.dispatchEvent(new Event('gestion-cell-saved', {bubbles: true}));
+}
+
+export var optionDatatable = {
     autoWidth: false,
     stateSave: true,
+    stateDuration: 0,
+    stateSaveCallback(settings, state) {
+        remember(settings.sTableId, {order: state.order, search: state.search.search, length: state.length});
+    },
+    stateLoadCallback(settings) {
+        const saved = preferences(settings.sTableId);
+        if (!saved.order) return null;
+        return {time: Date.now(), order: saved.order, start: 0, length: saved.length || 100, search: {search: saved.search || ''}};
+    },
+    columnDefs: [
+        {targets: -1, orderable: false, searchable: false},
+        {targets: '_all', render(html, type) {
+            const value = tableCellValue(html, type);
+            // DataTables decodes filter text in an HTML element before searching.
+            return type === 'filter' && typeof value === 'string'
+                ? value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') : value;
+        }},
+    ],
+    initComplete(settings) {
+        const table = settings.nTable;
+        const api = this.api();
+        table.addEventListener('gestion-cell-saved', event => api.cell(event.target).invalidate('dom'));
+        const hints = [...table.tHead.querySelectorAll('th[title]')];
+        if (!hints.length) return;
+        const help = document.createElement('details');
+        help.className = 'gestion-column-guide';
+        const summary = document.createElement('summary');
+        summary.textContent = t('gestion', 'Help');
+        const list = document.createElement('dl');
+        for (const header of hints) {
+            const term = document.createElement('dt');
+            term.textContent = header.querySelector('.dt-column-title')?.textContent || header.textContent;
+            const description = document.createElement('dd');
+            description.textContent = header.title;
+            list.append(term, description);
+            header.removeAttribute('title');
+        }
+        help.append(summary, list);
+        table.closest('.dt-container').before(help);
+    },
     drawCallback(settings) {
         configureDT(settings.nTable);
     },

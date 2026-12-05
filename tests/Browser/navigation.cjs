@@ -64,7 +64,20 @@ const assert = require('node:assert/strict');
             await ready();
             await assertClosed();
             const content = page.locator('.gestion-project-page');
+            if (['/support', '/help', '/release-notes'].includes(suffix)) {
+                assert.ok(await content.evaluate(el => getComputedStyle(el).backgroundColor
+                    === getComputedStyle(el.closest('#app-content')).backgroundColor), suffix + ' uses the active theme');
+                const header = content.locator('header');
+                const title = await header.locator('h1').boundingBox();
+                const toggle = await header.locator('button').boundingBox();
+                const firstBlock = await header.locator('+ *').boundingBox();
+                assert.ok(title.x >= toggle.x + toggle.width && title.y < toggle.y + toggle.height, suffix);
+                assert.ok(firstBlock.y >= title.y + title.height && firstBlock.y < page.viewportSize().height, suffix);
+                assert.ok(firstBlock.x + firstBlock.width <= page.viewportSize().width, suffix);
+            }
             if (suffix === '/support') {
+                const thanks = content.locator('li:has(a[href="https://github.com/yvespo56"])');
+                assert.equal(await thanks.locator('a[href="https://github.com/baimard/gestion/issues/732"]').count(), 1);
                 assert.equal(await content.locator('a[href="https://github.com/OursSansPlus"]').count(), 1);
             } else if (suffix === '/help') {
                 assert.equal(await content.locator('a[href*="/issues/new"]').count(), 1);

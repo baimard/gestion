@@ -1,9 +1,11 @@
 <div id="contentTable" class="gestion-project-page">
-    <div class="menu-content">
-        <?php print_unescaped($this->inc('navigation/toggle')); ?>
-        <h1><?php p($l->t('Release notes')); ?></h1>
-    </div>
-    <section>
+    <header class="gestion-page-heading">
+        <div class="gestion-heading-title">
+            <?php print_unescaped($this->inc('navigation/toggle')); ?>
+            <h1><?php p($l->t('Release notes')); ?></h1>
+        </div>
+    </header>
+    <section class="gestion-card">
         <h2>Gestion <?php p($_['appVersion']); ?></h2>
         <ul>
             <li><?php p($l->t('The Bank menu opens electronic invoicing and monthly bank transactions for Qonto.')); ?></li>
@@ -14,7 +16,7 @@
             <li><?php p($l->t('Creating a company opens its details form. The Legal notice page has a guide for each billing mode.')); ?></li>
         </ul>
     </section>
-    <details>
+    <details class="gestion-card">
         <summary>Gestion 3.x</summary>
         <ul>
             <li><?php p($l->t('Back up your companies and restore them safely into new companies.')); ?></li>
@@ -26,7 +28,7 @@
         </ul>
         <p><a href="https://github.com/baimard/gestion/releases"><?php p($l->t('Previous releases on GitHub')); ?></a></p>
     </details>
-    <section id="gestion-announcement" aria-labelledby="gestion-announcement-title">
+    <section class="gestion-card" id="gestion-announcement" aria-labelledby="gestion-announcement-title">
         <h2 id="gestion-announcement-title"><?php p($l->t('Qonto application: beta testers wanted')); ?></h2>
         <p><?php p($l->t('I am looking for beta testers for the Qonto application, with the aim of fully integrating it with Gestion.')); ?></p>
         <p><strong><?php p($l->t('Beta testing is open only to users based in France.')); ?></strong></p>

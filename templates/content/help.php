@@ -1,15 +1,17 @@
 <div id="contentTable" class="gestion-project-page">
-    <div class="menu-content">
-        <?php print_unescaped($this->inc('navigation/toggle')); ?>
-        <h1><?php p($l->t('Help')); ?></h1>
-    </div>
+    <header class="gestion-page-heading">
+        <div class="gestion-heading-title">
+            <?php print_unescaped($this->inc('navigation/toggle')); ?>
+            <h1><?php p($l->t('Help')); ?></h1>
+        </div>
+    </header>
     <ul class="gestion-help-links">
-        <li><?php p($l->t('If you need documentation, follow this link')); ?> 👉 <a href="https://baimard.github.io/gestion/"><?php p($l->t('Documentation')); ?></a></li>
-        <li><?php p($l->t('Others questions?')); ?> 👉 <a href="mailto:contact@cybercorp.fr"><?php p($l->t('Contact')); ?></a></li>
-        <li><?php p($l->t('Leave me a comment, but only if you like this application :)')); ?> 👉 <a href="https://apps.nextcloud.com/apps/gestion"><?php p($l->t('Nextcloud apps')); ?></a></li>
-        <li><?php p($l->t('Want to talk with the community?')); ?> 👉 <a href="https://github.com/baimard/gestion/discussions"><?php p($l->t('Git discussion')); ?></a></li>
+        <li><a href="https://baimard.github.io/gestion/"><strong><?php p($l->t('Documentation')); ?></strong><span><?php p($l->t('If you need documentation, follow this link')); ?></span></a></li>
+        <li><a href="mailto:contact@cybercorp.fr"><strong><?php p($l->t('Contact')); ?></strong><span><?php p($l->t('Others questions?')); ?></span></a></li>
+        <li><a href="https://apps.nextcloud.com/apps/gestion"><strong><?php p($l->t('Nextcloud apps')); ?></strong><span><?php p($l->t('Leave me a comment, but only if you like this application :)')); ?></span></a></li>
+        <li><a href="https://github.com/baimard/gestion/discussions"><strong><?php p($l->t('Git discussion')); ?></strong><span><?php p($l->t('Want to talk with the community?')); ?></span></a></li>
     </ul>
-    <section>
+    <section class="gestion-card">
         <h2><?php p($l->t('Have an issue?')); ?></h2>
         <p><a href="https://github.com/baimard/gestion/issues"><?php p($l->t('Browse existing tickets')); ?></a></p>
         <p><?php p($l->t('When opening a ticket, include your Gestion and Nextcloud versions, the steps to reproduce the problem, and what you expected to happen.')); ?></p>

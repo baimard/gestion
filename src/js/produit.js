@@ -1,5 +1,4 @@
 import { initializeTaxPicker } from './modules/companyTaxes.js';
-// import "@nextcloud/dialogs/dist/style.css";
 import "datatables.net-dt/css/dataTables.dataTables.css";
 import "../css/mycss.less";
 

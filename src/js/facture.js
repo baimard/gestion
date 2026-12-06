@@ -1,4 +1,3 @@
-// import "@nextcloud/dialogs/dist/index.css";
 import "datatables.net-dt/css/dataTables.dataTables.css";
 import "../css/mycss.less";
 
@@ -8,7 +7,6 @@ import "./listener/main_listener";
 import { Facture } from "./objects/facture.js";
 import { bindQontoInvoiceList } from "./modules/qonto.js";
 import { bindDirectPdfDownloads } from "./pdf.js";
-// import { Devis } from './objects/devis.mjs';
 
 window.addEventListener("DOMContentLoaded", function () {
     globalConfiguration();

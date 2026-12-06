@@ -311,24 +311,6 @@ XML;
 		}
 	}
 
-    /**
-     * Build VAT number
-     */
-    private function buildVatNumber(string $vatNumber): string
-    {
-        if (empty($vatNumber)) {
-            return '';
-        }
-
-        if (strpos($vatNumber, 'FR') === 0) {
-            return $vatNumber;
-        }
-
-        return 'FR00' . preg_replace('/[^0-9]/', '', $vatNumber);
-    }
-
-    
-
     /** Older company, product and customer records contain HTML-encoded text. */
     private static function xmlText(string $value): string {
         return htmlspecialchars(StoredText::decode($value), ENT_XML1 | ENT_SUBSTITUTE, 'UTF-8');

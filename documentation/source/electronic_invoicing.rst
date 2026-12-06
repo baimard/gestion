@@ -48,7 +48,8 @@ Configurer Qonto
 
 Le propriétaire configure le profil France dans **Mon entreprise** avec
 l’identifiant API et la clé de son organisation Qonto. Un champ secret vide
-conserve la clé enregistrée. Sur une facture finalisée, **Envoyer via Qonto**
+conserve la clé enregistrée. Pour une facture France finalisée, **Envoyer via Qonto**, accessible depuis la fiche
+ou le menu **Actions** de la liste des factures,
 importe le Factur-X natif. Actualisez le statut pour suivre la transmission.
 
 Dans **Banque → Facturation électronique**, consultez les factures fournisseurs

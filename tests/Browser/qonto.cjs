@@ -25,6 +25,10 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         await page.goto(base + '/config');
         await dismissAnnouncement(page);
         assert.equal(await page.locator('[data-qonto-menu]').isVisible(), false);
+        await page.goto(base + '/facture');
+        await page.locator('#facture tbody .document-actions').first().waitFor();
+        assert.equal(await page.locator('#facture [data-send-qonto]').count(), 0);
+        await page.goto(base + '/config');
         await page.locator('#open_configuration_modal').click();
         const dialog = page.locator('#configuration_modal');
         const sectionSelect = dialog.locator('.configuration-section-select');
@@ -104,12 +108,20 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         await page.locator('#configuration_modal .modalClose').click();
         assert.equal(await httpStatus(company + '/invoices'), 200);
         const calls = [];
+        let releaseListSend;
+        const listSendGate = new Promise(resolve => { releaseListSend = resolve; });
         let linked = null;
-        await page.route('**/qonto/**', route => {
+        await page.route('**/qonto/**', async route => {
             const url = new URL(route.request().url());
             const action = url.pathname.split('/').pop();
             calls.push(action);
             const second = url.searchParams.get('page') === '2';
+            if (action === 'send' && new URL(page.url()).pathname.endsWith('/facture')) {
+                assert.equal(route.request().method(), 'POST');
+                assert.equal(Number(route.request().postDataJSON().invoice), Number(invoice));
+                assert.equal(url.pathname.split('/').at(-2), String(company));
+                await listSendGate;
+            }
             if (action === 'link') {
                 assert.equal(route.request().method(), 'POST');
                 const body = route.request().postDataJSON();
@@ -174,15 +186,37 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         await page.setViewportSize({width:1280,height:800});
         await page.goto(base + '/bank/statements');
         assert.equal(await page.getByRole('link',{name:'Download PDF'}).getAttribute('href'),'https://example.test/statement');
-        await page.goto(base + '/facture/' + invoice + '/show');
+        await page.route('**/getFactures', async route => {
+            const response = await route.fetch();
+            const rows = JSON.parse(await response.json());
+            const original = rows.find(row => Number(row.id) === Number(invoice));
+            assert.ok(original);
+            const other = ['france','legacy','canada','global'].map((billing_mode,i) => ({
+                ...original, id: Number(invoice) + i + 1, num: 'OTHER-' + i, billing_mode, locked: i ? 1 : 0,
+            }));
+            await route.fulfill({json: JSON.stringify([original, ...other])});
+        });
+        await page.goto(base + '/facture');
+        const send = page.locator('#facture [data-send-qonto]');
+        await send.waitFor({state:'attached'});
+        assert.equal(await send.count(), 1);
+        assert.equal(await send.getAttribute('data-send-qonto'), String(invoice));
+        await send.locator('xpath=ancestor::details').locator('summary').click();
         assert.ok(!calls.includes('send'));
+        await send.click();
+        await send.evaluate(button => button.dispatchEvent(new MouseEvent('click', {bubbles:true})));
+        assert.ok(await send.isDisabled());
+        releaseListSend();
+        await page.getByText(/Accepted for processing/).waitFor();
+        assert.equal(calls.filter(action => action === 'send').length, 1);
+        await page.goto(base + '/facture/' + invoice + '/show');
         await page.locator('#qonto-delivery [data-action=send]').click();
         await page.getByText(/Accepted for processing/).waitFor();
         await page.locator('#qonto-delivery [data-action=status]').click();
         await page.getByText(/Transmitted/).waitFor();
         await page.getByText('Delivery history (1)').click();
         await page.getByText(/Test event/).waitFor();
-        assert.equal(calls.filter(action => action === 'send').length, 1);
+        assert.equal(calls.filter(action => action === 'send').length, 2);
         console.log('Qonto settings, isolation, filters, mobile transaction details, manual link/unlink, statements and invoice history passed.');
     } finally {
         await browser.close();

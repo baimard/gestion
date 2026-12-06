@@ -1,3 +1,4 @@
+import { showMessage, showError } from '@nextcloud/dialogs';
 import { fileLink, showBankDetail } from './qontoBankDetail.js';
 import { compareValues, sortTable } from './sortTable.js';
 import { preferences, remember } from './tablePreferences.js';
@@ -101,6 +102,32 @@ function eventHistory(events) {
     }
     history.append(title, list);
     return history;
+}
+
+export function bindQontoInvoiceList(table) {
+    const company = table?.dataset.qontoCompany;
+    if (!company) return;
+    const pending = new Set();
+    table.addEventListener('click', async event => {
+        const button = event.target.closest('button[data-send-qonto]');
+        if (!button) return;
+        const invoice = button.dataset.sendQonto;
+        if (pending.has(invoice)) return;
+        pending.add(invoice);
+        button.disabled = true;
+        const menu = button.closest('details');
+        menu.open = false;
+        menu.querySelector('summary').focus();
+        try {
+            const data = await request(company, 'send', {invoice});
+            showMessage([button.dataset.documentLabel, qontoMessage(data.status)].join(' · '));
+        } catch (error) {
+            showError([button.dataset.documentLabel, error.message].join(' · '));
+        } finally {
+            pending.delete(invoice);
+            button.disabled = false;
+        }
+    });
 }
 
 export function bindQontoDelivery() {

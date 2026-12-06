@@ -37,54 +37,25 @@ class JsTest extends PantherTestCase {
         $form['password'] = $this->password;
         $client->submit($form);
 
-        // Page principale
+        $client->waitFor('#header');
+        $client->request('GET', $this->url . '/index.php/apps/gestion/config');
+        $status = $client->executeAsyncScript(<<<'JS'
+const done = arguments[arguments.length - 1];
+fetch(OC.generateUrl('/apps/gestion/createCompany'), {
+    method: 'PUT', headers: {requesttoken: OC.requestToken},
+}).then(response => done(response.status)).catch(() => done(0));
+JS);
+        self::assertSame(200, $status);
         $client->request('GET', $this->url . '/index.php/apps/gestion');
-        $client->takeScreenshot('tests/Unit/Panther/screens/index_test_first.png');
-
-        // Vérification bouton client visible
-        $crawler = $client->waitForVisibility('#newClient');
-        $this->assertNotSame('', trim($crawler->getText()));
-
-        // Essai de tri (plus sécurisé)
-        $client->executeScript("
-            const table = document.getElementById('client');
-            if (table && table.tHead && table.tHead.rows[0].cells[0]) {
-                table.tHead.rows[0].cells[0].click();
-            }
-        ");
-
-        // Nombre initial de lignes
-        $initLength = $client->executeScript("return document.getElementById('client')?.rows.length || 0");
-        $initialClientIds = $client->executeScript("
-            return Array.from(document.querySelectorAll('#client tbody .deleteItem'))
-                .map((element) => element.dataset.id);
-        ");
-
-        // Ajout d’un client
-        $client->executeScript("document.getElementById('newClient')?.click()");
-        $client->getWebDriver()->wait(5)->until(function () use ($client, $initLength) {
-            return $client->executeScript("return document.getElementById('client')?.rows.length || 0") > $initLength;
-        });
-        $this->assertGreaterThan($initLength, $client->executeScript("return document.getElementById('client')?.rows.length || 0"));
-
-        // Suppression du client
-        $createdClientId = $client->executeScript(
-            "return Array.from(document.querySelectorAll('#client tbody .deleteItem'))
-                .map((element) => element.dataset.id)
-                .find((id) => !arguments[0].includes(id));",
-            [$initialClientIds]
-        );
-        $this->assertNotEmpty($createdClientId);
-        $client->executeScript(
-            "document.querySelector('#client tbody .deleteItem[data-id=\"' + arguments[0] + '\"]')?.click();",
-            [$createdClientId]
-        );
+        $client->waitForVisibility('#client .dt-empty');
+        $client->executeScript("document.getElementById('newClient').click()");
+        $row = $client->waitForVisibility('#client tbody .deleteItem');
+        $id = $row->filter('#client tbody .deleteItem')->attr('data-id');
+        self::assertTrue(ctype_digit($id));
+        $selector = '#client tbody .deleteItem[data-id="' . $id . '"]';
+        $client->getCrawler()->filter($selector)->click();
         $client->getWebDriver()->switchTo()->alert()->accept();
-
-        // Attente de la suppression
-        $client->getWebDriver()->wait(5)->until(function () use ($client, $initLength) {
-            return $client->executeScript("return document.getElementById('client')?.rows.length || 0") === $initLength;
-        });
-        $this->assertEquals($initLength, $client->executeScript("return document.getElementById('client')?.rows.length || 0"));
+        $client->waitForVisibility('#client .dt-empty');
+        self::assertCount(0, $client->getCrawler()->filter($selector));
     }
 }

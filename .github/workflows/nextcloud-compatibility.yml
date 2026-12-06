@@ -82,7 +82,51 @@ jobs:
 
       - name: Run PHP unit and database tests
         working-directory: nextcloud/apps/gestion
-        run: vendor/bin/phpunit --colors=always --testdox --testsuite Controller,Bdd,Service
+        run: |
+          set -eu
+          for suite in unit integration; do
+            report="$RUNNER_TEMP/gestion-$suite.xml"
+            if [[ "$suite" == unit ]]; then
+              args=(--testsuite Controller,Bdd,Service)
+            else
+              args=(-c phpunit.integration.xml)
+            fi
+            vendor/bin/phpunit "${args[@]}" --log-junit "$report" --testdox
+            php -r '$report = simplexml_load_file($argv[1]); exit($report && $report->xpath("//testcase[not(skipped)]") ? 0 : 1);' "$report"
+          done
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Build Gestion and install Chromium
+        working-directory: nextcloud/apps/gestion
+        run: |
+          npm ci
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/gestion-browser" --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/gestion-browser/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Run document, Qonto and admin backup browser tests
+        working-directory: nextcloud
+        env:
+          NEXTCLOUD_TEST_URL: http://127.0.0.1:8135
+          NEXTCLOUD_TEST_USER: admin
+          NEXTCLOUD_TEST_PASSWORD: admin
+        run: |
+          php occ config:system:set trusted_domains 1 --value=127.0.0.1
+          php occ app:disable firstrunwizard
+          php -S 127.0.0.1:8135 -t . >"$RUNNER_TEMP/gestion-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS "$NEXTCLOUD_TEST_URL/status.php" >/dev/null
+          export NODE_PATH="$RUNNER_TEMP/gestion-browser/node_modules"
+          CHROMIUM_PATH=$(node -p "require('playwright').chromium.executablePath()")
+          export CHROMIUM_PATH
+          export NEXTCLOUD_TEST_FIXTURE="$RUNNER_TEMP/gestion-documents.json"
+          for test in documents qonto global-backup; do
+            node "apps/gestion/tests/Browser/$test.cjs"
+          done
 
       - name: Check Nextcloud logs
         if: always()
@@ -92,3 +136,39 @@ jobs:
             cat data/nextcloud.log
             ! grep -F 'Call to undefined method OC\DB\ResultAdapter::iterateAssociative()' data/nextcloud.log
           fi
+
+  upgrade:
+    name: Upgrade Gestion 3.6.4 to v4 on Nextcloud 35
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 80e403ca9005c3f99f7011e3f45facbf8a476e9f # Gestion 3.6.4
+          path: previous
+          persist-credentials: false
+      - uses: shivammathur/setup-php@cf4cade2721270509d5b1c766ab3549210a39a2a
+        with:
+          php-version: '8.3'
+          extensions: curl, gd, intl, mbstring, pdo_sqlite, zip
+          coverage: none
+      - name: Install the previous release, upgrade and verify the same database
+        run: |
+          curl --fail --location --retry 3 -o nextcloud.zip https://download.nextcloud.com/server/releases/latest-35.zip
+          unzip -q nextcloud.zip
+          composer install --working-dir=previous --no-dev --prefer-dist --no-interaction
+          composer install --working-dir=candidate --no-dev --prefer-dist --no-interaction
+          mv previous nextcloud/apps/gestion
+          cd nextcloud
+          php occ maintenance:install --database=sqlite --admin-user=admin --admin-pass="$(openssl rand -hex 24)"
+          php occ app:enable gestion
+          php ../candidate/tests/Upgrade/company.php seed "$PWD" "$RUNNER_TEMP/gestion-before.json"
+          mv apps/gestion "$RUNNER_TEMP/gestion-previous"
+          mv ../candidate apps/gestion
+          php occ upgrade
+          version=$(php -r 'echo simplexml_load_file("apps/gestion/appinfo/info.xml")->version;')
+          php occ app:list --enabled --output=json | jq -e --arg version "$version" '.enabled.gestion == $version'
+          php apps/gestion/tests/Upgrade/company.php verify "$PWD" "$RUNNER_TEMP/gestion-before.json"

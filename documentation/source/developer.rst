@@ -109,7 +109,7 @@ instance jetable. Il n'envoie aucun document.
 
 Exécutez ensuite ``make testPanther`` depuis le dépôt. Les images référencées par
 les éléments ``screenshot`` de ``appinfo/info.xml`` sont celles du store Nextcloud.
-Les URL des captures pointent vers le tag de la version publiée. Le cache du
+Les URL des captures sont épinglées au commit contenant les images de la version présentée. Le cache du
 store peut retarder leur actualisation.
 
 Base de données

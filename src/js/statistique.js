@@ -1,4 +1,3 @@
-// import "@nextcloud/dialogs/dist/style.css";
 import "../css/mycss.less";
 
 import { getAnnualTurnoverPerMonthNoVat} from "./modules/ajaxRequest.js";

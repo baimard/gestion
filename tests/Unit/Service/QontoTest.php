@@ -51,18 +51,24 @@ class QontoTest extends TestCase {
     }
 
     public static function importOutcomes(): array {
-        return [['success'], ['lost response']];
+        $cases = [['success'], ['lost response']];
+        foreach ([401, 403, 429] as $status) {
+            $cases["import rejects with $status"] = ['import refused', $status];
+            $cases["send rejects with $status"] = ['send refused', $status];
+        }
+        return $cases;
     }
 
     /** @dataProvider importOutcomes */
-    public function testExplicitImportSendAndRefresh(string $outcome): void {
+    public function testExplicitImportSendAndRefresh(string $outcome, int $refusal = 0): void {
         $filename = null;
         $imports = $sends = 0;
         $events = [];
-        $api = $this->api(function ($method, $path, $options) use ($outcome, &$filename, &$imports, &$sends, &$events) {
+        $api = $this->api(function ($method, $path, $options) use ($outcome, $refusal, &$filename, &$imports, &$sends, &$events) {
             if ($path === 'einvoicing/settings') return [200, ['sending_status'=>'enabled']];
             if ($path === 'client_invoices/bulk') {
                 $imports++;
+                if ($outcome === 'import refused' && $imports === 1) return [$refusal, []];
                 $file = $options['multipart'][0];
                 self::assertSame('client_invoices', $file['name']);
                 self::assertSame('native-pdf', $file['contents']);
@@ -80,13 +86,27 @@ class QontoTest extends TestCase {
             if ($path === 'clients/' . self::OTHER) return [200, ['client'=>['id'=>self::OTHER, 'e_invoicing_reachable'=>true]]];
             self::assertSame('client_invoices/' . self::ID . '/send_by_einvoice', $path);
             $sends++;
+            if ($outcome === 'send refused' && $sends === 1) return [$refusal, []];
             return [204, null];
         });
         $pdf = $this->createMock(PdfService::class);
-        $pdf->expects(self::once())->method('buildFacturX')->with(4,true)->willReturn('native-pdf');
+        $expectedImports = $outcome === 'import refused' ? 2 : 1;
+        $pdf->expects(self::exactly($expectedImports))->method('buildFacturX')->with(4,true)->willReturn('native-pdf');
         $data = $this->createMock(DataService::class);
         $data->method('getOneFacture')->willReturn('[{"locked":1,"billing_mode":"france","num":"F01"}]');
         $delivery = new QontoDelivery($this->database(), $api, $pdf, $data);
+        if ($refusal !== 0) {
+            try {
+                $delivery->process(self::CONFIG, 2, 4, true);
+                self::fail('Expected Qonto to refuse the first attempt.');
+            } catch (\RuntimeException $e) {
+                self::assertSame($refusal, $e->getCode());
+            }
+            $status = $delivery->process(self::CONFIG, 2, 4, false)['status'];
+            self::assertSame($outcome === 'import refused' ? 'Not imported' : 'Imported', $status);
+            self::assertSame(1, $imports);
+            self::assertSame($outcome === 'send refused' ? 1 : 0, $sends);
+        }
         if ($outcome === 'lost response') {
             try {
                 $delivery->process(self::CONFIG, 2, 4, true);
@@ -102,8 +122,8 @@ class QontoTest extends TestCase {
         $response = $delivery->process(self::CONFIG, 2, 4, false);
         self::assertSame('Rejected', $response['status']);
         self::assertSame($events, $response['events']);
-        self::assertSame(1, $imports);
-        self::assertSame(1, $sends);
+        self::assertSame($expectedImports, $imports);
+        self::assertSame($outcome === 'send refused' ? 2 : 1, $sends);
     }
 
     public function testExistingNumberOnLaterPagePreventsNewImport(): void {

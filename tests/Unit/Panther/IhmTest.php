@@ -21,7 +21,8 @@ if (!$username || !$password) {
 
 function capture(Client $client, string $filename): void {
     $client->executeAsyncScript('const done = arguments[arguments.length - 1]; document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(done)));');
-    $client->takeScreenshot(__DIR__.'/screens/'.$filename);
+    $directory = getenv('GESTION_SCREENSHOT_DIR') ?: __DIR__.'/screens';
+    $client->takeScreenshot($directory.'/'.$filename);
 }
 
 $client = Client::createFirefoxClient(

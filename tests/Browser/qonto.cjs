@@ -7,7 +7,7 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
 (async () => {
     const { company, invoice } = JSON.parse(fs.readFileSync(process.env.NEXTCLOUD_TEST_FIXTURE));
     const base = process.env.NEXTCLOUD_TEST_URL + '/index.php/apps/gestion';
-    const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] });
+    const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox'] });
     try {
         const page = await browser.newPage();
         await page.goto(base + '/config');

@@ -168,18 +168,14 @@ $client->waitFor('#Statistical tbody tr');
 capture($client, 'statistique.png');
 
 $client->request('GET', $baseUrl . '/index.php/apps/gestion/config');
-$client->waitFor('#open_configuration_modal');
-$client->executeScript("document.getElementById('open_configuration_modal').click()");
-$client->executeScript("document.querySelector('[href=\"#configuration-invoicing\"]').click()");
-$client->waitForVisibility('#theFolder');
-$client->executeScript("document.getElementById('theFolder').click()");
+$client->waitFor('#choose-save-folder');
+$client->executeScript("document.getElementById('choose-save-folder').click()");
 $client->waitForVisibility('.modal-container__close');
 capture($client, 'selectFolder.png');
 
 $client->executeScript("document.getElementsByClassName('modal-container__close').item(0).click()");
 $client->waitForInvisibility('.modal-container');
 
-$client->executeScript("document.querySelector('#configuration_modal .modalClose').click()");
 $client->executeScript("document.getElementById('about').click()");
 $client->waitForVisibility('#modalConfig');
 capture($client, 'about.png');

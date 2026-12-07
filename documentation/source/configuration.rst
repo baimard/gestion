@@ -58,8 +58,8 @@ déduire le SIREN. Les anciennes valeurs préfixées restent utilisables.
 Dossier de sauvegarde
 ---------------------
 
-Le champ **Dossier de sauvegarde** des paramètres de **Mon entreprise** ouvre le sélecteur de
-dossiers Nextcloud. Les PDF et fichiers Factur-X sont enregistrés sous ce
+Dans **Mon entreprise**, le bouton de l’encart **Dossier de sauvegarde** ouvre
+le sélecteur de dossiers Nextcloud. Les PDF et fichiers Factur-X sont enregistrés sous ce
 dossier, dans un sous-dossier propre au document.
 
 Logos

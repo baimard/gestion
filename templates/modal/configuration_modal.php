@@ -52,11 +52,6 @@ $sections['logos'] = $l->t('Logos');
                 <?php if ($_['companyMode'] !== 'canada'): ?>
 					<div class="configuration-global"><label class="configuration" for="tva_default"><?php p($l->t('VAT Default'));?></label><input type="number" id="tva_default" class="configuration-content editableConfiguration" data-table="configuration" data-column="tva_default" data-id="" /> %</div>
                 <?php endif; ?>
-					<div class="configuration-global">
-                        <label class="configuration" for="theFolder"><?php p($l->t('Save folder')); ?></label>
-                        <input readonly id="theFolder" data-company="<?php p($_['CurrentCompany']); ?>" placeholder="<?php p($l->t('Please choose a folder')); ?>">
-                    </div>
-                    <a href="<?php p($_['url']['templates']); ?>"><?php p($l->t('Document templates')); ?></a>
                     <div class="configuration-global"><label class="configuration" for="facture_prefixe"><?php p($l->t('Invoice prefix'));?></label><input type="text" id="facture_prefixe" class="configuration-content editableConfiguration" data-table="configuration" data-column="facture_prefixe" data-id="" /></div>
 					<div class="configuration-global"><label class="configuration" for="currency"><?php p($l->t('Currency Select'));?></label><select id="currency" class="configuration-content editableConfigurationSelect" data-table="configuration" data-column="devise" data-id=""></select></div>
 					<div class="configuration-global"><label class="configuration" for="format"><?php p($l->t('Format Select'));?></label><select id="format" class="configuration-content editableConfigurationSelect" data-table="configuration" data-column="format" data-id=""></select></div>

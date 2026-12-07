@@ -44,7 +44,29 @@
                 </select></label>
             <?php endif; ?>
             <?php if ($_['canManageSenderProfiles']): ?><button type="button" id="apply-billing-mode"><?php p($l->t('Apply mode')); ?></button><?php endif; ?>
-            <p><a href="<?php p($_['url']['legalnotice']); ?>"><?php p($l->t('Choosing a billing mode')); ?></a></p>
+            <div class="gestion-card-actions">
+                <a class="button gestion-card-link" href="<?php p($_['url']['legalnotice']); ?>"><?php p($l->t('Choosing a billing mode')); ?></a>
+            </div>
+        </section>
+        <section class="gestion-card" aria-labelledby="document-templates-heading">
+            <div class="gestion-card-heading">
+                <span class="gestion-section-icon material-symbols-outlined" aria-hidden="true">description</span>
+                <h2 id="document-templates-heading"><?php p($l->t('Document templates')); ?></h2>
+            </div>
+            <p><?php p($l->t('Arrange the approved blocks and customize the visual style of quotes and invoices.')); ?></p>
+            <div class="gestion-card-actions">
+                <a class="button gestion-card-link" href="<?php p($_['url']['templates']); ?>"><?php p($l->t('Open')); ?></a>
+            </div>
+        </section>
+        <section class="gestion-card" aria-labelledby="save-folder-heading">
+            <div class="gestion-card-heading">
+                <span class="gestion-section-icon material-symbols-outlined" aria-hidden="true">folder</span>
+                <h2 id="save-folder-heading"><?php p($l->t('Save folder')); ?></h2>
+            </div>
+            <div class="gestion-card-actions">
+                <input readonly id="theFolder" aria-labelledby="save-folder-heading" data-company="<?php p($_['CurrentCompany']); ?>" placeholder="<?php p($l->t('Please choose a folder')); ?>">
+                <button type="button" id="choose-save-folder"><?php p($l->t('Please choose a folder')); ?></button>
+            </div>
         </section>
         <?php if ($_['canManageSenderProfiles'] ?? false): ?>
             <?php print_unescaped($this->inc('content/sender_profiles')); ?>

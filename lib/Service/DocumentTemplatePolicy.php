@@ -27,6 +27,17 @@ final class DocumentTemplatePolicy {
         ],
     ];
 
+    public const ISSUER_FIELD_DEFAULTS = [
+        'name' => true,
+        'address' => true,
+        'legal_one' => true,
+        'legal_two' => true,
+        'email' => false,
+        'phone' => false,
+        'vat_number' => false,
+        'iban' => false,
+    ];
+
     private const REQUIRED = ['parties', 'details', 'products', 'grand_totals'];
 
     private const SELECTORS = [
@@ -91,6 +102,14 @@ final class DocumentTemplatePolicy {
                 'id' => $id,
                 'visible' => in_array($id, self::REQUIRED, true) || (bool)(is_array($entry) ? ($entry['visible'] ?? true) : true),
             ];
+            if ($id === 'issuer_details' && is_array($entry) && array_key_exists('fields', $entry)) {
+                $fields = $entry['fields'];
+                if (!is_array($fields) || array_diff_key($fields, self::ISSUER_FIELD_DEFAULTS)
+                    || count(array_filter($fields, 'is_bool')) !== count($fields)) {
+                    throw new \InvalidArgumentException('Invalid issuer details fields.');
+                }
+                $normalized[array_key_last($normalized)]['fields'] = array_replace(self::ISSUER_FIELD_DEFAULTS, $fields);
+            }
         }
 
         foreach (self::DEFAULTS[$type] as $id) {

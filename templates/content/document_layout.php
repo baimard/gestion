@@ -24,7 +24,9 @@
                 case 'grand_totals': print_unescaped($this->inc('content/document_blocks/grand_totals')); break;
                 case 'legal_notice': print_unescaped($this->inc('content/document_blocks/legal_notice')); break;
                 case 'footer_logo': print_unescaped($this->inc('content/document_blocks/footer_logo')); break;
-                case 'issuer_details': print_unescaped($this->inc('content/document_blocks/issuer_details', ['documentKind' => $documentKind])); break;
+                case 'issuer_details': print_unescaped($this->inc('content/document_blocks/issuer_details', [
+                    'documentKind' => $documentKind, 'issuerFields' => $templateBlock['fields'] ?? null,
+                ])); break;
                 case 'signature': print_unescaped($this->inc('content/document_blocks/signature')); break;
             } ?>
         </div>

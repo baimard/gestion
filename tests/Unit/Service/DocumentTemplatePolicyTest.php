@@ -22,6 +22,18 @@ final class DocumentTemplatePolicyTest extends TestCase {
         $this->assertContains(['id' => 'main_logo', 'visible' => true], $layout);
     }
 
+    public function testIssuerFieldsPreserveDefaultsAndExplicitChoicesWhenRestored(): void {
+        $old = DocumentTemplatePolicy::normalizeLayout('invoice', '[{"id":"issuer_details","visible":true}]');
+        $this->assertArrayNotHasKey('fields', $old[0]);
+        $json = '[{"id":"issuer_details","fields":{"iban":true,"address":false}}]';
+        $layout = DocumentTemplatePolicy::normalizeLayout('invoice', $json);
+        $this->assertTrue($layout[0]['fields']['iban']);
+        $this->assertFalse($layout[0]['fields']['address']);
+        $this->assertTrue($layout[0]['fields']['legal_one']);
+        $this->assertFalse($layout[0]['fields']['email']);
+        $this->assertSame($layout, DocumentTemplatePolicy::normalizeLayout('invoice', json_encode($layout)));
+    }
+
     /** @dataProvider invalidLayouts */
     public function testRejectsUnknownAndDuplicateBlocks(array $layout): void {
         $this->expectException(\InvalidArgumentException::class);
@@ -31,6 +43,8 @@ final class DocumentTemplatePolicyTest extends TestCase {
     public function invalidLayouts(): array {
         return [
             'unknown' => [[['id' => '../../config/config.php', 'visible' => true]]],
+            'issuer field value is not a boolean' => [[['id' => 'issuer_details', 'fields' => ['iban' => 'true']]]],
+            'unknown issuer field' => [[['id' => 'issuer_details', 'fields' => ['unknown' => true]]]],
             'duplicate' => [[['id' => 'products'], ['id' => 'products']]],
         ];
     }

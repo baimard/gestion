@@ -15,8 +15,16 @@
     "Last" : "Darrièr",
     "Next" : "Seguent",
     "Previous" : "Precedent",
+    "Rejected" : "Regetat",
+    "Pending" : "En espèra",
     "Completed" : "Acabat",
+    "Approved" : "Validat",
+    "Month" : "Mes",
+    "Download" : "Teledescargar",
     "Status" : "Estat",
+    "Date" : "Data",
+    "Description" : "Descripcion",
+    "Details" : "Per lo Menut",
     "No results" : "Cap de resultat",
     "Actions" : "Accions",
     "Open" : "Dobrir",
@@ -36,6 +44,8 @@
     "Reference" : "Referéncia",
     "Date:" : "Data :",
     "Signature:" : "Signatura :",
+    "France" : "França",
+    "Global" : "Global",
     "Visible" : "Visible",
     "Documentation" : "Documentacion",
     "Contact" : "Contacte",
@@ -62,6 +72,7 @@
     "General" : "Generals",
     "Mail" : "Mail",
     "Loading …" : "Cargament…",
+    "Bank" : "Banca",
     "About" : "A prepaus"
 },"pluralForm" :"nplurals=2; plural=(n > 1);"
 }

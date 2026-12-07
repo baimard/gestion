@@ -9,7 +9,12 @@
     "Search" : "Chwilio",
     "Next" : "Nesaf",
     "Previous" : "Blaenorol",
+    "Pending" : "I ddod",
+    "Month" : "Mis",
+    "Download" : "Llwytho i lawr",
     "Status" : "Statws",
+    "Description" : "Disgrifiad",
+    "Details" : "Manylion",
     "Actions" : "Gweithredoedd",
     "Open" : "Ar Agor",
     "Delete" : "Dileu",
@@ -24,6 +29,7 @@
     "Version" : "Fersiwn",
     "Date:" : "Dyddiad:",
     "Signature:" : "Llofnod:",
+    "Global" : "Eang",
     "Recipient" : "Derbynnydd",
     "Required" : "Angen",
     "Visible" : "Gweladwy",
@@ -33,6 +39,7 @@
     "First name" : "Enw cyntaf",
     "Last name" : "Cyfenw",
     "Address" : "Cyfeiriad",
+    "Category" : "Categori",
     "Year" : "Blwyddyn",
     "January" : "Ionawr",
     "February" : "Chwefror",
@@ -49,6 +56,7 @@
     "General" : "Cyffredinol",
     "Mail" : "E-bost",
     "Loading …" : "Yn llwytho …",
+    "Bank" : "Banc",
     "About" : "Ynghylch"
 },"pluralForm" :"nplurals=4; plural=(n==1) ? 0 : (n==2) ? 1 : (n != 8 && n != 11) ? 2 : 3;"
 }

@@ -25,7 +25,7 @@ la page du devis ou de la facture et dans le PDF généré. Après avoir enregis
 le modèle, ouvrez un document réel pour contrôler le résultat avec ses données.
 
 Informations de l’émetteur
--------------------------
+------------------------------
 
 Dans chaque modèle, les cases **Informations légales de l’émetteur** déterminent
 les données à afficher dans ce bloc, par exemple l’adresse ou l’IBAN. Ce réglage

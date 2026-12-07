@@ -1260,6 +1260,8 @@ button.electronic-invoice-help:focus-visible {
 @media (max-width: 768px) { .gestion-page-heading h1 { font-size: 24px; } .gestion-page-heading p { font-size: 14px; } .gestion-heading-title { align-items: start; } }
 #app .gestion-card button:not(.primary), #app .gestion-page-heading button:not(.primary), #app .gestion-navigation-toggle { background: var(--color-background-hover); color: var(--color-main-text); border-color: var(--color-border); }
 #app .gestion-card button.primary { background: var(--color-primary-element); color: var(--color-primary-element-text); }
+#app .gestion-card-link { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0 16px; border: 1px solid var(--color-border); border-radius: var(--border-radius-pill); background: var(--color-background-hover); color: var(--color-main-text); font-weight: 600; }
+#app .gestion-card-link:hover { background: var(--color-background-dark); }
 .gestion-settings-page .gestion-card-actions label { display: flex; flex-direction: column; gap: 6px; width: 100%; }
 .gestion-settings-page .gestion-card-actions label input { width: 100%; min-height: 40px; margin: 0; }
 #app .gestion-danger-card { border-color: var(--color-error-text, #a72c2c); }
@@ -1508,6 +1510,9 @@ button.electronic-invoice-help:focus-visible {
 .gestion-template-preview-block.preview-products { min-height: 110px; }
 .gestion-template-preview-block.preview-header_logo, .gestion-template-preview-block.preview-footer_logo { min-height: 24px; }
 .gestion-template-preview-block.preview-comment, .gestion-template-preview-block.preview-legal_notice { min-height: 42px; }
+.gestion-template-issuer-fields { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 20px 0 0; padding: 12px; border: 1px solid var(--color-border); border-radius: 8px; }
+.gestion-template-issuer-fields legend { font-weight: 600; }
+.gestion-template-issuer-fields label { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; }
 .gestion-template-css-label { display: grid; gap: 4px; margin-top: 24px; }
 .gestion-template-css-label span, .gestion-template-css-help { color: var(--color-text-maxcontrast); font-size: 13px; line-height: 1.5; }
 .gestion-template-editor textarea { box-sizing: border-box; width: 100%; margin: 8px 0 0; resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; line-height: 1.5; tab-size: 2; }

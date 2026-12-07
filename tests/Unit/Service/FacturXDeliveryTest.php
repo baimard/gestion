@@ -22,20 +22,23 @@ use PHPUnit\Framework\TestCase;
 use Smalot\PdfParser\Parser;
 
 class FacturXDeliveryTest extends TestCase {
-    public function testSavedInvoiceAppearsInThePdfAndEmbeddedXml(): void {
+    /** @dataProvider issuerLayouts */
+    public function testSavedInvoiceAppearsInThePdfAndEmbeddedXml(bool $customFooter): void {
         $invoice = ['billing_mode' => 'france', 'id' => 17, 'id_devis' => 9, 'num' => 'INV-17', 'dnum' => 'Q-9', 'version' => '1',
             'entreprise' => 'Customer Test', 'date' => '2026-11-21', 'date_paiement' => '2026-12-21',
             'type_paiement' => '58', 'comment' => 'Invoice comment',
             'legal_one' => '55210055400013', 'company_identification' => '552100554'];
         $company = ['entreprise' => 'Seller Test', 'devise' => 'USD', 'format' => 'en-US', 'adresse' => '123 Test St',
-            'legal_one' => '30326504500018', 'legal_two' => '303265045', 'mentions_default' => 'Legal notice'];
+            'legal_one' => '30326504500018', 'legal_two' => '303265045', 'mentions_default' => 'Legal notice',
+            'iban' => 'FR76 3000 1000 0000 0000 0000 123'];
         $lines = [['reference' => 'REF', 'description' => 'Saved product &amp; service', 'comment' => '', 'prix_unitaire' => 50,
             'quantite' => 2, 'discount' => 10, 'vat' => 20]];
         $data = $this->createMock(DataService::class);
         $data->expects($this->once())->method('getOneFacture')->with(17)->willReturn(json_encode([$invoice]));
         $data->expects($this->once())->method('getConfiguration')->willReturn(json_encode([$company]));
         $data->expects($this->once())->method('getProduitsById')->with(9)->willReturn(json_encode($lines));
-        $service = $this->pdfService($data);
+        $layout = $customFooter ? [['id' => 'issuer_details', 'fields' => ['address' => false, 'iban' => true]]] : [];
+        $service = $this->pdfService($data, $layout);
         $response = $service->generateFacturX('INV-17.pdf', '/', 17);
         self::assertInstanceOf(DataDownloadResponse::class, $response);
         $pdf = $response->render();
@@ -46,6 +49,10 @@ class FacturXDeliveryTest extends TestCase {
             self::assertStringContainsString($field, $xml);
         }
         foreach (['SIRET : 30326504500018', 'SIREN : 303265045'] as $label) self::assertStringContainsString($label, $text);
+        self::assertSame($customFooter ? 1 : 2, substr_count($text, '123 Test St'));
+        self::assertSame($customFooter ? 1 : 0, substr_count($text, $company['iban']));
+        self::assertStringContainsString('123 Test St', $xml);
+        self::assertStringContainsString(str_replace(' ', '', $company['iban']), $xml);
         $dom = new \DOMDocument();
         self::assertTrue($dom->loadXML($xml));
         $xpath = new \DOMXPath($dom);
@@ -58,6 +65,10 @@ class FacturXDeliveryTest extends TestCase {
         self::assertStringContainsString('Saved product & service', $text);
         self::assertStringContainsString('Saved product &amp; service</ram:Name>', $xml);
         self::assertStringContainsString('<ram:InvoiceCurrencyCode>USD</ram:InvoiceCurrencyCode>', $xml);
+    }
+
+    public static function issuerLayouts(): array {
+        return ['default footer' => [false], 'custom footer with IBAN' => [true]];
     }
 
     /** @dataProvider mailDocuments */
@@ -83,11 +94,18 @@ class FacturXDeliveryTest extends TestCase {
         return [['facture','canada','117.98'], ['devis','global','123.00']];
     }
 
-    private function pdfService(DataService $data): PdfService {
+    private function pdfService(DataService $data, array $invoiceLayout = []): PdfService {
         $files = $this->createMock(FileService::class);
         $files->method('getLogo')->willReturn('nothing');
         $db = $this->createMock(Bdd::class);
         $companies = $this->createMock(CompanyService::class);
+        if ($invoiceLayout !== []) {
+            $companies->method('getCurrentCompany')->willReturn(1);
+            $db->method('getDocumentTemplateConfiguration')->with(1)->willReturn([
+                'invoice_template_layout' => json_encode(\OCA\Gestion\Service\DocumentTemplatePolicy::normalizeLayout('invoice', $invoiceLayout), JSON_THROW_ON_ERROR),
+            ]);
+            $db->method('requireRecord')->willReturn(['id_nextcloud' => 'tester']);
+        }
         $templates = new TemplateService('tester', $this->createMock(IAppManager::class), $companies, $data, $files,
             $this->createMock(NavigationService::class), new ContentSecurityPolicy(),
             $this->createMock(AnnouncementService::class), $db,

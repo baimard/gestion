@@ -4,10 +4,13 @@ import { csrfHeaders } from './modules/csrf.js';
 import { globalConfiguration } from './modules/mainFunction.js';
 
 function readLayout(editor) {
-    return [...editor.querySelectorAll('[data-template-block]')].map(block => ({
-        id: block.dataset.templateBlock,
-        visible: block.dataset.required === 'true' || block.querySelector('[data-block-visible]').checked,
-    }));
+    const issuerFields = Object.fromEntries([...editor.querySelectorAll('[data-issuer-field]')]
+        .map(input => [input.dataset.issuerField, input.checked]));
+    return [...editor.querySelectorAll('[data-template-block]')].map(block => {
+        const id = block.dataset.templateBlock;
+        const visible = block.dataset.required === 'true' || block.querySelector('[data-block-visible]').checked;
+        return id === 'issuer_details' ? {id, visible, fields: issuerFields} : {id, visible};
+    });
 }
 
 function refreshEditor(editor) {
@@ -57,6 +60,9 @@ function resetEditor(editor) {
         if (!block) return;
         block.querySelector('[data-block-visible]').checked = entry.visible;
         list.append(block);
+    });
+    editor.querySelectorAll('[data-issuer-field]').forEach(input => {
+        input.checked = input.dataset.default === 'true';
     });
     editor.querySelector('[data-template-css]').value = '';
     refreshEditor(editor);

@@ -1,10 +1,10 @@
 Modèles de devis et de factures
 ================================
 
-La page **Modèles**, placée dans la navigation entre **Mon entreprise** et
-**À propos**, permet au propriétaire de l'entreprise de personnaliser
-séparément les devis et les factures. Les utilisateurs avec lesquels
-l'entreprise est partagée peuvent consulter le réglage, mais pas le modifier.
+Dans **Mon entreprise**, ouvrez l’encart **Modèles de document** pour régler
+séparément les devis et les factures de l’entreprise sélectionnée. Le propriétaire
+peut enregistrer les changements. Les utilisateurs ayant un accès partagé peuvent
+consulter la configuration.
 
 Organisation des blocs
 -----------------------
@@ -23,6 +23,15 @@ principal reste ancré dans le bloc d'adresses afin de conserver son centrage.
 La prévisualisation schématique montre l'ordre de lecture qui sera utilisé dans
 la page du devis ou de la facture et dans le PDF généré. Après avoir enregistré
 le modèle, ouvrez un document réel pour contrôler le résultat avec ses données.
+
+Informations de l’émetteur
+-------------------------
+
+Dans chaque modèle, les cases **Informations légales de l’émetteur** déterminent
+les données à afficher dans ce bloc, par exemple l’adresse ou l’IBAN. Ce réglage
+concerne l’affichage du pied de page dans le document et son PDF. L’en-tête
+identifie toujours l’émetteur et les données structurées Factur-X suivent leurs
+propres règles.
 
 CSS personnalisé
 ----------------

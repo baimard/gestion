@@ -103,7 +103,7 @@ function handleBodyClick(event) {
         openAboutModal();
     }
 
-    if (target && target.id === 'theFolder') {
+    if (target.closest?.('#choose-save-folder')) {
         openFolderPicker();
     }
 

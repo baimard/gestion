@@ -1,5 +1,16 @@
 <?php
     $requiredBlocks = ['parties', 'details', 'products', 'grand_totals'];
+    $issuerFieldLabels = [
+        'name' => $l->t('Company name'),
+        'address' => $l->t('Address'),
+        'legal_one' => $l->t('Legal One'),
+        'legal_two' => $l->t('Legal Two'),
+        'email' => $l->t('Email'),
+        'phone' => $l->t('Cellphone'),
+        'vat_number' => $l->t('VAT number'),
+        'iban' => $l->t('IBAN'),
+    ];
+    $issuerDefaults = \OCA\Gestion\Service\DocumentTemplatePolicy::ISSUER_FIELD_DEFAULTS;
     $templateNames = ['quote' => $l->t('Quote template'), 'invoice' => $l->t('Invoice template')];
 ?>
 <main id="contentTable" class="gestion-settings-page gestion-template-page">
@@ -30,7 +41,11 @@
 
         <div class="gestion-template-grid">
             <?php foreach (['quote', 'invoice'] as $type): ?>
-                <?php $template = $_['templates'][$type]; ?>
+                <?php
+                    $template = $_['templates'][$type];
+                    $issuerBlock = array_column($template['layout'], null, 'id')['issuer_details'];
+                    $issuerFields = $issuerBlock['fields'] ?? $issuerDefaults;
+                ?>
                 <form class="gestion-template-editor gestion-card" data-template-editor data-company="<?php p($_['CurrentCompany']); ?>" data-template-type="<?php p($type); ?>" data-can-manage="<?php p(!empty($_['canManageTemplates']) ? 'true' : 'false'); ?>" data-default-layout="<?php p(json_encode($_['templateDefaults'][$type], JSON_THROW_ON_ERROR)); ?>">
                     <div class="gestion-card-heading">
                         <span class="gestion-section-icon material-symbols-outlined" aria-hidden="true"><?php p($type === 'quote' ? 'description' : 'receipt_long'); ?></span>
@@ -69,6 +84,17 @@
                             <div class="gestion-template-sheet" data-template-preview></div>
                         </section>
                     </div>
+
+                    <fieldset class="gestion-template-issuer-fields">
+                        <legend><?php p($l->t('Issuer legal details')); ?></legend>
+                        <?php foreach ($issuerFieldLabels as $key => $label): ?>
+                            <label>
+                                <input type="checkbox" data-issuer-field="<?php p($key); ?>" data-default="<?php p($issuerDefaults[$key] ? 'true' : 'false'); ?>"
+                                    <?php if ($issuerFields[$key]) echo 'checked'; ?> <?php if (empty($_['canManageTemplates'])) echo 'disabled'; ?>>
+                                <?php p($label); ?>
+                            </label>
+                        <?php endforeach; ?>
+                    </fieldset>
 
                     <label class="gestion-template-css-label" for="<?php p($type); ?>-css">
                         <strong><?php p($l->t('Custom document CSS')); ?></strong>

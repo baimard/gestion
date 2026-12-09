@@ -102,14 +102,6 @@ jobs:
         working-directory: ${{ env.APP_NAME }}
         run: npm ci
 
-      - name: Build production JavaScript
-        working-directory: ${{ env.APP_NAME }}
-        run: make build-js-production
-
-      - name: Verify production JavaScript bundles
-        working-directory: ${{ env.APP_NAME }}
-        run: make verify-js-production
-
       - name: Checkout server ${{ fromJSON(steps.appinfo.outputs.result).nextcloud.min-version }}
         continue-on-error: true
         id: server-checkout

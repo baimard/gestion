@@ -5,7 +5,7 @@ import { baseUrl } from "./modules/mainFunction.js";
 import { generateFacturXmlRequest } from "./modules/ajaxRequest.js";
 import { csrfHeaders } from "./modules/csrf.js";
 
-export function capture(afterCapturefunction, sourceDocument = document) {
+export function capture(sourceDocument = document) {
   showMessage(t("gestion", "Creation in progress …"));
   
   const pdfElement = sourceDocument.getElementById("pdf");
@@ -297,7 +297,7 @@ function downloadFromDetailPage(detailUrl, format) {
       } else if (format === "xml") {
         generation = captureFacturXml(frameDocument);
       } else {
-        generation = capture(null, frameDocument);
+        generation = capture(frameDocument);
       }
 
       generation.then(resolve).catch(reject);

@@ -3,8 +3,8 @@
 ?>
 <div class="gestion-document-view" data-document-settings="<?php p(json_encode(array_intersect_key((array)json_decode($_['configuration'])[0], array_flip(['devise','format','price_decimals','quantity_decimals','facture_prefixe','entreprise','path'])), JSON_THROW_ON_ERROR)); ?>">
     <div class="gestion-document-toolbar" data-html2canvas-ignore data-document-lock data-table="facture" data-id="<?php p($_['facture'][0]->id); ?>" data-locked="<?php p((int)($_['facture'][0]->locked ?? 0)); ?>">
+        <?php print_unescaped($this->inc('navigation/toggle')); ?>
         <div class="gestion-document-actions">
-            <?php print_unescaped($this->inc('navigation/toggle')); ?>
             <?php print_unescaped($this->inc('content/document_mode')); ?>
             <span class="gestion-status" data-document-status><?php p(!empty($_['facture'][0]->locked) ? $l->t('Locked document') : $l->t('Draft')); ?></span>
             <button id="pdf" type="button" class="btn btn-outline-success" data-html2canvas-ignore data-name=""><?php p($l->t('Save PDF')); ?></button>
@@ -23,9 +23,7 @@
             <button type="button" class="primary" id="lock-document"><?php p($l->t('Finalize and lock')); ?></button>
         </div>
         <div data-qonto-history></div>
-        <?php if (!empty($_['senderProfile'])): ?>
-            <p class="gestion-sender-choice"><?php p($l->t('Sender profile')); ?> · <?php p($_['senderProfile']['label']); ?></p>
-        <?php endif; ?>
+        <?php print_unescaped($this->inc('content/document_sender_choice', ['senderDocumentTable' => 'facture'])); ?>
     </div>
     <div id="PDFcontent" class="gestion-document-custom">
         <?php print_unescaped($this->inc('content/document_layout', ['documentKind' => 'invoice'])); ?>

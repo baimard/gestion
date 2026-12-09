@@ -36,7 +36,7 @@ class SenderProfileController extends Controller {
             $this->db->saveSenderProfile($company, $this->session->getUser()?->getUID() ?? '', $id, $profile);
             return new DataResponse([]);
         } catch (\DomainException $e) {
-            return new DataResponse(['message' => $this->l->t('A quote uses this profile. Keep it for existing documents or create another profile.')], 409);
+            return new DataResponse(['message' => $this->l->t('A document uses this profile. Keep it for existing documents or create another profile.')], 409);
         } catch (\InvalidArgumentException $e) {
             return new DataResponse(['message' => $this->l->t('Check the profile name, contact details, logo requirements and the maximum of 12 profiles.')], 400);
         }
@@ -44,17 +44,17 @@ class SenderProfileController extends Controller {
 
     #[NoAdminRequired]
     #[UseSession]
-    public function select(int $company, int $quote, string $id): DataResponse {
+    public function select(int $company, string $table, int $document, ?string $id = null): DataResponse {
         try {
             if ($company < 1 || $company !== (int)$this->companies->getCurrentCompany()) {
-                return new DataResponse(['message' => $this->l->t('Select the company that owns this quote.')], 403);
+                return new DataResponse(['message' => $this->l->t('Select the company that owns this document.')], 403);
             }
-            $this->db->setQuoteSenderProfile($company, $quote, $id);
+            $this->db->setDocumentSenderProfile($company, $table, $document, $id);
             return new DataResponse([]);
         } catch (\DomainException $e) {
-            return new DataResponse(['message' => $this->l->t('The quote cannot be edited. Check company access and document status.')], 409);
+            return new DataResponse(['message' => $this->l->t('The document cannot be edited. Check company access and document status.')], 409);
         } catch (\InvalidArgumentException $e) {
-            return new DataResponse(['message' => $this->l->t('The quote or sender profile could not be found in this company.')], 404);
+            return new DataResponse(['message' => $this->l->t('The document or sender profile could not be found in this company.')], 404);
         }
     }
 }

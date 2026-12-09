@@ -184,8 +184,12 @@ export function globalConfiguration(checkConfig=true){
         isconfig();
     }
 
-    configuration(getCurrency);
-    if (document.getElementById("theFolder")) configuration(path);
+    configuration(response => {
+        const settings = parseConfigurationResponse(response);
+        getCurrency(settings);
+        const folder = document.getElementById('theFolder');
+        if (folder) folder.value = settings[0]?.path || '';
+    });
 }
 
 /**
@@ -229,24 +233,6 @@ export function LoadDT(DT, response, cls) {
     });
     DT.columns.adjust(optionDatatable).draw(true);
 }
-
-/**
- * Load the PDF save folder for the current company.
- *
- * @param {*} response
- */
-export function path(response) {
-    const configurationRows = parseConfigurationResponse(response);
-    const currentConfiguration = configurationRows[0] || {};
-    const folder = document.getElementById("theFolder");
-
-    if (!folder) {
-        return;
-    }
-
-    folder.value = currentConfiguration.path || "";
-}
-
 
 /**
  * 

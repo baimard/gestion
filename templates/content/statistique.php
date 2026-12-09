@@ -1,4 +1,4 @@
-<div id="contentTable" class="gestion-statistics-page">
+<div id="contentTable">
     <header class="gestion-page-heading">
         <div class="gestion-heading-title">
             <?php print_unescaped($this->inc('navigation/toggle')); ?>

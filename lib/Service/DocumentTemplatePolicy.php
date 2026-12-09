@@ -120,6 +120,34 @@ final class DocumentTemplatePolicy {
         return $normalized;
     }
 
+    /** Use the same defaults for existing company settings on screen and at finalization. */
+    public static function companySettings(string $type, array $configuration): array {
+        $layoutKey = $type . '_template_layout';
+        $cssKey = $type . '_template_css';
+        try {
+            $layout = empty($configuration[$layoutKey])
+                ? self::defaultLayout($type)
+                : self::normalizeLayout($type, (string)$configuration[$layoutKey]);
+        } catch (\InvalidArgumentException) {
+            $layout = self::defaultLayout($type);
+        }
+        try {
+            $css = self::sanitizeCss((string)($configuration[$cssKey] ?? ''));
+        } catch (\InvalidArgumentException) {
+            $css = '';
+        }
+        return ['layout' => $layout, 'css' => $css];
+    }
+
+    /** Portable backups and document rendering both validate the stored template. */
+    public static function readSnapshot(string $type, string $json): array {
+        $template = json_decode($json, true, 16, JSON_THROW_ON_ERROR);
+        if (!is_array($template['layout'] ?? null) || !is_string($template['css'] ?? null)) {
+            throw new \InvalidArgumentException('Invalid document template snapshot.');
+        }
+        return ['layout' => self::normalizeLayout($type, $template['layout']), 'css' => self::sanitizeCss($template['css'])];
+    }
+
     public static function sanitizeCss(string $css): string {
         return self::parseCss($css, false);
     }

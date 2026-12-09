@@ -346,7 +346,8 @@ export function getStats() {
             throw new Error('Error: ' + response.status);
         }
     })
-    .then(data => {
+    .then(result => {
+        const data = typeof result === 'string' ? JSON.parse(result) : result;
         document.getElementById("statsclient").textContent = data.client;
         document.getElementById("statsdevis").textContent = data.devis;
         document.getElementById("statsfacture").textContent = data.facture;
@@ -690,32 +691,6 @@ export function getProduitsById() {
 }
 
 
-/**
- * Save pdf in nextcloud
- * @param {*} myData 
- */
-export function saveNextcloud(myData) {
-    fetch(baseUrl + '/savePDF', {
-        method: 'POST',
-        headers: csrfHeaders({
-            'Content-Type': 'application/json'
-        }),
-        body: JSON.stringify(myData)
-    })
-    .then(response => {
-        if (response.ok) {
-            const folder = myData.folder;
-            showMessage(t('gestion', 'Save in') + " " + folder);
-        } else {
-            throw new Error('There is an error');
-        }
-    })
-    .catch(error => {
-        showMessage(t('gestion', 'There is an error'));
-        console.error(error);
-    });
-  };
-
 export function generateFacturXmlRequest(factureId, name, folder) {
     return fetch(baseUrl + '/generateFacturXml', {
         method: 'POST',
@@ -749,54 +724,31 @@ export function generateFacturXmlRequest(factureId, name, folder) {
  * 
  */
 
-export function addShareUser(email){
-    var myData = {
-        email: email
-    };
+export function addShareUser(email) {
+    return updateCompanyShare('/addShareUser', 'POST', {email});
+}
 
-    fetch(baseUrl + '/addShareUser', {
-        method: 'POST',
-        headers: csrfHeaders({
-            'Content-Type': 'application/json'
-        }),
-        body: JSON.stringify(myData)
-    })
-    .then(response => {
-        if (response.status >= 200 && response.status < 300) {
+export function delShareUser(uid) {
+    return updateCompanyShare('/delShareUser', 'DELETE', {uid});
+}
+
+async function updateCompanyShare(path, method, data) {
+    try {
+        const response = await fetch(baseUrl + path, {
+            method,
+            headers: csrfHeaders({'Content-Type': 'application/json'}),
+            body: JSON.stringify(data)
+        });
+        if (response.ok) {
             window.location.reload();
-        } else {
-            return response.json();
+            return;
         }
-    })
-    .then(data => {
-        showMessage(t('gestion', 'Information : ') + data.data);
-    })
-    
-};
-
-export function delShareUser(uid){
-    var myData = {
-        uid: uid
-    };
-
-    fetch(baseUrl + '/delShareUser', {
-        method: 'DELETE',
-        headers: csrfHeaders({
-            'Content-Type': 'application/json'
-        }),
-        body: JSON.stringify(myData)
-    })
-    .then(response => {
-        if (response.status >= 200 && response.status < 300) {
-            window.location.reload();
-        } else {
-            return response.json();
-        }
-    })
-    .then(data => {
-        showError(t('gestion', 'Information : ') + data.data);
-    })
-};
+        const result = await response.json();
+        showError(result.data || t('gestion', 'The operation could not be completed.'));
+    } catch {
+        showError(t('gestion', 'The operation could not be completed.'));
+    }
+}
 
 async function showResponseError(response) {
     const result = await response.json().catch(() => ({}));

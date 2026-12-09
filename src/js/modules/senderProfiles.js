@@ -57,7 +57,7 @@ export function initializeSenderProfiles() {
     form?.addEventListener('submit', event => {
         event.preventDefault();
         const id = new FormData(form).get('profile');
-        const { company, quote } = form.dataset;
-        save(form, '/devis/' + encodeURIComponent(quote) + '/sender-profile', () => ({ company: Number(company), id }));
+        const { company, table, document: documentId } = form.dataset;
+        save(form, '/' + table + '/' + encodeURIComponent(documentId) + '/sender-profile', () => ({ company: Number(company), id: id === 'inherit' ? null : id }));
     });
 }

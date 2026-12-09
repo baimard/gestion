@@ -22,6 +22,22 @@ const assert = require('node:assert/strict');
         const navigation = page.locator('#app-navigation');
         const close = page.locator('.gestion-navigation-close');
         const ready = () => page.waitForFunction(() => document.querySelector('.gestion-navigation-toggle')?.dataset.navigationToggleInitialized === 'true');
+        const assertPageGeometry = async () => {
+            const dimensions = await page.locator('#contentTable').evaluate(main => {
+                const workspace = main.closest('#app-content');
+                return {
+                    available: workspace.clientWidth,
+                    width: main.getBoundingClientRect().width,
+                    scrollWidth: workspace.scrollWidth,
+                    toggleOffset: main.querySelector('.gestion-navigation-toggle').getBoundingClientRect().left - workspace.getBoundingClientRect().left,
+                    gutter: parseFloat(getComputedStyle(main).paddingInlineStart),
+                };
+            });
+            const label = page.url() + ' at ' + page.viewportSize().width + 'px ' + JSON.stringify(dimensions);
+            assert.ok(Math.abs(dimensions.width - dimensions.available) <= 1, label);
+            assert.ok(dimensions.scrollWidth <= dimensions.available + 1, label);
+            assert.ok(Math.abs(dimensions.toggleOffset - dimensions.gutter) <= 1, label);
+        };
         const assertClosed = async () => {
             assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
             assert.equal(await navigation.isVisible(), false);
@@ -38,8 +54,10 @@ const assert = require('node:assert/strict');
             assert.equal(await close.evaluate(el => document.activeElement === el), true);
         };
         await ready();
+        await page.locator('[aria-labelledby="save-folder-heading"] .gestion-section-icon svg path').waitFor({ state: 'attached' });
         for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 844, height: 390 }, { width: 768, height: 1024 }, { width: 1023, height: 768 }]) {
             await page.setViewportSize(viewport);
+            await assertPageGeometry();
             await assertClosed();
             await open();
             await close.tap();
@@ -63,6 +81,10 @@ const assert = require('node:assert/strict');
             assert.equal(new URL(page.url()).pathname, new URL(url, base).pathname);
             await ready();
             await assertClosed();
+            await page.setViewportSize({ width: 1920, height: 1080 });
+            await assertPageGeometry();
+            await page.setViewportSize({ width: 390, height: 844 });
+            await assertPageGeometry();
             const content = page.locator('.gestion-project-page');
             if (['/support', '/help', '/release-notes'].includes(suffix)) {
                 assert.ok(await content.evaluate(el => getComputedStyle(el).backgroundColor
@@ -85,6 +107,15 @@ const assert = require('node:assert/strict');
                 assert.match(await content.innerText(), /Qonto/);
             }
         }
+        // The template editor must also fit when the desktop sidebar uses part of a tablet screen.
+        await page.locator('#contentTable a[href$="/templates"]').click();
+        await ready();
+        for (const width of [320, 1024, 1920]) {
+            await page.setViewportSize({ width, height: 900 });
+            await assertPageGeometry();
+        }
+        await page.goto(`${base}/index.php/apps/gestion/config`);
+        await ready();
         for (const width of [390, 1440]) {
             await page.setViewportSize({width, height: 844});
             const guide = page.locator('#gestion-guide');

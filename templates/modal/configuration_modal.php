@@ -109,11 +109,20 @@ $sections['logos'] = $l->t('Logos');
                                     <option value="footer"><?php p($l->t('Footer logo')); ?></option>
                                 </select>
                             </label>
+                            <?php foreach ($_['companyLogos'] as $position => $image): ?>
+                                <div class="gestion-sender-logo-saved" data-company-logo-state data-position="<?php p($position); ?>" <?php if ($position !== 'main') echo 'hidden'; ?>>
+                                    <img class="gestion-sender-logo" <?php if ($image === 'nothing') echo 'hidden'; else { ?>src="data:image/png;base64,<?php p($image); ?>"<?php } ?> alt="">
+                                    <span><?php p($image === 'nothing' ? $l->t('No logo') : $l->t('Saved')); ?></span>
+                                </div>
+                            <?php endforeach; ?>
                             <label><?php p($l->t('Choose a logo')); ?>
                                 <input name="logo_file" type="file" accept="image/png,image/jpeg" required>
                             </label>
                             <?php print_unescaped($this->inc('content/logo_upload_hint')); ?>
-                            <button type="submit" class="primary"><?php p($l->t('Save logo')); ?></button>
+                            <div class="gestion-card-actions">
+                                <button type="submit" class="primary"><?php p($l->t('Save logo')); ?></button>
+                                <button type="button" data-remove-company-logo <?php if (($_['companyLogos']['main'] ?? 'nothing') === 'nothing') echo 'hidden'; ?>><?php p($l->t('Remove')); ?></button>
+                            </div>
                             <p role="status"></p>
                         </form>
                     <?php endif; ?>

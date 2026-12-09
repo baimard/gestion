@@ -22,7 +22,7 @@ module.exports =
       filename: '../js/[name].app.js',
     },
     optimization: {
-      minimize: false
+      minimize: process.env.NODE_ENV === 'production'
     },
     plugins: [
       new webpack.DefinePlugin({

@@ -81,7 +81,9 @@ protégée par le jeton CSRF de Nextcloud.
 Les réglages sont inclus dans la sauvegarde JSON de l'entreprise. Lors d'une
 restauration, ils sont à nouveau validés avant leur utilisation.
 
-Le modèle est un réglage global de l'entreprise. Une modification s'applique
-donc aussi à l'aperçu et à toute nouvelle génération PDF d'un document déjà
-finalisé, sans modifier ses données commerciales. Conservez le PDF émis dans
-Nextcloud Files lorsqu'une présentation exacte doit être archivée.
+Les brouillons reprennent le dernier modèle de leur entreprise. Lors du
+verrouillage d'une facture, Gestion conserve le modèle de la facture et celui
+du devis associé. L'aperçu et les nouveaux PDF de ces documents réutilisent
+alors cette présentation. Pour les documents déjà verrouillés avant la 4.0.2,
+Gestion conserve la présentation disponible lors de la mise à jour. Le PDF
+émis à l'origine reste la référence si la présentation avait déjà changé.

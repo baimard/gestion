@@ -28,7 +28,7 @@ return [
         ['name' => 'configuration#updateConfiguration', 'url' => '/updateConfiguration', 'verb' => 'POST'],
         ['name' => 'senderProfile#save', 'url' => '/sender-profiles', 'verb' => 'POST'],
         ['name' => 'companyLogo#save', 'url' => '/company-logo', 'verb' => 'POST'],
-        ['name' => 'senderProfile#select', 'url' => '/devis/{quote}/sender-profile', 'verb' => 'POST'],
+        ['name' => 'senderProfile#select', 'url' => '/{table}/{document}/sender-profile', 'verb' => 'POST', 'requirements' => ['table' => 'devis|facture', 'document' => '\d+']],
         ['name' => 'client#insertClient', 'url' => '/client/insert', 'verb' => 'POST'],
         ['name' => 'client#contacts', 'url' => '/client/contacts', 'verb' => 'GET'],
         ['name' => 'client#importContact', 'url' => '/client/import-contact', 'verb' => 'POST'],
@@ -59,7 +59,6 @@ return [
         ['name' => 'pdf#sendPDF', 'url' => '/sendPDF', 'verb' => 'POST'],
         ['name' => 'pdf#personalMailStatus', 'url' => '/personal-mail/status', 'verb' => 'GET'],
         ['name' => 'pdf#sendPersonalMail', 'url' => '/personal-mail/send', 'verb' => 'POST'],
-        ['name' => 'pdf#savePDF', 'url' => '/savePDF', 'verb' => 'POST'],
 
         ['name' => 'globalBackup#download', 'url' => '/admin/backup', 'verb' => 'POST'],
         ['name' => 'globalBackup#restore', 'url' => '/admin/restore', 'verb' => 'POST'],

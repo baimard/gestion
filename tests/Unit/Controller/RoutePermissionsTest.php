@@ -30,7 +30,7 @@ class RoutePermissionsTest extends TestCase {
     }
 
     /** @dataProvider sessionRoutes */
-    public function testRecentlyAddedSessionRoutesStillRequireCsrf(string $controller, string $method): void {
+    public function testDataRoutesRequireCsrf(string $controller, string $method): void {
         $reflector = \OCP\Server::get(ControllerMethodReflector::class);
         $reflector->reflect($controller, $method);
         $reflection = new \ReflectionMethod($controller, $method);
@@ -48,8 +48,15 @@ class RoutePermissionsTest extends TestCase {
 
     public function sessionRoutes(): array {
         $cases = [];
-        foreach (['Client' => ['contacts', 'importContact'], 'Admin' => ['backup', 'restore'], 'Crud' => ['lockDocument', 'history', 'reorderProducts'], 'Pdf' => ['personalMailStatus', 'sendPersonalMail'], 'Announcement' => ['acknowledge'], 'DocumentTemplate' => ['save']] as $controller => $methods) {
-            foreach ($methods as $method) $cases[$controller . '::' . $method] = ['OCA\\Gestion\\Controller\\' . $controller . 'Controller', $method];
+        $routes = require __DIR__ . '/../../../appinfo/routes.php';
+        foreach ($routes['routes'] as $route) {
+            [$controller, $method] = explode('#', $route['name']);
+            if ($route['verb'] === 'GET' && ($controller === 'view' || in_array($route['name'], [
+                'configuration#config', 'documentTemplate#index', 'devis#devisshow', 'facture#factureshow',
+            ], true))) {
+                continue;
+            }
+            $cases[$route['name']] = ['OCA\\Gestion\\Controller\\' . ucfirst($controller) . 'Controller', $method];
         }
         return $cases;
     }

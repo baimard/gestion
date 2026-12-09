@@ -3,6 +3,7 @@ namespace OCA\Gestion\Service;
 
 use OCA\Gestion\Db\Bdd;
 use OCP\AppFramework\Http\DataResponse;
+use OCP\Config\IUserConfig;
 use OCP\ISession;
 use OCP\IUserManager;
 
@@ -12,7 +13,7 @@ class CompanyService {
 	private ISession $session;
 	private IUserManager $userManager;
 
-	public function __construct(Bdd $myDb, $UserId, ISession $session, IUserManager $userManager) {
+	public function __construct(Bdd $myDb, $UserId, ISession $session, IUserManager $userManager, private IUserConfig $userConfig) {
 		$this->myDb = $myDb;
 		$this->userId = $UserId;
 		$this->session = $session;
@@ -91,43 +92,40 @@ class CompanyService {
 		return $shareUsers;
 	}
 
-	public function addShareUser($email): DataResponse {
-		$found = false;
-		$ownedCompanies = $this->myDb->getCompaniesOwner($this->userId);
-		foreach ($ownedCompanies as $company) {
-			if ($company['id'] == $this->session->get('CurrentCompany')) {
-				$found = true;
-			}
+	public function addShareUser(string $email): DataResponse {
+		$company = (int)$this->session->get('CurrentCompany');
+		if (!$this->ownsCompany($company)) {
+			return new DataResponse(['status' => 'Not owner', 'data' => \OCP\Util::getL10N('gestion')->t('You are not the owner of this company')], 403);
 		}
-
-		if ($found) {
-			$users = $this->userManager->search('');
-			foreach ($users as $user) {
-				if ($user->getEMailAddress() === $email) {
-					$this->myDb->addShareUser($this->session->get('CurrentCompany'), $user->getUID());
-					return new DataResponse(['status' => 'success', 'data' => $user->getDisplayName()]);
+		$email = mb_strtolower(trim($email));
+		if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+			return new DataResponse(['status' => 'invalid', 'data' => \OCP\Util::getL10N('gestion')->t('Enter a valid email address.')], 400);
+		}
+		$recipient = null;
+		foreach (['primary_email', 'email'] as $setting) {
+			foreach ($this->userConfig->searchUsersByValueString('settings', $setting, $email, true) as $uid) {
+				if ($recipient !== null && $recipient->getUID() === $uid) continue;
+				$user = $this->userManager->get($uid);
+				if ($user === null || mb_strtolower((string)$user->getEMailAddress()) !== $email) continue;
+				if ($recipient !== null) {
+					return new DataResponse(['status' => 'ambiguous', 'data' => \OCP\Util::getL10N('gestion')->t('Several accounts use this address. Enter a unique email address.')], 409);
 				}
+				$recipient = $user;
 			}
-			return new DataResponse(['status' => 'not found', 'data'=> 'User not found']);
 		}
-
-		return new DataResponse(['status' => 'Not owner', 'data'=> 'You are not the owner of this company']);
+		if ($recipient === null) {
+			return new DataResponse(['status' => 'not found', 'data' => \OCP\Util::getL10N('gestion')->t('User not found')], 404);
+		}
+		$this->myDb->addShareUser($company, $recipient->getUID());
+		return new DataResponse(['status' => 'success', 'data' => $recipient->getDisplayName()]);
 	}
 
 	public function delShareUser($uid): DataResponse {
-		$found = false;
-		$ownedCompanies = $this->myDb->getCompaniesOwner($this->userId);
-		foreach ($ownedCompanies as $company) {
-			if ($company['id'] == $this->session->get('CurrentCompany')) {
-				$found = true;
-			}
+		$company = (int)$this->session->get('CurrentCompany');
+		if (!$this->ownsCompany($company)) {
+			return new DataResponse(['status' => 'Not owner', 'data' => \OCP\Util::getL10N('gestion')->t('You are not the owner of this company')], 403);
 		}
-
-		if ($found) {
-			$this->myDb->delShareUser($this->session->get('CurrentCompany'), $uid);
-			return new DataResponse(['status' => 'success', 'data' => 'User deleted']);
-		}
-
-		return new DataResponse(['status' => 'Not owner', 'data'=> 'You are not the owner of this company'], 401);
+		$this->myDb->delShareUser($company, $uid);
+		return new DataResponse(['status' => 'success', 'data' => 'User deleted']);
 	}
 }

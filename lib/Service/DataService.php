@@ -233,12 +233,7 @@ class DataService {
 	}
 
 	public function getStats() {
-		$res = [];
-		$res['client'] = json_decode($this->myDb->numberClient($this->currentCompany()))[0]->c;
-		$res['devis'] = json_decode($this->myDb->numberDevis($this->currentCompany()))[0]->c;
-		$res['facture'] = json_decode($this->myDb->numberFacture($this->currentCompany()))[0]->c;
-		$res['produit'] = json_decode($this->myDb->numberProduit($this->currentCompany()))[0]->c;
-		return json_encode($res);
+		return json_encode($this->myDb->getCompanyCounts((int)$this->currentCompany()), JSON_THROW_ON_ERROR);
 	}
 
 	public function getAnnualTurnoverPerMonthNoVat() {

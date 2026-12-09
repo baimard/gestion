@@ -73,6 +73,16 @@ les proportions et la transparence. Pour les nouveaux imports, le côté le
 plus long doit mesurer au moins 64 pixels et le plus court au moins 16 pixels,
 y compris après redimensionnement.
 
+Pour chaque position, un aperçu indique si un logo est déjà enregistré.
+**Supprimer** retire uniquement le logo de la position sélectionnée. L’aperçu
+et les documents en cours reflètent ce changement. Une facture verrouillée et
+son devis conservent les logos utilisés à la finalisation. Pour les documents
+finalisés avant la version 4.0.2, la mise à jour conserve les logos disponibles
+à cette date. Si le stockage Nextcloud signale qu’il est indisponible pendant
+la mise à jour, Gestion réessaie avant une modification de logo dans les
+réglages ou une sauvegarde portable. Dans ce cas, conservez les fichiers
+originaux jusqu’à ce que la sauvegarde réussisse.
+
 Les logos sont enregistrés dans le dossier caché ``.gestion`` de Nextcloud
 Files. Les fichiers déposés manuellement restent utilisables dans la limite de
 5 Mio et de 20 mégapixels. Gestion prépare leur version optimisée à l'affichage
@@ -114,20 +124,14 @@ Pour masquer ces derniers, cochez aussi **Hide company logos when this profile
 has no logo**, puis enregistrez.
 
 Dans la barre d'actions d'un devis, choisissez le profil puis cliquez sur
-**Appliquer**. Les factures liées reprennent le profil et l'indiquent dans
-leur barre d'actions. Les coordonnées de correspondance apparaissent sur
-l'aperçu et dans le PDF. Le nom légal, les identifiants de l'entreprise et les
-données légales du XML Factur-X proviennent de la fiche entreprise. Le client
-reste sélectionné dans le devis.
+**Appliquer**. Une facture en brouillon reprend ce choix. Vous pouvez aussi
+lui appliquer un autre profil de la même entreprise depuis sa barre d'actions.
+Les coordonnées de correspondance apparaissent dans l'aperçu et le PDF. Le nom
+légal et les identifiants du XML Factur-X proviennent de la fiche entreprise.
 
-Les utilisateurs qui ont accès à l'entreprise peuvent choisir les profils
-existants. Une fois qu'une facture est finalisée, le profil utilisé et le
-devis lié sont protégés. Créez un autre profil pour utiliser de nouvelles
-coordonnées sur vos prochains devis. Un profil doit être détaché de tous les
-devis avant de pouvoir être supprimé.
-
-Les sauvegardes JSON incluent les profils, leurs logos et leur association
-aux devis.
+Les changements de coordonnées et de présentation s'appliquent aux brouillons.
+Lors de la finalisation, Gestion en conserve une copie pour la facture et son
+devis. Les sauvegardes JSON incluent les profils et les choix des documents.
 
 Partage
 -------

@@ -3,8 +3,8 @@
         <span class="gestion-section-icon material-symbols-outlined" aria-hidden="true">mail</span>
         <h2 id="sender-profiles-heading"><?php p($l->t('Sender profiles')); ?></h2>
     </div>
-    <p><?php p($l->t('Set up different contacts and logos for this company. Choose a profile on a quote to use it on the quote and its invoices.')); ?></p>
-    <p><?php p($l->t('A finalized document protects its profile. Create another profile when your details change.')); ?></p>
+    <p><?php p($l->t('Set up different contacts and logos for this company. Choose a profile on a quote or a draft invoice.')); ?></p>
+    <p><?php p($l->t('Changes to a sender profile apply to drafts. Finalized documents keep their original sender details.')); ?></p>
 
     <?php foreach (($_['senderProfiles'] + ['' => []]) as $id => $profile): ?>
         <?php

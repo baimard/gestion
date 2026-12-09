@@ -147,14 +147,14 @@ export class Client {
         document.querySelectorAll("#headertable .document-party-section").forEach(section => {
           section.style.display = section.textContent.trim() ? "" : "none";
         });
-        document.getElementById("pdf").setAttribute("data-folder", myresp.num);
+        const folder = plainText(myresp.num).replace(/[\/\\\u0000-\u001f\u007f]+/g, '-').replace(/^\.{1,2}$/, '-');
+        document.getElementById("pdf").setAttribute("data-folder", folder);
 
         const factureEl = document.getElementById("factureid");
         const devisVersion = document.getElementById("devisversion");
-        const factureVersion = document.getElementById("factureversion");
 
         const name = factureEl
-          ? `${myresp.entreprise}_${factureEl.textContent}_v${factureVersion.textContent}`
+          ? `${myresp.entreprise}_${factureEl.textContent}_v${factureEl.dataset.version}`
           : `${myresp.entreprise}_${myresp.num}_v${devisVersion.textContent}`;
 
         document.getElementById("pdf").setAttribute("data-name", name);

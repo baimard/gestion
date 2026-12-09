@@ -1,6 +1,7 @@
 <?php
 namespace OCA\Gestion\Tests\Unit\Bdd;
 use OCA\Gestion\Db\Bdd;
+use OCA\Gestion\Service\FileService;
 use OCA\Gestion\Service\ElectronicInvoiceProviderService;
 use OCA\Gestion\Service\DataService;
 use OCA\Gestion\Service\CompanyService;
@@ -23,7 +24,7 @@ class ProviderSecurityTest extends TestCase {
         $this->connection->beginTransaction();
         $l = $this->createMock(IL10N::class);
         $this->owner = 'security-test-'.bin2hex(random_bytes(6));
-        $this->db = new Bdd($this->connection, $l, $this->owner);
+        $this->db = new Bdd($this->connection, $l, $this->owner, null, $this->createStub(FileService::class));
         $this->db->createCompany($this->owner, 'france');
         $this->company = (int)$this->db->getCompaniesOwner($this->owner)[0]['id'];
     }
@@ -110,7 +111,7 @@ class ProviderSecurityTest extends TestCase {
         $service->getClients();
     }
     public function testRevokedShareCannotListOtherSharedUsers(): void {
-        $service = new CompanyService($this->db, 'revoked-security-user', $this->session(), $this->createMock(IUserManager::class));
+        $service = new CompanyService($this->db, 'revoked-security-user', $this->session(), $this->createMock(IUserManager::class), $this->createMock(\OCP\Config\IUserConfig::class));
         $this->expectException(\DomainException::class);
         $service->getShareUsers();
     }

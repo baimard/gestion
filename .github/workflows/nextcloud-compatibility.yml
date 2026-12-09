@@ -107,7 +107,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/gestion-browser" --no-audit --no-fund playwright@1.62.1
           "$RUNNER_TEMP/gestion-browser/node_modules/.bin/playwright" install --with-deps chromium
 
-      - name: Run document, Qonto and admin backup browser tests
+      - name: Run Gestion browser tests
         working-directory: nextcloud
         env:
           NEXTCLOUD_TEST_URL: http://127.0.0.1:8135
@@ -124,7 +124,7 @@ jobs:
           CHROMIUM_PATH=$(node -p "require('playwright').chromium.executablePath()")
           export CHROMIUM_PATH
           export NEXTCLOUD_TEST_FIXTURE="$RUNNER_TEMP/gestion-documents.json"
-          for test in documents qonto global-backup; do
+          for test in documents qonto global-backup company-documents navigation; do
             node "apps/gestion/tests/Browser/$test.cjs"
           done
 

@@ -12,6 +12,19 @@ final class LogoImage {
     private const MIN_LONG_EDGE = 64;
     private const MIN_SHORT_EDGE = 16;
 
+    public static function validateStoredPng(mixed $logo): string {
+        if (!is_string($logo) || strlen($logo) > 4 * (int)ceil(self::MAX_OUTPUT_BYTES / 3)) {
+            throw new \InvalidArgumentException('Invalid stored logo.');
+        }
+        $bytes = base64_decode($logo, true);
+        $size = $bytes === false ? false : @getimagesizefromstring($bytes);
+        if (!$size || strlen($bytes) > self::MAX_OUTPUT_BYTES || $size[2] !== IMAGETYPE_PNG
+            || $size[0] < 1 || $size[1] < 1 || $size[0] > self::MAX_EDGE || $size[1] > self::MAX_EDGE) {
+            throw new \InvalidArgumentException('Invalid stored logo.');
+        }
+        return base64_encode($bytes);
+    }
+
     public static function prepareUpload(string $encoded): string {
         if (strlen($encoded) > 4 * (int)ceil(self::MAX_INPUT_BYTES / 3)) {
             throw new \InvalidArgumentException('Logo exceeds the 5 MiB upload limit.');

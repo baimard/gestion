@@ -3,7 +3,7 @@ import { initializeSenderProfiles } from './modules/senderProfiles.js';
 import "datatables.net-dt/css/dataTables.dataTables.css";
 import "../css/mycss.less";
 
-import { getProduitsById, saveNextcloud} from "./modules/ajaxRequest.js";
+import { getProduitsById } from "./modules/ajaxRequest.js";
 import { globalConfiguration } from "./modules/mainFunction.js";
 import "./listener/main_listener";
 import { Client } from "./objects/client.js";
@@ -19,8 +19,7 @@ window.addEventListener("DOMContentLoaded", function () {
         getProduitsById(),
     ]);
 
-    var pdf = document.getElementById("pdf");
-    pdf.addEventListener("click",function(){capture(saveNextcloud);});
+    document.getElementById("pdf").addEventListener("click", () => capture());
 
     documentReady.then(() => {
         document.documentElement.dataset.gestionDocumentReady = "true";

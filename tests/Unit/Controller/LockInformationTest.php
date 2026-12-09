@@ -22,12 +22,12 @@ class LockInformationTest extends TestCase {
         $pdf = $this->createMock(PdfService::class);
         $pdf->method('mailAttachment')->willReturn(['pdf' => '%PDF-test', 'name' => 'saved.pdf']);
         $mail = $this->createMock(PersonalMailService::class);
-        $mail->method('sendPdf')->willThrowException(new \RuntimeException('Delivery unavailable.'));
+        $mail->method('sendPdf')->willThrowException(new \RuntimeException('Internal transport diagnostic.'));
         $controller = new PdfController('gestion', $this->createMock(IRequest::class), $pdf, $mail, $data);
         $response = $controller->sendPersonalMail('subject','body','test@example.test','facture',12);
-        $this->assertSame(400, $response->getStatus());
+        $this->assertSame(502, $response->getStatus());
         $this->assertTrue($response->getData()['documentLocked']);
-        $this->assertSame('Delivery unavailable.', $response->getData()['message']);
+        $this->assertStringNotContainsString('Internal transport diagnostic', $response->getData()['message']);
     }
     public function testFailedQuoteDeliveryDoesNotFinalizeTheQuote(): void {
         $data = $this->createMock(DataService::class);
@@ -36,9 +36,9 @@ class LockInformationTest extends TestCase {
         $pdf = $this->createMock(PdfService::class);
         $pdf->method('mailAttachment')->willReturn(['pdf' => '%PDF-test', 'name' => 'saved.pdf']);
         $mail = $this->createMock(PersonalMailService::class);
-        $mail->method('sendPdf')->willThrowException(new \RuntimeException('Delivery unavailable.'));
+        $mail->method('sendPdf')->willThrowException(new \RuntimeException('Internal transport diagnostic.'));
         $response = (new PdfController('gestion', $this->createMock(IRequest::class), $pdf, $mail, $data))->sendPersonalMail('subject', 'body', 'test@example.test', 'devis', 12);
-        $this->assertSame(400, $response->getStatus());
+        $this->assertSame(502, $response->getStatus());
         $this->assertFalse($response->getData()['documentLocked']);
     }
 

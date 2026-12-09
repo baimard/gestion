@@ -15,6 +15,7 @@ OC.L10N.register(
     "Company legal information line two" : "Informació legal de l'empresa segona línia",
     "Search contacts" : "Cerca de contactes",
     "Cancel" : "Cancel·la",
+    "Saving…" : "S'està desant…",
     "Choose work folder" : "Trieu la carpeta de treball",
     "Choose" : "Tria",
     "Modification saved" : "S'ha guardat la modificació",

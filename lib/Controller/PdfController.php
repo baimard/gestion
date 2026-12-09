@@ -42,8 +42,11 @@ class PdfController extends Controller {
 				$to,
 			);
 			return new DataResponse(['status' => 'success', 'documentLocked' => $documentLocked]);
-		} catch (\Throwable $e) {
+		} catch (\InvalidArgumentException | \DomainException $e) {
 			return new DataResponse(['status' => 'error', 'message' => $e->getMessage(), 'documentLocked' => $documentLocked], 400);
+		} catch (\Throwable) {
+			$message = \OCP\Util::getL10N('gestion')->t('The operation could not be completed.');
+			return new DataResponse(['status' => 'error', 'message' => $message, 'documentLocked' => $documentLocked], 502);
 		}
 	}
 
@@ -60,18 +63,6 @@ class PdfController extends Controller {
         $this->dataService->prepareDocumentForSending($table, $documentId);
 		$attachment = $this->pdfService->mailAttachment($table, $documentId);
 		return $this->pdfService->sendPDF($attachment['pdf'], $attachment['name'], $subject, $body, $to, $Cc);
-	}
-
-	/**
-	 * @NoAdminRequired
-	 * @param string $content
-	 * @param string $folder
-	 * @param string $name
-	 * @UseSession
-	 */
-	#[UseSession]
-	public function savePDF($content, $folder, $name) {
-		$this->pdfService->savePDF($content, $folder, $name);
 	}
 
 	/**

@@ -10,49 +10,50 @@ class FileService {
 	private $storage;
 
 	public function __construct(private IRootFolder $rootFolder, private $UserId) {
-		try {
-			$this->storage = $rootFolder->getUserFolder($UserId);
-		} catch (\OC\User\NoUserException $e) {
-		}
-	}
-
-	public function getLogo(string $name, ?string $owner = null): string {
-        if ($owner !== null && $owner !== $this->UserId) {
+        if ($UserId) {
             try {
-                $logo = $this->readLogo($this->rootFolder->getUserFolder($owner), $name);
-                if ($logo !== 'nothing') return $logo;
+                $this->storage = $rootFolder->getUserFolder($UserId);
             } catch (\OC\User\NoUserException $e) {
             }
         }
-        return $this->readLogo($this->storage ?? null, $name);
-	}
+    }
 
-    private function readLogo(?\OCP\Files\Folder $folder, string $name): string {
+    public const LOGO_FILES = ['main' => 'logo.png', 'header' => 'logo_header.png', 'footer' => 'logo_footer.png'];
+
+    public function getCompanyLogos(int $company, string $owner, bool $requireStorage = false): array {
         try {
-            $file = $folder?->get('/.gestion/' . $name);
+            // Always resolve the actual owner, including during upgrades without a signed-in user.
+            $folder = $this->rootFolder->getUserFolder($owner);
+            return array_map(fn (string $suffix): string => $this->readLogo($folder, $company . $suffix), self::LOGO_FILES);
+        } catch (\OCP\Files\StorageNotAvailableException | \OCP\Files\StorageInvalidException | NotPermittedException
+            | \OC\User\NoUserException | \OCP\Lock\LockedException | \OCP\Encryption\Exceptions\GenericEncryptionException $e) {
+            if ($requireStorage) throw new \OCP\Files\StorageNotAvailableException('Company logo storage is unavailable.', 1, $e);
+            return array_fill_keys(array_keys(self::LOGO_FILES), 'nothing');
+        }
+    }
+
+    private function readLogo(\OCP\Files\Folder $folder, string $name): string {
+        try {
+            $file = $folder->get('/.gestion/' . $name);
             if (!$file instanceof File || $file->getSize() > LogoImage::MAX_INPUT_BYTES) {
                 return 'nothing';
             }
             return base64_encode(LogoImage::prepare($file->getContent(), false));
-        } catch (\InvalidArgumentException | NotFoundException | NotPermittedException $e) {
+        } catch (\InvalidArgumentException | NotFoundException $e) {
             return 'nothing';
         }
     }
 
-    public function saveCompanyLogo(int $company, string $position, string $encoded): void {
-        $suffix = match ($position) {
-            'main' => 'logo.png',
-            'header' => 'logo_header.png',
-            'footer' => 'logo_footer.png',
-            default => throw new \InvalidArgumentException('Invalid logo position.'),
-        };
-        $png = LogoImage::prepareUpload($encoded);
+    /** A null image removes this position. The caller has already normalized uploaded images to PNG. */
+    public function writeCompanyLogo(int $company, string $position, ?string $png): void {
+        $suffix = self::LOGO_FILES[$position] ?? throw new \InvalidArgumentException('Invalid logo position.');
         if (!isset($this->storage)) {
             throw new NotPermittedException('Cannot access the company logo folder.');
         }
         try {
             $folder = $this->storage->get('/.gestion');
         } catch (NotFoundException $e) {
+            if ($png === null) return;
             $folder = $this->storage->newFolder('.gestion');
         }
         if (!$folder instanceof \OCP\Files\Folder) {
@@ -62,38 +63,39 @@ class FileService {
         try {
             $file = $folder->get($name);
         } catch (NotFoundException $e) {
-            $folder->newFile($name, $png);
+            if ($png !== null) $folder->newFile($name, $png);
             return;
         }
         if (!$file instanceof File) {
             throw new NotPermittedException('The logo path is not a file.');
         }
-        $file->putContent($png);
+        if ($png === null) {
+            $file->delete();
+        } else {
+            $file->putContent($png);
+        }
     }
 
-	public function savePDF($content, $folder, $name): void {
-		$clean_folder = html_entity_decode($folder);
-		$clean_name = html_entity_decode($name);
-		$this->saveContent(base64_decode($content), $clean_folder, $clean_name);
-	}
-
-	public function saveContent($content, $folder, $name): void {
-		$clean_folder = html_entity_decode($folder);
-		$clean_name = html_entity_decode($name);
-		try {
-			$this->storage->newFolder($clean_folder);
-		} catch (\OCP\Files\NotPermittedException $e) {
-		}
-
-		try {
-			try {
-				$ff = $clean_folder . $clean_name;
-				$this->storage->newFile($ff);
-				$file = $this->storage->get($ff);
-				$file->putContent($content);
-			} catch (\OCP\Files\NotFoundException $e) {
-			}
-		} catch (\OCP\Files\NotPermittedException $e) {
-		}
-	}
+    public function saveContent(string $content, string $folder, string $name): void {
+        $folder = trim(StoredText::decode($folder), '/');
+        if (preg_match('~(?:^|/)\.{1,2}(?:/|$)|[[:cntrl:]\\\\]~', $folder)
+            || $name === '' || preg_match('~[[:cntrl:]/\\\\]~', $name)) {
+            throw new \InvalidArgumentException('Invalid document path.');
+        }
+        try {
+            $destination = $this->storage;
+            if ($folder !== '') {
+                try {
+                    $destination = $this->storage->get($folder);
+                } catch (NotFoundException) {
+                    $destination = $this->storage->newFolder($folder);
+                }
+            }
+            if ($destination instanceof \OCP\Files\Folder) {
+                $destination->newFile($name, $content);
+            }
+        } catch (NotFoundException | NotPermittedException) {
+            // The download remains available when the user's archive folder is unavailable.
+        }
+    }
 }

@@ -83,7 +83,7 @@ export class Facture {
       `<input style="margin:0;padding:0;" class="inputDate" type="date" value="${this.date_paiement}" data-table="facture" data-column="date_paiement" data-id="${this.id}"/>`,
       `<select class="editableSelect" data-table="facture" data-column="type_paiement" data-id="${this.id}" aria-label="${t('gestion', 'Means of payment')}">${paymentMeansOptions}</select>`,
       `<div>${this.dnum} ${this.prenom} ${this.nom}</div>`,
-      `<div>${this.version}</div>`,
+      this.locked ? '' : `<div>${this.version}</div>`,
       `<div class="editable" data-table="facture" data-column="status_paiement" data-id="${this.id}" style="display:inline">${this.status_paiement}</div>`,
       `<details class="document-actions">
         <summary title="${t('gestion', 'Actions')}" aria-label="${t('gestion', 'Actions')}" class="material-symbols">more_horiz</summary>

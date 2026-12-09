@@ -38,7 +38,11 @@ final class DocumentTemplateService {
     }
 
     /** @return array{layout: array<int, array{id: string, visible: bool}>, css: string, scopedCss: string} */
-    public function forDocument(string $type): array {
+    public function forDocument(string $type, ?object $document = null): array {
+        if (!empty($document->locked) && isset($document->template_snapshot)) {
+            $settings = DocumentTemplatePolicy::readSnapshot($type, $document->template_snapshot);
+            return $settings + ['scopedCss' => DocumentTemplatePolicy::scopeCss($settings['css'])];
+        }
         $company = (int)$this->companyService->getCurrentCompany();
         if ($company < 1) {
             return ['layout' => DocumentTemplatePolicy::defaultLayout($type), 'css' => '', 'scopedCss' => ''];
@@ -60,21 +64,8 @@ final class DocumentTemplateService {
 
     /** @return array{layout: array<int, array{id: string, visible: bool}>, css: string, scopedCss: string} */
     private function decode(string $type, array $configuration): array {
-        $layoutKey = $type . '_template_layout';
-        $cssKey = $type . '_template_css';
-        try {
-            $layout = empty($configuration[$layoutKey])
-                ? DocumentTemplatePolicy::defaultLayout($type)
-                : DocumentTemplatePolicy::normalizeLayout($type, (string)$configuration[$layoutKey]);
-        } catch (\InvalidArgumentException) {
-            $layout = DocumentTemplatePolicy::defaultLayout($type);
-        }
-        try {
-            $css = DocumentTemplatePolicy::sanitizeCss((string)($configuration[$cssKey] ?? ''));
-        } catch (\InvalidArgumentException) {
-            $css = '';
-        }
-        return ['layout' => $layout, 'css' => $css, 'scopedCss' => DocumentTemplatePolicy::scopeCss($css)];
+        $settings = DocumentTemplatePolicy::companySettings($type, $configuration);
+        return $settings + ['scopedCss' => DocumentTemplatePolicy::scopeCss($settings['css'])];
     }
 
     /** @return array<string, string> */

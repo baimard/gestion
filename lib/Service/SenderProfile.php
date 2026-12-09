@@ -21,25 +21,19 @@ final class SenderProfile {
         }
 
         $logo = $input['logo'] ?? '';
-        if (!is_string($logo) || strlen($logo) > 4 * (int)ceil(LogoImage::MAX_OUTPUT_BYTES / 3)) {
-            throw new \InvalidArgumentException('Invalid stored sender profile logo.');
-        }
-        if ($logo !== '') {
-            $bytes = base64_decode($logo, true);
-            $size = $bytes === false ? false : @getimagesizefromstring($bytes);
-            if (!$size || strlen($bytes) > LogoImage::MAX_OUTPUT_BYTES || $size[2] !== IMAGETYPE_PNG
-                || $size[0] < 1 || $size[1] < 1 || $size[0] > 1200 || $size[1] > 1200) {
-                throw new \InvalidArgumentException('Invalid stored sender profile logo.');
-            }
-            $logo = base64_encode($bytes);
-        }
-        $profile['logo'] = $logo;
+        $profile['logo'] = $logo === '' ? '' : LogoImage::validateStoredPng($logo);
         $hideCompanyLogos = $input['hide_company_logos'] ?? false;
         if (!is_bool($hideCompanyLogos)) {
             throw new \InvalidArgumentException('Invalid sender profile logo preference.');
         }
         $profile['hide_company_logos'] = $hideCompanyLogos;
         return $profile;
+    }
+
+    public static function decodeSnapshot(string $stored): array {
+        $profile = json_decode($stored, true, 8, JSON_THROW_ON_ERROR);
+        if (!is_array($profile)) throw new \InvalidArgumentException('Invalid sender snapshot.');
+        return self::validate($profile);
     }
 
     public static function decode(?string $stored): array {

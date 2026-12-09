@@ -2,6 +2,7 @@
 namespace OCA\Gestion\Tests\Unit\Bdd;
 
 use OCA\Gestion\Db\Bdd;
+use OCA\Gestion\Service\FileService;
 use OCA\Gestion\Service\BackupFormat;
 use PHPUnit\Framework\TestCase;
 use OCP\IL10N;
@@ -18,11 +19,39 @@ class WorkspaceTest extends TestCase {
         $l = $this->createMock(IL10N::class);
         $l->method('t')->willReturnCallback(fn ($text) => $text);
         $this->owner = 'workspace-test-' . bin2hex(random_bytes(6));
-        $this->db = new Bdd($this->connection, $l, $this->owner);
+        $this->db = new Bdd($this->connection, $l, $this->owner, null, $this->createStub(FileService::class));
         $this->db->createCompany($this->owner);
         $this->company = (int)$this->db->getCompaniesOwner($this->owner)[0]['id'];
     }
     protected function tearDown(): void { $this->connection->rollBack(); }
+
+    public function testNavigationCountsAreScopedToOneCompany(): void {
+        $other = (int)$this->db->createCompany($this->owner . '-other');
+        $this->db->insertClient($other);
+        $this->db->insertProduit($other);
+        $this->db->insertDevis($other);
+        $quote = (int)json_decode($this->db->getDevis($other))[0]->id;
+        $this->db->insertFacture($other, $quote);
+        $this->db->insertClient($this->company);
+        $this->db->insertClient($this->company);
+        self::assertEquals(['client' => 2, 'devis' => 0, 'facture' => 0, 'produit' => 0], $this->db->getCompanyCounts($this->company));
+        self::assertEquals(['client' => 1, 'devis' => 1, 'facture' => 1, 'produit' => 1], $this->db->getCompanyCounts($other));
+    }
+
+    public function testMonthlyTurnoverUsesOnlyLinesAndProductsFromTheInvoiceCompany(): void {
+        $fixture = $this->fixture();
+        $this->db->gestion_update('produit', 'prix_unitaire', '12.34', $fixture['product'], $this->company);
+        $this->db->insertFacture($this->company, $fixture['quote'], '2026-03-15');
+        $monthly = fn () => json_decode($this->db->getAnnualTurnoverPerMonthNoVat($this->company), true, 512, JSON_THROW_ON_ERROR);
+        self::assertSame([['y' => '2026', 'm' => '3', 'total' => 12.34]], $monthly());
+
+        $other = (int)$this->db->createCompany($this->owner . '-other');
+        $this->connection->executeStatement('UPDATE *PREFIX*gestion_produit_devis SET id_configuration = ? WHERE id = ?', [$other, $fixture['line']]);
+        self::assertSame([], $monthly());
+        $this->connection->executeStatement('UPDATE *PREFIX*gestion_produit_devis SET id_configuration = ? WHERE id = ?', [$this->company, $fixture['line']]);
+        $this->connection->executeStatement('UPDATE *PREFIX*gestion_produit SET id_configuration = ? WHERE id = ?', [$other, $fixture['product']]);
+        self::assertSame([], $monthly());
+    }
 
     public function testCompanyNoticeStoresUnicodeAndRoundTripsReservedCharacters(): void {
         $value = "Délai et pénalité de 5 %\n\n<em>Été & Noël</em>";
@@ -68,7 +97,7 @@ class WorkspaceTest extends TestCase {
         $other = $this->owner . '-shared';
         $this->db->addShareUser($this->company, $other);
         $this->db->gestion_updateConfiguration('iban', 'free text', $this->company);
-        $editor = new Bdd($this->connection, $this->createMock(IL10N::class), $other);
+        $editor = new Bdd($this->connection, $this->createMock(IL10N::class), $other, null, $this->createStub(FileService::class));
         try {
             $editor->gestion_updateConfiguration('iban', 'changed', $this->company);
             self::fail('Shared editor changed payment details');

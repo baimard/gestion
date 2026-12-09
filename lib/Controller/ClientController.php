@@ -38,7 +38,6 @@ class ClientController extends Controller {
 
 	/**
 	 * @NoAdminRequired
-	 * @NoCSRFRequired
 	 * @UseSession
 	 */
 	#[UseSession]
@@ -48,7 +47,6 @@ class ClientController extends Controller {
 
 	/**
 	 * @NoAdminRequired
-	 * @NoCSRFRequired
 	 * @param string $id
 	 * @UseSession
 	 */
@@ -59,7 +57,6 @@ class ClientController extends Controller {
 
 	/**
 	 * @NoAdminRequired
-	 * @NoCSRFRequired
 	 * @param string $id
 	 * @UseSession
 	 */

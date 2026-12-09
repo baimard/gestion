@@ -22,6 +22,31 @@ const fs = require('node:fs');
             assert.ok(box.x >= 15 && box.y >= 15 && box.x + box.width <= box.viewportWidth - 15 && box.y + box.height <= box.viewportHeight - 15, `Dialog viewport bounds: ${JSON.stringify(box)}`);
             assert.equal(box.overflow, false, 'Dialog has no horizontal overflow');
         };
+        const assertDocumentFits = async () => {
+            const previous = page.viewportSize();
+            for (const width of [320, 390]) {
+                await page.setViewportSize({ width, height: 844 });
+                const geometry = await page.locator('#app-content').evaluate(workspace => {
+                    const totals = document.querySelector('#totaldevis').parentElement;
+                    const viewport = workspace.getBoundingClientRect();
+                    const buttons = workspace.querySelector('.gestion-document-actions');
+                    buttons.scrollLeft = buttons.scrollWidth;
+                    const toggle = workspace.querySelector('.gestion-navigation-toggle').getBoundingClientRect();
+                    return {
+                        available: workspace.clientWidth,
+                        scroll: workspace.scrollWidth,
+                        toggleOffset: toggle.left - viewport.left,
+                        gutter: parseFloat(getComputedStyle(buttons.parentElement).paddingInlineStart),
+                        totalsWidth: totals.clientWidth,
+                        totalsScroll: getComputedStyle(totals).overflowX,
+                    };
+                });
+                assert.ok(geometry.scroll <= geometry.available + 1, JSON.stringify(geometry));
+                assert.ok(Math.abs(geometry.toggleOffset - geometry.gutter) <= 1, JSON.stringify(geometry));
+                assert.ok(geometry.totalsWidth <= geometry.available && geometry.totalsScroll === 'auto', JSON.stringify(geometry));
+            }
+            await page.setViewportSize(previous);
+        };
         await page.goto(`${base}/index.php/apps/gestion/config`);
         await page.locator('[name=user]').fill(process.env.NEXTCLOUD_TEST_USER);
         await page.locator('[name=password]').fill(process.env.NEXTCLOUD_TEST_PASSWORD);
@@ -45,7 +70,7 @@ const fs = require('node:fs');
         const company = created.data.id;
         await page.reload();
         await api('/isconfig', null, 'GET');
-        await api('/updateConfiguration', { column: 'entreprise', data: 'Document lifecycle verification' });
+        await api('/updateConfiguration', { column: 'entreprise', data: 'Document lifecycle verification ' + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.repeat(4) });
         for (const path of ['/client/insert', '/produit/insert', '/devis/insert']) assert.equal((await api(path, {})).status, 200);
         const client = (await read('/getClients'))[0].id;
         const product = (await read('/getProduits'))[0].id;
@@ -62,6 +87,7 @@ const fs = require('node:fs');
         assert.equal(await page.locator('#PDFcontent button#pdf').count(), 0);
         const width = await page.locator('#produits tbody tr').first().evaluate(row => ({ description: row.querySelector('.document-description').getBoundingClientRect().width, price: row.querySelectorAll('.document-amount')[1].getBoundingClientRect().width }));
         assert.ok(width.description > width.price * 3, JSON.stringify(width));
+        await assertDocumentFits();
         const delivery = await api('/personal-mail/send', { html: await html(), name: 'quote.pdf', subject: 'Test', body: 'Test', to: 'invalid-email', table: 'devis', documentId: Number(quote) });
         assert.equal(delivery.status, 400);
         assert.equal(delivery.data.documentLocked, false);
@@ -77,6 +103,7 @@ const fs = require('node:fs');
         await page.waitForURL(`**/devis/${quote}/show`);
         await page.goto(`${base}/index.php/apps/gestion/facture/${invoice}/show`);
         await page.waitForFunction(() => document.documentElement.dataset.gestionDocumentReady === 'true');
+        await assertDocumentFits();
         const toolbar = page.locator('.gestion-document-toolbar');
         assert.equal(await toolbar.locator('#pdf, #facturx, #facturx-xml, #lock-document').count(), 4);
         await page.evaluate(() => { document.getElementById('app-content').scrollTop = 600; });

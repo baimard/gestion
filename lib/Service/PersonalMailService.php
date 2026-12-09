@@ -44,7 +44,7 @@ class PersonalMailService {
 	public function sendPdf(string $pdf, string $name, string $subject, string $body, string $to): void {
 		$service = $this->findSendService();
 		if ($service === null) {
-			throw new \RuntimeException('No personal Mail account is available.');
+			throw new \DomainException('No personal Mail account is available.');
 		}
 
 		$recipient = filter_var(trim($to), FILTER_VALIDATE_EMAIL);

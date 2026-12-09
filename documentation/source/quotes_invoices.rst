@@ -139,14 +139,14 @@ de livraison. Un échec ne lève pas cette protection. Les envois d'un devis ne 
 verrouillent pas. Le téléchargement des PDF reste disponible dans tous les cas.
 
 Le verrouillage protège le contenu des documents, leur suppression ainsi que
-les fiches client, produits et informations de l'entreprise liées. Dans les
+les fiches client et produits liées. La facture conserve les informations de l'émetteur. Dans les
 listes **Devis** et **Factures**, cliquez sur la cellule **État** pour mettre
 à jour le suivi, par exemple **Accepté** ou **Payé**, même après la
 finalisation. Le statut figure dans l'historique des modifications. La date
 d'échéance et le moyen de paiement de la facture restent verrouillés.
 
-Pour une nouvelle offre, dupliquez le devis ou le produit. Utilisez une
-nouvelle configuration pour changer l'identité de l'émetteur.
+Pour une nouvelle offre, dupliquez le devis ou le produit. Les brouillons reprennent les
+changements apportés à la fiche de l'émetteur dans **Mon entreprise**.
 
 Même sans verrouillage, les produits utilisés par un devis, les clients utilisés
 par un devis et les devis liés à une facture ne peuvent pas être supprimés.

@@ -17,6 +17,16 @@ class BackupFormatTest extends TestCase {
         $this->expectException(\InvalidArgumentException::class);
         BackupFormat::decode("===client===\n1;2;Company");
     }
+    public function testRestoredInvoiceTemplatesUseTheSameCssPolicyAsLiveTemplates(): void {
+        $tables = array_fill_keys(BackupFormat::TABLES, []);
+        $tables['configuration'] = [['id' => 1]];
+        $tables['devis'] = [['id' => 2, 'id_configuration' => 1]];
+        $tables['facture'] = [['id' => 3, 'id_configuration' => 1, 'id_devis' => 2,
+            'template_snapshot' => json_encode(['layout' => [], 'css' => 'body { color: red; }'])]];
+        $this->expectException(\InvalidArgumentException::class);
+        BackupFormat::decode(json_encode(['format' => 'gestion-backup', 'version' => 1, 'tables' => $tables]));
+    }
+
     public function testDuplicateIdentifiersAreRejected(): void {
         $tables = array_fill_keys(BackupFormat::TABLES, []);
         $tables['configuration'] = [['id' => 1], ['id' => 1]];

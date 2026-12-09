@@ -22,6 +22,19 @@ use PHPUnit\Framework\TestCase;
 use Smalot\PdfParser\Parser;
 
 class FacturXDeliveryTest extends TestCase {
+    public function testGeneratedPdfIsSavedAndDownloadedWithIdenticalBytes(): void {
+        $files = $this->createMock(FileService::class);
+        $saved = null;
+        $files->expects(self::once())->method('saveContent')
+            ->with(self::stringStartsWith('%PDF-'), '/exports/', 'quote.pdf')
+            ->willReturnCallback(static function (string $content) use (&$saved): void { $saved = $content; });
+        $service = new PdfService($this->createMock(IMailer::class), $files, $this->createMock(DataService::class),
+            new FacturXService(), $this->createMock(TemplateService::class));
+        $response = $service->generatePDF('<p>Quote</p>', 'quote.pdf', '/exports/');
+        self::assertInstanceOf(DataDownloadResponse::class, $response);
+        self::assertSame($saved, $response->render());
+    }
+
     /** @dataProvider issuerLayouts */
     public function testSavedInvoiceAppearsInThePdfAndEmbeddedXml(bool $customFooter): void {
         $invoice = ['billing_mode' => 'france', 'id' => 17, 'id_devis' => 9, 'num' => 'INV-17', 'dnum' => 'Q-9', 'version' => '1',
@@ -96,7 +109,6 @@ class FacturXDeliveryTest extends TestCase {
 
     private function pdfService(DataService $data, array $invoiceLayout = []): PdfService {
         $files = $this->createMock(FileService::class);
-        $files->method('getLogo')->willReturn('nothing');
         $db = $this->createMock(Bdd::class);
         $companies = $this->createMock(CompanyService::class);
         if ($invoiceLayout !== []) {

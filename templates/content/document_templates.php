@@ -13,7 +13,7 @@
     $issuerDefaults = \OCA\Gestion\Service\DocumentTemplatePolicy::ISSUER_FIELD_DEFAULTS;
     $templateNames = ['quote' => $l->t('Quote template'), 'invoice' => $l->t('Invoice template')];
 ?>
-<main id="contentTable" class="gestion-settings-page gestion-template-page">
+<main id="contentTable" class="gestion-settings-page">
     <header class="gestion-page-heading">
         <div class="gestion-heading-title">
             <?php print_unescaped($this->inc('navigation/toggle')); ?>

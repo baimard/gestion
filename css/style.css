@@ -46,11 +46,12 @@
 
 #contentTable {
     width: 100%;
-    padding: 0 10px;
+    box-sizing: border-box;
     background-color: var(--gestion-background);
 }
 
 #app {
+    --gestion-page-gutter: clamp(12px, 2vw, 28px);
     position: relative;
     display: flex;
     width: 100%;
@@ -1124,17 +1125,18 @@ button.electronic-invoice-help:focus-visible {
     --gestion-info-border: var(--color-primary-element);
 }
 #app-content { background: var(--color-main-background); color: var(--color-main-text); }
-#app-content #contentTable { padding: 20px 28px 40px; max-width: 1600px; margin-inline: auto; }
-#app .menu-content { gap: 8px; flex-wrap: wrap; padding-block: 12px; border-bottom: 1px solid var(--color-border); margin-bottom: 24px; }
+#app-content #contentTable { padding: 20px var(--gestion-page-gutter) 40px; }
+#app .menu-content { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-block: 12px; border-bottom: 1px solid var(--color-border); margin-bottom: 24px; }
 #app button, #app input, #app select { border-radius: var(--border-radius-element, 8px); }
 #app button { min-height: 40px; transition: background-color .15s, box-shadow .15s; }
 #app button:focus-visible, #app a:focus-visible, .gestion-workspace-dialog button:focus-visible { outline: 2px solid var(--color-main-text); outline-offset: 3px; }
+#app .dt-layout-table > .dt-layout-cell { min-width: 0; overflow-x: auto; }
 #app .tabledt { border-collapse: separate; border-spacing: 0; border: 1px solid var(--color-border); border-radius: var(--border-radius-large); overflow: hidden; }
 #app .tabledt th { background: var(--color-background-hover); font-weight: 600; padding: 14px 12px; color: var(--color-main-text); }
 #app .tabledt td { padding: 12px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
 #app .tabledt tbody tr:hover td { background: var(--color-primary-element-light); }
 #app .editable:hover, #app .editableNumeric:hover, #app .editableNumber:hover { background: var(--color-background-hover); border-radius: 6px; cursor: text; }
-.gestion-management-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; padding: 24px 28px 40px; max-width: 1600px; margin-inline: auto; }
+.gestion-management-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; padding: 24px var(--gestion-page-gutter) 40px; }
 .gestion-card { padding: 24px; border: 1px solid var(--color-border); border-radius: var(--border-radius-large, 16px); background: var(--color-main-background); color: var(--color-main-text); }
 .gestion-card h2 { margin: 0 0 12px; font-size: 20px; font-weight: 600; line-height: 1.4; }
 .gestion-card p { margin: 12px 0; line-height: 1.6; }
@@ -1145,7 +1147,6 @@ button.electronic-invoice-help:focus-visible {
 #gestion-precision { display: grid; gap: 16px; margin-top: 20px; }
 #gestion-precision input { max-width: 120px; }
 #gestion-precision button { justify-self: start; }
-.gestion-document-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px; margin: 12px 0 24px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-background-hover); }
 .gestion-status { display: inline-flex; align-items: center; min-height: 32px; border-radius: 100px; padding: 4px 14px; background: var(--color-primary-element-light); color: var(--color-main-text); font-weight: 600; }
 .gestion-document-toolbar[data-locked="1"] .gestion-status { border: 1px solid var(--color-success); }
 .gestion-workspace-dialog {
@@ -1174,11 +1175,9 @@ button.electronic-invoice-help:focus-visible {
 .gestion-contact-list-item { text-align: start; white-space: normal; padding: 12px; height: auto; }
 .gestion-contact-list-item.active { background: var(--color-primary-element-light); border-color: var(--color-primary-element); }
 @media (max-width: 768px) {
-    #app-content #contentTable { padding: 12px; overflow-x: auto; }
+    #app-content #contentTable { padding-block: 12px; }
     .gestion-management-grid { padding: 12px; gap: 12px; }
     .gestion-card, .gestion-workspace-dialog { padding: 20px; }
-    .gestion-document-toolbar { align-items: stretch; }
-    .gestion-document-toolbar button { flex: 1 1 auto; }
 }
 @media (prefers-reduced-motion: reduce) { #app button { transition: none; } }
 #app { margin-right: 0; height: 100%; min-height: 0; }
@@ -1267,11 +1266,9 @@ button.electronic-invoice-help:focus-visible {
 #app .gestion-danger-card { border-color: var(--color-error-text, #a72c2c); }
 #app .gestion-danger-card button { color: var(--color-error-text, #a72c2c); border-color: var(--color-error-text, #a72c2c); }
 .gestion-lock-information { padding: 12px 16px; margin-block: 12px; border-inline-start: 3px solid var(--color-primary-element); border-radius: 6px; background: var(--color-primary-element-light); color: var(--color-main-text); line-height: 1.6; }
-.gestion-document-toolbar .gestion-lock-information { flex-basis: 100%; margin-bottom: 0; }
+.gestion-document-toolbar .gestion-lock-information { margin-bottom: 0; }
 
 /* Company settings and statistics share the same page and card rhythm. */
-#app-content #contentTable.gestion-settings-page,
-#app-content #contentTable.gestion-statistics-page { max-width: 1280px; box-sizing: border-box; }
 .gestion-settings-page .gestion-management-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
 .gestion-settings-page .gestion-card { min-width: 0; display: flex; flex-direction: column; padding: 28px; }
 .gestion-card-heading { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -1333,7 +1330,22 @@ button.electronic-invoice-help:focus-visible {
 }
 
 /* Document controls stay outside the printable content and follow its scroll container. */
-.gestion-document-toolbar { position: sticky; top: 0; z-index: 100; align-items: center; padding: 12px; margin: 0 0 20px; background: var(--color-main-background); box-shadow: 0 4px 12px #0001; }
+.gestion-document-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    padding: 12px var(--gestion-page-gutter);
+    margin-block-end: 20px;
+    border-block-end: 1px solid var(--color-border);
+    background: var(--color-main-background);
+    box-shadow: 0 4px 12px #0001;
+}
+.gestion-document-toolbar > :not(.gestion-navigation-toggle, .gestion-document-actions) { grid-column: 1 / -1; }
+.gestion-document-toolbar > [data-qonto-history]:empty { display: none; }
 .gestion-document-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; overflow-x: auto; min-width: 0; max-width: 100%; padding: 2px; }
 #app .gestion-document-actions button, .gestion-document-actions .gestion-status { flex: 0 0 auto; margin: 0; white-space: nowrap; }
 .gestion-document-toolbar .gestion-locked-warning { margin: 12px 0 0; border-inline-start-color: var(--color-error-text, #a72b2b); background: color-mix(in srgb, var(--color-error-text, #a72b2b) 8%, var(--color-main-background)); color: var(--color-error-text, #a72b2b); }
@@ -1354,7 +1366,12 @@ button.electronic-invoice-help:focus-visible {
 #produits .document-amount { text-align: end; white-space: nowrap; overflow-wrap: normal; font-variant-numeric: tabular-nums; padding-inline: 6px; }
 @media print { .gestion-document-toolbar { display: none !important; } #produits { min-width: 0; } }
 
-.gestion-document-table-scroll { max-width: 100%; overflow-x: auto; }
+@media screen {
+    .gestion-document-view .gestion-document-block { overflow-wrap: anywhere; }
+    .gestion-document-view :is(.cell-mentions, .cell-signature) { white-space: normal; }
+    .gestion-document-table-scroll,
+    .gestion-document-view .div-prix { max-width: 100%; overflow-x: auto; }
+}
 #produits th.document-text-heading { text-align: start; }
 #produits th.document-number-heading { text-align: end; }
 .gestion-quote-lock { color: var(--color-text-maxcontrast); }
@@ -1480,17 +1497,17 @@ button.electronic-invoice-help:focus-visible {
 .gestion-company-logo-upload button {
     justify-self: start;
 }
+.gestion-company-logo-upload [hidden],
 .gestion-company-logo-upload [role="status"]:empty {
     display: none;
 }
 
 /* Safe document template editor. */
-.gestion-template-page { max-width: 1440px; box-sizing: border-box; }
 .gestion-template-security { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 24px; padding: 16px 18px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-primary-element-light); }
 .gestion-template-security > .material-symbols-outlined { color: var(--color-primary-element); }
 .gestion-template-security p { margin: 4px 0 0; color: var(--color-text-maxcontrast); line-height: 1.5; }
 .gestion-template-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
-.gestion-template-editor { min-width: 0; padding: 24px; }
+.gestion-template-editor { container: template-editor / inline-size; min-width: 0; padding: 24px; }
 .gestion-template-editor .gestion-card-heading { align-items: flex-start; }
 .gestion-template-editor .gestion-card-heading p { margin: 3px 0 0; color: var(--color-text-maxcontrast); line-height: 1.4; }
 .gestion-template-workspace { display: grid; grid-template-columns: minmax(420px, 1fr) minmax(280px, .72fr); gap: 24px; margin-top: 24px; }
@@ -1522,10 +1539,9 @@ button.electronic-invoice-help:focus-visible {
 .gestion-template-editor .gestion-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
 .gestion-template-editor [data-template-status] { flex: 1 1 100%; min-height: 1.5em; margin: 0; color: var(--color-text-maxcontrast); }
 .gestion-template-empty { padding: 30px; border: 1px dashed var(--color-border); border-radius: 12px; color: var(--color-text-maxcontrast); text-align: center; }
-@media (max-width: 900px) { .gestion-template-workspace { grid-template-columns: minmax(0, 1fr); } }
+@container template-editor (width < 724px) { .gestion-template-workspace { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) {
     .gestion-template-editor { padding: 18px; }
-    .gestion-template-workspace { grid-template-columns: minmax(0, 1fr); }
     .gestion-template-block-list li { grid-template-columns: auto minmax(0, 1fr) auto auto; }
     .gestion-template-block-list label, .gestion-template-required { grid-row: 2; }
     .gestion-template-sheet { min-height: 360px; }
@@ -1554,8 +1570,6 @@ button.electronic-invoice-help:focus-visible {
 #app-content #contentTable.gestion-project-page {
     background-color: var(--color-main-background);
     color: var(--color-main-text);
-    max-width: 860px;
-    box-sizing: border-box;
     line-height: 1.6;
 }
 .gestion-project-page .gestion-heading-title { align-items: center; min-width: 0; }
@@ -1608,10 +1622,6 @@ button.electronic-invoice-help:focus-visible {
 .gestion-author-link small { color: var(--color-text-maxcontrast); }
 .gestion-author-link .material-symbols-outlined { margin-inline-start: auto; font-size: 18px; }
 
-#app-content #contentTable.gestion-legal {
-    box-sizing: border-box;
-    max-width: 1160px;
-}
 .gestion-legal .gestion-page-heading { margin-block-end: 28px; }
 .gestion-legal-cards {
     display: grid;
@@ -1637,7 +1647,6 @@ button.electronic-invoice-help:focus-visible {
 .gestion-legal a:not(.gestion-legal-link, .button) { text-decoration: underline; }
 .gestion-legal-nav, .gestion-legal-back { display: flex; align-items: center; gap: 10px; }
 .gestion-legal-nav { margin-block: 4px 24px; }
-.gestion-legal-detail article { max-width: 76ch; margin-inline: auto; }
 .gestion-legal-detail header { padding-block-end: 12px; border-block-end: 1px solid var(--color-border); }
 .gestion-legal-detail header h1 { margin: 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.25; font-weight: 650; }
 .gestion-legal-detail h2, .gestion-legal-footnote h2 { font-size: 20px; }

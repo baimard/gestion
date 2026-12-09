@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace OCA\Gestion\Service;
 
 final class BackupFormat {
-    public const TABLES = ['configuration', 'client', 'produit', 'devis', 'facture', 'produit_devis'];
+    public const TABLES = ['configuration', 'client', 'produit', 'devis', 'facture', 'produit_devis', 'logo_archive'];
     public static function decode(string $content): array {
         if (strlen($content) > 20 * 1024 * 1024) throw new \InvalidArgumentException('Backup exceeds 20 MB.');
         try { $data = json_decode($content, true, 64, JSON_THROW_ON_ERROR); }
@@ -12,6 +12,8 @@ final class BackupFormat {
         if (($data['format'] ?? '') !== 'gestion-backup' || ($data['version'] ?? null) !== 1 || !is_array($data['tables'] ?? null)) {
             throw new \InvalidArgumentException('Unsupported backup format.');
         }
+        // Backups before 4.0.2 have no archived company logos.
+        if (!array_key_exists('logo_archive', $data['tables'])) $data['tables']['logo_archive'] = [];
         foreach (self::TABLES as $table) {
             if (!isset($data['tables'][$table]) || !is_array($data['tables'][$table]) || array_values($data['tables'][$table]) !== $data['tables'][$table]) throw new \InvalidArgumentException('Missing backup table: ' . $table);
             $ids = [];
@@ -45,10 +47,31 @@ final class BackupFormat {
             if ($stored !== null && !is_string($stored)) throw new \InvalidArgumentException('Invalid sender profiles.');
             $senderProfiles[$row['id']] = SenderProfile::decode($stored);
         }
+        $archives = [];
+        foreach ($tables['logo_archive'] as $row) {
+            $company = $row['id_configuration'] ?? 0;
+            $digest = $row['digest'] ?? '';
+            $images = $row['images'] ?? '';
+            if (!is_string($digest) || !is_string($images) || !hash_equals(hash('sha256', $images), $digest) || isset($archives[$company][$digest])) {
+                throw new \InvalidArgumentException('Invalid archived logo set.');
+            }
+            $logos = json_decode($images, true, 4, JSON_THROW_ON_ERROR);
+            if (!is_array($logos) || array_keys($logos) !== array_keys(FileService::LOGO_FILES)) throw new \InvalidArgumentException('Invalid archived logo positions.');
+            foreach ($logos as $logo) {
+                if ($logo !== 'nothing') LogoImage::validateStoredPng($logo);
+            }
+            $archives[$company][$digest] = true;
+        }
         foreach (self::TABLES as $name) foreach ($tables[$name] as $row) {
             if ($name === 'configuration') continue;
             $company = $row['id_configuration'] ?? 0;
             if (!isset($indices['configuration'][$company])) throw new \InvalidArgumentException('Missing company.');
+            if (isset($row['template_snapshot'])) {
+                if (!is_string($row['template_snapshot']) || !in_array($name, ['devis', 'facture'], true)) {
+                    throw new \InvalidArgumentException('Invalid document template snapshot.');
+                }
+                DocumentTemplatePolicy::readSnapshot($name === 'devis' ? 'quote' : 'invoice', $row['template_snapshot']);
+            }
             if (isset($row['custom_tax_ids'])) {
                 $ids = json_decode($row['custom_tax_ids'], true, 16, JSON_THROW_ON_ERROR);
                 if (!is_array($ids)) throw new \InvalidArgumentException('Invalid tax selection.');
@@ -65,8 +88,13 @@ final class BackupFormat {
                     CompanyTaxes::definition($tax['name'], $tax['rate']);
                 }
             }
+            $snapshot = $row['logo_snapshot'] ?? '';
+            if ($snapshot !== '' && (!is_string($snapshot) || !isset($archives[$company][$snapshot]))) throw new \InvalidArgumentException('Missing company logo snapshot.');
+            if (isset($row['sender_snapshot'])) {
+                SenderProfile::decodeSnapshot((string)$row['sender_snapshot']);
+            }
             $profile = $row['sender_profile'] ?? '';
-            if ($name === 'devis' && $profile !== '' && (!is_string($profile) || !isset($senderProfiles[$company][$profile]))) {
+            if (in_array($name, ['devis', 'facture'], true) && $profile !== '' && (!is_string($profile) || !isset($senderProfiles[$company][$profile]))) {
                 throw new \InvalidArgumentException('Invalid sender profile reference.');
             }
             $refs = ['devis' => ['id_client' => 'client'], 'facture' => ['id_devis' => 'devis'], 'produit_devis' => ['devis_id' => 'devis', 'produit_id' => 'produit']][$name] ?? [];

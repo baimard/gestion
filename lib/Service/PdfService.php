@@ -69,33 +69,36 @@ class PdfService {
 		}
 	}
 
-	public function savePDF($content, $folder, $name): void {
-		$this->fileService->savePDF($content, $folder, $name);
-	}
+    private function exportFilename(string $name, string $extension): string {
+        $filename = preg_replace('~[[:cntrl:]/\\\\]+~u', '-', StoredText::decode($name));
+        if ($filename === null || trim($filename, ". \t") === '') {
+            throw new \InvalidArgumentException('Invalid document filename.');
+        }
+        return str_ends_with(strtolower($filename), $extension) ? $filename : $filename . $extension;
+    }
 
 	public function generatePDF($html, $name, $folder) {
 
 		try {
 
-            $pdfContent = $this->renderPdf($html);
+			$name = $this->exportFilename($name, '.pdf');
+			$pdfContent = $this->renderPdf($html);
 
-			$encoded = base64_encode($pdfContent);
-
-			$this->savePDF($encoded, $folder, $name);
+			$this->fileService->saveContent($pdfContent, $folder, $name);
 
 			return new DataDownloadResponse(
 				$pdfContent,
-				$name . '.pdf',
+				$name,
 				'application/pdf'
 			);
 
         } catch (\InvalidArgumentException $e) {
             return new DataResponse(['status' => 'error', 'message' => $e->getMessage()], 400);
-		} catch (\Mpdf\MpdfException $e) {
+		} catch (\Mpdf\MpdfException) {
 
 			return new DataResponse([
 				'status' => 'error',
-				'message' => $e->getMessage()
+				'message' => \OCP\Util::getL10N('gestion')->t('Error when creating PDF.')
 			], 500);
 		}
 	}
@@ -113,7 +116,7 @@ class PdfService {
 				return $facturxPdfContent;
 			}
 
-			$cleanName = html_entity_decode($name);
+			$cleanName = $this->exportFilename($name, '.pdf');
 
 			$this->fileService->saveContent(
 				$facturxPdfContent,
@@ -127,11 +130,12 @@ class PdfService {
 				'application/pdf'
 			);
 
-		} catch (Exception $e) {
-
+		} catch (\InvalidArgumentException $e) {
+			return new DataResponse(['status' => 'error', 'message' => $e->getMessage()], 400);
+		} catch (Exception) {
 			return new DataResponse([
 				'status' => 'error',
-				'message' => $e->getMessage(),
+				'message' => \OCP\Util::getL10N('gestion')->t('The operation could not be completed.'),
 			], 500);
 		}
 	}
@@ -150,7 +154,7 @@ class PdfService {
 				return $facturxXml;
 			}
 
-			$xmlFileName = html_entity_decode($name);
+			$xmlFileName = $this->exportFilename($name, '.xml');
 
 			$this->fileService->saveContent(
 				$facturxXml,
@@ -164,11 +168,12 @@ class PdfService {
 				'application/xml'
 			);
 
-		} catch (Exception $e) {
-
+		} catch (\InvalidArgumentException $e) {
+			return new DataResponse(['status' => 'error', 'message' => $e->getMessage()], 400);
+		} catch (Exception) {
 			return new DataResponse([
 				'status' => 'error',
-				'message' => $e->getMessage(),
+				'message' => \OCP\Util::getL10N('gestion')->t('The operation could not be completed.'),
 			], 500);
 		}
 	}
@@ -188,8 +193,8 @@ class PdfService {
         $totals = $this->facturXService->calculateTotals($products);
         $html = $this->templates->documentPrintHtml($quote ? 'quote' : 'invoice', $document, $company, $products, $totals);
         $l = \OCP\Util::getL10N('gestion');
-        $number = preg_replace('~[[:cntrl:]/\\\\]+~u', '-', StoredText::decode((string)$document->num));
-        return ['pdf' => $this->renderPdf($html), 'name' => ($quote ? $l->t('QUOTE') : $l->t('INVOICE')) . '_' . $number . '.pdf'];
+        $prefix = $quote ? $l->t('QUOTE') : $l->t('INVOICE');
+        return ['pdf' => $this->renderPdf($html), 'name' => $this->exportFilename($prefix . '_' . $document->num, '.pdf')];
     }
 
 	public function renderPdf($html): string {

@@ -83,6 +83,7 @@ class TemplateService {
                 'taxCatalog' => $canManageProfiles && CompanyTaxes::supported($params['companyMode']) ? $this->db->getTaxCatalog($company) : [],
                 'quebecDefault' => $company ? $this->db->requireRecord('configuration', $company, $company)['quebec_tax'] : 'both',
                 'canManageSenderProfiles' => $canManageProfiles,
+                'companyLogos' => $canManageProfiles ? $this->fileService->getCompanyLogos($company, $this->userId) : [],
                 'senderProfiles' => $canManageProfiles ? $this->db->getSenderProfiles($company) : [],
             ]
 		));
@@ -115,6 +116,9 @@ class TemplateService {
 
 	public function devisshow($numdevis): TemplateResponse {
 		$devis = json_decode($this->dataService->getOneDevis($numdevis));
+        if (!isset($devis[0])) {
+            return new TemplateResponse('core', '404', [], TemplateResponse::RENDER_AS_GUEST, 404);
+        }
 		$produits = $this->dataService->getProduitsById($numdevis);
 
 		return new TemplateResponse('gestion', 'devisshow', array_merge([
@@ -124,26 +128,29 @@ class TemplateService {
             'configuration' => $this->dataService->getConfiguration($devis[0] ?? null),
 			'devis' => $devis,
 			'produit' => json_decode($produits),
-			'documentTemplate' => $this->documentTemplateService->forDocument('quote'),
-		], $this->documentSender($devis[0]->sender_profile ?? '', true), $this->baseParams()));
+			'documentTemplate' => $this->documentTemplateService->forDocument('quote', $devis[0] ?? null),
+		], $this->documentSender($devis[0] ?? null, empty($devis[0]->locked)), $this->baseParams()));
 	}
 
 	public function factureshow($numfacture): TemplateResponse {
 		$facture = json_decode($this->dataService->getOneFacture($numfacture));
+        if (!isset($facture[0])) {
+            return new TemplateResponse('core', '404', [], TemplateResponse::RENDER_AS_GUEST, 404);
+        }
 
 		return new TemplateResponse('gestion', 'factureshow', array_merge([
 			'canUseQonto' => $this->companyService->ownsCompany((int)$this->companyService->getCurrentCompany()),
             'documentMode' => $facture[0]->billing_mode ?? 'global',
             'configuration' => $this->dataService->getConfiguration($facture[0] ?? null),
 			'facture' => $facture,
-			'documentTemplate' => $this->documentTemplateService->forDocument('invoice'),
-		], $this->documentSender($facture[0]->sender_profile ?? '', false), $this->baseParams()));
+			'documentTemplate' => $this->documentTemplateService->forDocument('invoice', $facture[0] ?? null),
+		], $this->documentSender($facture[0] ?? null, empty($facture[0]->locked)), $this->baseParams()));
 	}
 
     public function documentPrintHtml(string $kind, object $document, object $company, array $products, array $totals): string {
-        $params = array_merge($this->documentSender($document->sender_profile ?? '', false), [
+        $params = array_merge($this->documentSender($document, false), [
             'documentKind' => $kind,
-            'documentTemplate' => $this->documentTemplateService->forDocument($kind),
+            'documentTemplate' => $this->documentTemplateService->forDocument($kind, $document),
             'configuration' => json_encode([$company], JSON_THROW_ON_ERROR),
             ($kind === 'quote' ? 'devis' : 'facture') => [$document],
             'printInvoice' => $document,
@@ -154,20 +161,26 @@ class TemplateService {
         return '<div id="PDFcontent" class="gestion-document-custom">' . $response->render() . '</div>';
     }
 
-    private function documentSender(string $id, bool $showChoices): array {
+    private function documentSender(?object $document, bool $showChoices): array {
+        $id = $document->sender_profile ?? '';
+        $snapshot = !empty($document->locked) ? ($document->sender_snapshot ?? null) : null;
         $company = (int)$this->companyService->getCurrentCompany();
-        $profiles = $showChoices || $id !== '' ? $this->db->getSenderProfiles($company) : [];
-        $profile = $profiles[$id] ?? [];
+        $profiles = $showChoices || ($id !== '' && $snapshot === null) ? $this->db->getSenderProfiles($company) : [];
+        $profile = $snapshot !== null ? SenderProfile::decodeSnapshot($snapshot) : ($profiles[$id] ?? []);
         $logo = $profile['logo'] ?? '';
         $useCompanyLogos = $logo === '' && empty($profile['hide_company_logos']);
-        $owner = $useCompanyLogos && $company > 0 ? $this->db->requireRecord('configuration', $company, $company)['id_nextcloud'] : null;
+        $companyLogos = [];
+        if ($useCompanyLogos && $company > 0) {
+            $companyLogos = !empty($document->locked) && isset($document->logo_snapshot)
+                ? $this->db->getArchivedCompanyLogos($company, $document->logo_snapshot)
+                : $this->fileService->getCompanyLogos($company, $this->db->requireRecord('configuration', $company, $company)['id_nextcloud']);
+        }
         return [
-            'senderProfileId' => $id,
             'senderProfile' => $profile,
             'senderChoices' => $showChoices ? array_map(static fn (array $entry): string => $entry['label'], $profiles) : [],
-            'logo' => $useCompanyLogos ? $this->fileService->getLogo($company . 'logo.png', $owner) : ($logo ?: 'nothing'),
-            'logo_header' => $useCompanyLogos ? $this->fileService->getLogo($company . 'logo_header.png', $owner) : 'nothing',
-            'logo_footer' => $useCompanyLogos ? $this->fileService->getLogo($company . 'logo_footer.png', $owner) : 'nothing',
+            'logo' => $logo ?: ($companyLogos['main'] ?? 'nothing'),
+            'logo_header' => $companyLogos['header'] ?? 'nothing',
+            'logo_footer' => $companyLogos['footer'] ?? 'nothing',
         ];
     }
 }

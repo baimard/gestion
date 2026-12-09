@@ -15,6 +15,7 @@ use OCA\Gestion\Service\QontoApi;
 use OCA\Gestion\Service\DocumentTemplatePolicy;
 use OCA\Gestion\Service\InvoicePaymentMeans;
 use OCA\Gestion\Service\LogoImage;
+use OCA\Gestion\Service\FileService;
 use OCA\Gestion\Service\SenderProfile;
 
 class Bdd {
@@ -34,7 +35,7 @@ class Bdd {
     ];
 
     public function __construct(IDbConnection $db,
-                                IL10N $l, $UserId = null, ?\OCP\IConfig $config = null) {
+                                IL10N $l, $UserId = null, ?\OCP\IConfig $config = null, private ?FileService $files = null) {
         $this->config = $config ?? \OCP\Server::get(\OCP\IConfig::class);
         $this->actor = $UserId;
         $this->whiteColumn = array("date", "num", "id_client", "entreprise", "nom", "prenom", "legal_one", "telephone", "mail", "adresse", "produit_id", "quantite", "date_paiement", "type_paiement", "id_devis", "reference", "description", "prix_unitaire", "legal_two", "path", "tva_default", "mentions_default", "version", "mentions", "comment", "status_paiement", "devise", "auto_invoice_number", "changelog", "format", "comment", "user_id", "facture_prefixe", "id_configuration", "delay", "header","vat", "vat_category", "vat_number", "zip_code", "city_name", "country_code","iban", "company_identification", "logo_width", "logo_header_width", "logo_footer_width", "logo_height", "logo_header_height", "logo_footer_height", "price_decimals", "quantity_decimals", "discount" );
@@ -119,6 +120,58 @@ class Bdd {
         });
     }
 
+    private function logoFiles(): FileService {
+        return $this->files ??= \OCP\Server::get(FileService::class);
+    }
+
+    // Called with the company row locked. Identical images are stored once per company.
+    private function archiveCompanyLogos(int $company, string $owner): string {
+        $logos = $this->logoFiles()->getCompanyLogos($company, $owner, true);
+        if (!array_diff($logos, ['nothing'])) return '';
+        $images = json_encode($logos, JSON_THROW_ON_ERROR);
+        $digest = hash('sha256', $images);
+        $archive = $this->tableprefix . 'logo_archive';
+        if (!$this->execSQLNoJsonReturn("SELECT id FROM $archive WHERE id_configuration = ? AND digest = ?", [$company, $digest])) {
+            $this->db->executeStatement("INSERT INTO $archive (id_configuration, digest, images) VALUES (?, ?, ?)", [$company, $digest, $images]);
+        }
+        return $digest;
+    }
+
+    public function getArchivedCompanyLogos(int $company, string $digest): array {
+        if ($digest === '') return array_fill_keys(array_keys(FileService::LOGO_FILES), 'nothing');
+        $rows = $this->execSQLNoJsonReturn('SELECT images FROM ' . $this->tableprefix . 'logo_archive WHERE id_configuration = ? AND digest = ?', [$company, $digest]);
+        if (!$rows) throw new \RuntimeException('Missing company logo snapshot.');
+        return json_decode($rows[0]['images'], true, 4, JSON_THROW_ON_ERROR);
+    }
+
+    public function freezeLegacyCompanyLogos(int $company, string $owner): void {
+        $this->companyMutation($company, function () use ($company, $owner): void {
+            $row = $this->requireRecord('configuration', $company, $company);
+            if ($owner === '' || $row['id_nextcloud'] !== $owner) throw new \DomainException('Company ownership required.');
+            $invoices = $this->tableprefix . 'facture';
+            $quotes = $this->tableprefix . 'devis';
+            $lockedQuote = "id IN (SELECT id_devis FROM $invoices WHERE id_configuration = ? AND locked = 1)";
+            $legacy = $this->execSQLNoJsonReturn("SELECT 1 WHERE EXISTS (SELECT id FROM $invoices WHERE id_configuration = ? AND locked = 1 AND logo_snapshot IS NULL)", [$company]);
+            if (!$legacy && !$this->execSQLNoJsonReturn("SELECT 1 WHERE EXISTS (SELECT id FROM $quotes WHERE id_configuration = ? AND logo_snapshot IS NULL AND $lockedQuote)", [$company, $company])) return;
+            $digest = $this->archiveCompanyLogos($company, $owner);
+            $this->db->executeStatement("UPDATE $invoices SET logo_snapshot = ? WHERE id_configuration = ? AND locked = 1 AND logo_snapshot IS NULL", [$digest, $company]);
+            $this->db->executeStatement("UPDATE $quotes SET logo_snapshot = ? WHERE id_configuration = ? AND logo_snapshot IS NULL AND $lockedQuote", [$digest, $company, $company]);
+        });
+    }
+
+    public function changeCompanyLogo(int $company, string $position, ?string $upload): ?string {
+        if (!isset(FileService::LOGO_FILES[$position])) throw new \InvalidArgumentException('Invalid logo position.');
+        $png = $upload === null ? null : LogoImage::prepareUpload($upload);
+        $owner = (string)$this->actor;
+        // Commit the old images before touching Nextcloud Files. A storage failure can be retried.
+        $this->freezeLegacyCompanyLogos($company, $owner);
+        $this->companyMutation($company, function () use ($company, $owner, $png, $position): void {
+            if ($this->requireRecord('configuration', $company, $company)['id_nextcloud'] !== $owner) throw new \DomainException('Company ownership required.');
+            $this->logoFiles()->writeCompanyLogo($company, $position, $png);
+        });
+        return $png === null ? null : base64_encode($png);
+    }
+
     public function getSenderProfiles(int $company): array {
         $rows = $this->execSQLNoJsonReturn(
             'SELECT sender_profiles FROM ' . $this->tableprefix . 'configuration WHERE id = ?', [$company]
@@ -128,13 +181,10 @@ class Bdd {
 
     /** @return array<string, mixed> */
     public function getDocumentTemplateConfiguration(int $company): array {
-        $row = $this->requireRecord('configuration', $company, $company);
-        return [
-            'quote_template_layout' => $row['quote_template_layout'] ?? null,
-            'invoice_template_layout' => $row['invoice_template_layout'] ?? null,
-            'quote_template_css' => $row['quote_template_css'] ?? '',
-            'invoice_template_css' => $row['invoice_template_css'] ?? '',
-        ];
+        $rows = $this->execSQLNoJsonReturn('SELECT quote_template_layout, invoice_template_layout, quote_template_css, invoice_template_css
+            FROM ' . $this->tableprefix . 'configuration WHERE id = ?', [$company]);
+        if (!$rows) throw new \InvalidArgumentException('Record not found in this company.');
+        return $rows[0];
     }
 
     public function saveDocumentTemplate(int $company, string $owner, string $type, string $layout, string $css): void {
@@ -146,6 +196,15 @@ class Bdd {
             if (!hash_equals((string)$row['id_nextcloud'], $owner)) {
                 throw new \DomainException('Only the company owner can manage document templates.');
             }
+            // Documents finalized before 4.0.2 still render the company's current template.
+            $table = $type === 'quote' ? 'devis' : 'facture';
+            $locked = $type === 'invoice' ? 'locked = 1'
+                : 'id IN (SELECT id_devis FROM ' . $this->tableprefix . 'facture WHERE id_configuration = ? AND locked = 1)';
+            $snapshot = json_encode(DocumentTemplatePolicy::companySettings($type, $row), JSON_THROW_ON_ERROR);
+            $params = [$snapshot, $company];
+            if ($type === 'quote') $params[] = $company;
+            $this->db->executeStatement('UPDATE ' . $this->tableprefix . $table .
+                ' SET template_snapshot = ? WHERE id_configuration = ? AND template_snapshot IS NULL AND ' . $locked, $params);
             $this->db->executeStatement(
                 'UPDATE ' . $this->tableprefix . 'configuration SET ' . $type . '_template_layout = ?, ' . $type . '_template_css = ? WHERE id = ?',
                 [$layout, $css, $company]
@@ -167,20 +226,14 @@ class Bdd {
             if ($id !== '' && !isset($profiles[$id])) {
                 throw new \InvalidArgumentException('Sender profile not found.');
             }
-            if ($id !== '') {
-                $condition = $input === null ? '' : ' AND ' . $this->quoteLockExpression('d') . ' = 1';
-                $references = $this->execSQLNoJsonReturn(
-                    'SELECT d.id FROM ' . $this->tableprefix . 'devis d WHERE d.id_configuration = ? AND d.sender_profile = ?' . $condition,
-                    [$company, $id]
-                );
-                if ($references) {
-                    throw new \DomainException($input === null
-                        ? 'This sender profile is still used by a quote.'
-                        : 'A finalized document uses this sender profile. Create a new profile for different details.');
-                }
-            }
             if ($input === null) {
                 if ($id === '') throw new \InvalidArgumentException('Sender profile not found.');
+                foreach (['devis', 'facture'] as $table) {
+                    if ($this->execSQLNoJsonReturn('SELECT 1 WHERE EXISTS (SELECT id FROM ' . $this->tableprefix . $table
+                        . ' WHERE id_configuration = ? AND sender_profile = ?)', [$company, $id])) {
+                        throw new \DomainException('This sender profile is still used by a document.');
+                    }
+                }
                 $label = $profiles[$id]['label'];
                 unset($profiles[$id]);
                 $action = 'delete';
@@ -196,7 +249,20 @@ class Bdd {
                 }
                 $input['logo'] ??= $profiles[$id]['logo'] ?? '';
                 $input['hide_company_logos'] ??= $profiles[$id]['hide_company_logos'] ?? false;
-                $profiles[$id] = SenderProfile::validate($input);
+                $profile = SenderProfile::validate($input);
+                if (isset($profiles[$id]) && $profiles[$id] !== $profile) {
+                    // Preserve the last visible version on the first edit after finalization,
+                    // including documents finalized before profile snapshots were introduced.
+                    $old = json_encode($profiles[$id], JSON_THROW_ON_ERROR);
+                    $quotes = $this->tableprefix . 'devis';
+                    $invoices = $this->tableprefix . 'facture';
+                    $this->db->executeStatement("UPDATE $quotes SET sender_snapshot = ? WHERE id_configuration = ? AND sender_profile = ? AND sender_snapshot IS NULL AND "
+                        . $this->quoteLockExpression($quotes) . ' = 1', [$old, $company, $id]);
+                    $this->db->executeStatement("UPDATE $invoices SET sender_snapshot = ? WHERE id_configuration = ? AND locked = 1 AND sender_snapshot IS NULL
+                        AND (sender_profile = ? OR (sender_profile IS NULL AND id_devis IN (SELECT id FROM $quotes WHERE id_configuration = ? AND sender_profile = ?)))",
+                        [$old, $company, $id, $company, $id]);
+                }
+                $profiles[$id] = $profile;
                 $label = $profiles[$id]['label'];
             }
             $this->db->executeStatement(
@@ -207,16 +273,18 @@ class Bdd {
         });
     }
 
-    public function setQuoteSenderProfile(int $company, int $quote, string $id): void {
-        $this->companyMutation($company, function () use ($company, $quote, $id): void {
-            $this->guardDocument('devis', $quote, $company);
-            if ($id !== '' && !isset($this->getSenderProfiles($company)[$id])) {
+    public function setDocumentSenderProfile(int $company, string $table, int $document, ?string $id): void {
+        if (!in_array($table, ['devis', 'facture'], true)) throw new \InvalidArgumentException('Unknown document type.');
+        $this->companyMutation($company, function () use ($company, $table, $document, $id): void {
+            $this->guardDocument($table, $document, $company);
+            if ($id !== null && $id !== '' && !isset($this->getSenderProfiles($company)[$id])) {
                 throw new \InvalidArgumentException('Sender profile not found.');
             }
-            $this->execSQLNoData(
-                'UPDATE ' . $this->tableprefix . 'devis SET sender_profile = ? WHERE id = ? AND id_configuration = ?',
-                [$id === '' ? null : $id, $quote, $company]
+            $this->db->executeStatement(
+                'UPDATE ' . $this->tableprefix . $table . ' SET sender_profile = ? WHERE id = ? AND id_configuration = ?',
+                [$id, $document, $company]
             );
+            $this->recordHistory($company, 'update', $table, $document, ['sender_profile' => $id]);
         });
     }
 
@@ -264,9 +332,18 @@ class Bdd {
         return $this->rowsToJson($rows);
     }
 
-    public function getOneFacture($numfacture, $idNextcloud){
-        $sql = "SELECT ".$this->tableprefix."facture.id," . $this->tableprefix . "facture.issuer_snapshot," . $this->tableprefix . "facture.locked," . $this->tableprefix . "facture.version," . $this->tableprefix . "facture.num, ".$this->tableprefix."facture.date, ".$this->tableprefix."facture.issued_on, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.num as dnum, ".$this->tableprefix."devis.sender_profile, comment, date_paiement, type_paiement, id_devis, nom, prenom, entreprise, legal_one, mail, telephone, adresse, zip_code, city_name, country_code, company_identification, vat_number FROM (".$this->tableprefix."facture LEFT JOIN ".$this->tableprefix."devis on ".$this->tableprefix."facture.id_devis = ".$this->tableprefix."devis.id AND ".$this->tableprefix."facture.id_configuration = ".$this->tableprefix."devis.id_configuration) LEFT JOIN ".$this->tableprefix."client on ".$this->tableprefix."devis.id_client = ".$this->tableprefix."client.id AND ".$this->tableprefix."devis.id_configuration = ".$this->tableprefix."client.id_configuration WHERE ".$this->tableprefix."facture.id = ? AND ".$this->tableprefix."facture.id_configuration = ?";
-        return $this->execSQL($sql, array($numfacture, $idNextcloud));
+    public function getOneFacture($numfacture, $idNextcloud) {
+        $sql = 'SELECT f.id, f.logo_snapshot, f.sender_snapshot, f.template_snapshot, f.issuer_snapshot, f.locked, f.version,
+                f.num, f.date, f.issued_on, f.date_paiement, f.type_paiement, f.id_devis,
+                f.sender_profile AS invoice_sender_profile, COALESCE(f.sender_profile, d.sender_profile) AS sender_profile,
+                d.billing_mode, d.num AS dnum, d.comment,
+                c.nom, c.prenom, c.entreprise, c.legal_one, c.mail, c.telephone, c.adresse, c.zip_code, c.city_name,
+                c.country_code, c.company_identification, c.vat_number
+            FROM ' . $this->tableprefix . 'facture f
+            LEFT JOIN ' . $this->tableprefix . 'devis d ON f.id_devis = d.id AND f.id_configuration = d.id_configuration
+            LEFT JOIN ' . $this->tableprefix . 'client c ON d.id_client = c.id AND d.id_configuration = c.id_configuration
+            WHERE f.id = ? AND f.id_configuration = ?';
+        return $this->execSQL($sql, [$numfacture, $idNextcloud]);
     }
 
     public function getProduits($idNextcloud){
@@ -274,9 +351,16 @@ class Bdd {
         return $this->execSQL($sql, array($idNextcloud));
     }
 
-    public function getOneDevis($numdevis,$idNextcloud){
-        $sql = "SELECT ".$this->tableprefix."devis.id as devisid, ".$this->tableprefix."devis.custom_tax_ids, ".$this->tableprefix."devis.billing_mode, ".$this->tableprefix."devis.quebec_tax, ".$this->tableprefix."devis.issuer_snapshot, ".$this->tableprefix."devis.sender_profile, ".$this->quoteLockExpression($this->tableprefix . 'devis')." AS locked, ".$this->tableprefix."devis.version, ".$this->tableprefix."devis.comment, date, num, id_client, ".$this->tableprefix."client.id as clientid, nom, prenom, legal_one, entreprise, telephone, mail, adresse, zip_code, city_name, country_code, company_identification, vat_number, delay FROM ".$this->tableprefix."devis left join ".$this->tableprefix."client on id_client = ".$this->tableprefix."client.id AND ".$this->tableprefix."client.id_configuration = ".$this->tableprefix."devis.id_configuration WHERE ".$this->tableprefix."devis.id = ? AND ".$this->tableprefix."devis.id_configuration = ?";
-        return $this->execSQL($sql, array($numdevis,$idNextcloud));
+    public function getOneDevis($numdevis, $idNextcloud) {
+        $sql = 'SELECT d.id AS devisid, d.custom_tax_ids, d.billing_mode, d.quebec_tax, d.template_snapshot,
+                d.logo_snapshot, d.sender_snapshot, d.issuer_snapshot, d.sender_profile, ' . $this->quoteLockExpression('d') . ' AS locked,
+                d.version, d.comment, d.date, d.num, d.id_client, d.delay,
+                c.id AS clientid, c.nom, c.prenom, c.legal_one, c.entreprise, c.telephone, c.mail, c.adresse,
+                c.zip_code, c.city_name, c.country_code, c.company_identification, c.vat_number
+            FROM ' . $this->tableprefix . 'devis d
+            LEFT JOIN ' . $this->tableprefix . 'client c ON d.id_client = c.id AND d.id_configuration = c.id_configuration
+            WHERE d.id = ? AND d.id_configuration = ?';
+        return $this->execSQL($sql, [$numdevis, $idNextcloud]);
     }
 
     public function getListProduit($numdevis, $idNextcloud){
@@ -681,6 +765,9 @@ class Bdd {
             unset($res[0]['id']);
             if ($table === 'devis') {
                 $res[0]['issuer_snapshot'] = null;
+                $res[0]['sender_snapshot'] = null;
+                $res[0]['logo_snapshot'] = null;
+                $res[0]['template_snapshot'] = null;
                 if ($targetMode !== null) {
                     $company = $this->requireRecord('configuration', (int)$CurrentCompany, (int)$CurrentCompany);
                     BillingMode::check($targetMode);
@@ -891,7 +978,7 @@ class Bdd {
         if ($deleted !== 1) {
             return false;
         }
-        foreach (['bank_link', 'produit_devis', 'facture', 'devis', 'produit', 'client', 'conf_share', 'history'] as $table) {
+        foreach (['logo_archive', 'bank_link', 'produit_devis', 'facture', 'devis', 'produit', 'client', 'conf_share', 'history'] as $table) {
             $this->db->executeStatement('DELETE FROM ' . $this->tableprefix . $table . ' WHERE id_configuration = ?', [$idCompany]);
         }
         return true;
@@ -920,24 +1007,12 @@ class Bdd {
         return true;
     }
 
-    public function numberClient($idNextcloud){
-        $sql = "SELECT count(*) as c from ".$this->tableprefix."client WHERE id_configuration = ?;";
-        return $this->execSQL($sql, array($idNextcloud));
-    }
-
-    public function numberDevis($idNextcloud){
-        $sql = "SELECT count(*) as c from ".$this->tableprefix."devis WHERE id_configuration = ?;";
-        return $this->execSQL($sql, array($idNextcloud));
-    }
-
-    public function numberFacture($idNextcloud){
-        $sql = "SELECT count(*) as c from ".$this->tableprefix."facture WHERE id_configuration = ?;";
-        return $this->execSQL($sql, array($idNextcloud));
-    }
-
-    public function numberProduit($id_configuration){
-        $sql = "SELECT count(*) as c from ".$this->tableprefix."produit WHERE id_configuration = ?;";
-        return $this->execSQL($sql, array($id_configuration));
+    public function getCompanyCounts(int $company): array {
+        $sql = 'SELECT (SELECT COUNT(*) FROM *PREFIX*gestion_client WHERE id_configuration = ?) AS client,
+                       (SELECT COUNT(*) FROM *PREFIX*gestion_devis WHERE id_configuration = ?) AS devis,
+                       (SELECT COUNT(*) FROM *PREFIX*gestion_facture WHERE id_configuration = ?) AS facture,
+                       (SELECT COUNT(*) FROM *PREFIX*gestion_produit WHERE id_configuration = ?) AS produit';
+        return $this->execSQLNoJsonReturn($sql, [$company, $company, $company, $company])[0];
     }
 
     public function getAnnualTurnoverPerMonthNoVat($id_configuration){
@@ -946,20 +1021,21 @@ class Bdd {
             ->from('gestion_facture', 'f')
             ->innerJoin('f', 'gestion_produit_devis', 'pd', $query->expr()->eq('f.id_devis', 'pd.devis_id'))
             ->innerJoin('pd', 'gestion_produit', 'p', $query->expr()->eq('pd.produit_id', 'p.id'))
-            ->where($query->expr()->eq('f.id_configuration', $query->createNamedParameter($id_configuration)));
+            ->where($query->expr()->eq('f.id_configuration', $query->createNamedParameter($id_configuration)))
+            ->andWhere($query->expr()->eq('pd.id_configuration', 'f.id_configuration'))
+            ->andWhere($query->expr()->eq('p.id_configuration', 'f.id_configuration'));
 
         $totals = [];
-        foreach ($this->fetchAll($query) as $row) {
-            $date = new \DateTimeImmutable((string)$row['date_paiement']);
-            $key = $date->format('Y-m');
-            if (!isset($totals[$key])) {
-                $totals[$key] = [
-                    'y' => $date->format('Y'),
-                    'm' => $date->format('n'),
-                    'total' => 0.0,
-                ];
+        $result = $query->executeQuery();
+        try {
+            while (($row = $result->fetchAssociative()) !== false) {
+                $date = new \DateTimeImmutable((string)$row['date_paiement']);
+                $key = $date->format('Y-m');
+                $totals[$key] ??= ['y' => $date->format('Y'), 'm' => $date->format('n'), 'total' => 0.0];
+                $totals[$key]['total'] += CommercialMath::lineTotal((object)$row);
             }
-            $totals[$key]['total'] += CommercialMath::lineTotal((object)$row);
+        } finally {
+            $result->closeCursor();
         }
 
         krsort($totals);
@@ -985,7 +1061,10 @@ class Bdd {
     public function exportBackup(string $owner): array {
         $this->db->beginTransaction();
         try {
-            foreach ($this->getCompaniesOwner($owner) as $company) $this->db->executeStatement('UPDATE ' . $this->tableprefix . 'configuration SET id = id WHERE id = ?', [$company['id']]);
+            foreach ($this->getCompaniesOwner($owner) as $company) {
+                // Retry snapshots deferred during upgrade before exporting the company's locked documents.
+                $this->freezeLegacyCompanyLogos((int)$company['id'], $owner);
+            }
             $result = $this->exportBackupSnapshot($owner);
             $this->db->commit();
             return $result;
@@ -1051,6 +1130,11 @@ class Bdd {
                         } elseif (in_array($field, ['tax_catalog', 'custom_tax_ids', 'custom_tax_snapshot'], true)) {
                             // BackupFormat validated these JSON fields. Preserve tax names verbatim.
                             continue;
+                        } elseif ($field === 'sender_snapshot' && $value !== null) {
+                            $row[$field] = json_encode(SenderProfile::decodeSnapshot($value), JSON_THROW_ON_ERROR);
+                        } elseif ($field === 'template_snapshot' && $value !== null) {
+                            $settings = DocumentTemplatePolicy::readSnapshot($table === 'devis' ? 'quote' : 'invoice', $value);
+                            $row[$field] = json_encode($settings, JSON_THROW_ON_ERROR);
                         } elseif ($field === 'issuer_snapshot' && $value !== null) {
                             $snapshot = json_decode($value, true, 32, JSON_THROW_ON_ERROR);
                             $snapshot = array_intersect_key($snapshot, array_flip(self::ISSUER_FIELDS));
@@ -1135,9 +1219,31 @@ class Bdd {
                         [json_encode($line['tax_detail'], JSON_THROW_ON_ERROR), $line['pdid'], $company]);
                 }
             }
-            $issuer = $this->issuerSnapshot($company);
-            foreach (['facture' => $id, 'devis' => $row['id_devis']] as $document => $documentId) {
-                $this->db->executeStatement('UPDATE ' . $this->tableprefix . $document . ' SET issuer_snapshot = ? WHERE id = ? AND id_configuration = ? AND issuer_snapshot IS NULL', [$issuer, $documentId, $company]);
+            $configuration = $this->requireRecord('configuration', $company, $company);
+            $issuer = $this->issuerSnapshot($configuration);
+            $companyLogoDigest = null;
+            $profiles = null;
+            foreach (['facture' => $row, 'devis' => $quote] as $document => $record) {
+                $profileId = $record['sender_profile'] ?? $quote['sender_profile'] ?? '';
+                $captureProfile = $profileId !== '' && !isset($record['sender_snapshot']);
+                if (!$captureProfile && isset($record['logo_snapshot'], $record['template_snapshot'], $record['issuer_snapshot'])) continue;
+                $sender = $record['sender_snapshot'] ?? null;
+                if ($captureProfile) {
+                    $profiles ??= SenderProfile::decode($configuration['sender_profiles']);
+                    $sender = json_encode($profiles[$profileId], JSON_THROW_ON_ERROR);
+                }
+                $logoDigest = $record['logo_snapshot'] ?? null;
+                if ($logoDigest === null) {
+                    $profile = $sender === null ? [] : SenderProfile::decodeSnapshot($sender);
+                    $logoDigest = !empty($profile['logo']) || !empty($profile['hide_company_logos'])
+                        ? '' : ($companyLogoDigest ??= $this->archiveCompanyLogos($company, $configuration['id_nextcloud']));
+                }
+                $settings = DocumentTemplatePolicy::companySettings($document === 'devis' ? 'quote' : 'invoice', $configuration);
+                $this->db->executeStatement('UPDATE ' . $this->tableprefix . $document .
+                    ' SET logo_snapshot = COALESCE(logo_snapshot, ?), template_snapshot = COALESCE(template_snapshot, ?),
+                    issuer_snapshot = COALESCE(issuer_snapshot, ?), sender_snapshot = COALESCE(sender_snapshot, ?)
+                    WHERE id = ? AND id_configuration = ?',
+                    [$logoDigest, json_encode($settings, JSON_THROW_ON_ERROR), $issuer, $sender, $record['id'], $company]);
             }
             if ((int)$row['locked'] === 0) {
                 $paymentMeans = (string)$row['type_paiement'];
@@ -1148,18 +1254,16 @@ class Bdd {
                         [$normalized, $id, $company]
                     );
                 }
+                $this->execSQLNoData('UPDATE ' . $this->tableprefix . 'facture SET locked = 1 WHERE id = ? AND id_configuration = ?', [$id, $company]);
             }
-            $this->execSQLNoData('UPDATE ' . $this->tableprefix . $table . ' SET locked = 1 WHERE id = ? AND id_configuration = ?', [$id, $company]);
-            if ($table === 'facture') {
-                $this->requireRecord('devis', (int)$row['id_devis'], $company);
-                $this->execSQLNoData('UPDATE ' . $this->tableprefix . 'devis SET locked = 1 WHERE id = ? AND id_configuration = ?', [(int)$row['id_devis'], $company]);
+            if (empty($quote['locked'])) {
+                $this->execSQLNoData('UPDATE ' . $this->tableprefix . 'devis SET locked = 1 WHERE id = ? AND id_configuration = ?', [(int)$quote['id'], $company]);
             }
             $this->db->commit();
         } catch (\Throwable $e) { $this->db->rollBack(); throw $e; }
     }
 
-    private function issuerSnapshot(int $company): string {
-        $row = $this->requireRecord('configuration', $company, $company);
+    private function issuerSnapshot(array $row): string {
         return json_encode(array_intersect_key($row, array_flip(self::ISSUER_FIELDS)), JSON_THROW_ON_ERROR);
     }
 
@@ -1170,7 +1274,7 @@ class Bdd {
 
     // Older invoices have no snapshot. Preserve the previous values before the first company edit.
     private function freezeLegacyIssuers(int $company): void {
-        $issuer = $this->issuerSnapshot($company);
+        $issuer = $this->issuerSnapshot($this->requireRecord('configuration', $company, $company));
         $invoices = $this->tableprefix . 'facture';
         $this->db->executeStatement('UPDATE ' . $invoices . ' SET issuer_snapshot = ? WHERE id_configuration = ? AND locked = 1 AND issuer_snapshot IS NULL', [$issuer, $company]);
         $this->db->executeStatement('UPDATE ' . $this->tableprefix . 'devis SET issuer_snapshot = ? WHERE id_configuration = ? AND issuer_snapshot IS NULL AND id IN (SELECT id_devis FROM ' . $invoices . ' WHERE id_configuration = ? AND locked = 1)', [$issuer, $company, $company]);

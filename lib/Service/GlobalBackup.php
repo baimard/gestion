@@ -9,7 +9,7 @@ use OCP\IDBConnection;
 
 /** Authenticated, instance-bound snapshot of Gestion's tables. Files live in Nextcloud separately. */
 final class GlobalBackup {
-    private const TABLES = ['configuration', 'client', 'produit', 'devis', 'facture', 'produit_devis', 'conf_share', 'history', 'qonto_delivery', 'bank_link'];
+    private const TABLES = ['configuration', 'client', 'produit', 'devis', 'facture', 'produit_devis', 'conf_share', 'history', 'qonto_delivery', 'bank_link', 'logo_archive'];
     private const BLOCK_SIZE = 1024 * 1024;
     private const MAGIC = "GESTION-BACKUP-1\n";
 
@@ -139,9 +139,14 @@ final class GlobalBackup {
         };
         [$layout, $tag] = $next();
         $current = $this->layout();
-        $previous = $current;
-        unset($previous['bank_link']);
-        if (($layout !== $current && $layout !== $previous) || $tag !== SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_PUSH) throw $invalid;
+        $version401 = $current;
+        unset($version401['logo_archive']);
+        $version401['devis'] = array_values(array_diff($current['devis'], ['sender_snapshot', 'template_snapshot', 'logo_snapshot']));
+        $version401['facture'] = array_values(array_diff($current['facture'], ['sender_profile', 'sender_snapshot', 'template_snapshot', 'logo_snapshot']));
+        $beforeBankLinks = $version401;
+        unset($beforeBankLinks['bank_link']);
+        if ($tag !== SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_PUSH
+            || !in_array($layout, [$current, $version401, $beforeBankLinks], true)) throw $invalid;
         $counts = array_fill_keys(self::TABLES, 0);
         if ($restore) $this->beginSnapshot();
         try {

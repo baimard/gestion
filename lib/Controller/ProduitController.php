@@ -17,7 +17,6 @@ class ProduitController extends Controller {
 
 	/**
 	 * @NoAdminRequired
-	 * @NoCSRFRequired
 	 * @UseSession
 	 */
 	#[UseSession]
@@ -27,7 +26,6 @@ class ProduitController extends Controller {
 
 	/**
 	 * @NoAdminRequired
-	 * @NoCSRFRequired
 	 * @param string $numdevis
 	 * @UseSession
 	 */

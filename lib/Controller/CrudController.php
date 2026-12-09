@@ -45,6 +45,7 @@ class CrudController extends Controller {
 
     private function result(callable $action) {
         try { return $action(); }
+        catch (\OCP\Files\StorageNotAvailableException $e) { return new DataResponse(['message' => $e->getHint()], 503); }
         catch (\DomainException $e) { return new DataResponse(['message' => $e->getMessage()], 409); }
         catch (\InvalidArgumentException $e) { return new DataResponse(['message' => $e->getMessage()], 400); }
     }

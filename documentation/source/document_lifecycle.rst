@@ -84,8 +84,8 @@ Ce que protège le verrouillage
      - Leurs informations ne peuvent plus être modifiées si elles sont
        utilisées par un document verrouillé.
    * - Informations de l'entreprise émettrice
-     - Identité, mentions et réglages participant au contenu des documents
-       protégés. La configuration d'entreprise ne peut pas être supprimée.
+     - La facture garde les coordonnées, le profil d'expéditeur et la présentation
+       utilisés à sa finalisation. Les brouillons reprennent les réglages actuels.
    * - État du devis et statut de paiement de la facture
      - Restent modifiables dans la liste. La date d'échéance et le moyen de
        paiement restent protégés.
@@ -107,8 +107,9 @@ Modifier une nouvelle offre sans toucher à l'original
   copie dans le nouveau devis.
 * **Coordonnées du client** : créez une nouvelle fiche client ou dupliquez-la
   lorsque cette action est disponible, puis associez-la au nouveau devis.
-* **Identité ou coordonnées de l'émetteur** : créez une nouvelle configuration
-  d'entreprise pour les futurs documents.
+* **Identité ou coordonnées de l'émetteur** : modifiez la fiche dans **Mon entreprise**.
+  Les brouillons affichent les coordonnées à jour et les factures verrouillées
+  conservent celles de leur finalisation.
 * **Échec de messagerie** : corrigez les paramètres d'envoi et
   réessayez avec le document déjà verrouillé.
 
@@ -131,10 +132,6 @@ Comprendre les messages de refus
 **This record is used by a locked document…**
    Le client ou le produit est référencé par un document finalisé. Créez une
    nouvelle fiche ou dupliquez le produit pour vos changements futurs.
-
-**Company details are used by a locked document…**
-   Les informations de l'émetteur sont protégées. Utilisez une nouvelle
-   configuration d'entreprise pour changer cette identité.
 
 **This record is still referenced by another document.**
    Une suppression est refusée parce qu'un produit, client ou devis reste

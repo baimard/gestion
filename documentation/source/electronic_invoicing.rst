@@ -88,18 +88,15 @@ Lien de paiement Qonto
 ----------------------
 
 Depuis la fiche ou le menu d'actions de la liste des factures, ouvrez **Lien
-de paiement Qonto**. Gestion réutilise la facture France finalisée déjà importée
-par son connecteur. La facture doit être impayée dans Qonto, et le prestataire
-de paiement doit y être activé. Cliquez sur **Créer le lien de paiement**,
-puis copiez le lien actif pour le transmettre à votre client.
+de paiement Qonto**. Pour une facture France finalisée déjà importée par
+Gestion, collez le lien de paiement créé pour cette facture depuis Qonto,
+puis cliquez sur **Enregistrer**. Le lien peut ensuite être copié depuis la
+fiche et la liste des factures. Pour le retirer de Gestion, videz le champ
+et enregistrez.
 
-La création du lien et l'envoi électronique sont deux actions distinctes.
-Le montant TTC et la devise doivent correspondre à la facture importée.
-Le bouton d'actualisation affiche l'état donné par Qonto. Un lien expiré,
-annulé ou payé est consultable sans proposer sa copie ou son renouvellement.
-
-Si Qonto ne confirme pas la création, actualisez pour retrouver le lien déjà
-créé. Si la réponse reste incertaine, vérifiez le lien dans Qonto.
+L'activation du prestataire de paiement, la création du lien et le suivi de
+son état se font dans Qonto. Vérifiez le lien et le montant dans Qonto avant
+de le partager, en particulier après un paiement ou une annulation.
 
 Suggestions de rapprochement
 ----------------------------

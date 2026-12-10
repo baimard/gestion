@@ -34,8 +34,7 @@ final class QontoApi {
             if ($status === 204) return [];
             throw new \RuntimeException('Qonto HTTP ' . $status, $status);
         }
-        $expectedStatus = $path === 'payment_links' && $post !== null ? 201 : 200;
-        if ($status !== $expectedStatus) throw new \RuntimeException('Qonto HTTP ' . $status, $status);
+        if ($status !== 200) throw new \RuntimeException('Qonto HTTP ' . $status, $status);
         $data = json_decode($body, true);
         if (!is_array($data)) throw new \RuntimeException('Invalid Qonto response.');
         return $data;

@@ -140,7 +140,7 @@ final class GlobalBackup {
         [$layout, $tag] = $next();
         $current = $this->layout();
         $beforePaymentLinks = $current;
-        $beforePaymentLinks['qonto_delivery'] = array_values(array_diff($current['qonto_delivery'], ['payment_link_id', 'payment_link_pending']));
+        $beforePaymentLinks['qonto_delivery'] = array_values(array_diff($current['qonto_delivery'], ['payment_link_url']));
         $version401 = $beforePaymentLinks;
         unset($version401['logo_archive']);
         $version401['devis'] = array_values(array_diff($current['devis'], ['sender_snapshot', 'template_snapshot', 'logo_snapshot']));

@@ -34,7 +34,7 @@ class QontoTest extends TestCase {
 
     private function database(): IDBConnection {
         $pdo = new \PDO('sqlite::memory:');
-        $pdo->exec('CREATE TABLE gestion_qonto_delivery(company INTEGER, invoice INTEGER, account_hash TEXT, marker TEXT, remote_id TEXT, accepted INTEGER DEFAULT 0, payment_link_pending INTEGER DEFAULT 0, payment_link_id TEXT, PRIMARY KEY(company,invoice))');
+        $pdo->exec('CREATE TABLE gestion_qonto_delivery(company INTEGER, invoice INTEGER, account_hash TEXT, marker TEXT, remote_id TEXT, accepted INTEGER DEFAULT 0, payment_link_url TEXT, PRIMARY KEY(company,invoice))');
         $exec = function ($sql, $params) use ($pdo) {
             $s = $pdo->prepare(str_replace('*PREFIX*', '', $sql));
             $s->execute($params);
@@ -50,61 +50,30 @@ class QontoTest extends TestCase {
         return $db;
     }
 
-    /** @dataProvider paymentLinkOutcomes */
-    public function testPaymentLinkCreationAndRecovery(string $outcome): void {
-        $posts = 0;
-        $visible = false;
-        $link = ['id' => self::OTHER, 'invoice_id' => self::ID, 'resource_type' => 'Invoice',
-            'status' => 'open', 'url' => 'https://pay.qonto.com/link', 'amount' => ['value' => '120.00', 'currency' => 'EUR']];
-        $api = $this->api(function ($method, $path, $options) use (&$posts, &$visible, $link, $outcome) {
-            if ($path === 'client_invoices/' . self::ID) return [200, ['client_invoice' => [
-                'id' => self::ID, 'number' => 'F01', 'status' => 'unpaid', 'amount_paid' => ['value' => '0.00'],
-                'total_amount' => ['currency' => 'EUR'], 'total_amount_cents' => 12000,
-            ]]];
-            if ($path === 'payment_links/' . self::OTHER) return [200, $link];
-            if (str_starts_with($path, 'payment_links?page=')) {
-                return [200, ['payment_links' => $visible ? [$link] : [], 'meta' => ['next_page' => null]]];
-            }
-            if ($path === 'payment_links/connections') return [200, ['status' => $outcome === 'disabled' ? 'disabled' : 'enabled']];
-            if (str_starts_with($path, 'payment_links/payment_methods?')) {
-                return [200, ['payment_link_payment_methods' => [['name' => 'credit_card', 'enabled' => true], ['name' => 'ideal', 'enabled' => false]]]];
-            }
-            self::assertSame('payment_links', $path);
-            self::assertSame('post', $method);
-            self::assertSame(['invoice_id' => self::ID, 'invoice_number' => 'F01', 'debitor_name' => 'Test company',
-                'amount' => $link['amount'], 'potential_payment_methods' => ['credit_card']], $options['json']['payment_link']);
-            $posts++;
-            if ($outcome === 'timeout') throw new \RuntimeException('timeout');
-            return [201, ['payment_link' => $link]];
-        });
+    public function testPaymentLinkCanBeStoredAndCopiedOnlyForTrackedCompanyAndOrganization(): void {
         $db = $this->database();
         $db->executeStatement('INSERT INTO *PREFIX*gestion_qonto_delivery (company,invoice,remote_id,account_hash,marker) VALUES (?,?,?,?,?)',
             [2, 4, self::ID, hash('sha256', self::CONFIG['login']), 'fixture']);
         $data = $this->createMock(DataService::class);
-        $data->method('getOneFacture')->willReturn('[{"locked":1,"billing_mode":"france","num":"F01","id_devis":8,"entreprise":"Test company"}]');
-        $data->method('getConfiguration')->willReturn('[{"devise":"EUR"}]');
-        $data->method('getProduitsById')->willReturn('[{"quantite":1,"prix_unitaire":100,"vat":20}]');
-        $service = new QontoPaymentLinks($db, $data, new FacturXService(), $api);
-        self::assertSame('requires_import', $service->forInvoice(self::CONFIG, 3, 4, true)['status']);
-        self::assertSame('available', $service->forInvoice(self::CONFIG, 2, 4, false)['status']);
-        $first = $service->forInvoice(self::CONFIG, 2, 4, true);
-        if ($outcome === 'disabled') {
-            self::assertSame('provider_not_enabled', $first['status']);
-            self::assertSame(0, $posts);
-            return;
+        $data->method('getOneFacture')->willReturn('[{"locked":1,"billing_mode":"france"}]');
+        $service = new QontoPaymentLinks($db, $data);
+        $url = 'https://pay.qonto.com/' . self::OTHER;
+        self::assertSame('requires_import', $service->forInvoice(self::CONFIG, 3, 4, $url)['status']);
+        self::assertNull($service->forInvoice(self::CONFIG, 2, 4)['url']);
+        self::assertSame($url, $service->forInvoice(self::CONFIG, 2, 4, $url)['url']);
+        self::assertSame($url, $service->forInvoice(self::CONFIG, 2, 4)['url']);
+        foreach (['https://example.test/' . self::OTHER, 'https://pay.qonto.com@elsewhere.test/' . self::OTHER,
+            'https://pay.qonto.com/invoices/' . self::OTHER] as $invalid) {
+            try {
+                $service->forInvoice(self::CONFIG, 2, 4, $invalid);
+                self::fail('A URL outside the Qonto payment-link format was accepted.');
+            } catch (\InvalidArgumentException $expected) {
+                self::assertSame($url, $service->forInvoice(self::CONFIG, 2, 4)['url']);
+            }
         }
-        if ($outcome === 'timeout') {
-            self::assertSame('awaiting_confirmation', $first['status']);
-            self::assertSame('awaiting_confirmation', $service->forInvoice(self::CONFIG, 2, 4, true)['status']);
-            $visible = true;
-        }
-        self::assertSame($link['url'], $service->forInvoice(self::CONFIG, 2, 4, false)['url']);
-        self::assertSame($link['url'], $service->forInvoice(self::CONFIG, 2, 4, true)['url']);
-        self::assertSame(1, $posts);
-    }
-
-    public static function paymentLinkOutcomes(): array {
-        return [['success'], ['timeout'], ['disabled']];
+        self::assertNull($service->forInvoice(self::CONFIG, 2, 4, '')['url']);
+        $this->expectException(\DomainException::class);
+        $service->forInvoice(array_replace(self::CONFIG, ['login' => 'different-account']), 2, 4);
     }
 
     public function testSuggestionRequiresSettledCreditAndExactAmountAndCurrency(): void {

@@ -47,12 +47,12 @@ class QontoController extends Controller {
 
     #[NoAdminRequired, UseSession]
     public function paymentLink(int $company, int $invoice): DataResponse {
-        return $this->respond($company, fn($config) => $this->payments->forInvoice($config, $company, $invoice, false));
+        return $this->respond($company, fn($config) => $this->payments->forInvoice($config, $company, $invoice));
     }
 
     #[NoAdminRequired, UseSession]
-    public function createPaymentLink(int $company, int $invoice): DataResponse {
-        return $this->respond($company, fn($config) => $this->payments->forInvoice($config, $company, $invoice, true));
+    public function savePaymentLink(int $company, int $invoice, string $url): DataResponse {
+        return $this->respond($company, fn($config) => $this->payments->forInvoice($config, $company, $invoice, $url));
     }
 
     #[NoAdminRequired, UseSession]

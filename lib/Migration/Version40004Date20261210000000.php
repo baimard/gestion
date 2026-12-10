@@ -13,8 +13,7 @@ class Version40004Date20261210000000 extends SimpleMigrationStep {
     public function changeSchema(IOutput $output, Closure $schemaClosure, array $options): ?ISchemaWrapper {
         $schema = $schemaClosure();
         $table = $schema->getTable('gestion_qonto_delivery');
-        $table->addColumn('payment_link_id', 'string', ['length' => 36, 'notnull' => false]);
-        $table->addColumn('payment_link_pending', 'integer', ['default' => 0]);
+        $table->addColumn('payment_link_url', 'string', ['length' => 1024, 'notnull' => false]);
         return $schema;
     }
 }

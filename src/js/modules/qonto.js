@@ -45,9 +45,9 @@ const statusLabels = new Map(Object.entries({
 }));
 const label = code => statusLabels.has(code) ? statusLabels.get(code)() : code;
 
-async function request(company, action, params = {}) {
+async function request(company, action, params = {}, save = false) {
     const url = OC.generateUrl('/apps/gestion/qonto/' + encodeURIComponent(company) + '/' + action);
-    const write = ['send', 'link', 'payment-link-create'].includes(action);
+    const write = save || action === 'send' || action === 'link';
     const response = await fetch(write ? url : url + '?' + new URLSearchParams(params), {
         method: write ? 'POST' : 'GET', headers: csrfHeaders({ Accept: 'application/json', 'Content-Type': 'application/json' }), cache: 'no-store',
         ...(write ? {body: JSON.stringify(params)} : {}),
@@ -104,21 +104,6 @@ function eventHistory(events) {
     return history;
 }
 
-const paymentStatus = {
-    requires_import: () => t('gestion', 'The finalized invoice must first be imported into Qonto through Gestion.'),
-    available: () => t('gestion', 'Create or retrieve the Qonto payment link for this invoice.'),
-    awaiting_confirmation: () => t('gestion', 'Qonto has not confirmed the link yet. Refresh to check its status.'),
-    invoice_not_payable: () => t('gestion', 'Only unpaid Qonto invoices without a partial payment qualify.'),
-    invoice_data_mismatch: () => t('gestion', 'Check the customer, amount and currency of this invoice in Qonto.'),
-    provider_not_enabled: () => t('gestion', 'Enable the payment links provider in Qonto.'),
-    no_payment_methods: () => t('gestion', 'Qonto returned no payment methods for this amount and currency.'),
-    open: () => t('gestion', 'Payment link open'),
-    paid: () => t('gestion', 'Paid'),
-    expired: () => t('gestion', 'Expired'),
-    canceled: () => t('gestion', 'Canceled'),
-    processing: () => t('gestion', 'Processing'),
-};
-
 function openPaymentLink(company, invoice) {
     const dialog = document.createElement('dialog');
     dialog.className = 'gestion-bank-detail';
@@ -128,46 +113,58 @@ function openPaymentLink(company, invoice) {
     const header = document.createElement('header');
     header.append(title);
     button(header, t('gestion', 'Close'), () => dialog.close(), header);
-    const output = document.createElement('output');
-    output.setAttribute('aria-live', 'polite');
-    const actions = document.createElement('div');
-    actions.className = 'gestion-card-actions';
     const content = document.createElement('div');
     content.dataset.detail = '';
-    content.append(output, actions);
+    const output = document.createElement('output');
+    output.setAttribute('aria-live', 'polite');
+    output.textContent = t('gestion', 'Loading records …');
+    content.append(output);
     dialog.append(header, content);
     document.body.append(dialog);
     dialog.addEventListener('close', () => dialog.remove(), {once: true});
-
-    const load = async (operation, canCreate = false) => {
-        actions.replaceChildren();
-        output.textContent = t('gestion', 'Loading records …');
-        try {
-            const data = await request(company, operation, {invoice});
-            if (!dialog.open) return;
-            output.textContent = Object.hasOwn(paymentStatus, data.status)
-                ? paymentStatus[data.status]() : t('gestion', 'Qonto request failed.');
-            canCreate = ['available', 'provider_not_enabled', 'no_payment_methods', 'invoice_data_mismatch'].includes(data.status);
-            if (data.url && data.status === 'open') {
-                const url = document.createElement('input');
-                url.type = 'url';
-                url.readOnly = true;
-                url.value = data.url;
-                url.setAttribute('aria-label', title.textContent);
-                url.addEventListener('focus', () => url.select());
-                actions.append(url);
-                button(actions, t('gestion', 'Copy link'), async () => {
-                    await navigator.clipboard.writeText(url.value);
-                    output.textContent = t('gestion', 'Link copied');
-                }, output);
-            }
-        } catch (error) { output.textContent = error.message; }
-        if (!dialog.open) return;
-        if (canCreate) button(actions, t('gestion', 'Create payment link'), () => load('payment-link-create', true), output);
-        button(actions, t('gestion', 'Refresh Qonto status'), () => load('payment-link'), output);
-    };
     dialog.showModal();
-    load('payment-link');
+
+    request(company, 'payment-link', {invoice}).then(data => {
+        if (!dialog.open) return;
+        if (data.status === 'requires_import') {
+            output.textContent = t('gestion', 'The finalized invoice must first be imported into Qonto through Gestion.');
+            return;
+        }
+        output.textContent = t('gestion', 'Paste the payment link created in Qonto for this invoice.');
+        const label = document.createElement('label');
+        label.textContent = title.textContent;
+        const url = document.createElement('input');
+        url.type = 'url';
+        url.maxLength = 1024;
+        url.value = data.url || '';
+        label.append(url);
+        content.append(label);
+        const actions = document.createElement('div');
+        actions.className = 'gestion-card-actions';
+        content.append(actions);
+        const copyActions = document.createElement('span');
+        let saved = data.url;
+        const syncCopy = () => { copyActions.hidden = !saved || url.value.trim() !== saved; };
+        button(actions, t('gestion', 'Save'), async () => {
+            if (!url.reportValidity()) return;
+            url.readOnly = true;
+            try {
+                const result = await request(company, 'payment-link', {invoice, url: url.value}, true);
+                saved = result.url;
+                url.value = saved || '';
+                syncCopy();
+                output.textContent = saved ? t('gestion', 'Payment link saved') : t('gestion', 'Payment link removed');
+            } finally { url.readOnly = false; }
+        }, output);
+        button(copyActions, t('gestion', 'Copy link'), async () => {
+            url.select();
+            await navigator.clipboard.writeText(saved);
+            output.textContent = t('gestion', 'Link copied');
+        }, output);
+        url.addEventListener('input', syncCopy);
+        actions.append(copyActions);
+        syncCopy();
+    }).catch(error => { output.textContent = error.message; });
 }
 
 export function bindQontoInvoiceList(table) {

@@ -83,3 +83,34 @@ de paiement de la facture reste géré séparément.
 compte et le mois choisis. Le mois en cours peut ne pas avoir de relevé.
 La sauvegarde globale chiffrée inclut les associations bancaires. L’export
 portable d’une entreprise ne transporte pas ses associations bancaires.
+
+Lien de paiement Qonto
+----------------------
+
+Depuis la fiche ou le menu d'actions de la liste des factures, ouvrez **Lien
+de paiement Qonto**. Gestion réutilise la facture France finalisée déjà importée
+par son connecteur. La facture doit être impayée dans Qonto, et le prestataire
+de paiement doit y être activé. Cliquez sur **Créer le lien de paiement**,
+puis copiez le lien actif pour le transmettre à votre client.
+
+La création du lien et l'envoi électronique sont deux actions distinctes.
+Le montant TTC et la devise doivent correspondre à la facture importée.
+Le bouton d'actualisation affiche l'état donné par Qonto. Un lien expiré,
+annulé ou payé est consultable sans proposer sa copie ou son renouvellement.
+
+Si Qonto ne confirme pas la création, actualisez pour retrouver le lien déjà
+créé. Si la réponse reste incertaine, vérifiez le lien dans Qonto.
+
+Suggestions de rapprochement
+----------------------------
+
+Dans le détail d'un crédit comptabilisé, Gestion peut proposer jusqu'à cinq
+factures France finalisées, émises dans les 120 jours précédant le mouvement.
+Les suggestions examinent les 50 factures récentes non associées. Le montant
+TTC et la devise doivent correspondre exactement. Un numéro de facture
+présent dans la référence bancaire ou le libellé remonte en tête.
+
+Sélectionnez une proposition et cliquez sur **Associer la facture** pour
+confirmer. La recherche manuelle reste disponible pour les versements
+partiels, les factures plus anciennes et les autres cas. L'association est
+enregistrée dans Gestion, où vous gérez aussi l'état du paiement.

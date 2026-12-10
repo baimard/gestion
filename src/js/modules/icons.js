@@ -14,6 +14,7 @@ const paths = {
     content_copy: 'M8 8h13v13H8zM16 3H3v13',
     download: 'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4',
     mail: 'M3 5h18v14H3zm0 0 9 7 9-7',
+    link: 'M10 13a4 4 0 0 0 6 1l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6-1l-4 4a4 4 0 0 0 6 6l2-2',
     open_in_new: 'M14 3h7v7M21 3 10 14M10 3H3v18h18v-7',
     receipt_long: 'M5 3h14v18l-3-2-4 2-4-2-3 2zM8 8h8M8 12h8M8 16h5',
     data_object: 'M8 3H5v6l-2 3 2 3v6h3M16 3h3v6l2 3-2 3v6h-3',

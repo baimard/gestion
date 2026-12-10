@@ -25,6 +25,28 @@ class WorkspaceTest extends TestCase {
     }
     protected function tearDown(): void { $this->connection->rollBack(); }
 
+    public function testBankMatchCandidatesExcludeOtherCompaniesDraftsAndExistingLinks(): void {
+        $other = (int)$this->db->createCompany($this->owner . '-other', 'france');
+        $this->db->setBillingMode($this->company, $this->owner, 'france', 'both');
+        $invoices = [];
+        foreach ([$this->company, $other] as $company) {
+            $this->db->insertDevis($company);
+            $quote = (int)json_decode($this->db->getDevis($company), true)[0]['id'];
+            $invoices[$company] = (int)$this->db->insertFacture($company, $quote)['id'];
+            $this->db->lockDocument('facture', $invoices[$company], $company);
+            $this->db->insertFacture($company, $quote);
+        }
+        $today = (new \DateTimeImmutable())->format('Y-m-d');
+        self::assertSame([$invoices[$this->company]], array_map('intval', array_column(
+            $this->db->bankMatchCandidates($this->company, $today, $today), 'id'
+        )));
+        $this->connection->executeStatement(
+            'INSERT INTO *PREFIX*gestion_bank_link (id_configuration, scope_hash, movement, invoice) VALUES (?, ?, ?, ?)',
+            [$this->company, str_repeat('a', 64), '00000000-0000-4000-8000-000000000001', $invoices[$this->company]]
+        );
+        self::assertSame([], $this->db->bankMatchCandidates($this->company, $today, $today));
+    }
+
     public function testNavigationCountsAreScopedToOneCompany(): void {
         $other = (int)$this->db->createCompany($this->owner . '-other');
         $this->db->insertClient($other);

@@ -6,6 +6,8 @@ use OCA\Gestion\Service\ElectronicInvoiceProviderService;
 use OCA\Gestion\Service\QontoApi;
 use OCA\Gestion\Db\Bdd;
 use OCA\Gestion\Service\QontoDelivery;
+use OCA\Gestion\Service\QontoPaymentLinks;
+use OCA\Gestion\Service\BankMatchSuggestions;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\UseSession;
@@ -14,7 +16,8 @@ use OCP\IRequest;
 
 class QontoController extends Controller {
     public function __construct(string $AppName, IRequest $request, private ElectronicInvoiceProviderService $providers,
-        private QontoApi $api, private QontoDelivery $delivery, private Bdd $db) {
+        private QontoApi $api, private QontoDelivery $delivery, private Bdd $db,
+        private QontoPaymentLinks $payments, private BankMatchSuggestions $matches) {
         parent::__construct($AppName, $request);
     }
 
@@ -40,6 +43,16 @@ class QontoController extends Controller {
     #[NoAdminRequired, UseSession]
     public function status(int $company, int $invoice): DataResponse {
         return $this->respond($company, fn($c) => $this->delivery->process($c, $company, $invoice, false));
+    }
+
+    #[NoAdminRequired, UseSession]
+    public function paymentLink(int $company, int $invoice): DataResponse {
+        return $this->respond($company, fn($config) => $this->payments->forInvoice($config, $company, $invoice, false));
+    }
+
+    #[NoAdminRequired, UseSession]
+    public function createPaymentLink(int $company, int $invoice): DataResponse {
+        return $this->respond($company, fn($config) => $this->payments->forInvoice($config, $company, $invoice, true));
     }
 
     #[NoAdminRequired, UseSession]
@@ -72,7 +85,11 @@ class QontoController extends Controller {
         return $this->respond($company, function ($c) use ($company,$account,$movement) {
             $details = $this->api->transaction($c, $account, $movement, true);
             $links = $this->db->bankLinks($company, QontoApi::accountScope($c['login'], $account), [$movement]);
-            return $details + ['invoice'=>$links[$movement] ?? null];
+            return [
+                'attachments' => $details['attachments'], 'vat' => $details['vat'], 'currency' => $details['currency'],
+                'invoice' => $links[$movement] ?? null,
+                'suggestions' => isset($links[$movement]) ? [] : $this->matches->forCredit($company, $details),
+            ];
         });
     }
 

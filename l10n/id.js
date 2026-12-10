@@ -2,6 +2,7 @@ OC.L10N.register(
     "gestion",
     {
     "New" : "Baru",
+    "User not found" : "Pengguna tidak ditemukan",
     "Header logo" : "Logo header",
     "Comment" : "Komentar",
     "Legal notice" : "Pemberitahuan hukum",
@@ -68,7 +69,6 @@ OC.L10N.register(
     "Remove" : "Hapus",
     "ID" : "ID",
     "Version" : "Versi",
-    "Apply" : "Terapkan",
     "Reference" : "Referensi",
     "Date:" : "Tanggal:",
     "Signature:" : "Tanda tangan:",
@@ -76,6 +76,7 @@ OC.L10N.register(
     "Global" : "Global",
     "Issuer" : "Penerbit",
     "Recipient" : "Penerima",
+    "Apply" : "Terapkan",
     "Address" : "Alamat",
     "Blocks" : "Blok",
     "Required" : "Wajib",

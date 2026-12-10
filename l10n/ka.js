@@ -2,6 +2,7 @@ OC.L10N.register(
     "gestion",
     {
     "New" : "New",
+    "User not found" : "User not found",
     "Header logo" : "Header logo",
     "Comment" : "Comment",
     "Legal notice" : "Legal notice",

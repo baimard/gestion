@@ -2,6 +2,7 @@ OC.L10N.register(
     "gestion",
     {
     "New" : "Nova",
+    "User not found" : "Netrovita uzanto",
     "Header logo" : "Paĝokapa emblemo",
     "Comment" : "Komento",
     "Legal notice" : "Leĝa regularo",
@@ -37,12 +38,12 @@ OC.L10N.register(
     "Email" : "Retpoŝtadreso",
     "ID" : "Identigilo",
     "Version" : "Versio",
-    "Apply" : "Validigi",
     "Date:" : "Dato:",
     "Signature:" : "Subskribo:",
     "France" : "Francujo",
     "Global" : "Monda",
     "Recipient" : "Ricevonto",
+    "Apply" : "Validigi",
     "Address" : "Adreso",
     "Required" : "Nepra",
     "Visible" : "Videbla",
@@ -74,6 +75,7 @@ OC.L10N.register(
     "Mail" : "Retpoŝtilo",
     "Loading …" : "Ŝargas …",
     "Bank" : "Banko",
-    "About" : "Pri"
+    "About" : "Pri",
+    "Back" : "Reen"
 },
 "nplurals=2; plural=(n != 1);");

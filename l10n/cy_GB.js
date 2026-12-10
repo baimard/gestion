@@ -2,6 +2,7 @@ OC.L10N.register(
     "gestion",
     {
     "New" : "Newydd",
+    "User not found" : "Defnyddiwr heb ei ganfod",
     "Comment" : "Sylw",
     "Cancel" : "Diddymu",
     "Choose" : "Dewisa",

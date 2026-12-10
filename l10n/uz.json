@@ -1,5 +1,6 @@
 { "translations": {
     "New" : "New",
+    "User not found" : "Foydalanuvchi topilmadi",
     "Comment" : "Izoh",
     "Search contacts" : "Kontaktlarni qidirish",
     "Cancel" : "Bekor qilish",
@@ -38,10 +39,10 @@
     "Add" : "Add",
     "Remove" : "O'chirish",
     "Version" : "Versiya",
-    "Apply" : "Qo'llash",
     "Date:" : "Sana:",
     "France" : "Fransiya",
     "Global" : "Global",
+    "Apply" : "Qo'llash",
     "Address" : "Address",
     "Move up" : "Yuqoriga ko'chirish",
     "Move down" : "Pastga ko'chirish",

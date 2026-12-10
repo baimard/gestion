@@ -1,5 +1,6 @@
 { "translations": {
     "New" : "Baru",
+    "User not found" : "Pengguna tidak ditemukan",
     "Header logo" : "Logo header",
     "Comment" : "Komentar",
     "Legal notice" : "Pemberitahuan hukum",
@@ -66,7 +67,6 @@
     "Remove" : "Hapus",
     "ID" : "ID",
     "Version" : "Versi",
-    "Apply" : "Terapkan",
     "Reference" : "Referensi",
     "Date:" : "Tanggal:",
     "Signature:" : "Tanda tangan:",
@@ -74,6 +74,7 @@
     "Global" : "Global",
     "Issuer" : "Penerbit",
     "Recipient" : "Penerima",
+    "Apply" : "Terapkan",
     "Address" : "Alamat",
     "Blocks" : "Blok",
     "Required" : "Wajib",

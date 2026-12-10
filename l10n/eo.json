@@ -1,5 +1,6 @@
 { "translations": {
     "New" : "Nova",
+    "User not found" : "Netrovita uzanto",
     "Header logo" : "Paĝokapa emblemo",
     "Comment" : "Komento",
     "Legal notice" : "Leĝa regularo",
@@ -35,12 +36,12 @@
     "Email" : "Retpoŝtadreso",
     "ID" : "Identigilo",
     "Version" : "Versio",
-    "Apply" : "Validigi",
     "Date:" : "Dato:",
     "Signature:" : "Subskribo:",
     "France" : "Francujo",
     "Global" : "Monda",
     "Recipient" : "Ricevonto",
+    "Apply" : "Validigi",
     "Address" : "Adreso",
     "Required" : "Nepra",
     "Visible" : "Videbla",
@@ -72,6 +73,7 @@
     "Mail" : "Retpoŝtilo",
     "Loading …" : "Ŝargas …",
     "Bank" : "Banko",
-    "About" : "Pri"
+    "About" : "Pri",
+    "Back" : "Reen"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

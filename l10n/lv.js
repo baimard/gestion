@@ -2,6 +2,7 @@ OC.L10N.register(
     "gestion",
     {
     "New" : "Jauns",
+    "User not found" : "Lietotājs nav atrasts",
     "Comment" : "Piebilde",
     "Cancel" : "Atcelt",
     "Choose" : "Izvēlēties",
@@ -45,13 +46,13 @@ OC.L10N.register(
     "Add" : "Pievienot",
     "Remove" : "Noņemt",
     "Version" : "Versija",
-    "Apply" : "Apstiprināt",
     "Date:" : "Datums:",
     "Signature:" : "Paraksts:",
     "France" : "Francija",
     "Global" : "Globāli",
     "Issuer" : "Izdevējs",
     "Recipient" : "Saņēmējs",
+    "Apply" : "Apstiprināt",
     "Address" : "Adrese",
     "Required" : "Nepieciešams",
     "Visible" : "Redzams",
@@ -84,6 +85,7 @@ OC.L10N.register(
     "Mail" : "E-pasts",
     "Loading …" : "Ielādē…",
     "Bank" : "Banka",
-    "About" : "Par"
+    "About" : "Par",
+    "Back" : "Atpakaļ"
 },
 "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);");

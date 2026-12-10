@@ -2,6 +2,7 @@ OC.L10N.register(
     "gestion",
     {
     "New" : "Nýtt",
+    "User not found" : "Notandi fannst ekki",
     "Header logo" : "Táknmerki í haus",
     "Comment" : "Athugasemd",
     "Legal notice" : "Lagaleg atriði",
@@ -59,7 +60,6 @@ OC.L10N.register(
     "Remove" : "Fjarlægja",
     "ID" : "ID",
     "Version" : "Útgáfa",
-    "Apply" : "Virkja",
     "Quantity" : "Magn",
     "Date:" : "Dagsetning:",
     "Signature:" : "Undirskrift",
@@ -67,6 +67,7 @@ OC.L10N.register(
     "Global" : "Víðvært",
     "Issuer" : "Útgefandi",
     "Recipient" : "Viðtakandi",
+    "Apply" : "Virkja",
     "Address" : "Vistfang",
     "Blocks" : "Blokkir",
     "Required" : "þetta þarf",

@@ -117,7 +117,8 @@ final class QontoApi {
 
     public function transactions(array $config, string $account, string $from, string $to, int $page, string $status = 'completed'): array {
         $this->requireAccount($config, $account);
-        if (!in_array($status, ['completed','pending','declined','reversed'], true)) throw new \InvalidArgumentException('Invalid status.');
+        $statuses = ['completed', 'pending', 'declined', 'reversed'];
+        if ($status !== 'all' && !in_array($status, $statuses, true)) throw new \InvalidArgumentException('Invalid status.');
         $dateField = $status === 'completed' ? 'settled_at' : 'emitted_at';
         foreach ([$from, $to] as $date) {
             $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $date);
@@ -125,7 +126,8 @@ final class QontoApi {
         }
         if ($from > $to) throw new \InvalidArgumentException('Invalid date interval.');
         $data = $this->request($config, 'transactions', [
-            'bank_account_id' => $account, 'status[]' => $status, $dateField . '_from' => $from . 'T00:00:00Z',
+            'bank_account_id' => $account, 'status' => $status === 'all' ? $statuses : [$status],
+            'sort_by' => $dateField . ':desc', $dateField . '_from' => $from . 'T00:00:00Z',
             $dateField . '_to' => $to . 'T23:59:59.999999Z', 'page' => max(1, $page), 'per_page' => 25,
         ]);
         $items = [];

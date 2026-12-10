@@ -156,9 +156,9 @@ export async function initializeQontoPage() {
     const call = (operation, params) => request(panel.dataset.company, operation, params);
     const suppliers = action === 'suppliers';
     const statements = action === 'statements';
-    const values = item => statements ? [item.period, item.name] : suppliers
+    const values = (item, status) => statements ? [item.period, item.name] : suppliers
         ? [item.supplier, item.number, label(item.status), item.network ? t('gestion', 'Received via e-invoicing') : t('gestion', 'Other source')]
-        : [(item.status === 'completed' ? item.settled_at : item.emitted_at || item.settled_at)?.slice(0, 10), item.label, label(item.side), item.amount, label(item.status)];
+        : [(status !== 'all' && item.status === 'completed' ? item.settled_at : item.emitted_at || item.settled_at)?.slice(0, 10), item.label, label(item.side), item.amount, label(item.status)];
     let revision = 0;
     let currentQuery;
     async function list(params, page = 1, allItems = null) {
@@ -181,7 +181,7 @@ export async function initializeQontoPage() {
                         next = Number(part.next);
                     }
                 }
-                const sorted = allItems.map(item => ({item, key: values(item)[column] ?? ''}));
+                const sorted = allItems.map(item => ({item, key: values(item, params.status)[column] ?? ''}));
                 sorted.sort((a, b) => compareValues(a.key, b.key) * (direction === 'desc' ? -1 : 1));
                 const end = page * 25;
                 data = {items: sorted.slice(end - 25, end).map(entry => entry.item), next: end < sorted.length ? page + 1 : null};
@@ -211,7 +211,7 @@ export async function initializeQontoPage() {
             const body = table.createTBody();
             for (const item of data.items) {
                 const row = body.insertRow();
-                const cells = values(item);
+                const cells = values(item, params.status);
                 if (action === 'transactions') cells[3] = [item.amount, item.currency].join(' ');
                 for (const value of cells) row.insertCell().textContent = value ?? '';
                 if (statements) {

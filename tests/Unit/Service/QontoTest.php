@@ -212,6 +212,26 @@ class QontoTest extends TestCase {
         $api->transactions(self::CONFIG + ['bank_read'=>true], self::ID, '2026-12-01', '2026-12-05', 2);
     }
 
+    public function testAllTransactionsUseEveryStatusAndOneDateRange(): void {
+        $api = $this->api(function ($method, $path) {
+            if ($path === 'organization') return [200, ['organization' => ['bank_accounts' => [['id' => self::ID]]]]];
+            parse_str(parse_url($path, PHP_URL_QUERY), $query);
+            self::assertSame(['completed', 'pending', 'declined', 'reversed'], $query['status']);
+            self::assertSame(self::ID, $query['bank_account_id']);
+            self::assertSame('2024-02-01T00:00:00Z', $query['emitted_at_from']);
+            self::assertSame('2024-02-29T23:59:59.999999Z', $query['emitted_at_to']);
+            self::assertSame('emitted_at:desc', $query['sort_by']);
+            self::assertSame('2', $query['page']);
+            return [200, ['transactions' => [
+                ['bank_account_id' => self::ID, 'status' => 'pending'],
+                ['bank_account_id' => self::ID, 'status' => 'completed'],
+            ], 'meta' => ['next_page' => 3]]];
+        });
+        $result = $api->transactions(self::CONFIG + ['bank_read' => true], self::ID, '2024-02-01', '2024-02-29', 2, 'all');
+        self::assertSame(['pending', 'completed'], array_column($result['items'], 'status'));
+        self::assertSame(3, $result['next']);
+    }
+
     public function testBankDetailAndStatementsUseOnlyScopedReads(): void {
         $api = $this->api(function ($method, $path) {
             self::assertSame('get', $method);

@@ -26,7 +26,8 @@ $title = $statements ? $l->t('Bank statements') : ($bank ? $l->t('Bank transacti
                     <label><?php p($l->t('Month')); ?> <input required type="month" name="month"></label>
                     <?php if (!$statements): ?>
                         <label><?php p($l->t('Status')); ?> <select name="status">
-                            <option value="completed"><?php p($l->t('Completed')); ?></option>
+                            <option value="all"><?php p($l->t('All')); ?></option>
+                            <option value="completed" selected><?php p($l->t('Completed')); ?></option>
                             <option value="pending"><?php p($l->t('Pending')); ?></option>
                             <option value="declined"><?php p($l->t('Declined')); ?></option>
                             <option value="reversed"><?php p($l->t('Reversed')); ?></option>

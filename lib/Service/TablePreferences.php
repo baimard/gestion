@@ -45,7 +45,7 @@ final class TablePreferences {
             if (isset($state['month']) && is_string($state['month']) && ($state['month'] === 'current' || preg_match('/^\d{4}-(0[1-9]|1[0-2])$/D', $state['month']))) $clean['month'] = $state['month'];
             if (isset($state['account']) && is_string($state['account']) && strlen($state['account']) <= 64) $clean['account'] = $state['account'];
         }
-        if ($name === 'transactions' && in_array($state['status'] ?? null, ['completed','pending','declined','reversed'], true)) $clean['status'] = $state['status'];
+        if ($name === 'transactions' && in_array($state['status'] ?? null, ['all','completed','pending','declined','reversed'], true)) $clean['status'] = $state['status'];
         $this->config->setUserValue($this->UserId, 'gestion', $this->prefix($company, $mode) . $name, json_encode($clean, JSON_THROW_ON_ERROR));
     }
 }

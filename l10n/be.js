@@ -2,6 +2,7 @@ OC.L10N.register(
     "gestion",
     {
     "New" : "Новы",
+    "User not found" : "Карыстальнік не знойдзены",
     "Comment" : "Каментарый",
     "Search contacts" : "Пошук кантактаў",
     "Cancel" : "Скасаваць",

@@ -6,6 +6,7 @@ OC.L10N.register(
     "EUR" : "Евро",
     "INVOICE" : "ФАКТУРА",
     "Gestion" : "Gestion",
+    "User not found" : "Потребителят не е намерен ",
     "Header logo" : "Главно лого",
     "Comment" : "Коментар",
     "Products" : "Продукти",

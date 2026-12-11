@@ -353,6 +353,7 @@ OC.L10N.register(
     "Region" : "Eskualdea",
     "Category" : "Kategoria",
     "Header" : "Goiburua",
+    "Current month" : "Uneko hilabetea",
     "Contact name" : "Kontaktuaren izena",
     "Statistics" : "Estatistikak",
     "Monthly turnover without VAT" : "Hileko fakturazioa BEZik gabe",

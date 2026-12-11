@@ -2,6 +2,7 @@ OC.L10N.register(
     "gestion",
     {
     "New" : "Nuevu",
+    "User not found" : "Nun s'atopó l'usuariu",
     "Header logo" : "Logotipu de la testera",
     "Comment" : "Comentariu",
     "Products" : "Productor",

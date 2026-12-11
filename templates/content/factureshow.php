@@ -15,6 +15,7 @@
                 <span id="qonto-delivery" data-company="<?php p($_['CurrentCompany']); ?>" data-invoice="<?php p($_['facture'][0]->id); ?>">
                     <button type="button" data-action="send"><?php p($l->t('Send via Qonto')); ?></button>
                     <button type="button" data-action="status"><?php p($l->t('Refresh Qonto status')); ?></button>
+                    <button type="button" data-qonto-payment-link><?php p($l->t('Qonto payment link')); ?></button>
                     <output aria-live="polite"></output>
                 </span>
             <?php endif; ?>

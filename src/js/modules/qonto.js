@@ -45,9 +45,9 @@ const statusLabels = new Map(Object.entries({
 }));
 const label = code => statusLabels.has(code) ? statusLabels.get(code)() : code;
 
-async function request(company, action, params = {}) {
+async function request(company, action, params = {}, save = false) {
     const url = OC.generateUrl('/apps/gestion/qonto/' + encodeURIComponent(company) + '/' + action);
-    const write = action === 'send' || action === 'link';
+    const write = save || action === 'send' || action === 'link';
     const response = await fetch(write ? url : url + '?' + new URLSearchParams(params), {
         method: write ? 'POST' : 'GET', headers: csrfHeaders({ Accept: 'application/json', 'Content-Type': 'application/json' }), cache: 'no-store',
         ...(write ? {body: JSON.stringify(params)} : {}),
@@ -104,11 +104,79 @@ function eventHistory(events) {
     return history;
 }
 
+function openPaymentLink(company, invoice) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'gestion-bank-detail';
+    const title = document.createElement('h2');
+    title.textContent = t('gestion', 'Qonto payment link');
+    dialog.setAttribute('aria-label', title.textContent);
+    const header = document.createElement('header');
+    header.append(title);
+    button(header, t('gestion', 'Close'), () => dialog.close(), header);
+    const content = document.createElement('div');
+    content.dataset.detail = '';
+    const output = document.createElement('output');
+    output.setAttribute('aria-live', 'polite');
+    output.textContent = t('gestion', 'Loading records …');
+    content.append(output);
+    dialog.append(header, content);
+    document.body.append(dialog);
+    dialog.addEventListener('close', () => dialog.remove(), {once: true});
+    dialog.showModal();
+
+    request(company, 'payment-link', {invoice}).then(data => {
+        if (!dialog.open) return;
+        if (data.status === 'requires_import') {
+            output.textContent = t('gestion', 'The finalized invoice must first be imported into Qonto through Gestion.');
+            return;
+        }
+        output.textContent = t('gestion', 'Paste the payment link created in Qonto for this invoice.');
+        const label = document.createElement('label');
+        label.textContent = title.textContent;
+        const url = document.createElement('input');
+        url.type = 'url';
+        url.maxLength = 1024;
+        url.value = data.url || '';
+        label.append(url);
+        content.append(label);
+        const actions = document.createElement('div');
+        actions.className = 'gestion-card-actions';
+        content.append(actions);
+        const copyActions = document.createElement('span');
+        let saved = data.url;
+        const syncCopy = () => { copyActions.hidden = !saved || url.value.trim() !== saved; };
+        button(actions, t('gestion', 'Save'), async () => {
+            if (!url.reportValidity()) return;
+            url.readOnly = true;
+            try {
+                const result = await request(company, 'payment-link', {invoice, url: url.value}, true);
+                saved = result.url;
+                url.value = saved || '';
+                syncCopy();
+                output.textContent = saved ? t('gestion', 'Payment link saved') : t('gestion', 'Payment link removed');
+            } finally { url.readOnly = false; }
+        }, output);
+        button(copyActions, t('gestion', 'Copy link'), async () => {
+            url.select();
+            await navigator.clipboard.writeText(saved);
+            output.textContent = t('gestion', 'Link copied');
+        }, output);
+        url.addEventListener('input', syncCopy);
+        actions.append(copyActions);
+        syncCopy();
+    }).catch(error => { output.textContent = error.message; });
+}
+
 export function bindQontoInvoiceList(table) {
     const company = table?.dataset.qontoCompany;
     if (!company) return;
     const pending = new Set();
     table.addEventListener('click', async event => {
+        const payment = event.target.closest('button[data-qonto-payment-link]');
+        if (payment) {
+            openPaymentLink(company, payment.dataset.qontoPaymentLink);
+            return;
+        }
         const button = event.target.closest('button[data-send-qonto]');
         if (!button) return;
         const invoice = button.dataset.sendQonto;
@@ -134,7 +202,9 @@ export function bindQontoDelivery() {
     const panel = document.getElementById('qonto-delivery');
     if (!panel) return;
     const output = panel.querySelector('output');
-    const buttons = panel.querySelectorAll('button');
+    panel.querySelector('[data-qonto-payment-link]')?.addEventListener('click', () =>
+        openPaymentLink(panel.dataset.company, panel.dataset.invoice));
+    const buttons = panel.querySelectorAll('button[data-action]');
     for (const b of buttons) b.onclick = async () => {
         buttons.forEach(item => { item.disabled = true; });
         try {

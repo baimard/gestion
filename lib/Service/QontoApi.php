@@ -111,7 +111,8 @@ final class QontoApi {
             $url = $this->fileUrl($file['url'] ?? null);
             if ($url !== null) $files[] = ['name'=>$file['file_name'] ?? '', 'url'=>$url];
         }
-        return ['attachments'=>$files, 'currency'=>$row['currency'] ?? '', 'vat'=>array_map(
+        return array_intersect_key($row, array_flip(['status', 'side', 'amount_cents', 'settled_at', 'reference', 'label']))
+            + ['attachments'=>$files, 'currency'=>$row['currency'] ?? '', 'vat'=>array_map(
             static fn(array $item) => array_intersect_key($item, array_flip(['rate','amount','amount_excluding_vat'])), $row['vat_details']['items'] ?? [])];
     }
 

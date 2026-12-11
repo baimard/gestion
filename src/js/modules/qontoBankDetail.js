@@ -64,6 +64,22 @@ export async function showBankDetail(dialog, item, account, call, refresh) {
             association.append(invoice);
             action(association, t('gestion', 'Unlink invoice'), () => save(0));
         } else {
+            if (data.suggestions?.length) {
+                const suggestions = section(association, t('gestion', 'Suggested invoices'));
+                const select = element('select');
+                select.setAttribute('aria-label', t('gestion', 'Suggested invoices'));
+                select.add(new Option(t('gestion', 'Select an invoice'), ''));
+                for (const invoice of data.suggestions) {
+                    const reason = invoice.reference
+                        ? t('gestion', 'Matching amount, currency and invoice reference')
+                        : t('gestion', 'Matching amount and currency');
+                    select.add(new Option([invoice.number || '#' + invoice.id, invoice.customer, reason].filter(Boolean).join(' · '), invoice.id));
+                }
+                suggestions.append(select);
+                const link = action(suggestions, t('gestion', 'Link invoice'), () => save(Number(select.value)));
+                link.disabled = true;
+                select.onchange = () => { link.disabled = !select.value; };
+            }
             const searchForm = element('form');
             searchForm.setAttribute('role', 'search');
             const input = element('input');

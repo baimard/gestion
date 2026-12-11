@@ -139,14 +139,16 @@ final class GlobalBackup {
         };
         [$layout, $tag] = $next();
         $current = $this->layout();
-        $version401 = $current;
+        $beforePaymentLinks = $current;
+        $beforePaymentLinks['qonto_delivery'] = array_values(array_diff($current['qonto_delivery'], ['payment_link_url']));
+        $version401 = $beforePaymentLinks;
         unset($version401['logo_archive']);
         $version401['devis'] = array_values(array_diff($current['devis'], ['sender_snapshot', 'template_snapshot', 'logo_snapshot']));
         $version401['facture'] = array_values(array_diff($current['facture'], ['sender_profile', 'sender_snapshot', 'template_snapshot', 'logo_snapshot']));
         $beforeBankLinks = $version401;
         unset($beforeBankLinks['bank_link']);
         if ($tag !== SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_PUSH
-            || !in_array($layout, [$current, $version401, $beforeBankLinks], true)) throw $invalid;
+            || !in_array($layout, [$current, $beforePaymentLinks, $version401, $beforeBankLinks], true)) throw $invalid;
         $counts = array_fill_keys(self::TABLES, 0);
         if ($restore) $this->beginSnapshot();
         try {

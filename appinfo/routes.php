@@ -89,6 +89,8 @@ return [
         ['name' => 'pdf#generateFacturXml', 'url' => '/generateFacturXml', 'verb' => 'POST'],
         ['name' => 'qonto#send', 'url' => '/qonto/{company}/send', 'verb' => 'POST'],
         ['name' => 'qonto#status', 'url' => '/qonto/{company}/status', 'verb' => 'GET'],
+        ['name' => 'qonto#paymentLink', 'url' => '/qonto/{company}/payment-link', 'verb' => 'GET'],
+        ['name' => 'qonto#savePaymentLink', 'url' => '/qonto/{company}/payment-link', 'verb' => 'POST'],
         ['name' => 'qonto#suppliers', 'url' => '/qonto/{company}/suppliers', 'verb' => 'GET'],
         ['name' => 'qonto#attachment', 'url' => '/qonto/{company}/attachment', 'verb' => 'GET'],
         ['name' => 'view#bankStatements', 'url' => '/bank/statements', 'verb' => 'GET'],

@@ -117,6 +117,8 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         let releaseListSend;
         const listSendGate = new Promise(resolve => { releaseListSend = resolve; });
         let linked = null;
+        let paymentSaved = false;
+        const paymentUrl = 'https://pay.qonto.com/00000000-0000-4000-8000-000000000001';
         await page.route('**/qonto/**', async route => {
             const url = new URL(route.request().url());
             const action = url.pathname.split('/').pop();
@@ -136,11 +138,19 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
                 linked = body.invoice ? {id:invoice, num:'TEST-01'} : null;
                 return route.fulfill({json:{saved:true}});
             }
+            if (action === 'payment-link' && route.request().method() === 'POST') {
+                assert.equal(route.request().method(), 'POST');
+                assert.equal(Number(route.request().postDataJSON().invoice), Number(invoice));
+                assert.equal(paymentSaved, false);
+                assert.equal(route.request().postDataJSON().url, paymentUrl);
+                paymentSaved = true;
+            }
             const replies = {
                 suppliers: { items: [{ supplier: second ? 'Alpha' : 'Zulu', number: 'S1', status: 'paid', network: !second }], next: second ? null : 2 },
                 accounts: [{ id: 'mock-account', name: 'Test account' }],
                 transactions: { items: [{ id:'mock-movement', invoice:linked, label: 'Mock transaction', side: 'credit', amount: '5.00', currency: 'EUR' }] },
-                transaction: {invoice:linked, attachments:[{name:'receipt.pdf',url:'https://example.test/receipt'}], vat:[{rate:20,amount:2}], currency:'EUR'},
+                'payment-link': {status:'manual',url:paymentSaved ? paymentUrl : null},
+                transaction: {invoice:linked, suggestions:linked ? [] : [{id:invoice,number:'TEST-01',customer:'Customer',reference:true}], attachments:[{name:'receipt.pdf',url:'https://example.test/receipt'}], vat:[{rate:20,amount:2}], currency:'EUR'},
                 invoices: {items:[{id:invoice,number:'TEST-01',customer:'Customer'}]},
                 statements: {items:[{period:'02-2024',name:'statement.pdf',url:'https://example.test/statement'}]},
                 send: { status: 'Accepted for processing', id: 'mock-invoice' },
@@ -182,8 +192,9 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         await detail.getByRole('link',{name:'receipt.pdf'}).waitFor();
         assert.match(await detail.innerText(), /20%.*2 EUR/);
         assert.ok(await detail.evaluate(el => el.matches(':modal') && el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth));
-        await detail.getByRole('combobox').selectOption(String(invoice));
-        await detail.getByRole('button',{name:'Link invoice',exact:true}).click();
+        const suggested = detail.getByRole('combobox', {name:'Suggested invoices'});
+        await suggested.selectOption(String(invoice));
+        await suggested.locator('..').getByRole('button', {name:'Link invoice',exact:true}).click();
         await page.locator('#qonto-page table').getByRole('link',{name:'TEST-01'}).waitFor();
         await page.getByRole('button',{name:'Transaction details'}).click();
         await detail.getByRole('button',{name:'Unlink invoice'}).click();
@@ -215,7 +226,24 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         releaseListSend();
         await page.getByText(/Accepted for processing/).waitFor();
         assert.equal(calls.filter(action => action === 'send').length, 1);
+        const payment = page.locator('#facture [data-qonto-payment-link]');
+        assert.equal(await payment.count(), 1);
+        await payment.locator('xpath=ancestor::details').locator('summary').click();
+        await payment.click();
+        const paymentDialog = page.getByRole('dialog', {name:'Qonto payment link'});
+        const paymentInput = paymentDialog.getByRole('textbox', {name:'Qonto payment link'});
+        await paymentInput.fill(paymentUrl);
+        assert.equal(paymentSaved, false);
+        await paymentDialog.getByRole('button', {name:'Save',exact:true}).click();
+        await paymentDialog.getByRole('button', {name:'Copy link'}).waitFor();
+        assert.equal(await paymentDialog.locator('input').inputValue(), paymentUrl);
+        await paymentDialog.getByRole('button', {name:'Close',exact:true}).click();
         await page.goto(base + '/facture/' + invoice + '/show');
+        await page.locator('#qonto-delivery [data-qonto-payment-link]').click();
+        await paymentDialog.getByRole('button', {name:'Copy link'}).waitFor();
+        assert.equal(await paymentDialog.locator('input').inputValue(), paymentUrl);
+        await paymentDialog.getByRole('button', {name:'Close',exact:true}).click();
+        assert.equal(paymentSaved, true);
         await page.locator('#qonto-delivery [data-action=send]').click();
         await page.getByText(/Accepted for processing/).waitFor();
         await page.locator('#qonto-delivery [data-action=status]').click();
@@ -223,7 +251,7 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         await page.getByText('Delivery history (1)').click();
         await page.getByText(/Test event/).waitFor();
         assert.equal(calls.filter(action => action === 'send').length, 2);
-        console.log('Qonto settings, isolation, filters, mobile transaction details, manual link/unlink, statements and invoice history passed.');
+        console.log('Qonto settings, isolation, filters, mobile transaction details, assisted link/unlink, statements, payment links and invoice history passed.');
     } finally {
         await browser.close();
     }

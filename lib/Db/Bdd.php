@@ -907,6 +907,21 @@ class Bdd {
         return ['items'=>$items,'next'=>count($rows)>25 ? $page+1 : null];
     }
 
+    public function bankMatchCandidates(int $company, string $from, string $to): array {
+        return $this->execSQLNoJsonReturn(
+            'SELECT f.id, f.num, f.id_devis, f.locked, f.issuer_snapshot, c.entreprise, c.nom, c.prenom
+            FROM *PREFIX*gestion_facture f
+            JOIN *PREFIX*gestion_devis d ON d.id = f.id_devis AND d.id_configuration = f.id_configuration
+            LEFT JOIN *PREFIX*gestion_client c ON c.id = d.id_client AND c.id_configuration = d.id_configuration
+            WHERE f.id_configuration = ? AND f.locked = 1 AND d.billing_mode = ?
+                AND COALESCE(f.issued_on, f.date) BETWEEN ? AND ?
+                AND NOT EXISTS (SELECT 1 FROM *PREFIX*gestion_bank_link b
+                    WHERE b.id_configuration = f.id_configuration AND b.invoice = f.id)
+            ORDER BY COALESCE(f.issued_on, f.date) DESC, f.id DESC LIMIT 50',
+            [$company, 'france', $from, $to]
+        );
+    }
+
     /** Only links for the selected organization and bank account are visible. */
     public function bankLinks(int $company, string $scope, array $movements): array {
         if (!$movements) return [];

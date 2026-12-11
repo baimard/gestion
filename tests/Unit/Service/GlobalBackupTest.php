@@ -100,6 +100,7 @@ final class GlobalBackupTest extends TestCase {
             $frames = [];
             foreach ($tables as $table) {
                 $columns = array_keys($schema->getTable($prefix . 'gestion_' . $table)->getColumns());
+                if ($table === 'qonto_delivery') $columns = array_diff($columns, ['payment_link_url']);
                 if (in_array($table, ['devis', 'facture'], true)) {
                     $columns = array_diff($columns, ['sender_snapshot', 'template_snapshot', 'logo_snapshot']);
                     if ($table === 'facture') $columns = array_diff($columns, ['sender_profile']);

@@ -240,6 +240,8 @@ OC.L10N.register(
     "Debit" : "Дебит",
     "Approved" : "Одобрение",
     "Save" : "Save",
+    "Copy link" : "Копиране на връзката",
+    "Link copied" : "Връзката е копирана",
     "Month" : "Месец",
     "Download" : "Изтегляне",
     "Invoice number" : "Номер на фактура",

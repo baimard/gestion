@@ -20,6 +20,7 @@ OC.L10N.register(
     "Limited company" : "有限公司",
     "Please create a new product" : "请新建一个产品",
     "Are you sure you want to delete?" : "您确定要删除吗？",
+    "Drag to reorder" : "拖动以重新排序",
     "My company" : "我的公司",
     "Customers" : "顾客",
     "Quotes" : "报价",

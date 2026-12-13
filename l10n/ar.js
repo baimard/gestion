@@ -327,6 +327,8 @@ OC.L10N.register(
     "Collected" : "تم التحصيل",
     "Endorsed" : "مُظهَّرة",
     "Save" : "Save",
+    "Copy link" : "نسخ الرابط",
+    "Link copied" : "تمّ نسخ الرابط",
     "Received via e-invoicing" : "مستلمة عبر الفوترة الإلكترونية",
     "Other source" : "مصدر آخر",
     "Month" : "شهر",

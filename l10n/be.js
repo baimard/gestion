@@ -21,6 +21,8 @@ OC.L10N.register(
     "Pending" : "У чаканні",
     "Archived" : "Архіваванае",
     "Save" : "Save",
+    "Copy link" : "Скапіяваць спасылку",
+    "Link copied" : "Спасылка скапіявана",
     "Download" : "Спампаваць",
     "Status" : "Статус",
     "Attachment" : "Далучэнне",

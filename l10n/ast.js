@@ -27,6 +27,8 @@ OC.L10N.register(
     "Completed" : "Completóse",
     "Approved" : "Aprobóse",
     "Save" : "Save",
+    "Copy link" : "Copiar l'enllaz",
+    "Link copied" : "Copióse l'enllaz",
     "Month" : "Mes",
     "Download" : "Baxar",
     "Status" : "Estáu",

@@ -15,6 +15,8 @@ OC.L10N.register(
     "Scheduled" : "Raktreset",
     "Completed" : "Echu",
     "Save" : "Save",
+    "Copy link" : "Eilañ al liamm",
+    "Link copied" : "Liamm eilet",
     "Month" : "Miz",
     "Download" : "Pellgargañ",
     "Status" : "Statud",

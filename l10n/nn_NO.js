@@ -4,6 +4,7 @@ OC.L10N.register(
     "New" : "Ny",
     "Comment" : "Kommentér",
     "Cancel" : "Avbryt",
+    "Saving…" : "Lagrar…",
     "Choose" : "Vel",
     "Drag to reorder" : "Dra for å endre rekkefylgje",
     "Help" : "Hjelp",

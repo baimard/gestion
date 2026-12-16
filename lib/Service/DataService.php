@@ -239,4 +239,8 @@ class DataService {
 	public function getAnnualTurnoverPerMonthNoVat() {
 		return $this->myDb->getAnnualTurnoverPerMonthNoVat($this->currentCompany());
 	}
+
+    public function getMonthlyTaxes(): array {
+        return MonthlyTaxes::summarize($this->myDb->finalizedInvoicesForTaxes((int)$this->currentCompany()));
+    }
 }

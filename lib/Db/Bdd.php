@@ -363,25 +363,20 @@ class Bdd {
         return $this->execSQL($sql, [$numdevis, $idNextcloud]);
     }
 
-    public function getListProduit($numdevis, $idNextcloud){
+    private function pricedLines(int $company) {
         $query = $this->db->getQueryBuilder();
-        $query->selectAlias('p.id', 'pid')
-            ->selectAlias('pd.id', 'pdid')
-            ->selectAlias('p.quebec_tax', 'product_tax')
+        return $query->selectAlias('p.quebec_tax', 'product_tax')
             ->selectAlias('d.quebec_tax', 'document_tax')
             ->selectAlias('p.custom_tax_ids', 'product_tax_ids')
             ->selectAlias('d.custom_tax_ids', 'quote_tax_ids')
-            ->addSelect('pd.quebec_tax', 'pd.tax_snapshot', 'pd.custom_tax_snapshot', 'c.tax_catalog')
+            ->addSelect('pd.quebec_tax', 'pd.tax_snapshot', 'pd.custom_tax_snapshot')
             ->addSelect(
                 'd.billing_mode',
                 'p.header',
-                'p.reference',
-                'p.description',
                 'p.vat',
                 'p.vat_category',
                 'p.vat_exemption_reason_code',
                 'p.vat_exemption_reason',
-                'pd.comment',
                 'pd.quantite',
                 'pd.discount',
                 'p.prix_unitaire'
@@ -390,31 +385,77 @@ class Bdd {
             ->innerJoin('p', 'gestion_produit_devis', 'pd', $query->expr()->eq('p.id', 'pd.produit_id'))
             ->innerJoin('pd', 'gestion_devis', 'd', $query->expr()->eq('d.id', 'pd.devis_id'))
             ->innerJoin('d', 'gestion_configuration', 'c', $query->expr()->eq('c.id', 'd.id_configuration'))
-            ->where($query->expr()->eq('d.id', $query->createNamedParameter($numdevis)))
+            ->where($query->expr()->eq('d.id_configuration', $query->createNamedParameter($company)))
             ->andWhere($query->expr()->eq('pd.id_configuration', 'd.id_configuration'))
-            ->andWhere($query->expr()->eq('d.id_configuration', $query->createNamedParameter($idNextcloud)))
-            ->andWhere($query->expr()->eq('p.id_configuration', $query->createNamedParameter($idNextcloud)))
+            ->andWhere($query->expr()->eq('p.id_configuration', 'd.id_configuration'));
+    }
+
+    public function getListProduit($numdevis, $idNextcloud){
+        $query = $this->pricedLines((int)$idNextcloud);
+        $query->selectAlias('p.id', 'pid')
+            ->selectAlias('pd.id', 'pdid')
+            ->addSelect('p.reference', 'p.description', 'pd.comment', 'c.tax_catalog')
+            ->andWhere($query->expr()->eq('d.id', $query->createNamedParameter($numdevis)))
             ->orderBy('pd.order', 'ASC');
 
         $rows = $this->fetchAll($query);
         $catalog = CompanyTaxes::catalog($rows[0]['tax_catalog'] ?? null);
-        foreach ($rows as &$row) {
-            $row['product_tax_ids'] = json_decode($row['product_tax_ids'] ?? '[]', true, 16, JSON_THROW_ON_ERROR);
-            $row['quote_tax_ids'] = json_decode($row['quote_tax_ids'] ?? '[]', true, 16, JSON_THROW_ON_ERROR);
-            $row['custom_taxes'] = [];
-            if (CompanyTaxes::supported($row['billing_mode']) && !$row['header']) {
-                $row['custom_taxes'] = $row['custom_tax_snapshot'] === null
-                    ? CompanyTaxes::forLine($row, $catalog)
-                    : json_decode($row['custom_tax_snapshot'], true, 16, JSON_THROW_ON_ERROR);
-            }
-            if ($row['billing_mode'] === 'canada' && !$row['header']) {
-                $row['tax_detail'] = $row['tax_snapshot'] === null
-                    ? QuebecTaxes::forLine($row)
-                    : json_decode($row['tax_snapshot'], true, 16, JSON_THROW_ON_ERROR);
-            }
-            unset($row['tax_catalog'], $row['tax_snapshot'], $row['custom_tax_snapshot']);
-        }
+        foreach ($rows as &$row) $row = $this->withLineTaxes($row, $catalog);
         return $this->rowsToJson($rows);
+    }
+
+    private function withLineTaxes(array $row, array $catalog): array {
+        $row['product_tax_ids'] = json_decode($row['product_tax_ids'] ?? '[]', true, 16, JSON_THROW_ON_ERROR);
+        $row['quote_tax_ids'] = json_decode($row['quote_tax_ids'] ?? '[]', true, 16, JSON_THROW_ON_ERROR);
+        $row['custom_taxes'] = [];
+        if (CompanyTaxes::supported($row['billing_mode']) && !$row['header']) {
+            $row['custom_taxes'] = $row['custom_tax_snapshot'] === null
+                ? CompanyTaxes::forLine($row, $catalog)
+                : json_decode($row['custom_tax_snapshot'], true, 16, JSON_THROW_ON_ERROR);
+        }
+        if ($row['billing_mode'] === 'canada' && !$row['header']) {
+            $row['tax_detail'] = $row['tax_snapshot'] === null
+                ? QuebecTaxes::forLine($row)
+                : json_decode($row['tax_snapshot'], true, 16, JSON_THROW_ON_ERROR);
+        }
+        unset($row['tax_catalog'], $row['tax_snapshot'], $row['custom_tax_snapshot']);
+        return $row;
+    }
+
+    /** Stream one invoice at a time so VAT rounding stays local to the invoice. */
+    public function finalizedInvoicesForTaxes(int $company): \Generator {
+        $catalog = $this->getTaxCatalog($company);
+        $query = $this->pricedLines($company);
+        $query->addSelect('f.id', 'f.issued_on', 'f.date', 'f.issuer_snapshot', 'c.devise')
+            ->innerJoin('d', 'gestion_facture', 'f', $query->expr()->eq('f.id_devis', 'd.id'))
+            ->andWhere($query->expr()->eq('f.id_configuration', 'd.id_configuration'))
+            ->andWhere($query->expr()->eq('f.locked', $query->createNamedParameter(1)))
+            ->orderBy('f.id', 'ASC')
+            ->addOrderBy('pd.order', 'ASC');
+
+        $invoice = null;
+        $result = $query->executeQuery();
+        try {
+            while (($row = $result->fetchAssociative()) !== false) {
+                if ($row['header']) continue;
+                if ($invoice === null || $invoice['id'] !== $row['id']) {
+                    if ($invoice !== null) yield $invoice;
+                    $issuer = json_decode($row['issuer_snapshot'] ?? '{}', true, 32, JSON_THROW_ON_ERROR);
+                    $invoice = [
+                        'id' => $row['id'],
+                        'date' => $row['issued_on'] ?? $row['date'],
+                        'mode' => $row['billing_mode'],
+                        'devise' => $issuer['devise'] ?? $row['devise'],
+                        'lines' => [],
+                    ];
+                }
+                unset($row['issuer_snapshot']);
+                $invoice['lines'][] = (object)$this->withLineTaxes($row, $catalog);
+            }
+            if ($invoice !== null) yield $invoice;
+        } finally {
+            $result->closeCursor();
+        }
     }
 
     public function addShareUser($idConfiguration, $idNextcloud){

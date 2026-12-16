@@ -743,6 +743,7 @@
     "Show transactions" : "Afficher les transactions",
     "Supplier invoices" : "Factures fournisseurs",
     "Release notes" : "Notes de version",
+    "In Statistics, choose a month to see the taxes on finalized invoices by billing profile, rate and currency." : "Dans Statistiques, sélectionnez un mois pour consulter les taxes des factures finalisées par profil de facturation, taux et devise.",
     "The Bank menu opens electronic invoicing and monthly bank transactions for Qonto." : "Le menu Banque donne accès à la facturation électronique et aux transactions bancaires mensuelles de Qonto.",
     "The save folder and document templates are in My company settings." : "Le dossier d’enregistrement et les modèles de document se trouvent dans les paramètres de Mon entreprise.",
     "Canada mode shows GST and QST separately on ordinary Québec invoices. Quotes and invoices keep their original tax rules when the company changes mode." : "Le mode Canada affiche séparément la TPS et la TVQ sur les factures ordinaires du Québec. Les devis et les factures conservent leurs règles fiscales d’origine lorsque l’entreprise change de mode.",

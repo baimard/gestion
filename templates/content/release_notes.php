@@ -8,6 +8,7 @@
     <section class="gestion-card">
         <h2>Gestion <?php p($_['appVersion']); ?></h2>
         <ul>
+            <li><?php p($l->t('In Statistics, choose a month to see the taxes on finalized invoices by billing profile, rate and currency.')); ?></li>
             <li><?php p($l->t('Draft invoices use the latest company details and can use their own sender profile. Finalized documents keep their presentation.')); ?></li>
             <li><?php p($l->t('Review or remove each company logo in My company.')); ?></li>
             <li><?php p($l->t('The Bank menu opens electronic invoicing and monthly bank transactions for Qonto.')); ?></li>

@@ -1728,6 +1728,9 @@ msgstr "Offrir un café"
 msgid "Release notes"
 msgstr "Notes de version"
 
+msgid "In Statistics, choose a month to see the taxes on finalized invoices by billing profile, rate and currency."
+msgstr "Dans Statistiques, sélectionnez un mois pour consulter les taxes des factures finalisées par profil de facturation, taux et devise."
+
 msgid "Previous releases on GitHub"
 msgstr "Versions précédentes sur GitHub"
 

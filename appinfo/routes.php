@@ -55,6 +55,7 @@ return [
 
         ['name' => 'stats#getStats', 'url' => '/getStats', 'verb' => 'PROPFIND'],
         ['name' => 'stats#getAnnualTurnoverPerMonthNoVat', 'url' => '/getAnnualTurnoverPerMonthNoVat', 'verb' => 'PROPFIND'],
+        ['name' => 'stats#getMonthlyTaxes', 'url' => '/statistics/taxes', 'verb' => 'PROPFIND'],
 
         ['name' => 'pdf#sendPDF', 'url' => '/sendPDF', 'verb' => 'POST'],
         ['name' => 'pdf#personalMailStatus', 'url' => '/personal-mail/status', 'verb' => 'GET'],

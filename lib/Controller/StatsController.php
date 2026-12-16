@@ -32,4 +32,12 @@ class StatsController extends Controller {
 		return $this->dataService->getAnnualTurnoverPerMonthNoVat();
 	}
 
+	/**
+	 * @NoAdminRequired
+	 */
+	#[UseSession]
+	public function getMonthlyTaxes(): array {
+		return $this->dataService->getMonthlyTaxes();
+	}
+
 }

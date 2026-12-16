@@ -4,12 +4,25 @@ Statistiques, sauvegardes et informations
 Statistiques
 ------------
 
-La page **Statistiques** présente le chiffre d'affaires mensuel hors taxes,
-regroupé par année, ainsi qu'un total annuel. Le calcul utilise les factures,
-leurs dates de règlement et les lignes de produits associées.
+La page **Statistiques** présente le chiffre d'affaires mensuel hors taxes
+et le total annuel. Ce tableau utilise le mois d'échéance des factures.
 
-Cette vue est un outil de suivi. Elle ne constitue pas une déclaration fiscale
-ou sociale.
+Dans **Taxes collectées par mois**, sélectionnez un mois d'émission pour
+consulter les factures finalisées de l'entreprise. Le mois le plus récent
+apparaît en premier. Pour une ancienne facture sans date d'émission, Gestion
+reprend la date de prestation indiquée sur le document.
+
+Chaque profil de facturation et chaque devise ont leur propre total.
+Le détail indique la base HT après remise et le montant par taxe et par taux.
+Le profil **France** présente la TVA, **Canada — Québec** distingue la TPS
+et la TVQ, et les taxes personnalisées apparaissent sous leur nom pour les
+profils **Global** et **Canada — Québec**. Plusieurs taxes peuvent porter
+sur la même base HT.
+
+Par exemple, une facture de 100 € HT après remise au taux de 20 % ajoute
+20 € de TVA au mois d'émission. Pour préparer une déclaration, vérifiez
+le mois d'exigibilité selon votre régime. Le cadre ne tient compte ni des
+dates d'encaissement effectives ni des taxes déductibles sur les achats.
 
 Sauvegarde et restauration
 ---------------------------

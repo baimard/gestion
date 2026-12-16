@@ -1300,6 +1300,20 @@ button.electronic-invoice-help:focus-visible {
 #app .gestion-danger-card .gestion-section-icon { color: var(--color-error-text, #a72b2b); background: var(--color-background-hover); }
 #app .gestion-danger-card #deleteCompany { color: var(--color-error-text, #a72b2b); background: var(--color-main-background); border-color: var(--color-error-text, #a72b2b); }
 .gestion-statistics-card { min-width: 0; padding: 28px; }
+.gestion-statistics-card + .gestion-statistics-card { margin-block-start: 24px; }
+.gestion-tax-header, .gestion-tax-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+#tax-month-picker select { margin: 0; margin-inline-start: 8px; }
+.gestion-tax-group + .gestion-tax-group { margin-block-start: 24px; }
+.gestion-tax-summary { margin-block-end: 12px; }
+.gestion-tax-summary h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.gestion-tax-summary strong { margin-inline-start: 8px; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.gestion-tax-group .gestion-statistics-scroll { scrollbar-gutter: auto; }
+.gestion-tax-group table { width: 100%; margin: 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.gestion-tax-group th, .gestion-tax-group td { padding: 12px 16px; text-align: end; white-space: nowrap; }
+.gestion-tax-group th:first-child { text-align: start; white-space: normal; overflow-wrap: anywhere; }
+.gestion-tax-group thead { background: var(--color-background-hover); color: var(--color-text-maxcontrast); }
+.gestion-tax-group tbody tr { border-top: 1px solid var(--color-border); }
+.gestion-tax-group td:last-child { font-weight: 600; }
 .gestion-statistics-card > .gestion-hint { margin: 14px 0 24px; }
 .gestion-statistics-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--color-border); border-radius: 12px; scrollbar-gutter: stable; }
 .gestion-statistics-scroll:focus-visible { outline: 2px solid var(--color-primary-element); outline-offset: 3px; }
@@ -1322,6 +1336,7 @@ button.electronic-invoice-help:focus-visible {
     .gestion-settings-page .gestion-share-form button { justify-self: start; }
     .gestion-settings-page #gestion-precision { grid-template-columns: minmax(0, 1fr); }
     .gestion-statistics-card .gestion-card-heading h2 { font-size: 16px; }
+    .gestion-tax-group th, .gestion-tax-group td { font-size: 13px; padding: 10px 6px; }
     #Statistical { min-width: 1220px; }
 }
 

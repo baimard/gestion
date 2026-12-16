@@ -1,5 +1,5 @@
 import { sortTable } from './sortTable.js';
-import { renderTurnover } from "./statistics.js";
+import { renderTurnover, renderMonthlyTaxes } from "./statistics.js";
 import { taxLabel, taxOptions } from './quebecTaxes.js';
 import { escapeHtml } from "./text.js";
 import { lineTotal } from './commercialMath.js';
@@ -430,6 +430,22 @@ export function getAnnualTurnoverPerMonthNoVat(cur) {
         status.textContent = t('gestion', 'Unable to load statistics.');
         status.setAttribute('role', 'alert');
     });
+}
+
+export async function getMonthlyTaxes(formatter) {
+    try {
+        const response = await fetch(baseUrl + '/statistics/taxes', {
+            method: 'PROPFIND',
+            headers: csrfHeaders(),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        renderMonthlyTaxes(await response.json(), formatter);
+    } catch {
+        const status = document.getElementById('tax-status');
+        status.hidden = false;
+        status.setAttribute('role', 'alert');
+        status.textContent = t('gestion', 'Unable to load statistics.');
+    }
 }
 
 /**

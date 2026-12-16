@@ -87,8 +87,17 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
             await api('/company/taxes', {company, id: ids[0], name: 'Updated rate', rate: '15'});
             await page.goto(base + '/facture/' + invoice + '/show');
             await verify();
+            await page.goto(base + '/statistique');
+            await page.locator('#Statistical tbody tr').first().waitFor();
+            const report = page.locator('#tax-groups .gestion-tax-group');
+            await report.waitFor();
+            assert.match(await report.locator('strong').innerText(), mode === 'global' ? /9[,.]75/ : /14[,.]75/);
+            assert.match(await report.innerText(), /City & district/);
+            assert.doesNotMatch(await report.innerText(), /Updated rate/);
+            assert.equal(await report.locator('tbody tr').filter({hasText: /GST|TPS/}).count(), mode === 'canada' ? 1 : 0);
+            assert.equal(await report.locator('tbody tr').filter({hasText: /Manual tax|Taxe manuelle/}).count(), mode === 'global' ? 1 : 0);
         }
         assert.deepEqual(errors, []);
-        console.log('Global and Québec: configured taxes, applied multiple selections, checked separate totals in quote and locked invoice PDFs.');
+        console.log('Verified Global and Québec tax totals in quotes, locked invoice PDFs and monthly statistics.');
     } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

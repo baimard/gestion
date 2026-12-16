@@ -4,6 +4,7 @@ namespace OCA\Gestion\Tests\Unit\Bdd;
 use OCA\Gestion\Db\Bdd;
 use OCA\Gestion\Service\FileService;
 use OCA\Gestion\Service\BackupFormat;
+use OCA\Gestion\Service\MonthlyTaxes;
 use PHPUnit\Framework\TestCase;
 use OCP\IL10N;
 
@@ -73,6 +74,66 @@ class WorkspaceTest extends TestCase {
         $this->connection->executeStatement('UPDATE *PREFIX*gestion_produit_devis SET id_configuration = ? WHERE id = ?', [$this->company, $fixture['line']]);
         $this->connection->executeStatement('UPDATE *PREFIX*gestion_produit SET id_configuration = ? WHERE id = ?', [$other, $fixture['product']]);
         self::assertSame([], $monthly());
+    }
+
+    public function testMonthlyTaxesUseFinalizedInvoicesAndOriginalMonthProfileAndCurrency(): void {
+        $this->db->setBillingMode($this->company, $this->owner, 'france', 'both');
+        $f = $this->fixture();
+        $this->db->gestion_update('produit', 'prix_unitaire', '100', $f['product'], $this->company);
+        $this->db->gestion_update('produit', 'vat', '20', $f['product'], $this->company);
+        $this->db->gestion_update('produit_devis', 'discount', '10', $f['line'], $this->company);
+        $read = fn () => MonthlyTaxes::summarize($this->db->finalizedInvoicesForTaxes($this->company));
+        $this->db->insertFacture($this->company, $f['quote'], '2026-03-15');
+        self::assertSame([], $read());
+
+        foreach (['2026-01-31', '2026-01-31', null] as $issued) {
+            $id = $this->db->insertFacture($this->company, $f['quote'], '2026-03-15')['id'];
+            $this->connection->executeStatement(
+                'UPDATE *PREFIX*gestion_facture SET issued_on = ?, date = ? WHERE id = ?', [$issued, '2025-12-01', $id]
+            );
+            $this->db->lockDocument('facture', $id, $this->company);
+        }
+        $this->db->setBillingMode($this->company, $this->owner, 'canada', 'both');
+        $this->db->gestion_updateConfiguration('devise', 'CAD', $this->company);
+        $groups = $read();
+        self::assertSame(['2026-01', '2025-12'], array_column($groups, 'month'));
+        self::assertSame([3600, 1800], array_column($groups, 'totalCents'));
+        self::assertSame('france', $groups[0]['mode']);
+        self::assertSame('EUR', $groups[0]['currency']);
+        self::assertSame([['kind' => 'VAT', 'name' => null, 'rate' => 20.0, 'baseCents' => 18000, 'cents' => 3600]], $groups[0]['taxes']);
+
+        $other = (int)$this->db->createCompany($this->owner . '-other');
+        self::assertSame([], MonthlyTaxes::summarize($this->db->finalizedInvoicesForTaxes($other)));
+        $this->connection->executeStatement('UPDATE *PREFIX*gestion_produit_devis SET id_configuration = ? WHERE id = ?', [$other, $f['line']]);
+        self::assertSame([], $read());
+    }
+
+    /** @dataProvider customTaxModes */
+    public function testMonthlyTaxesRespectFrozenLineTaxesAndMode(string $mode): void {
+        $this->db->setBillingMode($this->company, $this->owner, $mode, 'both');
+        $f = $this->fixture();
+        $this->db->gestion_update('produit', 'prix_unitaire', '100', $f['product'], $this->company);
+        $this->db->gestion_update('produit', 'vat', '20', $f['product'], $this->company);
+        $tax = $this->db->saveCompanyTax($this->company, $this->owner, '', 'Local & city', '7.125');
+        $this->db->selectCompanyTaxes($this->company, 'produit', $f['product'], [$tax]);
+        $this->db->selectCompanyTaxes($this->company, 'devis', $f['quote'], [$tax]);
+        $invoice = $this->db->insertFacture($this->company, $f['quote']);
+        $this->db->lockDocument('facture', $invoice['id'], $this->company);
+        $this->db->saveCompanyTax($this->company, $this->owner, $tax, 'Renamed', '20');
+        $this->db->setBillingMode($this->company, $this->owner, 'france', 'both');
+        $group = MonthlyTaxes::summarize($this->db->finalizedInvoicesForTaxes($this->company))[0];
+        self::assertSame($mode, $group['mode']);
+        self::assertSame($mode === 'canada' ? 2211 : 2713, $group['totalCents']);
+        $taxes = array_column($group['taxes'], null, 'kind');
+        self::assertSame(['kind' => 'custom', 'name' => 'Local & city', 'rate' => 7.125, 'baseCents' => 10000, 'cents' => 713], $taxes['custom']);
+        if ($mode === 'canada') {
+            self::assertArrayNotHasKey('VAT', $taxes);
+            self::assertSame(500, $taxes['GST']['cents']);
+            self::assertSame(998, $taxes['QST']['cents']);
+            self::assertSame(9.975, $taxes['QST']['rate']);
+        } else {
+            self::assertSame(2000, $taxes['manual']['cents']);
+        }
     }
 
     public function testCompanyNoticeStoresUnicodeAndRoundTripsReservedCharacters(): void {

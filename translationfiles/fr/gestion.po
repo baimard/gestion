@@ -1728,6 +1728,9 @@ msgstr "Offrir un café"
 msgid "Release notes"
 msgstr "Notes de version"
 
+msgid "In Statistics, choose a month to see the taxes on finalized invoices by billing profile, rate and currency."
+msgstr "Dans Statistiques, sélectionnez un mois pour consulter les taxes des factures finalisées par profil de facturation, taux et devise."
+
 msgid "Previous releases on GitHub"
 msgstr "Versions précédentes sur GitHub"
 
@@ -2478,15 +2481,36 @@ msgstr "Les champs de contact vides utilisent les valeurs par défaut de l'entre
 msgid "Statistics"
 msgstr "Statistiques"
 
-msgid "Follow your monthly turnover and annual totals."
-msgstr "Suivez votre chiffre d’affaires mensuel et vos totaux annuels."
+msgid "Track monthly turnover and taxes by billing profile."
+msgstr "Suivez votre chiffre d’affaires mensuel et les taxes par profil de facturation."
 
 #: /app/templates/content/statistique.php:7
 msgid "Monthly turnover without VAT"
 msgstr "Chiffre d'affaires mensuel HT"
 
-msgid "Amounts excluding VAT, grouped by settlement month."
-msgstr "Montants hors TVA, regroupés par mois de règlement."
+msgid "Amounts before tax, grouped by payment due month."
+msgstr "Montants hors taxes, regroupés par mois d’échéance des factures."
+
+msgid "Monthly taxes collected"
+msgstr "Taxes collectées par mois"
+
+msgid "Month"
+msgstr "Mois"
+
+msgid "Amount"
+msgstr "Montant"
+
+msgid "Finalized invoices by month of issue. These figures exclude deductible taxes and do not track actual payments."
+msgstr "Factures finalisées, regroupées par mois d’émission. Les montants sont calculés avant déduction et ne tiennent pas compte des encaissements réels."
+
+msgid "Tax base"
+msgstr "Base HT"
+
+msgid "Manual tax"
+msgstr "Taxe manuelle"
+
+msgid "No finalized invoices to display yet."
+msgstr "Aucune facture finalisée à afficher pour le moment."
 
 msgid "Loading statistics…"
 msgstr "Chargement des statistiques…"

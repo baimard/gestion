@@ -194,7 +194,7 @@ class DataService {
 	}
 
 	public function update($table, $column, $data, $id) {
-		if ($table === 'facture' && !in_array($column, ['date_paiement', 'type_paiement', 'status_paiement'], true)) {
+		if ($table === 'facture' && !in_array($column, ['date', 'date_paiement', 'type_paiement', 'status_paiement'], true)) {
 			return false;
 		}
 		return $this->myDb->gestion_update($table, $column, $data, $id, $this->currentCompany());

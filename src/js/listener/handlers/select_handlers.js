@@ -12,7 +12,13 @@ export async function updateLinkedListSelection(target) {
 }
 
 export async function updateDateInput(target) {
-    if (await updateDB(target.dataset.table, target.dataset.column, target.value, target.dataset.id)) refreshTableCell(target);
+    if (target.disabled) return;
+    const { table, column, id } = target.dataset;
+    if (target.checkValidity() && await updateDB(table, column, target.value, id)) {
+        refreshTableCell(target);
+    } else {
+        target.value = target.defaultValue;
+    }
 }
 
 export async function updateEditableSelect(target) {

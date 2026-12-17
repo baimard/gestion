@@ -41,6 +41,8 @@ les messages de verrouillage n'apparaissent pas dans les fichiers générés.
 Verrouiller une facture
 -----------------------
 
+#. Dans la liste **Factures**, corrigez si nécessaire la **Date de réalisation**
+   du brouillon. Le verrouillage rend cette date définitive.
 #. Ouvrez la facture et contrôlez ses coordonnées, lignes, remises, montants,
    TVA, dates et informations de paiement.
 #. Cliquez sur **Finalize and lock** dans la barre supérieure.

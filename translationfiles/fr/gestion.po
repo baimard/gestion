@@ -1728,6 +1728,9 @@ msgstr "Offrir un café"
 msgid "Release notes"
 msgstr "Notes de version"
 
+msgid "In the invoice list, you can change the date of service on a draft without changing the quote, issue date or payment due date."
+msgstr "Dans la liste des factures, vous pouvez modifier la date de réalisation d’un brouillon sans changer le devis, la date d’émission ni l’échéance."
+
 msgid "In Statistics, choose a month to see the taxes on finalized invoices by billing profile, rate and currency."
 msgstr "Dans Statistiques, sélectionnez un mois pour consulter les taxes des factures finalisées par profil de facturation, taux et devise."
 
@@ -2132,6 +2135,9 @@ msgid "Settlement date"
 msgstr "Date de règlement"
 
 #: /app/templates/content/facture.php:14 /app/templates/content/factureshow.php:57
+msgid "Enter a valid date of service."
+msgstr "Saisissez une date de réalisation valide."
+
 msgid "Date of service"
 msgstr "Date de réalisation"
 

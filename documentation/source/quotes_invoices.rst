@@ -41,10 +41,17 @@ avant de pouvoir être supprimée du catalogue.
 Factures
 --------
 
-La conversion d’un devis crée une facture datée du jour. Le document affiche
-séparément la date de facture, la date de prestation et l’échéance au format
-AAAA-MM-JJ. Pour une facture créée avant cette évolution, Gestion reprend la
-date de facture utilisée jusque-là pour les exports.
+À la conversion d’un devis, la date d’émission de la facture est celle du
+jour. La date de réalisation reprend par défaut la date du devis.
+
+Dans la liste **Factures**, cliquez sur la **Date de réalisation** du
+brouillon pour choisir la date réelle de livraison ou de fin de prestation.
+La modification est enregistrée automatiquement. Elle conserve la date du
+devis, la date d’émission de la facture et l’échéance de paiement.
+
+La facture et son PDF affichent les trois dates séparément au format
+AAAA-MM-JJ. Pour les anciens brouillons, Gestion conserve la date d’émission
+utilisée jusque-là pour les exports.
 
 Le profil **Canada — Québec** propose le dépôt direct, le virement Interac, le
 chèque, les espèces et la carte. Dans **Mon entreprise**, les deux champs

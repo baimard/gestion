@@ -24,10 +24,21 @@ class DataServiceInvoiceTest extends TestCase {
 		$this->assertTrue($this->service($database)->update('facture', 'type_paiement', '58', 9));
 	}
 
-	public function testInvoiceDocumentFieldsCannotBeEdited(): void {
+	public function testInvoiceServiceDateCanBeEditedInCurrentCompany(): void {
+		$database = $this->createMock(Bdd::class);
+		$database->expects($this->once())
+			->method('gestion_update')
+			->with('facture', 'date', '2028-02-29', 9, 3)
+			->willReturn(true);
+
+		$this->assertTrue($this->service($database)->update('facture', 'date', '2028-02-29', 9));
+	}
+
+	public function testInvoiceIssueDateNumberAndQuoteCannotBeEdited(): void {
 		$database = $this->createMock(Bdd::class);
 		$database->expects($this->never())->method('gestion_update');
 
+		$this->assertFalse($this->service($database)->update('facture', 'issued_on', '2028-02-29', 9));
 		$this->assertFalse($this->service($database)->update('facture', 'num', 'Changed', 9));
 		$this->assertFalse($this->service($database)->update('facture', 'id_devis', '12', 9));
 	}

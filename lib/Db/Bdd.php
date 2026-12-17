@@ -29,7 +29,7 @@ class Bdd {
     private const EDITABLE = [
         'client' => ['entreprise','nom','prenom','legal_one','telephone','mail','adresse','zip_code','city_name','country_code','company_identification','vat_number'],
         'devis' => ['date','num','id_client','version','mentions','comment','delay','quebec_tax'],
-        'facture' => ['date_paiement','type_paiement','status_paiement'],
+        'facture' => ['date','date_paiement','type_paiement','status_paiement'],
         'produit_devis' => ['produit_id','quantite','comment','discount','quebec_tax'],
         'produit' => ['reference','description','prix_unitaire','vat','vat_category','header','quebec_tax'],
     ];
@@ -635,12 +635,23 @@ class Bdd {
         if (in_array($column, self::EDITABLE[$table] ?? [], true)) {
             // The list statuses are internal tracking fields and do not appear in documents.
             if (($table === 'devis' && $column === 'mentions') || ($table === 'facture' && $column === 'status_paiement')) {
-                $this->requireRecord($table, (int)$id, (int)$id_configuration);
+                $row = $this->requireRecord($table, (int)$id, (int)$id_configuration);
             } else {
-                $this->guardDocument($table, (int)$id, (int)$id_configuration);
+                $row = $this->guardDocument($table, (int)$id, (int)$id_configuration);
+            }
+            if ($table === 'facture' && $column === 'date') {
+                if (!self::isInvoiceDate($data)) {
+                    throw new \InvalidArgumentException($this->l->t('Enter a valid date of service.'));
+                }
+                // Older drafts use the service date as their issue date until the first edit.
+                if ($row['issued_on'] === null && self::isInvoiceDate($row['date'])) {
+                    $this->db->executeStatement(
+                        'UPDATE ' . $this->tableprefix . 'facture SET issued_on = ? WHERE id = ? AND id_configuration = ? AND issued_on IS NULL',
+                        [$row['date'], $id, $id_configuration]
+                    );
+                }
             }
             if ($column === 'quebec_tax') {
-                $row = $this->requireRecord($table, (int)$id, (int)$id_configuration);
                 if ($table === 'produit_devis') {
                     $row = $this->requireRecord('devis', (int)$row['devis_id'], (int)$id_configuration);
                 } elseif ($table === 'produit') {
@@ -655,8 +666,7 @@ class Bdd {
             $safeData = rtrim($safeData);
             $safeData = $this->normalizeColumnData($column, $safeData);
             if ($table === 'facture' && $column === 'type_paiement') {
-                $invoice = $this->requireRecord('facture', (int)$id, (int)$id_configuration);
-                $quote = $this->requireRecord('devis', (int)$invoice['id_devis'], (int)$id_configuration);
+                $quote = $this->requireRecord('devis', (int)$row['id_devis'], (int)$id_configuration);
                 if ($safeData === 'interac' && $quote['billing_mode'] !== 'canada') {
                     throw new \InvalidArgumentException('Interac requires a Canadian invoice.');
                 }
@@ -751,6 +761,12 @@ class Bdd {
         $sql = "UPDATE ".$this->tableprefix."configuration SET $column = ? WHERE id = ?";
         $this->execSQLNoData($sql, array($safeData, $idConfiguration));
         return true;
+    }
+
+    private static function isInvoiceDate($value): bool {
+        return is_string($value)
+            && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $value, $parts)
+            && checkdate((int)$parts[2], (int)$parts[3], (int)$parts[1]);
     }
 
     private function normalizeColumnData($column, $data){
@@ -1336,7 +1352,7 @@ class Bdd {
         $this->db->executeStatement('UPDATE ' . $this->tableprefix . 'devis SET issuer_snapshot = ? WHERE id_configuration = ? AND issuer_snapshot IS NULL AND id IN (SELECT id_devis FROM ' . $invoices . ' WHERE id_configuration = ? AND locked = 1)', [$issuer, $company, $company]);
     }
 
-    private function guardDocument(string $table, int $id, int $company): void {
+    private function guardDocument(string $table, int $id, int $company): array {
         $row = $this->requireRecord($table, $id, $company);
         if ($table === 'facture' && ($row['locked'] ?? 0) == 1) throw new \DomainException('This document is locked. Duplicate the quote to make changes.');
         $quote = null;
@@ -1352,6 +1368,7 @@ class Bdd {
             $sql = 'SELECT d.id FROM ' . $this->tableprefix . 'devis d' . $join . ' WHERE ' . $condition . ' = ? AND d.id_configuration = ? AND EXISTS (SELECT f.id FROM ' . $this->tableprefix . 'facture f WHERE f.id_devis = d.id AND f.id_configuration = d.id_configuration AND f.locked = 1)';
             if ($this->execSQLNoJsonReturn($sql, [$id,$company])) throw new \DomainException('This record is used by a locked document. Duplicate it before editing.');
         }
+        return $row;
     }
 
     private function guardDeletion(string $table, int $id, int $company): void {

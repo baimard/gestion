@@ -52,10 +52,10 @@ export class Facture {
     this.locked = Number(myresp.locked) === 1;
     this.canSendViaQonto = this.locked && myresp.billing_mode === 'france' && Boolean(document.getElementById('facture')?.dataset.qontoCompany);
     this.user_id = myresp.user_id;
-    this.date = ((myresp.date == null || myresp.date.length === 0) ? '-' : myresp.date);
+    this.date = myresp.date ?? '';
     this.num = ((myresp.num == null || myresp.num.length === 0) ? '-' : myresp.num);
     this.version = ((myresp.version == null || myresp.version.length === 0) ? '-' : myresp.version);
-    this.date_paiement = ((myresp.date_paiement == null || myresp.date_paiement.length === 0) ? '-' : myresp.date_paiement);
+    this.date_paiement = myresp.date_paiement ?? '';
     this.paymentChoices = Facture.paymentMeans(myresp.billing_mode === 'canada', String(myresp.type_paiement));
     this.type_paiement = Facture.normalizePaymentMeans(myresp.type_paiement, this.paymentChoices);
     this.dnum = ((myresp.dnum == null || myresp.dnum.length === 0) ? '-' : myresp.dnum);
@@ -73,14 +73,16 @@ export class Facture {
    * Get datatable row for a devis
    */
   getDTRow() {
+    const dateInput = (column, label) =>
+      `<input style="margin:0;padding:0;" class="inputDate" type="date" value="${this[column]}" data-table="facture" data-column="${column}" data-id="${this.id}" aria-label="${escapeHtml(label)}"${column === 'date' ? ' required' : ''}${this.locked ? ' disabled' : ''}/>`;
     const paymentMeansOptions = `<option value=""${this.type_paiement === '' ? ' selected' : ''} disabled>${t('gestion', 'Select a means of payment')}</option>` + this.paymentChoices.map(([code, label]) =>
       `<option value="${code}"${this.type_paiement === code ? ' selected' : ''}>${label}</option>`
     ).join('');
     let myrow = [
       `<div>${this.user_id}</div>`,
       `<div>${this.num}</div>`,
-      `<div>${this.date}</div>`,
-      `<input style="margin:0;padding:0;" class="inputDate" type="date" value="${this.date_paiement}" data-table="facture" data-column="date_paiement" data-id="${this.id}"/>`,
+      dateInput('date', t('gestion', 'Date of service')),
+      dateInput('date_paiement', t('gestion', 'Payment date')),
       `<select class="editableSelect" data-table="facture" data-column="type_paiement" data-id="${this.id}" aria-label="${t('gestion', 'Means of payment')}">${paymentMeansOptions}</select>`,
       `<div>${this.dnum} ${this.prenom} ${this.nom}</div>`,
       this.locked ? '' : `<div>${this.version}</div>`,
@@ -102,7 +104,6 @@ export class Facture {
     ];
     if (this.locked) {
       myrow[1] += `<span class="gestion-status">${t('gestion', 'Locked')}</span>`;
-      myrow[3] = myrow[3].replace('<input ', '<input disabled ');
       myrow[4] = myrow[4].replace('<select ', '<select disabled ');
       myrow[8] = myrow[8].replace(/<button[^>]*class="document-action deleteItem"[\s\S]*?<\/button>/, '');
     }

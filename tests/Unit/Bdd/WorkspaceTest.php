@@ -536,6 +536,56 @@ class WorkspaceTest extends TestCase {
         $this->db->gestion_update('facture', 'status_paiement', 'Pending', $invoice['id'], $otherCompany);
     }
 
+    public function testOnlyTheSelectedDraftInvoiceServiceDateChanges(): void {
+        $quote = $this->fixture()['quote'];
+        $this->db->gestion_update('devis', 'date', '2028-01-15', $quote, $this->company);
+        $id = $this->db->insertFacture($this->company, $quote, '2028-03-15')['id'];
+        $other = $this->db->insertFacture($this->company, $quote)['id'];
+        $issued = $this->db->requireRecord('facture', $id, $this->company)['issued_on'];
+
+        self::assertTrue($this->db->gestion_update('facture', 'date', '2028-02-29', $id, $this->company));
+        $invoice = json_decode($this->db->getOneFacture($id, $this->company))[0];
+        self::assertSame('2028-02-29', $invoice->date);
+        self::assertSame($issued, $invoice->issued_on);
+        self::assertSame('2028-03-15', $invoice->date_paiement);
+        self::assertSame('2028-01-15', $this->db->requireRecord('devis', $quote, $this->company)['date']);
+        self::assertSame('2028-01-15', $this->db->requireRecord('facture', $other, $this->company)['date']);
+        self::assertFalse($this->db->gestion_update('facture', 'issued_on', '2028-02-01', $id, $this->company));
+
+        $this->db->lockDocument('facture', $id, $this->company);
+        $this->expectException(\DomainException::class);
+        $this->db->gestion_update('facture', 'date', '2028-03-01', $id, $this->company);
+    }
+
+    public function testEditingLegacyDraftKeepsTheOriginalIssueDate(): void {
+        $id = $this->db->insertFacture($this->company, $this->fixture()['quote'])['id'];
+        $this->connection->executeStatement(
+            'UPDATE *PREFIX*gestion_facture SET issued_on = NULL, date = ? WHERE id = ?', ['2026-01-31', $id]
+        );
+        $this->db->gestion_update('facture', 'date', '2026-02-01', $id, $this->company);
+        $this->db->gestion_update('facture', 'date', '2026-02-02', $id, $this->company);
+        $row = $this->db->requireRecord('facture', $id, $this->company);
+        self::assertSame('2026-01-31', $row['issued_on']);
+        self::assertSame('2026-02-02', $row['date']);
+    }
+
+    public function testDraftInvoiceRejectsInvalidServiceDatesAndEditsFromAnotherCompany(): void {
+        $id = $this->db->insertFacture($this->company, $this->fixture()['quote'])['id'];
+        $before = $this->db->requireRecord('facture', $id, $this->company);
+        foreach (['', '2026-02-29', '0000-01-01', '2026-1-31', '31/01/2026', '<b>2026-01-31</b>'] as $date) {
+            try {
+                $this->db->gestion_update('facture', 'date', $date, $id, $this->company);
+                self::fail('Accepted an invalid service date: ' . $date);
+            } catch (\InvalidArgumentException $e) {
+                self::assertNotEmpty($e->getMessage());
+            }
+        }
+        self::assertSame($before, $this->db->requireRecord('facture', $id, $this->company));
+        $other = (int)$this->db->createCompany($this->owner . '-other');
+        $this->expectException(\InvalidArgumentException::class);
+        $this->db->gestion_update('facture', 'date', '2026-02-01', $id, $other);
+    }
+
     public function testQuebecInvoiceKeepsIssueDateAndLocalPaymentMeansWithItsQuote(): void {
         $this->db->setBillingMode($this->company, $this->owner, 'canada', 'both');
         $f = $this->fixture();

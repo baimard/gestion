@@ -14,6 +14,7 @@ OC.L10N.register(
     "Next" : "Nākamā",
     "Previous" : "Iepriekšējā",
     "Pending" : "Gaida",
+    "Archived" : "Arhivēta",
     "Completed" : "Pabeigts",
     "Reversed" : "Apvērsta",
     "Approved" : "Apstiprināts",

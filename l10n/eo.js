@@ -16,6 +16,7 @@ OC.L10N.register(
     "Previous" : "Antaŭa",
     "To review" : "Reviziota",
     "Pending" : "Pritraktota",
+    "Archived" : "Arĥivita",
     "Completed" : "Plenumita",
     "Approved" : "Aprobita",
     "Save" : "Save",

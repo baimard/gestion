@@ -50,6 +50,7 @@ OC.L10N.register(
     "Address" : "Adreso",
     "Required" : "Nepra",
     "Visible" : "Videbla",
+    "Move up" : "Movi supren",
     "Move down" : "Movi malsupren",
     "Documentation" : "Dokumentaro",
     "Contact" : "Kontakto",

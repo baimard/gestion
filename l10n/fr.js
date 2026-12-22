@@ -428,6 +428,7 @@ OC.L10N.register(
     "France" : "France",
     "Canada — Québec" : "Canada — Québec",
     "Global" : "Global",
+    "No finalized invoices to display yet." : "Aucune facture finalisée à afficher pour le moment.",
     "Could not save your table preferences." : "Impossible d’enregistrer vos préférences de tableau.",
     "Change history" : "Historique des modifications",
     "Load older changes" : "Charger les modifications plus anciennes",

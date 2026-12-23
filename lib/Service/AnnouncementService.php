@@ -12,6 +12,32 @@ class AnnouncementService {
     public function __construct(private IConfig $config, private IAppManager $appManager, private $UserId) {
     }
 
+    public function needsSupportCheck(): bool {
+        return $this->UserId
+            && $this->config->getUserValue($this->UserId, 'gestion', 'support_disabled', '') !== '1'
+            && (int)$this->config->getUserValue($this->UserId, 'gestion', 'support_next', '0') <= time();
+    }
+
+    // Only a CSRF-protected POST can start or advance the reminder schedule.
+    public function supportReminder(bool $disable): ?int {
+        if (!$this->UserId) return null;
+        if ($disable) {
+            $this->config->setUserValue($this->UserId, 'gestion', 'support_disabled', '1');
+            return null;
+        }
+        if (!$this->needsSupportCheck() || $this->pendingVersion() !== '') return null;
+
+        $next = $this->config->getUserValue($this->UserId, 'gestion', 'support_next', '0');
+        $firstVisit = $next === '0';
+        $deadline = time() + ($firstVisit ? 7 : 90) * 86400;
+        $this->config->setUserValue($this->UserId, 'gestion', 'support_next', (string)$deadline);
+        if ($firstVisit) return null;
+
+        $index = (int)$this->config->getUserValue($this->UserId, 'gestion', 'support_message', '0');
+        $this->config->setUserValue($this->UserId, 'gestion', 'support_message', (string)(1 - $index));
+        return $index;
+    }
+
     public function pendingVersion(): string {
         if (!$this->UserId || version_compare($this->appManager->getAppVersion('gestion'), self::VERSION, '<')) {
             return '';

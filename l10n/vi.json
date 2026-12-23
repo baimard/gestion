@@ -1,4 +1,11 @@
 { "translations": {
+    "The operation could not be completed." : "Không thể hoàn tất thao tác.",
+    "A coffee for Gestion?" : "Một ly cà phê cho Gestion nhé?",
+    "Coffee break?" : "Nghỉ uống cà phê nhé?",
+    "Your support helps keep Gestion going." : "Sự ủng hộ của bạn giúp Gestion tiếp tục hoạt động.",
+    "Buy a coffee" : "Mời một ly cà phê",
+    "Maybe later" : "Để lúc khác",
+    "Do not show again" : "Không hiển thị lại",
     "New" : "Tạo mới",
     "User not found" : "Không tìm thấy người dùng",
     "Header logo" : "Logo đầu trang",

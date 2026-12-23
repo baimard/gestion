@@ -1,6 +1,13 @@
 OC.L10N.register(
     "gestion",
     {
+    "The operation could not be completed." : "Ne eblis plenumi la agon.",
+    "A coffee for Gestion?" : "Kafon por Gestion?",
+    "Coffee break?" : "Kafopaŭzo?",
+    "Your support helps keep Gestion going." : "Via subteno helpas vivteni Gestion.",
+    "Buy a coffee" : "Regali per kafo",
+    "Maybe later" : "Eble poste",
+    "Do not show again" : "Ne plu montri",
     "New" : "Nova",
     "User not found" : "Netrovita uzanto",
     "Header logo" : "Paĝokapa emblemo",

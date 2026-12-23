@@ -1,4 +1,11 @@
 { "translations": {
+    "The operation could not be completed." : "L’operacion a pas pogut èsser acabada.",
+    "A coffee for Gestion?" : "Un cafè per Gestion ?",
+    "Coffee break?" : "Una pausa cafè ?",
+    "Your support helps keep Gestion going." : "Vòstre sosten ajuda a far viure Gestion.",
+    "Buy a coffee" : "Convidar a un cafè",
+    "Maybe later" : "Benlèu pus tard",
+    "Do not show again" : "Afichar pas mai",
     "New" : "Nòu",
     "User not found" : "Utilizaire pas trobat",
     "Comment" : "Comentaris",

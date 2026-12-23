@@ -1,6 +1,13 @@
 OC.L10N.register(
     "gestion",
     {
+    "The operation could not be completed." : "Operasi tidak dapat diselesaikan.",
+    "A coffee for Gestion?" : "Secangkir kopi untuk Gestion?",
+    "Coffee break?" : "Istirahat minum kopi?",
+    "Your support helps keep Gestion going." : "Dukungan Anda membantu Gestion terus berjalan.",
+    "Buy a coffee" : "Traktir kopi",
+    "Maybe later" : "Mungkin nanti",
+    "Do not show again" : "Jangan tampilkan lagi",
     "New" : "Baru",
     "User not found" : "Pengguna tidak ditemukan",
     "Header logo" : "Logo header",

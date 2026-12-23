@@ -1,4 +1,11 @@
 { "translations": {
+    "The operation could not be completed." : "N’eo ket bet gallet echuiñ an oberiadenn.",
+    "A coffee for Gestion?" : "Ur banne kafe evit Gestion ?",
+    "Coffee break?" : "Un ehan kafe ?",
+    "Your support helps keep Gestion going." : "Ho skoazell a sikour da lakaat Gestion da vevañ.",
+    "Buy a coffee" : "Kinnig ur banne kafe",
+    "Maybe later" : "Diwezhatoc’h marteze",
+    "Do not show again" : "Na ziskouez ken",
     "New" : "Nevez",
     "Comment" : "Displegadenn",
     "Legal notice" : "Meneg lezenn",

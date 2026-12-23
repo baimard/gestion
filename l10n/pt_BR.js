@@ -1,6 +1,11 @@
 OC.L10N.register(
     "gestion",
     {
+    "A coffee for Gestion?" : "Um café para o Gestion?",
+    "Coffee break?" : "Pausa para um café?",
+    "Your support helps keep Gestion going." : "Seu apoio ajuda a manter o Gestion funcionando.",
+    "Maybe later" : "Talvez mais tarde",
+    "Do not show again" : "Não mostrar novamente",
     "Only the company owner can manage company logos." : "Somente o proprietário da empresa pode gerenciar os logotipos da empresa.",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "Escolha um arquivo PNG ou JPEG válido com tamanho máximo de 5 MiB e 20 megapíxeis. O lado mais longo deve ter pelo menos 64 píxeis e o mais curto, pelo menos 16 píxeis após o redimensionamento.",
     "Unable to save the logo in your .gestion folder." : "Não foi possível salvar o logotipo na pasta .gestion.",

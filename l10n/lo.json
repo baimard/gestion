@@ -1,4 +1,11 @@
 { "translations": {
+    "The operation could not be completed." : "ບໍ່ສາມາດດຳເນີນການໃຫ້ສຳເລັດໄດ້.",
+    "A coffee for Gestion?" : "ກາເຟຈັກຈອກໃຫ້ Gestion ບໍ?",
+    "Coffee break?" : "ພັກດື່ມກາເຟບໍ?",
+    "Your support helps keep Gestion going." : "ການສະໜັບສະໜູນຂອງທ່ານຊ່ວຍໃຫ້ Gestion ດຳເນີນຕໍ່ໄປໄດ້.",
+    "Buy a coffee" : "ລ້ຽງກາເຟ",
+    "Maybe later" : "ໄວ້ຄາວໜ້າ",
+    "Do not show again" : "ບໍ່ຕ້ອງສະແດງອີກ",
     "Quote number" : "ເລກທີໃບສະເໜີລາຄາ",
     "New" : "ໃໝ່",
     "Offer valid for 1 month from: " : "ຂໍ້ສະເໜີນີ້ມີຜົນ 1 ເດືອນນັບຈາກ: ",

@@ -1,4 +1,11 @@
 { "translations": {
+    "The operation could not be completed." : "Não foi possível concluir a operação.",
+    "A coffee for Gestion?" : "Um café para o Gestion?",
+    "Coffee break?" : "Pausa para café?",
+    "Your support helps keep Gestion going." : "O seu apoio ajuda a manter o Gestion em funcionamento.",
+    "Buy a coffee" : "Oferecer um café",
+    "Maybe later" : "Talvez mais tarde",
+    "Do not show again" : "Não voltar a mostrar",
     "Quote number" : "Número de cotação",
     "New" : "Novo",
     "Offer valid for 1 month from: " : "Oferta válida por 1 mês a partir de:",

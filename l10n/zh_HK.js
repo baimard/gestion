@@ -1,6 +1,11 @@
 OC.L10N.register(
     "gestion",
     {
+    "A coffee for Gestion?" : "請 Gestion 飲杯咖啡？",
+    "Coffee break?" : "休息一下，飲杯咖啡？",
+    "Your support helps keep Gestion going." : "您的支持有助 Gestion 持續運作。",
+    "Maybe later" : "下次再說",
+    "Do not show again" : "不再顯示",
     "Only the company owner can manage company logos." : "只有公司擁有人可以管理公司標誌。",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "請選擇有效的 PNG 或 JPEG 圖像，大小不得超過 5 MiB，解像度不得超過 2,000 萬像素。調整大小後，最長邊須至少為 64 像素，最短邊須至少為 16 像素。",
     "Unable to save the logo in your .gestion folder." : "無法將標誌儲存至你的 .gestion 資料夾。",

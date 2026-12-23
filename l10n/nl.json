@@ -1,4 +1,9 @@
 { "translations": {
+    "A coffee for Gestion?" : "Een kop koffie voor Gestion?",
+    "Coffee break?" : "Koffiepauze?",
+    "Your support helps keep Gestion going." : "Je steun helpt Gestion draaiende te houden.",
+    "Maybe later" : "Misschien later",
+    "Do not show again" : "Niet meer tonen",
     "Only the company owner can manage company logos." : "Alleen de eigenaar van het bedrijf kan bedrijfslogo’s beheren.",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "Kies een geldige PNG of JPEG van maximaal 5 MiB en 20 megapixels. Na het verkleinen moet de langste zijde minstens 64 pixels zijn en de kortste minstens 16 pixels.",
     "Unable to save the logo in your .gestion folder." : "Kan het logo niet opslaan in je map .gestion.",

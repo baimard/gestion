@@ -1790,3 +1790,62 @@ dialog.gestion-bank-detail:not([open]) { display: none; }
 .qonto-events p { margin: 0; }
 .qonto-detail-sections, .qonto-invoice-choices { display: grid; gap: 12px; }
 .qonto-invoice-choices { width: 100%; justify-items: start; }
+
+#gestion-coffee:not([hidden]) {
+    position: fixed;
+    inset-inline-end: 16px;
+    bottom: 16px;
+    z-index: 900;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: min(375px, 100% - 32px);
+    max-height: 65vh;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    padding: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-large, 12px);
+    background: var(--color-main-background);
+    color: var(--color-main-text);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 18%);
+}
+
+#gestion-coffee h2 { margin: 0 0 4px; font-size: 18px; }
+#gestion-coffee .coffee-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+#gestion-coffee .coffee-actions > * {
+    max-width: 100%;
+    white-space: normal;
+    height: auto;
+    text-align: center;
+}
+#gestion-coffee .coffee-disable {
+    flex-basis: 100%;
+    background: transparent;
+    border: none;
+    color: var(--color-text-maxcontrast);
+    text-decoration: underline;
+}
+@media (prefers-reduced-motion: no-preference) {
+    #gestion-coffee .coffee-fill { animation: gestion-fill 1.4s ease-out; }
+    #gestion-coffee .coffee-steam { animation: gestion-steam 1.6s ease-in-out 3; }
+}
+@keyframes gestion-fill {
+    from { transform: translateY(28px); }
+}
+@keyframes gestion-steam {
+    from { transform: translateY(4px); opacity: 0; }
+    50% { opacity: 1; }
+    to { transform: translateY(-4px); opacity: 0; }
+}
+@media print {
+    #gestion-coffee:not([hidden]) { display: none; }
+}

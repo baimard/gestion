@@ -1,6 +1,11 @@
 OC.L10N.register(
     "gestion",
     {
+    "A coffee for Gestion?" : "En kaffe till Gestion?",
+    "Coffee break?" : "Kaffepaus?",
+    "Your support helps keep Gestion going." : "Ditt stöd hjälper till att hålla Gestion igång.",
+    "Maybe later" : "Kanske senare",
+    "Do not show again" : "Visa inte igen",
     "Only the company owner can manage company logos." : "Endast företagets ägare kan hantera företagslogotyper.",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "Välj en giltig PNG- eller JPEG-fil på högst 5 MiB och 20 megapixlar. Efter storleksändring måste den längsta sidan vara minst 64 pixlar och den kortaste minst 16 pixlar.",
     "Unable to save the logo in your .gestion folder." : "Det går inte att spara logotypen i mappen .gestion.",

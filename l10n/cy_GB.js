@@ -1,6 +1,13 @@
 OC.L10N.register(
     "gestion",
     {
+    "The operation could not be completed." : "Nid oedd modd cwblhau’r weithred.",
+    "A coffee for Gestion?" : "Paned o goffi i Gestion?",
+    "Coffee break?" : "Egwyl goffi?",
+    "Your support helps keep Gestion going." : "Mae eich cefnogaeth yn helpu i gadw Gestion i fynd.",
+    "Buy a coffee" : "Prynu coffi",
+    "Maybe later" : "Efallai wedyn",
+    "Do not show again" : "Peidio â dangos eto",
     "New" : "Newydd",
     "User not found" : "Defnyddiwr heb ei ganfod",
     "Comment" : "Sylw",

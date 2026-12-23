@@ -1,6 +1,13 @@
 OC.L10N.register(
     "gestion",
     {
+    "The operation could not be completed." : "Handlinga kunne ikkje fullførast.",
+    "A coffee for Gestion?" : "Ein kaffi til Gestion?",
+    "Coffee break?" : "Kaffipause?",
+    "Your support helps keep Gestion going." : "Støtta di hjelper til med å halde Gestion i gang.",
+    "Buy a coffee" : "Spander ein kaffi",
+    "Maybe later" : "Kanskje seinare",
+    "Do not show again" : "Ikkje vis igjen",
     "New" : "Ny",
     "Comment" : "Kommentér",
     "Cancel" : "Avbryt",

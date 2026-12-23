@@ -1,6 +1,13 @@
 OC.L10N.register(
     "gestion",
     {
+    "The operation could not be completed." : "לא ניתן היה להשלים את הפעולה.",
+    "A coffee for Gestion?" : "קפה בשביל Gestion?",
+    "Coffee break?" : "הפסקת קפה?",
+    "Your support helps keep Gestion going." : "התמיכה שלך עוזרת ל־Gestion להמשיך לפעול.",
+    "Buy a coffee" : "להזמין לקפה",
+    "Maybe later" : "אולי אחר כך",
+    "Do not show again" : "לא להציג שוב",
     "New" : "חדש",
     "User not found" : "המשתמש לא נמצא",
     "Header logo" : "לוגו כותרת",

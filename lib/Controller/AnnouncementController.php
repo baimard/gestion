@@ -12,6 +12,12 @@ class AnnouncementController extends Controller {
         parent::__construct($AppName, $request);
     }
 
+    /** @NoAdminRequired */
+    #[NoAdminRequired]
+    public function support(bool $disable = false): DataResponse {
+        return new DataResponse(['messageIndex' => $this->announcementService->supportReminder($disable)]);
+    }
+
     /**
      * @NoAdminRequired
      */

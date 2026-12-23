@@ -1,6 +1,13 @@
 OC.L10N.register(
     "gestion",
     {
+    "The operation could not be completed." : "Amalni yakunlab bo‘lmadi.",
+    "A coffee for Gestion?" : "Gestion uchun bir finjon qahva-chi?",
+    "Coffee break?" : "Qahva tanaffusi-chi?",
+    "Your support helps keep Gestion going." : "Yordamingiz Gestion faoliyatini davom ettirishga yordam beradi.",
+    "Buy a coffee" : "Qahva bilan siylash",
+    "Maybe later" : "Balki keyinroq",
+    "Do not show again" : "Boshqa ko‘rsatilmasin",
     "New" : "New",
     "User not found" : "Foydalanuvchi topilmadi",
     "Comment" : "Izoh",

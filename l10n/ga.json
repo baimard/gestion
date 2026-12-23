@@ -1,4 +1,9 @@
 { "translations": {
+    "A coffee for Gestion?" : "Caife do Gestion?",
+    "Coffee break?" : "Sos caife?",
+    "Your support helps keep Gestion going." : "Cabhraíonn do thacaíocht le Gestion leanúint ar aghaidh.",
+    "Maybe later" : "B’fhéidir níos déanaí",
+    "Do not show again" : "Ná taispeáin arís",
     "Only the company owner can manage company logos." : "Ní féidir ach le húinéir na cuideachta lógónna na cuideachta a bhainistiú.",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "Roghnaigh comhad bailí PNG nó JPEG, suas le 5 MiB agus 20 meigeapixel ar méid. Tar éis an méid a athrú, ní mór don taobh is faide a bheith 64 picteilín ar a laghad, agus an taobh is giorra 16 picteilín ar a laghad.",
     "Unable to save the logo in your .gestion folder." : "Ní féidir an lógó a shábháil i d’fhillteán .gestion.",

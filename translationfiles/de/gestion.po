@@ -2955,3 +2955,23 @@ msgstr "Zuletzt aktualisiert am 16. Mai 2022"
 
 #~ msgid "Restore now!"
 #~ msgstr "Jetzt wiederherstellen!"
+
+#: templates/content/supportReminder.php
+msgid "A coffee for Gestion?"
+msgstr "Ein Kaffee für Gestion?"
+
+#: templates/content/supportReminder.php
+msgid "Coffee break?"
+msgstr "Kaffeepause?"
+
+#: templates/content/supportReminder.php
+msgid "Your support helps keep Gestion going."
+msgstr "Deine Unterstützung hält Gestion am Laufen."
+
+#: templates/content/supportReminder.php
+msgid "Maybe later"
+msgstr "Vielleicht später"
+
+#: templates/content/supportReminder.php
+msgid "Do not show again"
+msgstr "Nicht mehr anzeigen"

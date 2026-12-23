@@ -64,6 +64,7 @@ class TemplateService {
         if ($template === 'produit' && CompanyTaxes::supported($params['companyMode'])) {
             $params['taxCatalog'] = $this->db->getTaxCatalog((int)$params['CurrentCompany']);
         }
+        $params['supportCheck'] = $params['announcementVersion'] === '' && $this->announcementService->needsSupportCheck();
         return new TemplateResponse('gestion', $template, $params);
 	}
 

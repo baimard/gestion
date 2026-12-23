@@ -9,6 +9,7 @@ return [
         ['name' => 'configuration#isConfig', 'url' => '/isconfig', 'verb' => 'GET'],
         ['name' => 'documentTemplate#index', 'url' => '/templates', 'verb' => 'GET'],
         ['name' => 'documentTemplate#save', 'url' => '/templates/{type}', 'verb' => 'POST'],
+        ['name' => 'announcement#support', 'url' => '/announcements/support', 'verb' => 'POST'],
         ['name' => 'announcement#acknowledge', 'url' => '/announcements/acknowledge', 'verb' => 'POST'],
         ['name' => 'view#electronicInvoices', 'url' => '/bank/electronic-invoices', 'verb' => 'GET'],
         ['name' => 'view#bankTransactions', 'url' => '/bank/bank-transactions', 'verb' => 'GET'],

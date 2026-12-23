@@ -1,6 +1,13 @@
 OC.L10N.register(
     "gestion",
     {
+    "The operation could not be completed." : "Kitendo hakikuweza kukamilishwa.",
+    "A coffee for Gestion?" : "Kahawa kwa ajili ya Gestion?",
+    "Coffee break?" : "Mapumziko ya kahawa?",
+    "Your support helps keep Gestion going." : "Msaada wako unasaidia Gestion kuendelea kufanya kazi.",
+    "Buy a coffee" : "Nunua kahawa",
+    "Maybe later" : "Labda baadaye",
+    "Do not show again" : "Usionyeshe tena",
     "Quote number" : "Nambari ya kunukuu",
     "New" : "Mpya",
     "Offer valid for 1 month from: " : "Ofa itatumika kwa mwezi 1 kutoka:",

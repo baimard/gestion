@@ -1,6 +1,13 @@
 OC.L10N.register(
     "gestion",
     {
+    "The operation could not be completed." : "Ekki tókst að ljúka aðgerðinni.",
+    "A coffee for Gestion?" : "Kaffi handa Gestion?",
+    "Coffee break?" : "Kaffihlé?",
+    "Your support helps keep Gestion going." : "Stuðningur þinn hjálpar til við að halda Gestion gangandi.",
+    "Buy a coffee" : "Bjóða upp á kaffi",
+    "Maybe later" : "Kannski síðar",
+    "Do not show again" : "Ekki sýna aftur",
     "New" : "Nýtt",
     "User not found" : "Notandi fannst ekki",
     "Header logo" : "Táknmerki í haus",

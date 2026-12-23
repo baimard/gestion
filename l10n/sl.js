@@ -1,6 +1,13 @@
 OC.L10N.register(
     "gestion",
     {
+    "The operation could not be completed." : "Opravila ni bilo mogoče dokončati.",
+    "A coffee for Gestion?" : "Kava za Gestion?",
+    "Coffee break?" : "Odmor za kavo?",
+    "Your support helps keep Gestion going." : "Vaša podpora pomaga pri nadaljnjem delovanju projekta Gestion.",
+    "Buy a coffee" : "Časti kavo",
+    "Maybe later" : "Morda pozneje",
+    "Do not show again" : "Ne prikaži več",
     "Quote number" : "Številka ponudbe",
     "New" : "Novo",
     "EUR" : "EUR",

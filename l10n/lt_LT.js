@@ -1,6 +1,12 @@
 OC.L10N.register(
     "gestion",
     {
+    "A coffee for Gestion?" : "Kavos „Gestion“ projektui?",
+    "Coffee break?" : "Kavos pertraukėlė?",
+    "Your support helps keep Gestion going." : "Jūsų parama padeda tęsti „Gestion“ veiklą.",
+    "Buy a coffee" : "Pavaišinti kava",
+    "Maybe later" : "Gal vėliau",
+    "Do not show again" : "Daugiau nerodyti",
     "The operation could not be completed." : "Operacijos nepavyko užbaigti.",
     "Quote number" : "Pasiūlymo numeris",
     "New" : "Nauja",

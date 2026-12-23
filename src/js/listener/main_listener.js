@@ -1,3 +1,4 @@
+import { initializeSupportReminder } from '../modules/supportReminder.js';
 import '../modules/icons.js';
 import { initializeGuide } from '../modules/guide.js';
 import { getProduitsById, updateDB } from '../modules/ajaxRequest.js';
@@ -231,3 +232,4 @@ function handleBodyFocusout(event) {
 
 document.addEventListener('DOMContentLoaded', registerMainListeners);
 document.addEventListener('DOMContentLoaded', initializeReleaseAnnouncement);
+document.addEventListener('DOMContentLoaded', initializeSupportReminder);

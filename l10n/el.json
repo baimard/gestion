@@ -1,4 +1,11 @@
 { "translations": {
+    "The operation could not be completed." : "Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας.",
+    "A coffee for Gestion?" : "Ένας καφές για το Gestion;",
+    "Coffee break?" : "Διάλειμμα για καφέ;",
+    "Your support helps keep Gestion going." : "Η υποστήριξή σας βοηθά το Gestion να συνεχίσει.",
+    "Buy a coffee" : "Κεράστε έναν καφέ",
+    "Maybe later" : "Ίσως αργότερα",
+    "Do not show again" : "Να μην εμφανιστεί ξανά",
     "Quote number" : "Αριθμός προσφοράς",
     "New" : "Νέα",
     "Offer valid for 1 month from: " : "Προσφορά ισχύει για 1 μήνα από: ",

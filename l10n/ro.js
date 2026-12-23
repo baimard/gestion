@@ -1,6 +1,12 @@
 OC.L10N.register(
     "gestion",
     {
+    "A coffee for Gestion?" : "O cafea pentru Gestion?",
+    "Coffee break?" : "Pauză de cafea?",
+    "Your support helps keep Gestion going." : "Sprijinul tău ajută Gestion să meargă mai departe.",
+    "Buy a coffee" : "Oferă o cafea",
+    "Maybe later" : "Poate mai târziu",
+    "Do not show again" : "Nu mai afișa",
     "The operation could not be completed." : "Operațiunea nu a putut fi finalizată.",
     "Quote number" : "Numărul ofertei",
     "New" : "Nou",

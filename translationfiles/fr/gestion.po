@@ -3420,3 +3420,23 @@ msgstr "L’entreprise sélectionnée a changé. Rouvrez « Mon entreprise » av
 
 #~ msgid "Logo proportions are preserved. Large main logos appear above the address table. On small screens, logos shrink to fit the available space."
 #~ msgstr "Les proportions des logos sont conservées. Les grands logos principaux apparaissent au-dessus du tableau des coordonnées. Sur petit écran, les logos sont réduits à la place disponible."
+
+#: templates/content/supportReminder.php
+msgid "A coffee for Gestion?"
+msgstr "Un café pour Gestion ?"
+
+#: templates/content/supportReminder.php
+msgid "Coffee break?"
+msgstr "Une pause café ?"
+
+#: templates/content/supportReminder.php
+msgid "Your support helps keep Gestion going."
+msgstr "Votre soutien aide à faire vivre Gestion."
+
+#: templates/content/supportReminder.php
+msgid "Maybe later"
+msgstr "Une prochaine fois"
+
+#: templates/content/supportReminder.php
+msgid "Do not show again"
+msgstr "Ne plus afficher"

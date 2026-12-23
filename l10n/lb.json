@@ -1,4 +1,11 @@
 { "translations": {
+    "The operation could not be completed." : "D’Aktioun konnt net ofgeschloss ginn.",
+    "A coffee for Gestion?" : "E Kaffi fir Gestion?",
+    "Coffee break?" : "Kaffispaus?",
+    "Your support helps keep Gestion going." : "Deng Ënnerstëtzung hëlleft Gestion weiderzemaachen.",
+    "Buy a coffee" : "E Kaffi spendéieren",
+    "Maybe later" : "Vläicht méi spéit",
+    "Do not show again" : "Net méi weisen",
     "New" : "Nei",
     "Gestion" : "Gestion",
     "Comment" : "Kommentar",

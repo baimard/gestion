@@ -13,6 +13,37 @@ class AnnouncementServiceTest extends TestCase {
         return new AnnouncementService($config, $apps, $user);
     }
 
+    public function testSupportReminderIsOptionalAndScheduledPerAccount(): void {
+        $values = [];
+        $config = $this->createMock(IConfig::class);
+        $config->method('getUserValue')->willReturnCallback(static function ($user, $app, $key, $default) use (&$values) {
+            return $values[$user][$key] ?? $default;
+        });
+        $config->method('setUserValue')->willReturnCallback(static function ($user, $app, $key, $value) use (&$values): void {
+            $values[$user][$key] = $value;
+        });
+        $alice = $this->service($config);
+        $this->assertNull($alice->supportReminder(false));
+        $this->assertSame([], $values);
+        $alice->acknowledge(AnnouncementService::VERSION);
+        $this->assertNull($alice->supportReminder(false));
+        $this->assertEqualsWithDelta(time() + 7 * 86400, (int)$values['alice']['support_next'], 2);
+        $this->assertFalse($alice->needsSupportCheck());
+
+        foreach ([0, 1, 0] as $message) {
+            $values['alice']['support_next'] = (string)(time() - 1);
+            $this->assertSame($message, $alice->supportReminder(false));
+            $this->assertEqualsWithDelta(time() + 90 * 86400, (int)$values['alice']['support_next'], 2);
+            $this->assertNull($alice->supportReminder(false));
+        }
+
+        $alice->supportReminder(true);
+        $values['alice']['support_next'] = '1';
+        $this->assertFalse($this->service($config)->needsSupportCheck());
+        $this->assertTrue($this->service($config, AnnouncementService::VERSION, 'bob')->needsSupportCheck());
+        $this->assertFalse($this->service($config, AnnouncementService::VERSION, null)->needsSupportCheck());
+    }
+
     public function testReadingTheAnnouncementDoesNotAcknowledgeIt(): void {
         $config = $this->createMock(IConfig::class);
         $config->method('getUserValue')->willReturn('');

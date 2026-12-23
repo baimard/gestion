@@ -1,3 +1,6 @@
+<?php if (!empty($_['supportCheck'])): ?>
+    <?php print_unescaped($this->inc('content/supportReminder')); ?>
+<?php endif; ?>
 <div style="display: none;" id="modalConfig" class="modal" data-announcement-version="<?php p($_['announcementVersion'] ?? ''); ?>" role="dialog" aria-modal="true" aria-labelledby="gestion-release-title">
 <div class="modal-content">
 	<span class="modalClose" role="button" tabindex="0" aria-label="<?php p($l->t('Close')); ?>">&times;</span>

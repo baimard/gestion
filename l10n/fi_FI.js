@@ -1,13 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "The operation could not be completed." : "Toimintoa ei voitu suorittaa loppuun.",
-    "A coffee for Gestion?" : "Kahvi Gestionille?",
-    "Coffee break?" : "Kahvitauko?",
-    "Your support helps keep Gestion going." : "Tukesi auttaa pitämään Gestionin toiminnassa.",
-    "Buy a coffee" : "Tarjoa kahvi",
-    "Maybe later" : "Ehkä myöhemmin",
-    "Do not show again" : "Älä näytä uudelleen",
     "New" : "Uusi",
     "User not found" : "Käyttäjää ei löydy",
     "Header logo" : "Otsakelogo",
@@ -128,6 +121,7 @@ OC.L10N.register(
     "November" : "marraskuu",
     "December" : "joulukuu",
     "Total" : "Yhteensä",
+    "Maybe later" : "Ehkä myöhemmin",
     "General" : "Yleiset",
     "Mail" : "Sähköposti",
     "Loading …" : "Ladataan…",

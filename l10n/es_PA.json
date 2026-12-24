@@ -1,11 +1,4 @@
 { "translations": {
-    "The operation could not be completed." : "No se pudo completar la operación.",
-    "A coffee for Gestion?" : "¿Un café para Gestion?",
-    "Coffee break?" : "¿Una pausa para el café?",
-    "Your support helps keep Gestion going." : "Tu apoyo ayuda a mantener Gestion en marcha.",
-    "Buy a coffee" : "Invitar a un café",
-    "Maybe later" : "Quizás más tarde",
-    "Do not show again" : "No volver a mostrar",
     "New" : "Nuevo",
     "Comment" : "Comentario",
     "Cancel" : "Cancelar",
@@ -18,6 +11,7 @@
     "Previous" : "Anterior",
     "To review" : "Para revisar",
     "Pending" : "Pendiente",
+    "Archived" : "Archivado",
     "Completed" : "Completado",
     "Reversed" : "Revertido",
     "Approved" : "Aprobado",
@@ -30,6 +24,7 @@
     "No results" : "No hay resultados",
     "Global" : "Global",
     "Actions" : "Acciones",
+    "Open" : "Abrir",
     "Delete" : "Borrar",
     "Subject" : "Asunto",
     "Message" : "Mensaje",
@@ -46,6 +41,8 @@
     "Address" : "Dirección",
     "Required" : "Requerido",
     "Visible" : "Visible",
+    "Move up" : "Mover arriba",
+    "Move down" : "Mover abajo",
     "Documentation" : "Documentación",
     "Contact" : "Contacto",
     "First name" : "Nombre",
@@ -70,6 +67,7 @@
     "Total" : "Total",
     "General" : "General",
     "Mail" : "Correo",
-    "About" : "Acerca"
+    "About" : "Acerca",
+    "Back" : "Atrás"
 },"pluralForm" :"nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;"
 }

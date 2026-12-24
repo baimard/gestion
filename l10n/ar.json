@@ -1,9 +1,4 @@
 { "translations": {
-    "A coffee for Gestion?" : "قهوة من أجل Gestion؟",
-    "Coffee break?" : "استراحة قهوة؟",
-    "Your support helps keep Gestion going." : "دعمك يساعد على استمرار Gestion.",
-    "Maybe later" : "ربما لاحقًا",
-    "Do not show again" : "لا تعرض هذا مجددًا",
     "Only the company owner can manage company logos." : "يمكن لمالك الشركة فقط إدارة شعارات الشركة.",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "اختر ملف PNG أو JPEG صالحًا بحجم أقصاه 5 MiB و20 ميغابكسل. يجب ألا يقل الضلع الأطول عن 64 بكسل والأقصر عن 16 بكسل بعد تغيير الحجم.",
     "Unable to save the logo in your .gestion folder." : "تعذّر حفظ الشعار في مجلد .gestion الخاص بك.",

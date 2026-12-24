@@ -1,13 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "The operation could not be completed." : "Impossibile completare l’operazione.",
-    "A coffee for Gestion?" : "Un caffè per Gestion?",
-    "Coffee break?" : "Pausa caffè?",
-    "Your support helps keep Gestion going." : "Il tuo sostegno aiuta a mantenere attivo Gestion.",
-    "Buy a coffee" : "Offri un caffè",
-    "Maybe later" : "Magari più tardi",
-    "Do not show again" : "Non mostrare più",
     "Quote number" : "Numero identificativo",
     "New" : "Nuovo",
     "EUR" : "EUR",

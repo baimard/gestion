@@ -1,12 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "A coffee for Gestion?" : "Kohv Gestionile?",
-    "Coffee break?" : "Kohvipaus?",
-    "Your support helps keep Gestion going." : "Sinu toetus aitab Gestionil jätkata.",
-    "Buy a coffee" : "Tee kohv välja",
-    "Maybe later" : "Võib-olla hiljem",
-    "Do not show again" : "Ära enam näita",
     "The operation could not be completed." : "Toimingu lõpetamine ei õnnestunud.",
     "Quote number" : "Pakkumise number",
     "New" : "Uus",
@@ -536,6 +530,7 @@ OC.L10N.register(
     "for the big work on legal notice for France" : "Prantsuse õigusruumi sobiva juriidilise teksti koostamise eest",
     "for the coffee ;)" : "kohvi eest ;)",
     "GitHub contributors" : "Kaasautorid GitHubis",
+    "Maybe later" : "Võib-olla hiljem",
     "General" : "Üldine",
     "Invoicing" : "Arvete koostamine",
     "Logos" : "Logod",

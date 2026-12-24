@@ -1,13 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "The operation could not be completed." : "No se pudo completar la operación.",
-    "A coffee for Gestion?" : "¿Un café para Gestion?",
-    "Coffee break?" : "¿Una pausa para el café?",
-    "Your support helps keep Gestion going." : "Tu apoyo ayuda a mantener Gestion en marcha.",
-    "Buy a coffee" : "Invitar a un café",
-    "Maybe later" : "Quizás más tarde",
-    "Do not show again" : "No volver a mostrar",
     "New" : "Nuevo",
     "Comment" : "Comentario",
     "Legal notice" : "Aviso legal",
@@ -23,6 +16,7 @@ OC.L10N.register(
     "To review" : "Para revisar",
     "Pending" : "Pendiente",
     "Scheduled" : "Programado",
+    "Archived" : "Archivado",
     "Completed" : "Completado",
     "Reversed" : "Revertido",
     "Approved" : "Aprovado",

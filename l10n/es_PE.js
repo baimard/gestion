@@ -1,13 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "The operation could not be completed." : "No se pudo completar la operación.",
-    "A coffee for Gestion?" : "¿Un café para Gestion?",
-    "Coffee break?" : "¿Una pausa para el café?",
-    "Your support helps keep Gestion going." : "Tu apoyo ayuda a mantener Gestion en marcha.",
-    "Buy a coffee" : "Invitar a un café",
-    "Maybe later" : "Quizás más tarde",
-    "Do not show again" : "No volver a mostrar",
     "New" : "Nuevo",
     "Comment" : "Comentario",
     "Cancel" : "Cancelar",
@@ -20,6 +13,7 @@ OC.L10N.register(
     "Previous" : "Anterior",
     "To review" : "Para revisar",
     "Pending" : "Pendiente",
+    "Archived" : "Archivado",
     "Completed" : "Completado",
     "Reversed" : "Revertido",
     "Approved" : "Aprobado",
@@ -51,6 +45,8 @@ OC.L10N.register(
     "Address" : "Dirección",
     "Required" : "Requerido",
     "Visible" : "Visible",
+    "Move up" : "Mover arriba",
+    "Move down" : "Mover abajo",
     "Documentation" : "Documentación",
     "Contact" : "Contacto",
     "First name" : "Nombre",
@@ -75,6 +71,7 @@ OC.L10N.register(
     "Total" : "Total",
     "General" : "General",
     "Mail" : "Correo",
-    "About" : "Acerca"
+    "About" : "Acerca",
+    "Back" : "Atrás"
 },
 "nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;");

@@ -1,13 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "The operation could not be completed." : "Nid oedd modd cwblhau’r weithred.",
-    "A coffee for Gestion?" : "Paned o goffi i Gestion?",
-    "Coffee break?" : "Egwyl goffi?",
-    "Your support helps keep Gestion going." : "Mae eich cefnogaeth yn helpu i gadw Gestion i fynd.",
-    "Buy a coffee" : "Prynu coffi",
-    "Maybe later" : "Efallai wedyn",
-    "Do not show again" : "Peidio â dangos eto",
     "New" : "Newydd",
     "User not found" : "Defnyddiwr heb ei ganfod",
     "Comment" : "Sylw",
@@ -20,6 +13,7 @@ OC.L10N.register(
     "Next" : "Nesaf",
     "Previous" : "Blaenorol",
     "Pending" : "I ddod",
+    "Archived" : "Wedi'i harchifo",
     "Save" : "Save",
     "Link copied" : "Dolen wedi'i gopïo",
     "Month" : "Mis",
@@ -45,11 +39,14 @@ OC.L10N.register(
     "Address" : "Cyfeiriad",
     "Required" : "Angen",
     "Visible" : "Gweladwy",
+    "Move up" : "Symud i fyny",
+    "Move down" : "Symud i lawr",
     "Documentation" : "Dogfennaeth",
     "Contact" : "Cyswllt",
     "Company" : "Cwmni",
     "First name" : "Enw cyntaf",
     "Last name" : "Cyfenw",
+    "Phone number" : "Rhif ffôn",
     "Category" : "Categori",
     "Year" : "Blwyddyn",
     "January" : "Ionawr",
@@ -68,6 +65,7 @@ OC.L10N.register(
     "Mail" : "E-bost",
     "Loading …" : "Yn llwytho …",
     "Bank" : "Banc",
-    "About" : "Ynghylch"
+    "About" : "Ynghylch",
+    "Back" : "Nôl"
 },
 "nplurals=4; plural=(n==1) ? 0 : (n==2) ? 1 : (n != 8 && n != 11) ? 2 : 3;");

@@ -1,9 +1,4 @@
 { "translations": {
-    "A coffee for Gestion?" : "Ein Kaffee für Gestion?",
-    "Coffee break?" : "Kaffeepause?",
-    "Your support helps keep Gestion going." : "Deine Unterstützung hält Gestion am Laufen.",
-    "Maybe later" : "Vielleicht später",
-    "Do not show again" : "Nicht mehr anzeigen",
     "Only the company owner can manage company logos." : "Nur wer das Unternehmen besitzt, kann Firmen-Logos verwalten.",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "Eine gültige PNG- oder JPEG-Datei mit bis zu 5 MiB und 20 Megapixeln auswählen. Nach dem Verkleinern muss die längste Seite mindestens 64 Pixel und die kürzeste mindestens 16 Pixel lang sein.",
     "Unable to save the logo in your .gestion folder." : "Das Logo konnte nicht im .gestion-Ordner gespeichert werden.",
@@ -826,6 +821,7 @@
     "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year" : "Die MIAGE-Klasse der Universität Bordeaux – für die hervorragende Arbeit an der Bewerbung in diesem Jahr",
     "for the coffee ;)" : "für den Kaffee ;)",
     "GitHub contributors" : "GitHub-Beitragende",
+    "Maybe later" : "Vielleicht später",
     "Invoicing rules and the main legal and accounting obligations for micro-entrepreneurs, sole traders and self-employed professionals working in France." : "Regeln für die Rechnungsstellung sowie die wichtigsten rechtlichen und buchhalterischen Pflichten für Kleinstunternehmer, Einzelunternehmer und Selbstständige, die in Frankreich tätig sind.",
     "Micro-entrepreneurs, sole traders and self-employed professionals working in France must follow the rules for preparing and issuing invoices (section 1)." : "Kleinstunternehmer, Einzelunternehmer und Selbstständige, die in Frankreich tätig sind, müssen die Regeln für die Erstellung und Ausstellung von Rechnungen einhalten (Abschnitt 1).",
     "They must keep an expense book and a purchases register (section 2)." : "Außerdem müssen sie ein Ausgabenbuch und ein Einkaufsregister führen (Abschnitt 2).",

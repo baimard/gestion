@@ -1,13 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "The operation could not be completed." : "Операцијата не можеше да се заврши.",
-    "A coffee for Gestion?" : "Кафе за Gestion?",
-    "Coffee break?" : "Пауза за кафе?",
-    "Your support helps keep Gestion going." : "Вашата поддршка му помага на Gestion да продолжи со работа.",
-    "Buy a coffee" : "Почасти кафе",
-    "Maybe later" : "Можеби подоцна",
-    "Do not show again" : "Не прикажувај повторно",
     "New" : "Ново",
     "User not found" : "Корисникот не е пронајден",
     "Header logo" : "Лого на заглавие",
@@ -34,6 +27,7 @@ OC.L10N.register(
     "Previous" : "Предходна",
     "To review" : "На ревизија",
     "Pending" : "Чекање",
+    "Archived" : "Архивирано",
     "Completed" : "Комплетирано",
     "Credit" : "Кредит",
     "Debit" : "Дебит",

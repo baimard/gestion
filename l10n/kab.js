@@ -1,13 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "The operation could not be completed." : "Ur izmir ara ad ifak umahil.",
-    "A coffee for Gestion?" : "Lqahwa i Gestion?",
-    "Coffee break?" : "Asteɛfu n lqahwa?",
-    "Your support helps keep Gestion going." : "Tallelt-nwen tettɛawan Gestion ad ikemmel.",
-    "Buy a coffee" : "Mudd lqahwa",
-    "Maybe later" : "Ahat mbeɛd",
-    "Do not show again" : "Ur d-sskan ara tikelt-nniḍen",
     "New" : "Amaynut",
     "EUR" : "EUR",
     "User not found" : "Ur yettwaf ara useqdac",

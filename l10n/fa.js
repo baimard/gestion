@@ -1,11 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "A coffee for Gestion?" : "یک قهوه برای Gestion؟",
-    "Coffee break?" : "وقت قهوه است؟",
-    "Your support helps keep Gestion going." : "حمایت شما به ادامهٔ کار Gestion کمک می‌کند.",
-    "Maybe later" : "شاید بعداً",
-    "Do not show again" : "دیگر نشان نده",
     "Only the company owner can manage company logos." : "فقط مالک شرکت می‌تواند لوگوهای شرکت را مدیریت کند.",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "یک فایل PNG یا JPEG معتبر با حداکثر حجم ۵ MiB و ۲۰ مگاپیکسل انتخاب کنید. پس از تغییر اندازه، ضلع بلندتر باید دست‌کم ۶۴ پیکسل و ضلع کوتاه‌تر دست‌کم ۱۶ پیکسل باشد.",
     "Unable to save the logo in your .gestion folder." : "ذخیره لوگو در پوشه .gestion شما ممکن نشد.",
@@ -828,6 +823,7 @@ OC.L10N.register(
     "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year" : "کلاس MIAGE دانشگاه بوردو - برای کار فوق‌العاده روی برنامه در این سال",
     "for the coffee ;)" : "برای قهوه ;)",
     "GitHub contributors" : "مشارکت‌کنندگان GitHub",
+    "Maybe later" : "شاید بعداً",
     "Invoicing rules and the main legal and accounting obligations for micro-entrepreneurs, sole traders and self-employed professionals working in France." : "قواعد صدور فاکتور و مهم‌ترین تعهدات حقوقی و حسابداری برای خرده‌کارآفرینان، تاجران انفرادی و صاحبان مشاغل آزاد فعال در فرانسه.",
     "Micro-entrepreneurs, sole traders and self-employed professionals working in France must follow the rules for preparing and issuing invoices (section 1)." : "خرده‌کارآفرینان، تاجران انفرادی و صاحبان مشاغل آزاد فعال در فرانسه باید قواعد تهیه و صدور فاکتور را رعایت کنند (بخش 1).",
     "They must keep an expense book and a purchases register (section 2)." : "آن‌ها باید دفتر هزینه‌ها و دفتر ثبت خریدها را نگه دارند (بخش 2).",

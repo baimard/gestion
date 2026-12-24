@@ -1,13 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "The operation could not be completed." : "Nun se pudo completar la operación.",
-    "A coffee for Gestion?" : "¿Un café pa Gestion?",
-    "Coffee break?" : "¿Una posa pal café?",
-    "Your support helps keep Gestion going." : "El to sofitu ayuda a caltener Gestion en marcha.",
-    "Buy a coffee" : "Convidar a un café",
-    "Maybe later" : "Quiciabes más sero",
-    "Do not show again" : "Nun volver amosar",
     "New" : "Nuevu",
     "User not found" : "Nun s'atopó l'usuariu",
     "Header logo" : "Logotipu de la testera",
@@ -79,6 +72,7 @@ OC.L10N.register(
     "Apply" : "Aplicar",
     "Company name" : "Nome de la compaña",
     "Address" : "Direición",
+    "Required" : "Obligatoria",
     "Visible" : "Visible",
     "Move up" : "Xubir",
     "Move down" : "Baxar",

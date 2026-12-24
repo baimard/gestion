@@ -1,12 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "A coffee for Gestion?" : "Kavos „Gestion“ projektui?",
-    "Coffee break?" : "Kavos pertraukėlė?",
-    "Your support helps keep Gestion going." : "Jūsų parama padeda tęsti „Gestion“ veiklą.",
-    "Buy a coffee" : "Pavaišinti kava",
-    "Maybe later" : "Gal vėliau",
-    "Do not show again" : "Daugiau nerodyti",
     "The operation could not be completed." : "Operacijos nepavyko užbaigti.",
     "Quote number" : "Pasiūlymo numeris",
     "New" : "Nauja",
@@ -499,6 +493,7 @@ OC.L10N.register(
     "for the big work on legal notice for France" : "už didelį darbą, susijusį su teisiniu pranešimu Prancūzijai",
     "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year" : "Bordo universiteto MIAGE kursas – už išskirtinį darbą kuriant šių metų programėlę.",
     "for the coffee ;)" : "už kavą ;)",
+    "Maybe later" : "Galbūt vėliau",
     "General" : "Bendra",
     "Your company name" : "Jūsų įmonės pavadinimas",
     "Your company contact first name" : "Jūsų įmonės kontaktinio asmens vardas",

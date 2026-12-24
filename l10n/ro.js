@@ -1,12 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "A coffee for Gestion?" : "O cafea pentru Gestion?",
-    "Coffee break?" : "Pauză de cafea?",
-    "Your support helps keep Gestion going." : "Sprijinul tău ajută Gestion să meargă mai departe.",
-    "Buy a coffee" : "Oferă o cafea",
-    "Maybe later" : "Poate mai târziu",
-    "Do not show again" : "Nu mai afișa",
     "The operation could not be completed." : "Operațiunea nu a putut fi finalizată.",
     "Quote number" : "Numărul ofertei",
     "New" : "Nou",
@@ -502,6 +496,7 @@ OC.L10N.register(
     "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year" : "Clasa MIAGE de la Universitatea din Bordeaux - pentru munca extraordinară depusă la aplicație în acest an",
     "for the coffee ;)" : "pentru cafea ;)",
     "GitHub contributors" : "Contribuitori GitHub",
+    "Maybe later" : "Poate mai târziu",
     "General" : "General",
     "Invoicing" : "Facturare",
     "Logos" : "Sigle",

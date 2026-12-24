@@ -1,11 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "A coffee for Gestion?" : "Kávu pre Gestion?",
-    "Coffee break?" : "Prestávka na kávu?",
-    "Your support helps keep Gestion going." : "Vaša podpora pomáha udržať Gestion v chode.",
-    "Maybe later" : "Možno neskôr",
-    "Do not show again" : "Viac nezobrazovať",
     "Only the company owner can manage company logos." : "Logá spoločnosti môže spravovať iba vlastník spoločnosti.",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "Vyberte platný súbor PNG alebo JPEG s veľkosťou najviac 5 MiB a rozlíšením najviac 20 megapixelov. Po zmene veľkosti musí mať dlhšia strana aspoň 64 pixelov a kratšia aspoň 16 pixelov.",
     "Unable to save the logo in your .gestion folder." : "Logo sa nepodarilo uložiť do vášho priečinka .gestion.",
@@ -828,6 +823,7 @@ OC.L10N.register(
     "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year" : "Trieda MIAGE na Univerzite v Bordeaux – za mimoriadnu prácu na aplikácii v tomto roku",
     "for the coffee ;)" : "za kávu ;)",
     "GitHub contributors" : "Prispievatelia na GitHube",
+    "Maybe later" : "Možno neskôr",
     "Invoicing rules and the main legal and accounting obligations for micro-entrepreneurs, sole traders and self-employed professionals working in France." : "Pravidlá fakturácie a hlavné právne a účtovné povinnosti mikropodnikateľov, živnostníkov a samostatne zárobkovo činných odborníkov vo Francúzsku.",
     "Micro-entrepreneurs, sole traders and self-employed professionals working in France must follow the rules for preparing and issuing invoices (section 1)." : "Mikropodnikatelia, živnostníci a samostatne zárobkovo činní odborníci pôsobiaci vo Francúzsku musia dodržiavať pravidlá prípravy a vystavovania faktúr (časť 1).",
     "They must keep an expense book and a purchases register (section 2)." : "Musia viesť evidenciu výdavkov a register nákupov (časť 2).",

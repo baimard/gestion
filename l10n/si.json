@@ -1,11 +1,4 @@
 { "translations": {
-    "The operation could not be completed." : "මෙහෙයුම සම්පූර්ණ කිරීමට නොහැකි විය.",
-    "A coffee for Gestion?" : "Gestion වෙනුවෙන් කෝපි කෝප්පයක්?",
-    "Coffee break?" : "කෝපි විවේකයක් ගනිමුද?",
-    "Your support helps keep Gestion going." : "ඔබේ සහය Gestion දිගටම පවත්වාගෙන යාමට උපකාරී වේ.",
-    "Buy a coffee" : "කෝපි කෝප්පයක් පිරිනමන්න",
-    "Maybe later" : "සමහරවිට පසුව",
-    "Do not show again" : "නැවත නොපෙන්වන්න",
     "New" : "නව",
     "Comment" : "අදහස",
     "Cancel" : "අවලංගු කරන්න",

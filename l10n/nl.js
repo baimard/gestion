@@ -1,11 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "A coffee for Gestion?" : "Een kop koffie voor Gestion?",
-    "Coffee break?" : "Koffiepauze?",
-    "Your support helps keep Gestion going." : "Je steun helpt Gestion draaiende te houden.",
-    "Maybe later" : "Misschien later",
-    "Do not show again" : "Niet meer tonen",
     "Only the company owner can manage company logos." : "Alleen de eigenaar van het bedrijf kan bedrijfslogo’s beheren.",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "Kies een geldige PNG of JPEG van maximaal 5 MiB en 20 megapixels. Na het verkleinen moet de langste zijde minstens 64 pixels zijn en de kortste minstens 16 pixels.",
     "Unable to save the logo in your .gestion folder." : "Kan het logo niet opslaan in je map .gestion.",
@@ -828,6 +823,7 @@ OC.L10N.register(
     "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year" : "De MIAGE-klas van de Universiteit van Bordeaux - voor het buitengewone werk aan de app dit jaar",
     "for the coffee ;)" : "voor de koffie ;)",
     "GitHub contributors" : "Bijdragers op GitHub",
+    "Maybe later" : "Misschien later",
     "Invoicing rules and the main legal and accounting obligations for micro-entrepreneurs, sole traders and self-employed professionals working in France." : "Factuurregels en de belangrijkste juridische en boekhoudkundige verplichtingen voor micro-ondernemers, eenmanszaken en zelfstandige beroepsbeoefenaars die in Frankrijk werken.",
     "Micro-entrepreneurs, sole traders and self-employed professionals working in France must follow the rules for preparing and issuing invoices (section 1)." : "Micro-ondernemers, eenmanszaken en zelfstandige beroepsbeoefenaars die in Frankrijk werken, moeten zich houden aan de regels voor het opstellen en uitgeven van facturen (paragraaf 1).",
     "They must keep an expense book and a purchases register (section 2)." : "Ze moeten een uitgavenboek en een inkoopregister bijhouden (paragraaf 2).",

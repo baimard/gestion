@@ -1,13 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "The operation could not be completed." : "مەشغۇلاتنى تاماملىغىلى بولمىدى.",
-    "A coffee for Gestion?" : "Gestion ئۈچۈن بىر ئىستاكان قەھۋەچۇ؟",
-    "Coffee break?" : "قەھۋە دەم ئېلىشىچۇ؟",
-    "Your support helps keep Gestion going." : "قوللىشىڭىز Gestion نىڭ داۋاملىشىشىغا ياردەم بېرىدۇ.",
-    "Buy a coffee" : "قەھۋە ئېلىپ بېرىڭ",
-    "Maybe later" : "بەلكىم كېيىن",
-    "Do not show again" : "قايتا كۆرسەتمە",
     "Quote number" : "نەقىل نومۇرى",
     "New" : "يېڭى",
     "Offer valid for 1 month from: " : "تەكلىپ دىن باشلاپ 1 ئاي كۈچكە ئىگە:",

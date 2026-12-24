@@ -1,9 +1,4 @@
 { "translations": {
-    "A coffee for Gestion?" : "Кофе для Gestion?",
-    "Coffee break?" : "Перерыв на кофе?",
-    "Your support helps keep Gestion going." : "Ваша поддержка помогает развивать Gestion.",
-    "Maybe later" : "Может быть, позже",
-    "Do not show again" : "Больше не показывать",
     "Only the company owner can manage company logos." : "Управлять логотипами компании может только владелец компании.",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "Выберите допустимый файл PNG или JPEG размером до 5 МиБ и 20 мегапикселей. После изменения размера длинная сторона должна быть не менее 64 пикселей, а короткая — не менее 16 пикселей.",
     "Unable to save the logo in your .gestion folder." : "Не удалось сохранить логотип в папке .gestion.",
@@ -826,6 +821,7 @@
     "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year" : "Группа MIAGE Бордоского университета — за выдающуюся работу над приложением в этом году",
     "for the coffee ;)" : "за кофе ;)",
     "GitHub contributors" : "Участники GitHub",
+    "Maybe later" : "Возможно, позже",
     "Invoicing rules and the main legal and accounting obligations for micro-entrepreneurs, sole traders and self-employed professionals working in France." : "Правила выставления счетов и основные правовые и бухгалтерские обязанности для микропредпринимателей, индивидуальных предпринимателей и самозанятых специалистов, работающих во Франции.",
     "Micro-entrepreneurs, sole traders and self-employed professionals working in France must follow the rules for preparing and issuing invoices (section 1)." : "Микропредприниматели, индивидуальные предприниматели и самозанятые специалисты, работающие во Франции, должны соблюдать правила подготовки и выставления счетов (раздел 1).",
     "They must keep an expense book and a purchases register (section 2)." : "Они должны вести книгу расходов и реестр закупок (раздел 2).",

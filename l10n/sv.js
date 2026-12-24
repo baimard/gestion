@@ -1,11 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "A coffee for Gestion?" : "En kaffe till Gestion?",
-    "Coffee break?" : "Kaffepaus?",
-    "Your support helps keep Gestion going." : "Ditt stöd hjälper till att hålla Gestion igång.",
-    "Maybe later" : "Kanske senare",
-    "Do not show again" : "Visa inte igen",
     "Only the company owner can manage company logos." : "Endast företagets ägare kan hantera företagslogotyper.",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "Välj en giltig PNG- eller JPEG-fil på högst 5 MiB och 20 megapixlar. Efter storleksändring måste den längsta sidan vara minst 64 pixlar och den kortaste minst 16 pixlar.",
     "Unable to save the logo in your .gestion folder." : "Det går inte att spara logotypen i mappen .gestion.",
@@ -828,6 +823,7 @@ OC.L10N.register(
     "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year" : "MIAGE-klassen vid Université de Bordeaux – för det enastående arbete de utfört med appen i år",
     "for the coffee ;)" : "för kaffet ;)",
     "GitHub contributors" : "GitHub-bidragsgivare",
+    "Maybe later" : "Kanske senare",
     "Invoicing rules and the main legal and accounting obligations for micro-entrepreneurs, sole traders and self-employed professionals working in France." : "Faktureringsregler och de viktigaste juridiska skyldigheterna och bokföringskraven för mikroföretagare, enskilda näringsidkare och självständiga yrkesutövare i Frankrike.",
     "Micro-entrepreneurs, sole traders and self-employed professionals working in France must follow the rules for preparing and issuing invoices (section 1)." : "Mikroföretagare, enskilda näringsidkare och självständiga yrkesutövare i Frankrike måste följa reglerna för att upprätta och utfärda fakturor (avsnitt 1).",
     "They must keep an expense book and a purchases register (section 2)." : "De måste föra en utgiftsbok och ett inköpsregister (avsnitt 2).",

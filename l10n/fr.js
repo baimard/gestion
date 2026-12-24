@@ -1,11 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "A coffee for Gestion?" : "Un café pour Gestion ?",
-    "Coffee break?" : "Une pause café ?",
-    "Your support helps keep Gestion going." : "Votre soutien aide à faire vivre Gestion.",
-    "Maybe later" : "Une prochaine fois",
-    "Do not show again" : "Ne plus afficher",
     "Only the company owner can manage company logos." : "Seul le propriétaire de l'entreprise peut gérer les logos de l'entreprise.",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "Choisissez une image PNG ou JPEG valide ne dépassant pas 5 Mio et 20 mégapixels. Après redimensionnement, le côté le plus long doit mesurer au moins 64 pixels et le plus court au moins 16 pixels.",
     "Unable to save the logo in your .gestion folder." : "Impossible d'enregistrer le logo dans votre dossier .gestion.",
@@ -805,6 +800,7 @@ OC.L10N.register(
     "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year" : "La promotion MIAGE de l’Université de Bordeaux, pour son travail remarquable sur l’application cette année",
     "for the coffee ;)" : "pour le café ;)",
     "GitHub contributors" : "Contributeurs GitHub",
+    "Maybe later" : "Peut-être plus tard",
     "Invoicing rules and the main legal and accounting obligations for micro-entrepreneurs, sole traders and self-employed professionals working in France." : "Règles de facturation et principales obligations légales et comptables des micro-entrepreneurs, entrepreneurs individuels et professionnels libéraux exerçant en France.",
     "Micro-entrepreneurs, sole traders and self-employed professionals working in France must follow the rules for preparing and issuing invoices (section 1)." : "Les micro-entrepreneurs, entrepreneurs individuels et professionnels libéraux exerçant en France doivent respecter les règles d’établissement et d’émission des factures (section 1).",
     "They must keep an expense book and a purchases register (section 2)." : "Ils doivent tenir un livre des dépenses et un registre des achats (section 2).",

@@ -1,10 +1,4 @@
 { "translations": {
-    "A coffee for Gestion?" : "Gestion için bir kahve?",
-    "Coffee break?" : "Kahve molası?",
-    "Your support helps keep Gestion going." : "Desteğiniz Gestion projesinin devam etmesine yardımcı oluyor.",
-    "Buy a coffee" : "Kahve ısmarla",
-    "Maybe later" : "Belki daha sonra",
-    "Do not show again" : "Bir daha gösterme",
     "Only the company owner can manage company logos." : "Kuruluş logolarını yalnızca kuruluş sahibi yapılandırabilir.",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "5 MiB ve 20 megapiksele kadar geçerli bir PNG veya JPEG seçin. Yeniden boyutlandırıldıktan sonra en uzun kenar en az 64 piksel ve en kısa kenar en az 16 piksel olmalıdır.",
     "Unable to save the logo in your .gestion folder." : "Logo .gestion klasörünüze kaydedilemedi.",
@@ -622,6 +616,7 @@
     "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year" : "Bordeaux Üniversitesi'ndeki MIAGE sınıfı - bu yılki başvurudaki olağanüstü çalışmalar için",
     "for the coffee ;)" : "kahve için ;)",
     "GitHub contributors" : "GitHub katılımcıları",
+    "Maybe later" : "Belki daha sonra",
     "General" : "Genel",
     "Invoicing" : "Faturalama",
     "Logos" : "Logolar",

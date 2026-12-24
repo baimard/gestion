@@ -1,13 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "The operation could not be completed." : "D’Aktioun konnt net ofgeschloss ginn.",
-    "A coffee for Gestion?" : "E Kaffi fir Gestion?",
-    "Coffee break?" : "Kaffispaus?",
-    "Your support helps keep Gestion going." : "Deng Ënnerstëtzung hëlleft Gestion weiderzemaachen.",
-    "Buy a coffee" : "E Kaffi spendéieren",
-    "Maybe later" : "Vläicht méi spéit",
-    "Do not show again" : "Net méi weisen",
     "New" : "Nei",
     "Gestion" : "Gestion",
     "Comment" : "Kommentar",
@@ -57,12 +50,15 @@ OC.L10N.register(
     "Address" : "Adress",
     "Required" : "Noutwendeg",
     "Visible" : "Siichtbar",
+    "Move up" : "Erop réckelen",
+    "Move down" : "Erof réckelen",
     "Documentation" : "Dokumentatioun",
     "Contact" : "Kontakt",
     "Customer" : "Client",
     "Company" : "Firma",
     "First name" : "Virnumm",
     "Last name" : "Famillje Numm",
+    "Phone number" : "Telefonsnummer",
     "City name" : "Stadnumm",
     "Product" : "Produit",
     "Region" : "Regioun",
@@ -80,6 +76,7 @@ OC.L10N.register(
     "December" : "Dezember",
     "General" : "Allgemeng",
     "Mail" : "Mail",
-    "About" : "Iwwer"
+    "About" : "Iwwer",
+    "Back" : "Zréck"
 },
 "nplurals=2; plural=(n != 1);");

@@ -1,9 +1,4 @@
 { "translations": {
-    "A coffee for Gestion?" : "請 Gestion 飲杯咖啡？",
-    "Coffee break?" : "休息一下，飲杯咖啡？",
-    "Your support helps keep Gestion going." : "您的支持有助 Gestion 持續運作。",
-    "Maybe later" : "下次再說",
-    "Do not show again" : "不再顯示",
     "Only the company owner can manage company logos." : "只有公司擁有人可以管理公司標誌。",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "請選擇有效的 PNG 或 JPEG 圖像，大小不得超過 5 MiB，解像度不得超過 2,000 萬像素。調整大小後，最長邊須至少為 64 像素，最短邊須至少為 16 像素。",
     "Unable to save the logo in your .gestion folder." : "無法將標誌儲存至你的 .gestion 資料夾。",
@@ -826,6 +821,7 @@
     "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year" : "波爾多大學 MIAGE 課程－感謝其今年對本應用程式作出的卓越貢獻。",
     "for the coffee ;)" : "的咖啡；）",
     "GitHub contributors" : "GitHub 貢獻者",
+    "Maybe later" : "稍後再說",
     "Invoicing rules and the main legal and accounting obligations for micro-entrepreneurs, sole traders and self-employed professionals working in France." : "在法國營業的微型企業經營者、獨資經營者及自僱專業人士的開票規則，以及主要法律和會計責任。",
     "Micro-entrepreneurs, sole traders and self-employed professionals working in France must follow the rules for preparing and issuing invoices (section 1)." : "在法國營業的微型企業經營者、獨資經營者及自僱專業人士必須遵守發票編製及開立規則（第 1 節）。",
     "They must keep an expense book and a purchases register (section 2)." : "他們必須保存支出帳簿及採購登記冊（第 2 節）。",

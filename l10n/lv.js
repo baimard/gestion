@@ -1,13 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "The operation could not be completed." : "Darbību neizdevās pabeigt.",
-    "A coffee for Gestion?" : "Kafiju projektam Gestion?",
-    "Coffee break?" : "Kafijas pauze?",
-    "Your support helps keep Gestion going." : "Jūsu atbalsts palīdz Gestion turpināt darbu.",
-    "Buy a coffee" : "Uzcienāt ar kafiju",
-    "Maybe later" : "Varbūt vēlāk",
-    "Do not show again" : "Vairs nerādīt",
     "New" : "Jauns",
     "User not found" : "Lietotājs nav atrasts",
     "Comment" : "Piebilde",

@@ -1,9 +1,4 @@
 { "translations": {
-    "A coffee for Gestion?" : "A coffee for Gestion?",
-    "Coffee break?" : "Coffee break?",
-    "Your support helps keep Gestion going." : "Your support helps keep Gestion going.",
-    "Maybe later" : "Maybe later",
-    "Do not show again" : "Do not show again",
     "Only the company owner can manage company logos." : "Only the company owner can manage company logos.",
     "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing." : "Choose a valid PNG or JPEG up to 5 MiB and 20 megapixels. The longest side must be at least 64 pixels and the shortest at least 16 pixels after resizing.",
     "Unable to save the logo in your .gestion folder." : "Unable to save the logo in your .gestion folder.",
@@ -816,6 +811,7 @@
     "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year" : "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year",
     "for the coffee ;)" : "for the coffee ;)",
     "GitHub contributors" : "GitHub contributors",
+    "Maybe later" : "Maybe later",
     "Invoicing rules and the main legal and accounting obligations for micro-entrepreneurs, sole traders and self-employed professionals working in France." : "Invoicing rules and the main legal and accounting obligations for micro-entrepreneurs, sole traders and self-employed professionals working in France.",
     "Micro-entrepreneurs, sole traders and self-employed professionals working in France must follow the rules for preparing and issuing invoices (section 1)." : "Micro-entrepreneurs, sole traders and self-employed professionals working in France must follow the rules for preparing and issuing invoices (section 1).",
     "They must keep an expense book and a purchases register (section 2)." : "They must keep an expense book and a purchases register (section 2).",

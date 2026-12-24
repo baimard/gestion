@@ -1,13 +1,6 @@
 OC.L10N.register(
     "gestion",
     {
-    "The operation could not be completed." : "A műveletet nem sikerült befejezni.",
-    "A coffee for Gestion?" : "Egy kávét a Gestionnak?",
-    "Coffee break?" : "Kávészünet?",
-    "Your support helps keep Gestion going." : "Támogatásával segíti a Gestion működését.",
-    "Buy a coffee" : "Meghívás egy kávéra",
-    "Maybe later" : "Talán később",
-    "Do not show again" : "Ne jelenjen meg többé",
     "Quote number" : "Árajánlatszám",
     "New" : "Új",
     "Offer valid for 1 month from: " : "Az ajánlat ettől számítva 1 hónapig érvényes: ",

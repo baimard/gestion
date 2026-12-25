@@ -823,6 +823,7 @@ OC.L10N.register(
     "The MIAGE class at the University of Bordeaux - for the extraordinary work on the application this year" : "فصل MIAGE في جامعة بوردو - على العمل الاستثنائي في التطبيق هذا العام",
     "for the coffee ;)" : "للقهوة ;)",
     "GitHub contributors" : "المساهمون على GitHub",
+    "Maybe later" : "ربما لاحقًا",
     "Invoicing rules and the main legal and accounting obligations for micro-entrepreneurs, sole traders and self-employed professionals working in France." : "قواعد الفوترة وأهم الالتزامات القانونية والمحاسبية لأصحاب المؤسسات الصغيرة جدًا والتجار الأفراد والمهنيين المستقلين العاملين في فرنسا.",
     "Micro-entrepreneurs, sole traders and self-employed professionals working in France must follow the rules for preparing and issuing invoices (section 1)." : "يجب على أصحاب المؤسسات الصغيرة جدًا والتجار الأفراد والمهنيين المستقلين العاملين في فرنسا اتباع قواعد إعداد الفواتير وإصدارها (القسم 1).",
     "They must keep an expense book and a purchases register (section 2)." : "يجب عليهم مسك دفتر للنفقات وسجل للمشتريات (القسم 2).",

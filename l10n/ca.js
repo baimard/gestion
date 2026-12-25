@@ -255,6 +255,7 @@ OC.L10N.register(
     "Description" : "Descripció",
     "Amount" : "Import",
     "Details" : "Detalls",
+    "Download PDF" : "Baixa el PDF",
     "No results" : "Sense resultats",
     "Attachments" : "Adjunts",
     "No attachments" : "Sense fitxers adjunts",

@@ -412,6 +412,7 @@ OC.L10N.register(
     "Special thanks to:" : "Zvláštní poděkování:",
     "for the big work on legal notice for France" : "za hromadu práce na právním upozornění pro Francii",
     "for the coffee ;)" : "za kafe ;-)",
+    "Maybe later" : "Možná později",
     "General" : "Obecné",
     "Invoicing" : "Vystavování faktur",
     "Logos" : "Loga",

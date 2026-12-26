@@ -26,6 +26,7 @@ OC.L10N.register(
     "Customers" : "消費者",
     "Quotes" : "報價",
     "Invoices" : "發票",
+    "Saint Helena Pound" : "聖赫勒拿龐德",
     "Help" : "說明",
     "Close" : "關閉",
     "All" : "全部",

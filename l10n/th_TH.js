@@ -13,6 +13,7 @@ OC.L10N.register(
     "Next" : "ถัดไป",
     "Previous" : "ก่อนหน้า",
     "Pending" : "รอดำเนินการ",
+    "Archived" : "เก็บถาวรแล้ว",
     "Completed" : "เสร็จแล้ว",
     "Approved" : "ได้รับการอนุมัติ",
     "Save" : "Save",
@@ -40,6 +41,8 @@ OC.L10N.register(
     "Address" : "ที่อยู่",
     "Required" : "จำเป็น",
     "Visible" : "มองเห็นได้",
+    "Move up" : "ย้ายขึ้น",
+    "Move down" : "ย้ายลง",
     "Documentation" : "เอกสารประกอบ",
     "First name" : "ชื่อ",
     "Last name" : "นามสกุล",
@@ -63,6 +66,7 @@ OC.L10N.register(
     "December" : "ธันวาคม",
     "General" : "ทั่วไป",
     "Mail" : "จดหมาย",
-    "About" : "เกี่ยวกับ"
+    "About" : "เกี่ยวกับ",
+    "Back" : "ย้อนกลับ"
 },
 "nplurals=1; plural=0;");

@@ -20,6 +20,7 @@ OC.L10N.register(
     "To review" : "Xem thử",
     "Pending" : "Đang dừng",
     "Scheduled" : "Lên kế hoạch",
+    "Archived" : "Đã lưu trữ",
     "Completed" : "Hoàn thành",
     "Save" : "Save",
     "Copy link" : "Sao chép liên kết",

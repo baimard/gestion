@@ -37,6 +37,7 @@ OC.L10N.register(
     "Move up" : "Move in alto",
     "Move down" : "Move in basso",
     "Documentation" : "Documentation",
+    "Contact" : "Contacto",
     "First name" : "Prime nomine",
     "Last name" : "Ultime nomine",
     "Phone number" : "Numero de telephono",

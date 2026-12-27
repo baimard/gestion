@@ -36,6 +36,7 @@ OC.L10N.register(
     "Move up" : "Pomjeri gore",
     "Move down" : "Pomjeri dolje",
     "Documentation" : "Dokumentacija",
+    "Contact" : "Kontakt",
     "First name" : "Ime",
     "Last name" : "Prezime",
     "Phone number" : "Broj telefona",

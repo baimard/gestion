@@ -374,6 +374,7 @@ OC.L10N.register(
     "INFORMATION" : "細節",
     "Bank" : "銀行",
     "About" : "關於",
-    "Back" : "返回"
+    "Back" : "返回",
+    "End tour" : "結束導覽"
 },
 "nplurals=1; plural=0;");

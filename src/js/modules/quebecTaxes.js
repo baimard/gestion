@@ -13,7 +13,8 @@ export function taxLabel(code) {
     return labels[code];
 }
 
+export const taxCodes = ['inherit', 'both', 'gst', 'qst', 'zero', 'exempt'];
+
 export function taxOptions(selected) {
-    const codes = ['inherit', 'both', 'gst', 'qst', 'zero', 'exempt'];
-    return codes.map(code => `<option value="${code}"${code === selected ? ' selected' : ''}>${escapeHtml(taxLabel(code))}</option>`).join('');
+    return taxCodes.map(code => `<option value="${code}"${code === selected ? ' selected' : ''}>${escapeHtml(taxLabel(code))}</option>`).join('');
 }

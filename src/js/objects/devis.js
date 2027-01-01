@@ -1,7 +1,7 @@
 import { escapeHtml } from "../modules/text.js";
 import { generateUrl } from "@nextcloud/router";
-import { updateDB } from "../modules/ajaxRequest.js";
-import { baseUrl, checkSelectPurJs, LoadDT, showDone } from "../modules/mainFunction.js";
+import { editLinkedRecord } from "../listener/handlers/select_handlers.js";
+import { baseUrl, LoadDT, tableRow, showDone } from "../modules/mainFunction.js";
 import { csrfHeaders, setCsrfRequestHeader } from "../modules/csrf.js";
 import { showError } from "@nextcloud/dialogs";
 
@@ -59,7 +59,9 @@ export class Devis {
       myrow = myrow.map(html => html.replaceAll('class="inputDate"', 'disabled class="inputDate"').replaceAll('inline editable', 'inline').replaceAll('loadSelect_listclient', 'locked-client'));
       myrow[6] = myrow[6].replace(/<button[^>]*class="document-action deleteItem"[\s\S]*?<\/button>/, '');
     }
-    return myrow;
+    return tableRow(myrow, [
+      this.user_id, this.date, this.num, `${this.entreprise} - ${this.prenom} ${this.nom}`, this.version, this.mentions,
+    ]);
   }
 
   /**
@@ -119,46 +121,11 @@ export class Devis {
     .catch(error => showError(error.message));
   }
 
-  static loadDevisList_dnum(e){
-    Devis.getDevis( response => {
-      var selectElement = document.createElement("select");
-      selectElement.dataset.current = e.target.dataset.current;
-      selectElement.dataset.id = e.target.dataset.id;
-      selectElement.dataset.old = e.target.innerHTML;
-
-      selectElement.addEventListener("change", el=>{
-        if(el.target.value != 0){
-          updateDB(el.target.parentElement.dataset.table,
-            el.target.parentElement.dataset.column,
-            el.target.value,
-            el.target.parentElement.dataset.id
-          );
-
-          var parentElement = el.target.parentElement;
-          parentElement.textContent = el.target.options[el.target.selectedIndex].text;
-          parentElement.dataset.current = el.target.value;
-        }else{
-          var parentElement = el.target.parentElement
-          parentElement.innerHTML = el.target.dataset.old
-        }
-      });
-
-      var option = document.createElement("option");
-        option.value = 0;
-        option.text = t('gestion', 'Cancel');
-        selectElement.appendChild(option);
-
-      JSON.parse(response).forEach(myresp => {
-        var option = document.createElement("option");
-        option.value = myresp.id;
-        option.text = myresp.num + ' ' + myresp.prenom + ' ' + myresp.nom;
-        selectElement.appendChild(option);
-      });
-      
-      checkSelectPurJs(selectElement);
-
-      e.target.innerHTML = ''
-      e.target.appendChild(selectElement);
+  static loadDevisList_dnum(event) {
+    const cell = event.target;
+    Devis.getDevis(response => {
+      const options = JSON.parse(response).map(row => [row.id, `${row.num} ${row.prenom} ${row.nom}`]);
+      editLinkedRecord(cell, options);
     });
   }
 }

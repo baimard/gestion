@@ -2,7 +2,7 @@ import { escapeHtml } from "../modules/text.js";
 import { showError } from "@nextcloud/dialogs";
 import { translate as t } from '@nextcloud/l10n';
 import { generateUrl } from "@nextcloud/router";
-import { baseUrl, LoadDT } from "../modules/mainFunction.js";
+import { baseUrl, LoadDT, tableRow } from "../modules/mainFunction.js";
 import { setCsrfRequestHeader } from "../modules/csrf.js";
 
 export class Facture {
@@ -107,7 +107,11 @@ export class Facture {
       myrow[4] = myrow[4].replace('<select ', '<select disabled ');
       myrow[8] = myrow[8].replace(/<button[^>]*class="document-action deleteItem"[\s\S]*?<\/button>/, '');
     }
-    return myrow;
+    const payment = this.paymentChoices.find(([code]) => code === this.type_paiement)?.[1] ?? t('gestion', 'Select a means of payment');
+    return tableRow(myrow, [
+      this.user_id, this.num + (this.locked ? t('gestion', 'Locked') : ''), this.date, this.date_paiement,
+      payment, `${this.dnum} ${this.prenom} ${this.nom}`, this.locked ? '' : this.version, this.status_paiement,
+    ]);
   }
 
   static loadFactureDT(factureDT) {

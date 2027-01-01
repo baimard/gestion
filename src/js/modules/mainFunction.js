@@ -1,3 +1,4 @@
+import { plainText } from './text.js';
 import { preferences, remember } from './tablePreferences.js';
 import { showSuccess } from "@nextcloud/dialogs";
 import { translate as t } from '@nextcloud/l10n'
@@ -49,28 +50,22 @@ function normalizeCurrencyCode(currencyCode) {
     return currencyCode.trim().toUpperCase();
 }
 
-// DataTables needs the selected value of an editor for searching and ordering.
-function tableCellValue(html, type) {
-    if (type === 'display' || typeof html !== 'string' || !html.includes('<')) return html;
-    const template = document.createElement('template');
-    template.innerHTML = html;
-    const cell = template.content;
-    const number = cell.querySelector('[data-raw-value]');
-    if (number) return type === 'filter' ? number.textContent : Number(number.dataset.rawValue);
-    const date = cell.querySelector('input[type=date]');
-    if (date) return date.value;
-    const select = cell.querySelector('select');
-    if (select) return (select.querySelector('option[selected]') || select.options[0])?.textContent || '';
-    const toggle = cell.querySelector('[aria-pressed]');
-    if (toggle) return Number(toggle.getAttribute('aria-pressed') === 'true');
-    const editable = cell.querySelector('.editable, .gestion-quote-number .inline');
-    if (editable) return editable.textContent.trim();
-    return cell.textContent.trim();
+// Keep sort and filter values alongside the display columns. DataTables can
+// request them before a row is mounted, including on subsequent pages.
+export function tableRow(display, values) {
+    return { ...display, values: values.map(value => typeof value === 'string' ? plainText(value).trim() : value) };
 }
 
-/**
- * 
- */
+function editedValue(element) {
+    if (element.hasAttribute('data-raw-value')) {
+        return {sort: Number(element.dataset.rawValue), filter: element.textContent};
+    }
+    if (element.matches('input[type=date]')) return element.value;
+    if (element.matches('select')) return element.selectedOptions[0]?.textContent || '';
+    if (element.hasAttribute('aria-pressed')) return Number(element.getAttribute('aria-pressed') === 'true');
+    return element.textContent.trim();
+}
+
 export function refreshTableCell(element) {
     const cell = element.closest('table.tabledt td');
     if (!cell) return;
@@ -78,7 +73,7 @@ export function refreshTableCell(element) {
     if (element.matches('select')) {
         for (const option of element.options) option.defaultSelected = option.selected;
     }
-    cell.dispatchEvent(new Event('gestion-cell-saved', {bubbles: true}));
+    cell.dispatchEvent(new CustomEvent('gestion-cell-saved', {bubbles: true, detail: editedValue(element)}));
 }
 
 export var optionDatatable = {
@@ -95,8 +90,10 @@ export var optionDatatable = {
     },
     columnDefs: [
         {targets: -1, orderable: false, searchable: false},
-        {targets: '_all', render(html, type) {
-            const value = tableCellValue(html, type);
+        {targets: '_all', render(html, type, row, meta) {
+            if (type === 'display') return html;
+            const field = row.values[meta.col] ?? '';
+            const value = typeof field === 'object' ? (type === 'filter' ? field.filter : field.sort) : field;
             // DataTables decodes filter text in an HTML element before searching.
             return type === 'filter' && typeof value === 'string'
                 ? value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') : value;
@@ -105,7 +102,12 @@ export var optionDatatable = {
     initComplete(settings) {
         const table = settings.nTable;
         const api = this.api();
-        table.addEventListener('gestion-cell-saved', event => api.cell(event.target).invalidate('dom'));
+        table.addEventListener('gestion-cell-saved', event => {
+            const cell = api.cell(event.target);
+            const {row, column} = cell.index();
+            api.row(row).data().values[column] = event.detail;
+            cell.invalidate('dom');
+        });
         const hints = [...table.tHead.querySelectorAll('th[title]')];
         if (!hints.length) return;
         const help = document.createElement('button');
@@ -209,14 +211,6 @@ function configureDT(table) {
  */
 export function showDone() {
     showSuccess(t('gestion', 'Added!'));
-}
-
-export function checkSelectPurJs(el) {
-    Array.from(el.options).forEach(element => {
-        if (element.value == el.getAttribute("data-current")) {
-            element.setAttribute('selected', true);
-        }
-    });
 }
 
 /**

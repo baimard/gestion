@@ -1,6 +1,6 @@
 import { escapeHtml, plainText } from "../modules/text.js";
-import { updateDB } from "../modules/ajaxRequest.js";
-import { baseUrl, checkSelectPurJs, LoadDT} from "../modules/mainFunction.js";
+import { editLinkedRecord } from "../listener/handlers/select_handlers.js";
+import { baseUrl, LoadDT, tableRow } from "../modules/mainFunction.js";
 import { csrfHeaders, setCsrfRequestHeader } from "../modules/csrf.js";
 import { showSuccess, showError } from "@nextcloud/dialogs";
 
@@ -52,7 +52,10 @@ export class Client {
       '<div class="editable" data-table="client" data-column="country_code" data-id="' + this.id + '">' + this.country_code + '</div>',
       '<center><div data-modifier="client" data-id=' + this.id + ' data-table="client" style="display:inline-block;margin-right:0px;" class="deleteItem icon-delete"></div></center>'
     ];
-    return myrow;
+    return tableRow(myrow, [
+      this.entreprise, this.prenom, this.nom, this.legal_one, this.company_identification,
+      this.vat_number, this.telephone, this.mail, this.adresse, this.zip_code, this.city_name, this.country_code,
+    ]);
   }
 
   /**
@@ -164,52 +167,11 @@ export class Client {
         });
   }
 
-
-  /**
-   * 
-   * @param {*} cid 
-   */
-  static loadClientList_cid(e){
+  static loadClientList_cid(event) {
+    const cell = event.target;
     Client.getClients(response => {
-
-      var selectElement = document.createElement("select");
-      selectElement.dataset.current = e.target.dataset.current;
-      selectElement.dataset.id = e.target.dataset.id;
-      selectElement.dataset.old = e.target.innerHTML;
-
-      selectElement.addEventListener("change", el=>{
-        if(el.target.value != 0){
-          updateDB(el.target.parentElement.dataset.table,
-            el.target.parentElement.dataset.column,
-            el.target.value,
-            el.target.parentElement.dataset.id
-          );
-
-          var parentElement = el.target.parentElement
-          parentElement.textContent = el.target.value + " " + el.target.options[el.target.selectedIndex].text;
-          parentElement.dataset.current = el.target.value;
-        }else{
-          var parentElement = el.target.parentElement
-          parentElement.innerHTML = el.target.dataset.old
-        }
-      });
-
-      var option = document.createElement("option");
-        option.value = 0;
-        option.text = t('gestion', 'Cancel');
-        selectElement.appendChild(option);
-
-      JSON.parse(response).forEach(myresp => {
-        var option = document.createElement("option");
-        option.value = myresp.id;
-        option.text = myresp.entreprise + " - " + myresp.prenom + ' ' + myresp.nom;
-        selectElement.appendChild(option);
-      });
-      
-      checkSelectPurJs(selectElement);
-
-      e.target.innerHTML = ''
-      e.target.appendChild(selectElement);
+      const options = JSON.parse(response).map(row => [row.id, `${row.entreprise} - ${row.prenom} ${row.nom}`]);
+      editLinkedRecord(cell, options, true);
     });
   }
 }

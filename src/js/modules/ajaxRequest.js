@@ -1,7 +1,8 @@
 import { sortTable } from './sortTable.js';
 import { renderTurnover, renderMonthlyTaxes } from "./statistics.js";
-import { taxLabel, taxOptions } from './quebecTaxes.js';
-import { escapeHtml } from "./text.js";
+import { taxLabel } from './quebecTaxes.js';
+import { plainText } from './text.js';
+import { amountCell, productRow } from './documentRows.js';
 import { lineTotal } from './commercialMath.js';
 import { showMessage, showSuccess, showError } from "@nextcloud/dialogs";
 import { translate as t } from '@nextcloud/l10n'
@@ -513,7 +514,7 @@ export function getProduitsById() {
         const config = document.querySelector('[data-document-settings]').dataset.documentSettings;
         getCurrency([JSON.parse(config)]);
         const produitsBody = document.querySelector('#produits tbody');
-        produitsBody.innerHTML = '';
+        const rows = document.createDocumentFragment();
         let totalHTGlobal = 0;
         let totalTVAGlobal = 0;
         let totalTTCGlobal = 0;
@@ -525,14 +526,16 @@ export function getProduitsById() {
         const taxRate = new Intl.NumberFormat(cur.resolvedOptions().locale, {maximumFractionDigits: 3});
         const isInvoice = document.getElementById('produits').dataset.type === 'facture';
         const readOnly = isInvoice || document.querySelector('[data-document-lock]')?.dataset.locked === '1';
-        var res = JSON.parse(data);
+        const view = { isInvoice, readOnly, cur, unitCurrency, quantityFormat };
+        const res = JSON.parse(data);
 
         res.forEach(myresp => {
-            for (const field of ['reference', 'description', 'comment']) myresp[field] = escapeHtml(myresp[field]);
             const vat = parseFloat(myresp.vat || 0);
             const detail = myresp.tax_detail;
-            let taxes = vat + ' %';
-            let lineGross = lineTotal(myresp) * (1 + vat / 100);
+            const totalHT = lineTotal(myresp);
+            const customTaxes = [];
+            let taxes = [vat + ' %'];
+            let lineGross = totalHT * (1 + vat / 100);
             if (detail) {
                 const amounts = detail.taxes.map(tax => {
                     const label = taxLabel(tax.name.toLowerCase()) + ' ' + taxRate.format(tax.rate / 1000) + ' %';
@@ -541,97 +544,46 @@ export function getProduitsById() {
                     group.net += detail.net;
                     group.cents += tax.cents;
                     taxGroups.set(label, group);
-                    return escapeHtml(label);
+                    return plainText(label);
                 });
-                taxes = amounts.join('<br>') || escapeHtml(taxLabel(detail.treatment));
-                if (!readOnly) {
-                    taxes += `<select data-html2canvas-ignore class="quebec-line-tax" data-id="${myresp.pdid}" aria-label="${t('gestion', 'Line taxes')}">${taxOptions(myresp.quebec_tax)}</select>`;
-                }
+                taxes = amounts.length ? amounts : [plainText(taxLabel(detail.treatment))];
                 lineGross = (detail.net + detail.taxes.reduce((sum, tax) => sum + tax.cents, 0)) / 100;
             }
             for (const tax of myresp.custom_taxes || []) {
                 const label = tax.name + ' ' + customRate.format(Number(tax.rate)) + ' %';
                 const group = customGroups.get(tax.id) || {label, net: 0, quantity: 0, cents: 0};
                 group.quantity += Number(myresp.quantite);
-                group.net += Math.round(lineTotal(myresp) * 100);
+                group.net += Math.round(totalHT * 100);
                 group.cents += tax.cents;
                 customGroups.set(tax.id, group);
-                taxes += '<br>' + new Option(label).innerHTML;
+                customTaxes.push(label);
                 lineGross += tax.cents / 100;
             }
-            const reference = readOnly
-                ? `<span>${myresp.reference}</span>`
-                : `<button type="button" data-val="${myresp.pid}" data-id="${myresp.pdid}" class="product-reference-selector" title="${t('gestion', 'Click here to change the product')}"><span>${myresp.reference}</span></button>`;
-            const deleteAction = readOnly
-                ? ''
-                : `<div data-html2canvas-ignore data-modifier="getProduitsById" data-id="${myresp.pdid}" data-table="produit_devis" class="deleteItem material-symbols">delete</div>`;
-            const orderCell = isInvoice
-                ? ''
-                : readOnly ? '<td data-html2canvas-ignore class="product-order-cell"></td>' : `<td data-html2canvas-ignore class="product-order-cell"><button type="button" draggable="true" class="product-drag-handle" title="${t('gestion', 'Drag to reorder')}" aria-label="${t('gestion', 'Drag to reorder')}"><span class="material-symbols">drag_indicator</span></button></td>`;
+            rows.append(productRow(myresp, view, { totalHT, lineGross, taxes, customTaxes }));
+            if (myresp.header > 0) return;
 
-            if(myresp.header > 0){
-                produitsBody.innerHTML += `<tr class="${isInvoice ? '' : 'product-quote-row'}" data-pdid="${myresp.pdid}" style="background-color:rgb(198, 198, 198);">
-                    ${orderCell}
-                    <td COLSPAN="9">
-                        <div>
-                            ${reference}
-                            ${deleteAction}
-                        </div>
-                    </td>
-                </tr>
-                `
-            }else{
-                produitsBody.innerHTML += `<tr class="${isInvoice ? '' : 'product-quote-row'}" data-pdid="${myresp.pdid}">
-                    ${orderCell}
-                    <td>
-                        <div>
-                            ${reference}
-                            ${deleteAction}
-                        </div>
-                    </td>
-                    <td class="document-description">${myresp.description}</td>
-                    <td class="document-comment">
-                        <div class="${readOnly ? '' : 'editable'}" data-table="produit_devis" data-column="comment" data-id="${myresp.pdid}">
-                            ${myresp.comment.length === 0 ? '-' : myresp.comment}
-                        </div>
-                    </td>
-                    <td class="document-amount" data-sort-value="${Number(myresp.quantite)}">
-                        <div class="${readOnly ? '' : 'editableNumber getProduitsById'}" style="display:inline;" data-modifier="getProduitsById" data-table="produit_devis" data-column="quantite" data-raw-value="${Number(myresp.quantite)}" data-id="${myresp.pdid}">
-                            ${quantityFormat.format(myresp.quantite)}
-                        </div>
-                    </td>
-                    <td class="document-amount" data-sort-value="${Number(myresp.prix_unitaire)}">${unitCurrency.format(myresp.prix_unitaire)}</td>
-                    <td class="document-amount" data-sort-value="${Number(myresp.discount || 0)}"><span class="${readOnly ? '' : 'editableNumber getProduitsById'}" data-modifier="getProduitsById" data-table="produit_devis" data-column="discount" data-id="${myresp.pdid}">${Number(myresp.discount || 0)}</span> %</td>
-                    <td class="document-amount" data-sort-value="${lineTotal(myresp)}">${cur.format(lineTotal(myresp))}</td>
-                    <td class="document-amount">${taxes}</td>
-                    <td class="document-amount" data-sort-value="${lineGross}">${cur.format(lineGross)}</td>
-                </tr>`;
+            const quantity = Number(myresp.quantite);
+            totalHTGlobal += totalHT;
+            if (detail) return;
+            const totalTVA = totalHT * (vat / 100);
+            const totalTTC = totalHT + totalTVA;
 
-                const quantity = Number(myresp.quantite);
-                const totalHT = lineTotal(myresp);
-                totalHTGlobal += totalHT;
-                if (detail) return;
-                const totalTVA = totalHT * (vat / 100);
-                const totalTTC = totalHT + totalTVA;
-
-                if (!vatGroups[vat]) {
-                    vatGroups[vat] = {
-                        quantity: 0,
-                        rate: vat,
-                        totalHT: 0,
-                        totalTVA: 0,
-                        totalTTC: 0
-                    };
-                }
-
-                vatGroups[vat].quantity += quantity;
-                vatGroups[vat].totalHT += totalHT;
-                vatGroups[vat].totalTVA += totalTVA;
-                vatGroups[vat].totalTTC += totalTTC;
-
-
+            if (!vatGroups[vat]) {
+                vatGroups[vat] = {
+                    quantity: 0,
+                    rate: vat,
+                    totalHT: 0,
+                    totalTVA: 0,
+                    totalTTC: 0
+                };
             }
-        }); 
+
+            vatGroups[vat].quantity += quantity;
+            vatGroups[vat].totalHT += totalHT;
+            vatGroups[vat].totalTVA += totalTVA;
+            vatGroups[vat].totalTTC += totalTTC;
+        });
+        produitsBody.replaceChildren(rows);
 
         if (!isInvoice) {
             bindProductDragAndDrop(produitsBody, devis_id);
@@ -647,7 +599,7 @@ export function getProduitsById() {
         for (const group of customGroups.values()) totalTVAGlobal += group.cents / 100;
         totalTTCGlobal = totalHTGlobal + totalTVAGlobal;
         const totalBody = document.getElementById('totaldevis')?.querySelector('tbody');
-        if (totalBody) totalBody.innerHTML = '';
+        totalBody?.replaceChildren();
 
         function addTaxRow(label, group) {
             const row = totalBody?.insertRow();
@@ -665,19 +617,16 @@ export function getProduitsById() {
         }
         for (const [label, group] of taxGroups) addTaxRow(label, group);
         for (const group of customGroups.values()) addTaxRow(group.label, group);
-        Object.keys(vatGroups).forEach(vat => {
-            const row = `
-                <tr>
-                    <td>${vatGroups[vat].quantity}</td>
-                    <td class="document-amount" data-sort-value="${vatGroups[vat].totalHT}">${cur.format(vatGroups[vat].totalHT)}</td>
-                    <td class="document-amount" data-sort-value="${Number(vat)}">${vat} %</td>
-                    <td class="document-amount" data-sort-value="${vatGroups[vat].totalTVA}">${cur.format(vatGroups[vat].totalTVA)}</td>
-                    <td class="document-amount" data-sort-value="${vatGroups[vat].totalTTC}">${cur.format(vatGroups[vat].totalTTC)}</td>
-                </tr>
-            `;
-
-            totalBody?.insertAdjacentHTML('beforeend', row);
-        });
+        if (totalBody) {
+            for (const group of Object.values(vatGroups)) {
+                const row = totalBody.insertRow();
+                row.insertCell().textContent = group.quantity;
+                amountCell(row, cur.format(group.totalHT), group.totalHT);
+                amountCell(row, group.rate + ' %', group.rate);
+                amountCell(row, cur.format(group.totalTVA), group.totalTVA);
+                amountCell(row, cur.format(group.totalTTC), group.totalTTC);
+            }
+        }
 
         if (window.self === window.top) {
             const lines = produitsBody.closest('table');
@@ -693,13 +642,11 @@ export function getProduitsById() {
 
         const totalGlobalBody = document.getElementById('totalglobal').querySelector('tbody');
 
-        totalGlobalBody.innerHTML = `
-            <tr>
-                <td class="document-amount">${cur.format(totalHTGlobal)}</td>
-                <td class="document-amount">${cur.format(totalTVAGlobal)}</td>
-                <td class="document-amount">${cur.format(totalTTCGlobal)}</td>
-            </tr>
-        `;
+        totalGlobalBody.replaceChildren();
+        const totalRow = totalGlobalBody.insertRow();
+        for (const total of [totalHTGlobal, totalTVAGlobal, totalTTCGlobal]) {
+            amountCell(totalRow, cur.format(total));
+        }
     })
     .catch(error => {
         showError(error);

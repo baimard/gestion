@@ -1,6 +1,6 @@
 {
   "name": "gestion",
-  "version": "4.1.0",
+  "version": "4.1.1",
   "description": "Application pour gérer votre micro entreprise, client, facture, devis",
   "author": "Benjamin AIMARD",
   "contributors": [
@@ -35,6 +35,7 @@
     "css-loader": "^7.1.2",
     "datatables.net": "^2.3.4",
     "datatables.net-dt": "^2.3.4",
+    "entities": "^7.0.1",
     "eslint": "^10.14.0",
     "file-loader": "^6.2.0",
     "globals": "^14.0.0",

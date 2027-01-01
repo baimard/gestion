@@ -1300,7 +1300,41 @@ button.electronic-invoice-help:focus-visible {
 #app .gestion-danger-card .gestion-section-icon { color: var(--color-error-text, #a72b2b); background: var(--color-background-hover); }
 #app .gestion-danger-card #deleteCompany { color: var(--color-error-text, #a72b2b); background: var(--color-main-background); border-color: var(--color-error-text, #a72b2b); }
 .gestion-statistics-card { min-width: 0; padding: 28px; }
-.gestion-statistics-card + .gestion-statistics-card { margin-block-start: 24px; }
+#app .gestion-tabs {
+    align-self: flex-start;
+    display: flex;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 4px;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius-large, 12px);
+    background: var(--color-background-hover);
+}
+#app .gestion-tabs button {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    height: auto;
+    margin: 0;
+    padding: 8px 16px;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    background: transparent;
+    transition: none;
+}
+#app .gestion-tabs button:hover { background: var(--color-background-dark); }
+#app .gestion-tabs button[aria-selected="true"] { color: var(--color-primary-element-text); background: var(--color-primary-element); }
+#app .gestion-tabs ~ [role="tabpanel"]:focus-visible { outline: 2px solid var(--color-main-text); outline-offset: 3px; }
+@media (max-width: 560px) {
+    #app .gestion-tabs { width: 100%; }
+    #app .gestion-tabs button { font-size: 13px; padding: 8px 5px; }
+}
+@media (max-width: 365px) {
+    #app #statistics-tabs:has(:nth-child(3)) { flex-direction: column; }
+}
 .gestion-tax-header, .gestion-tax-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 #tax-month-picker select { margin: 0; margin-inline-start: 8px; }
 .gestion-tax-group + .gestion-tax-group { margin-block-start: 24px; }
@@ -1848,4 +1882,34 @@ dialog.gestion-bank-detail:not([open]) { display: none; }
 }
 @media print {
     #gestion-coffee:not([hidden]) { display: none; }
+}
+
+#invoice-comparison { container-type: inline-size; }
+#invoice-comparison form, #invoice-comparison label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#invoice-comparison input, #invoice-comparison button { margin: 0; max-width: 100%; }
+#invoice-comparison input[type="month"] { width: 185px; }
+#invoice-comparison .gestion-statistics-scroll { scrollbar-gutter: auto; }
+#invoice-comparison .comparison-explanation { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+#invoice-comparison .comparison-explanation p { margin: 0; border-inline-start: 3px solid var(--color-primary-element); padding-inline-start: 12px; }
+#invoice-comparison strong, #invoice-comparison small { display: block; }
+#invoice-comparison small { font-size: 13px; color: var(--color-text-maxcontrast); }
+#invoice-comparison [role="status"], #invoice-comparison [data-summary], #invoice-differences { margin-top: 20px; }
+#invoice-differences header { margin-bottom: 12px; }
+#invoice-differences h3 { margin: 0; font-size: 16px; font-weight: 600; }
+#invoice-comparison table { width: 100%; margin: 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#invoice-comparison thead { background-color: var(--color-background-hover); }
+#invoice-comparison th, #invoice-comparison td { text-align: end; padding: 12px; white-space: nowrap; }
+#invoice-comparison th:first-child, #invoice-comparison td:first-child { text-align: start; white-space: normal; overflow-wrap: anywhere; }
+#invoice-comparison td { border-top: 1px solid var(--color-border); }
+#invoice-comparison td:nth-child(4), #invoice-comparison td a { font-weight: 600; }
+#invoice-comparison td a { text-decoration: underline; }
+@container (max-width: 760px) {
+    #invoice-comparison table, #invoice-comparison tbody, #invoice-comparison thead { display: block; }
+    #invoice-comparison thead tr { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; }
+    #invoice-comparison th { padding: 0; font-size: 13px; }
+    #invoice-comparison [data-summary] th:last-child { display: none; }
+    #invoice-comparison tbody tr { display: grid; gap: 6px; border-top: 1px solid var(--color-border); padding: 12px; }
+    #invoice-comparison td { border: 0; padding: 0; white-space: normal; overflow-wrap: anywhere; }
+    #invoice-comparison td:not(:first-child) { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    #invoice-comparison td:not(:first-child)::before { content: attr(data-label); text-align: start; color: var(--color-text-maxcontrast); font-size: 13px; font-weight: normal; }
 }

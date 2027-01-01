@@ -41,16 +41,101 @@ final class QontoApi {
     }
 
     public function suppliers(array $config, int $page): array {
-        $data = $this->request($config, 'supplier_invoices', ['page' => max(1, $page), 'per_page' => 25]);
-        $items = [];
-        foreach ($data['supplier_invoices'] as $row) {
-            $items[] = [
-                'id' => self::id($row['id']), 'number' => $row['invoice_number'] ?? '', 'supplier' => $row['supplier_name'] ?? '',
-                'status' => $row['status'] ?? '', 'network' => ($row['source_type'] ?? $row['source'] ?? '') === 'e_invoicing',
-                'attachment' => !empty($row['display_attachment_id']) || !empty($row['attachment_id']),
-            ];
+        return $this->invoicePage($config, 'supplier_invoices', $page, 25);
+    }
+
+    public function issued(array $config, int $page): array {
+        return $this->invoicePage($config, 'client_invoices', $page, 25);
+    }
+
+    /** The two list endpoints have no common issue-date range filter. Read every page,
+     * including late imports, without keeping the entire history in memory. */
+    public function monthlyInvoices(array $config, string $month, bool $received): \Generator {
+        $resource = $received ? 'supplier_invoices' : 'client_invoices';
+        $page = 1;
+        $seen = [];
+        $count = null;
+        do {
+            $data = $this->invoicePage($config, $resource, $page, 100);
+            $count ??= $data['count'];
+            foreach ($data['items'] as $item) {
+                // A shifting result set can repeat an invoice while omitting another.
+                if (isset($seen[$item['id']])) throw new \RuntimeException('Inconsistent Qonto invoice pages.');
+                $seen[$item['id']] = true;
+                if ($item['date'] === null || str_starts_with($item['date'], $month . '-')) yield $item;
+            }
+            $page = $data['next'];
+        } while ($page !== null);
+        if ($count !== null && count($seen) !== $count) throw new \RuntimeException('Incomplete Qonto invoice list.');
+    }
+
+    private function invoicePage(array $config, string $resource, int $page, int $size): array {
+        $received = $resource === 'supplier_invoices';
+        $query = ['page' => max(1, $page), 'per_page' => $size];
+        if (!$received) {
+            $query['exclude_imported'] = 'false';
+            $query['filter']['status'] = 'unpaid,paid,canceled';
         }
-        return ['items' => $items, 'next' => $data['meta']['next_page'] ?? null];
+        $data = $this->request($config, $resource, $query);
+        $next = $data['meta']['next_page'] ?? null;
+        if (!is_array($data[$resource] ?? null)
+            || ($data['meta']['current_page'] ?? $query['page']) !== $query['page']
+            || ($next !== null && ($next !== $query['page'] + 1 || !$data[$resource]))
+            || ($next === null && ($data['meta']['total_pages'] ?? 0) > $query['page'])) {
+            throw new \RuntimeException('Invalid Qonto invoice page.');
+        }
+        $items = [];
+        foreach ($data[$resource] as $row) {
+            if (!$received && ($row['status'] ?? '') === 'draft') continue;
+            $credit = $received && (!empty($row['is_credit_note']) || ($row['attachment_category'] ?? '') === 'CREDIT_NOTE');
+            $amount = $row['total_amount'] ?? [];
+            $cents = !$received && is_int($row['total_amount_cents'] ?? null)
+                ? $row['total_amount_cents'] : self::amountCents($amount['value'] ?? null);
+            $currency = $amount['currency'] ?? $row['currency'] ?? '';
+            $date = $row['issue_date'] ?? '';
+            $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $date);
+            $item = [
+                'id' => self::id($row['id']),
+                'date' => $parsed && $parsed->format('Y-m-d') === $date ? $date : null,
+                'status' => $row['status'] ?? '',
+                'amountCents' => $credit && $cents !== null ? -abs($cents) : $cents,
+                'currency' => preg_match('/^[A-Z]{3}$/D', $currency) ? $currency : '',
+            ];
+            if ($received) {
+                $source = $row['source_type'] ?? $row['source'] ?? '';
+                // An unlinked Qonto supplier has a nil UUID shared by every unlinked supplier.
+                $supplierId = $row['supplier_id'] ?? null;
+                $items[] = $item + [
+                    'number' => $row['invoice_number'] ?? '',
+                    'supplier' => $row['supplier_name'] ?? $row['issuer_name'] ?? '',
+                    'supplierId' => $supplierId === '00000000-0000-0000-0000-000000000000' ? null : $supplierId,
+                    'network' => $source === 'e_invoicing',
+                    'creditNote' => $credit,
+                    'attachment' => !empty($row['display_attachment_id']) || !empty($row['attachment_id']),
+                    'excluded' => !empty($row['is_attachment_non_financial'])
+                        || (!$credit && ($row['is_attachment_invoice'] ?? null) === false)
+                        || !in_array($row['attachment_category'] ?? 'INVOICE', ['INVOICE', 'CREDIT_NOTE'], true)
+                        || in_array($item['status'], ['discarded', 'rejected'], true)
+                        || QontoDelivery::status($row, false) === 'Rejected',
+                    'duplicate' => !empty($row['has_duplicates']),
+                    'knownSource' => $source !== '',
+                ];
+            } else {
+                $client = $row['client'] ?? [];
+                $delivery = QontoDelivery::status($row, false);
+                $items[] = $item + [
+                    'number' => $row['number'] ?? '',
+                    'customer' => ($client['name'] ?? '') ?: trim(($client['first_name'] ?? '') . ' ' . ($client['last_name'] ?? '')),
+                    'delivery' => $delivery === 'Imported' ? '' : $delivery,
+                ];
+            }
+        }
+        return ['items' => $items, 'next' => $next, 'count' => $data['meta']['total_count'] ?? null];
+    }
+
+    private static function amountCents(mixed $value): ?int {
+        if (!is_string($value) || !preg_match('/^(-?)([0-9]{1,13})(?:\.([0-9]{1,2})0*)?$/D', $value, $parts)) return null;
+        return ($parts[1] === '-' ? -1 : 1) * ((int)$parts[2] * 100 + (int)str_pad($parts[3] ?? '', 2, '0'));
     }
 
     public function attachment(array $config, string $invoice): array {

@@ -76,6 +76,50 @@ class WorkspaceTest extends TestCase {
         self::assertSame([], $monthly());
     }
 
+    public function testElectronicComparisonUsesIssueMonthFrozenCurrencyAndFacturXTotals(): void {
+        $this->db->setBillingMode($this->company, $this->owner, 'france', 'both');
+        $fixture = $this->fixture();
+        $this->db->gestion_update('client', 'entreprise', 'Été & Cie', $fixture['client'], $this->company);
+        $this->db->gestion_update('produit', 'prix_unitaire', '0.06', $fixture['product'], $this->company);
+        $this->db->gestion_update('produit', 'vat', '20', $fixture['product'], $this->company);
+        $this->db->insertProduitDevis($fixture['quote'], $this->company);
+        foreach (json_decode($this->db->getListProduit($fixture['quote'], $this->company)) as $line) {
+            $this->db->gestion_update('produit_devis', 'discount', '50', $line->pdid, $this->company);
+        }
+        $ids = [];
+        foreach (['2024-02-29', null, '2024-03-01', '2024-02-10'] as $index => $issued) {
+            $id = $ids[] = $this->db->insertFacture($this->company, $fixture['quote'], '2024-04-15')['id'];
+            $this->connection->executeStatement(
+                'UPDATE *PREFIX*gestion_facture SET num = ?, issued_on = ?, date = ? WHERE id = ?',
+                ['A&amp;B-' . $index, $issued, '2024-02-01', $id]
+            );
+            if ($index !== 3) $this->db->lockDocument('facture', $id, $this->company);
+        }
+        $this->db->gestion_updateConfiguration('devise', 'CAD', $this->company);
+        $other = (int)$this->db->createCompany($this->owner . '-other', 'france');
+        $remote = '00000000-0000-4000-8000-000000000001';
+        foreach ([$this->company, $other] as $index => $company) {
+            $this->connection->executeStatement(
+                'INSERT INTO *PREFIX*gestion_qonto_delivery (company,invoice,account_hash,marker,remote_id) VALUES (?,?,?,?,?)',
+                [$company, $ids[$index], hash('sha256', 'fixture-org'), str_repeat('a', 32), $remote]
+            );
+        }
+        $read = fn (string $login) => $this->db->finalizedFranceInvoicesForComparison($this->company, $login, '2024-02');
+        $rows = $read('fixture-org');
+        // Two discounted lines of 3 cents at 20% VAT have 1 cent of VAT together.
+        self::assertSame([
+            'id' => $ids[0], 'number' => 'A&B-0', 'date' => '2024-02-29', 'customer' => 'Été & Cie',
+            'amountCents' => 7, 'currency' => 'EUR', 'remoteId' => $remote,
+        ], $rows[0]);
+        self::assertSame([$ids[0], $ids[1]], array_column($rows, 'id'));
+        self::assertSame('2024-02-01', $rows[1]['date']);
+        self::assertNull($rows[1]['remoteId']);
+        self::assertSame([null, null], array_column($read('another-org'), 'remoteId'));
+        self::assertSame([], $this->db->finalizedFranceInvoicesForComparison($other, 'fixture-org', '2024-02'));
+        $this->connection->executeStatement('UPDATE *PREFIX*gestion_devis SET billing_mode = ? WHERE id = ?', ['global', $fixture['quote']]);
+        self::assertSame([], $read('fixture-org'));
+    }
+
     public function testMonthlyTaxesUseFinalizedInvoicesAndOriginalMonthProfileAndCurrency(): void {
         $this->db->setBillingMode($this->company, $this->owner, 'france', 'both');
         $f = $this->fixture();

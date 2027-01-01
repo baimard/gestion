@@ -8,6 +8,7 @@ use OCA\Gestion\Db\Bdd;
 use OCA\Gestion\Service\QontoDelivery;
 use OCA\Gestion\Service\QontoPaymentLinks;
 use OCA\Gestion\Service\BankMatchSuggestions;
+use OCA\Gestion\Service\InvoiceComparison;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\UseSession;
@@ -17,7 +18,7 @@ use OCP\IRequest;
 class QontoController extends Controller {
     public function __construct(string $AppName, IRequest $request, private ElectronicInvoiceProviderService $providers,
         private QontoApi $api, private QontoDelivery $delivery, private Bdd $db,
-        private QontoPaymentLinks $payments, private BankMatchSuggestions $matches) {
+        private QontoPaymentLinks $payments, private BankMatchSuggestions $matches, private InvoiceComparison $comparison) {
         parent::__construct($AppName, $request);
     }
 
@@ -58,6 +59,16 @@ class QontoController extends Controller {
     #[NoAdminRequired, UseSession]
     public function suppliers(int $company, int $page = 1): DataResponse {
         return $this->respond($company, fn($c) => $this->api->suppliers($c, $page));
+    }
+
+    #[NoAdminRequired, UseSession]
+    public function issued(int $company, int $page = 1): DataResponse {
+        return $this->respond($company, fn($config) => $this->api->issued($config, $page));
+    }
+
+    #[NoAdminRequired, UseSession]
+    public function comparison(int $company, string $month): DataResponse {
+        return $this->respond($company, fn($config) => $this->comparison->forMonth($config, $company, $month));
     }
 
     #[NoAdminRequired, UseSession]

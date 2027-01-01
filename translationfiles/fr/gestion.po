@@ -3440,3 +3440,167 @@ msgstr "Une prochaine fois"
 #: templates/content/supportReminder.php
 msgid "Do not show again"
 msgstr "Ne plus afficher"
+
+#: templates/content/qonto.php
+msgid "Received invoices"
+msgstr "Factures reçues"
+
+#: templates/content/qonto.php
+msgid "Issued invoices"
+msgstr "Factures émises"
+
+#: src/js/modules/qonto.js
+msgid "Unpaid"
+msgstr "Impayée"
+
+#: src/js/modules/invoiceComparison.js src/js/modules/qonto.js
+msgid "Canceled"
+msgstr "Annulée"
+
+#: src/js/modules/qonto.js
+msgid "Unknown source"
+msgstr "Source inconnue"
+
+#: src/js/modules/invoiceComparison.js src/js/modules/qonto.js
+msgid "No confirmed transmission"
+msgstr "Transmission non confirmée"
+
+#: src/js/modules/qonto.js
+msgid "Credit note"
+msgstr "Avoir"
+
+#: templates/content/invoiceComparison.php
+msgid "Electronic invoices and differences"
+msgstr "Factures électroniques et écarts"
+
+#: templates/content/invoiceComparison.php
+msgid "Month of issue"
+msgstr "Mois d’émission"
+
+#: templates/content/invoiceComparison.php
+msgid "Compare invoices"
+msgstr "Comparer les factures"
+
+#: templates/content/invoiceComparison.php
+msgid "Totals include tax and are grouped by currency. The difference is the electronic total minus the reference total."
+msgstr "Les montants TTC sont regroupés par devise. L’écart correspond au total électronique moins le total de référence."
+
+#: src/js/modules/invoiceComparison.js templates/content/invoiceComparison.php
+msgid "Expenses"
+msgstr "Dépenses"
+
+#: src/js/modules/invoiceComparison.js templates/content/invoiceComparison.php
+msgid "Sales"
+msgstr "Ventes"
+
+#: templates/content/invoiceComparison.php
+msgid "Compare invoices received on the network with other supplier invoices in Qonto. Credit notes reduce the totals."
+msgstr "Comparez les factures reçues sur le réseau aux autres factures fournisseurs de Qonto. Les avoirs sont déduits des totaux."
+
+#: templates/content/invoiceComparison.php
+msgid "Compare confirmed transmissions with all finalized France invoices in Gestion, including those issued outside the network."
+msgstr "Comparez les transmissions confirmées à toutes les factures France finalisées dans Gestion, y compris celles émises hors réseau."
+
+#: templates/content/invoiceComparison.php
+msgid "Show differences only"
+msgstr "Afficher uniquement les écarts"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Matches"
+msgstr "Concordance"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Network only"
+msgstr "Réseau uniquement"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Missing in Gestion"
+msgstr "Absente de Gestion"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Other source only"
+msgstr "Autre source uniquement"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Gestion only"
+msgstr "Gestion uniquement"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Possible duplicate"
+msgstr "Doublon possible"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Different amount"
+msgstr "Montant différent"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Different issue date"
+msgstr "Date d’émission différente"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Different invoice number"
+msgstr "Numéro de facture différent"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Different currency"
+msgstr "Devise différente"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Check customer"
+msgstr "Client à vérifier"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Electronic"
+msgstr "Électronique"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Reference total"
+msgstr "Total de référence"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Difference"
+msgstr "Écart"
+
+#: src/js/modules/invoiceComparison.js
+msgid "No differences found."
+msgstr "Aucun écart constaté."
+
+#: src/js/modules/invoiceComparison.js
+msgid "Result"
+msgstr "Résultat"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Other supplier invoices in Qonto"
+msgstr "Autres factures fournisseurs de Qonto"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Finalized France invoices in Gestion"
+msgstr "Factures France finalisées dans Gestion"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Without an electronic match"
+msgstr "Sans correspondance électronique"
+
+#: src/js/modules/invoiceComparison.js
+msgid "No invoices to compare this month."
+msgstr "Aucune facture à comparer ce mois-ci."
+
+#: src/js/modules/invoiceComparison.js
+msgid "Excluded this month due to missing amounts, currencies or sources"
+msgstr "Factures exclues ce mois-ci faute de montant, de devise ou de source"
+
+#: src/js/modules/invoiceComparison.js
+msgid "Excluded from all months due to missing issue dates"
+msgstr "Factures exclues de tous les mois faute de date d’émission"
+
+#: templates/content/statistique.php
+msgid "Turnover"
+msgstr "Chiffre d’affaires"
+
+#: templates/content/statistique.php
+msgid "Taxes collected"
+msgstr "Taxes collectées"
+
+#: templates/content/statistique.php
+msgid "Electronic invoices"
+msgstr "Factures électroniques"

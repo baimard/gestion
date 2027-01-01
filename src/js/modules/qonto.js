@@ -1,3 +1,4 @@
+import { initializeTabs } from './tabs.js';
 import { showMessage, showError } from '@nextcloud/dialogs';
 import { fileLink, showBankDetail } from './qontoBankDetail.js';
 import { compareValues, sortTable } from './sortTable.js';
@@ -42,10 +43,11 @@ const statusLabels = new Map(Object.entries({
     pending: () => t('gestion', 'Pending'), scheduled: () => t('gestion', 'Scheduled'), paid: () => t('gestion', 'Paid'), archived: () => t('gestion', 'Archived'), rejected: () => t('gestion', 'Rejected'),
     discarded: () => t('gestion', 'Discarded'), completed: () => t('gestion', 'Completed'), reversed: () => t('gestion', 'Reversed'), declined: () => t('gestion', 'Declined'),
     credit: () => t('gestion', 'Credit'), debit: () => t('gestion', 'Debit'),
+    unpaid: () => t('gestion', 'Unpaid'), canceled: () => t('gestion', 'Canceled'),
 }));
 const label = code => statusLabels.has(code) ? statusLabels.get(code)() : code;
 
-async function request(company, action, params = {}, save = false) {
+export async function request(company, action, params = {}, save = false) {
     const url = OC.generateUrl('/apps/gestion/qonto/' + encodeURIComponent(company) + '/' + action);
     const write = save || action === 'send' || action === 'link';
     const response = await fetch(write ? url : url + '?' + new URLSearchParams(params), {
@@ -218,17 +220,51 @@ export function bindQontoDelivery() {
     };
 }
 
-export async function initializeQontoPage() {
+export function initializeQontoPage() {
     const panel = document.getElementById('qonto-page');
     if (!panel) return;
-    const action = panel.dataset.action;
-    const result = panel.querySelector('[data-results]');
+    if (panel.dataset.action !== 'invoices') return initializeQontoList(panel);
+
+    return initializeTabs(panel.querySelector('[role=tablist]'), container => initializeQontoList(panel, container));
+}
+
+function invoiceAmount(item) {
+    if (!Number.isSafeInteger(item.amountCents) || !/^[A-Z]{3}$/.test(item.currency)) return '—';
+    return new Intl.NumberFormat(document.documentElement.lang || undefined, {
+        style: 'currency', currency: item.currency, minimumFractionDigits: 2, maximumFractionDigits: 2,
+    }).format(item.amountCents / 100);
+}
+
+async function initializeQontoList(panel, container = panel) {
+    const action = container.dataset.action;
+    const result = container.querySelector('[data-results]');
     const call = (operation, params) => request(panel.dataset.company, operation, params);
     const suppliers = action === 'suppliers';
+    const invoices = suppliers || action === 'issued';
     const statements = action === 'statements';
-    const values = (item, status) => statements ? [item.period, item.name] : suppliers
-        ? [item.supplier, item.number, label(item.status), item.network ? t('gestion', 'Received via e-invoicing') : t('gestion', 'Other source')]
-        : [(status !== 'all' && item.status === 'completed' ? item.settled_at : item.emitted_at || item.settled_at)?.slice(0, 10), item.label, label(item.side), item.amount, label(item.status)];
+    const headings = invoices ? [
+        suppliers ? t('gestion', 'Supplier') : t('gestion', 'Customer'),
+        t('gestion', 'Invoice number'), t('gestion', 'Status'),
+        suppliers ? t('gestion', 'Source') : t('gestion', 'Electronic invoicing'),
+        t('gestion', 'Invoice date'), t('gestion', 'Total including VAT'),
+        ...(suppliers ? [t('gestion', 'Attachment')] : []),
+    ] : statements ? [t('gestion', 'Month'), t('gestion', 'Statement'), t('gestion', 'Download')]
+        : [t('gestion', 'Date'), t('gestion', 'Description'), t('gestion', 'Debit / Credit'), t('gestion', 'Amount'), t('gestion', 'Status'), t('gestion', 'Details')];
+    const sortable = action === 'issued' ? headings.length : headings.length - 1;
+    const values = (item, status) => {
+        if (statements) return [item.period, item.name];
+        if (invoices) {
+            let origin;
+            if (suppliers) {
+                origin = item.network ? t('gestion', 'Received via e-invoicing') : t('gestion', 'Other source');
+                if (item.knownSource === false) origin = t('gestion', 'Unknown source');
+            } else {
+                origin = item.delivery ? qontoMessage(item.delivery) : t('gestion', 'No confirmed transmission');
+            }
+            return [suppliers ? item.supplier : item.customer, item.number, label(item.status), origin, item.date, item.amountCents];
+        }
+        return [(status !== 'all' && item.status === 'completed' ? item.settled_at : item.emitted_at || item.settled_at)?.slice(0, 10), item.label, label(item.side), item.amount, label(item.status)];
+    };
     let revision = 0;
     let currentQuery;
     async function list(params, page = 1, allItems = null) {
@@ -238,7 +274,7 @@ export async function initializeQontoPage() {
         try {
             const [column, direction] = preferences(action).order?.[0] || [];
             let data;
-            if (Number.isInteger(column) && column >= 0 && column < (statements ? 2 : suppliers ? 4 : 5)) {
+            if (Number.isInteger(column) && column >= 0 && column < sortable) {
                 if (!allItems) {
                     allItems = [];
                     let next = 1;
@@ -252,7 +288,10 @@ export async function initializeQontoPage() {
                     }
                 }
                 const sorted = allItems.map(item => ({item, key: values(item, params.status)[column] ?? ''}));
-                sorted.sort((a, b) => compareValues(a.key, b.key) * (direction === 'desc' ? -1 : 1));
+                sorted.sort((a, b) => {
+                    if (invoices && (a.key === '' || b.key === '')) return Number(a.key === '') - Number(b.key === '');
+                    return compareValues(a.key, b.key) * (direction === 'desc' ? -1 : 1);
+                });
                 const end = page * 25;
                 data = {items: sorted.slice(end - 25, end).map(entry => entry.item), next: end < sorted.length ? page + 1 : null};
             } else {
@@ -267,10 +306,8 @@ export async function initializeQontoPage() {
     function render(data, params, page, allItems) {
         result.replaceChildren();
         if (data.items.length) {
-            const headings = statements ? [t('gestion', 'Month'), t('gestion', 'Statement'), t('gestion', 'Download')] : suppliers
-                ? [t('gestion', 'Supplier'), t('gestion', 'Invoice number'), t('gestion', 'Status'), t('gestion', 'Source'), t('gestion', 'Attachment')]
-                : [t('gestion', 'Date'), t('gestion', 'Description'), t('gestion', 'Debit / Credit'), t('gestion', 'Amount'), t('gestion', 'Status'), t('gestion', 'Details')];
             const table = document.createElement('table');
+            if (invoices) table.setAttribute('aria-labelledby', container.getAttribute('aria-labelledby'));
             const header = table.createTHead().insertRow();
             for (const heading of headings) {
                 const cell = document.createElement('th');
@@ -283,11 +320,25 @@ export async function initializeQontoPage() {
                 const row = body.insertRow();
                 const cells = values(item, params.status);
                 if (action === 'transactions') cells[3] = [item.amount, item.currency].join(' ');
-                for (const value of cells) row.insertCell().textContent = value ?? '';
+                if (invoices) {
+                    const date = new Date(item.date + 'T00:00:00');
+                    cells[4] = Number.isFinite(date.getTime()) ? date.toLocaleDateString(document.documentElement.lang || undefined) : '—';
+                    cells[5] = invoiceAmount(item);
+                    if (item.creditNote) cells[1] = [t('gestion', 'Credit note'), item.number].filter(Boolean).join(' · ');
+                }
+                cells.forEach((value, i) => {
+                    const cell = row.insertCell();
+                    cell.textContent = value ?? '';
+                    if (invoices) cell.dataset.label = headings[i];
+                });
+                if (invoices) {
+                    if (item.network || item.delivery === 'Transmitted') row.cells[3].className = 'qonto-electronic';
+                    if (item.delivery === 'Rejected') row.cells[3].className = 'qonto-rejected';
+                }
                 if (statements) {
                     const cell = row.insertCell();
                     if (item.url) cell.append(fileLink({url: item.url, name: t('gestion', 'Download PDF')}));
-                } else if (!suppliers) {
+                } else if (action === 'transactions') {
                     const cell = row.insertCell();
                     if (item.invoice) {
                         const linked = document.createElement('a');
@@ -298,7 +349,7 @@ export async function initializeQontoPage() {
                     }
                     button(cell, t('gestion', 'Transaction details'), () => showBankDetail(panel.querySelector('dialog'), item, params.account, call,
                         () => list(currentQuery.params, currentQuery.page)), result);
-                } else {
+                } else if (suppliers) {
                     const cell = row.insertCell();
                     if (item.attachment) button(cell, t('gestion', 'Open attachment'), async () => {
                         const { url } = await call('attachment', { invoice: item.id });
@@ -307,7 +358,7 @@ export async function initializeQontoPage() {
                 }
             }
             result.append(table);
-            sortTable(table, action, statements ? [2] : suppliers ? [4] : [5], () => list(params, 1, allItems));
+            sortTable(table, action, sortable < headings.length ? [sortable] : [], () => list(params, 1, allItems));
         } else {
             result.textContent = t('gestion', 'No results');
         }
@@ -315,10 +366,7 @@ export async function initializeQontoPage() {
         if (data.next) button(result, t('gestion', 'Next'), () => list(params, Number(data.next), allItems), result);
     }
     try {
-        if (action === 'suppliers') {
-            await list({});
-            return;
-        }
+        if (invoices) return list({});
         const form = panel.querySelector('#qonto-filters');
         const month = form.elements.month;
         const account = form.elements.account;

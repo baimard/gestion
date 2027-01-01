@@ -4,10 +4,13 @@ Statistiques, sauvegardes et informations
 Statistiques
 ------------
 
-La page **Statistiques** présente le chiffre d'affaires mensuel hors taxes
-et le total annuel. Ce tableau utilise le mois d'échéance des factures.
+La page **Statistiques** affiche un tableau à la fois. Changez d’onglet
+sans perdre le mois sélectionné ni les résultats déjà chargés.
 
-Dans **Taxes collectées par mois**, sélectionnez un mois d'émission pour
+L’onglet **Chiffre d’affaires** présente le chiffre d’affaires mensuel hors
+taxes et le total annuel, par mois d’échéance des factures.
+
+Dans l’onglet **Taxes collectées**, sélectionnez un mois d’émission pour
 consulter les factures finalisées de l'entreprise. Le mois le plus récent
 apparaît en premier. Pour une ancienne facture sans date d'émission, Gestion
 reprend la date de prestation indiquée sur le document.
@@ -23,6 +26,39 @@ Par exemple, une facture de 100 € HT après remise au taux de 20 % ajoute
 20 € de TVA au mois d'émission. Pour préparer une déclaration, vérifiez
 le mois d'exigibilité selon votre régime. Le cadre ne tient compte ni des
 dates d'encaissement effectives ni des taxes déductibles sur les achats.
+
+Factures électroniques et écarts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+L’onglet **Factures électroniques** est réservé au propriétaire d’une
+entreprise France connectée à Qonto. Choisissez un **Mois d’émission**,
+puis cliquez sur **Comparer les factures**. Gestion lit
+les pages de factures de Qonto à la demande. Les montants sont TTC, par
+devise, indépendamment du règlement. Le tableau ne modifie aucun document.
+
+* **Dépenses** compare les factures reçues sur le réseau aux autres factures
+  fournisseurs de Qonto. Gestion ne possède pas de registre d’achats local.
+  Les avoirs sont déduits. Les pièces non financières, les justificatifs
+  identifiés comme tels et les factures rejetées ou écartées sont exclus.
+  Une facture reçue par un seul canal peut donc expliquer un écart normal.
+* **Ventes** compare les transmissions confirmées, hors annulations et rejets,
+  à toutes les factures France finalisées dans Gestion. Une facture simplement
+  importée ou acceptée pour traitement reste à vérifier. Le montant local sans
+  correspondance électronique apparaît sous le total des ventes concernées.
+
+L’écart est égal au montant électronique moins le montant de référence.
+Par exemple, pour 120 € transmis et 150 € finalisés dans Gestion, l’écart
+est de −30 €. Les deux colonnes peuvent contenir la même facture et ne
+doivent pas être additionnées.
+
+Ouvrez **À vérifier** pour repérer les écarts, même lorsque leur somme est
+nulle. Décochez **Afficher uniquement les écarts** pour voir aussi les
+correspondances. Pour les ventes, Gestion vérifie en priorité l’identifiant
+Qonto enregistré, puis le numéro de facture s’il est unique et sans lien
+existant. Pour les dépenses, le fournisseur et le type de pièce doivent
+aussi correspondre. Les doublons possibles sont signalés. Les factures sans
+date d’émission exploitable ne sont affectées à aucun mois. Les montants,
+devises ou sources manquants sont signalés et exclus du calcul.
 
 Sauvegarde et restauration
 ---------------------------

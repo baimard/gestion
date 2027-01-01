@@ -9,6 +9,7 @@ use OCA\Gestion\Service\QuebecTaxes;
 use OCA\Gestion\Service\StoredText;
 use OCA\Gestion\Service\CompanyTaxes;
 use OCA\Gestion\Service\CommercialMath;
+use OCA\Gestion\Service\FacturXService;
 use OCA\Gestion\Service\BackupFormat;
 use OCA\Gestion\Service\QontoDelivery;
 use OCA\Gestion\Service\QontoApi;
@@ -456,6 +457,66 @@ class Bdd {
         } finally {
             $result->closeCursor();
         }
+    }
+
+    /** Keep every finalized invoice, including those with no Qonto tracking or no priced lines. */
+    public function finalizedFranceInvoicesForComparison(int $company, string $login, string $month): array {
+        $first = $month . '-01';
+        $last = (new \DateTimeImmutable($first))->format('Y-m-t');
+        $query = $this->db->getQueryBuilder();
+        $expr = $query->expr();
+        // The legacy date is text. Keep it separate from the DATE column on PostgreSQL.
+        $inMonth = static fn(string $column) => $expr->andX(
+            $expr->gte($column, $query->createNamedParameter($first)),
+            $expr->lte($column, $query->createNamedParameter($last))
+        );
+        $query->select('f.id', 'f.num', 'f.issued_on', 'f.date', 'f.issuer_snapshot', 'c.devise',
+                'buyer.entreprise', 'buyer.nom', 'buyer.prenom', 'delivery.remote_id',
+                'p.header', 'p.vat', 'p.vat_category', 'p.vat_exemption_reason_code', 'p.vat_exemption_reason',
+                'p.prix_unitaire', 'pd.quantite', 'pd.discount')
+            ->selectAlias('p.id', 'product_id')
+            ->from('gestion_facture', 'f')
+            ->innerJoin('f', 'gestion_configuration', 'c', 'c.id = f.id_configuration')
+            ->innerJoin('f', 'gestion_devis', 'd', 'd.id = f.id_devis AND d.id_configuration = f.id_configuration')
+            ->leftJoin('d', 'gestion_client', 'buyer', 'buyer.id = d.id_client AND buyer.id_configuration = d.id_configuration')
+            ->leftJoin('d', 'gestion_produit_devis', 'pd', 'pd.devis_id = d.id AND pd.id_configuration = d.id_configuration')
+            ->leftJoin('pd', 'gestion_produit', 'p', 'p.id = pd.produit_id AND p.id_configuration = pd.id_configuration')
+            ->leftJoin('f', 'gestion_qonto_delivery', 'delivery', 'delivery.invoice = f.id AND delivery.company = f.id_configuration'
+                . ' AND delivery.account_hash = ' . $query->createNamedParameter(hash('sha256', $login)))
+            ->where($expr->eq('f.id_configuration', $query->createNamedParameter($company)))
+            ->andWhere($expr->eq('f.locked', $query->createNamedParameter(1)))
+            ->andWhere($expr->eq('d.billing_mode', $query->createNamedParameter('france')))
+            ->andWhere($expr->orX($inMonth('f.issued_on'), $expr->andX($expr->isNull('f.issued_on'), $inMonth('f.date'))))
+            ->orderBy('f.id', 'ASC')
+            ->addOrderBy('pd.order', 'ASC');
+
+        $invoices = [];
+        $facturX = new FacturXService();
+        $result = $query->executeQuery();
+        try {
+            $row = $result->fetchAssociative();
+            while ($row !== false) {
+                $invoice = $row;
+                $issuer = json_decode($invoice['issuer_snapshot'] ?? '{}', true, 32, JSON_THROW_ON_ERROR);
+                $lines = [];
+                do {
+                    if ($row['product_id'] !== null && !$row['header']) $lines[] = (object)$row;
+                    $row = $result->fetchAssociative();
+                } while ($row !== false && $row['id'] === $invoice['id']);
+                $invoices[] = [
+                    'id' => (int)$invoice['id'],
+                    'number' => StoredText::decode((string)$invoice['num']),
+                    'date' => $invoice['issued_on'] ?? $invoice['date'],
+                    'customer' => StoredText::decode($invoice['entreprise'] ?: trim($invoice['prenom'] . ' ' . $invoice['nom'])),
+                    'amountCents' => (int)round($facturX->calculateTotals($lines)['totalTTC'] * 100),
+                    'currency' => FacturXService::currency((object)['devise' => $issuer['devise'] ?? $invoice['devise']]),
+                    'remoteId' => $invoice['remote_id'],
+                ];
+            }
+        } finally {
+            $result->closeCursor();
+        }
+        return $invoices;
     }
 
     public function addShareUser($idConfiguration, $idNextcloud){

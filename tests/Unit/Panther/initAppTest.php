@@ -23,4 +23,4 @@ sleep(5);
 
 $client->executeScript("document.getElementById('firstrunwizard').getElementsByClassName('header-close')[0].click()");
 $client->request('GET', $baseUrl . '/settings/apps/organization');
-$client->executeScript("var els = document.getElementsByClassName('app-name');for(var i = 0; i < els.length; i++){if(els[i].innerHTML.indexOf('Gestion') > -1){els[i].parentNode.getElementsByClassName('enable')[0].click()}}");
+$client->executeScript("var els = document.getElementsByClassName('app-name');for(var i = 0; i < els.length; i++){if(els[i].textContent.includes('Gestion')){els[i].parentNode.getElementsByClassName('enable')[0].click()}}");

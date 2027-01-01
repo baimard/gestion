@@ -16,6 +16,10 @@ module.exports = [
         rules: {
             'no-undef': 'error',
             'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+            'no-restricted-properties': ['error', {
+                property: 'innerHTML',
+                message: 'Use textContent for text and append or replaceChildren for DOM nodes.',
+            }],
         },
     },
 ];

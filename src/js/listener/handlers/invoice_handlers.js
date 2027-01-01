@@ -52,10 +52,13 @@ export async function openInvoiceQuoteSelector() {
             option.className = 'product-selector-option createInvoiceFromQuote';
             option.dataset.devisId = quote.id;
             option.dataset.search = `${quote.num} ${quote.entreprise} ${quote.prenom} ${quote.nom}`.toLocaleLowerCase();
-            option.innerHTML = `<strong></strong><span></span><span></span>`;
-            option.children[0].textContent = quote.num;
-            option.children[1].textContent = quote.entreprise || '';
-            option.children[2].textContent = `${quote.prenom || ''} ${quote.nom || ''}`.trim();
+            const number = document.createElement('strong');
+            number.textContent = quote.num;
+            const company = document.createElement('span');
+            company.textContent = quote.entreprise || '';
+            const contact = document.createElement('span');
+            contact.textContent = `${quote.prenom || ''} ${quote.nom || ''}`.trim();
+            option.append(number, company, contact);
             list.appendChild(option);
         });
         bindQuoteSelector(list, search);

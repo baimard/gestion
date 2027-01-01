@@ -1,6 +1,32 @@
 import { refreshTableCell } from "../../modules/mainFunction.js";
 import { updateDB } from "../../modules/ajaxRequest.js";
 
+export function editLinkedRecord(cell, options, includeId = false) {
+    if (cell.querySelector('select')) return;
+    const previous = cell.textContent;
+    const {table, column, id, current} = cell.dataset;
+    const select = document.createElement('select');
+    select.add(new Option(t('gestion', 'Cancel'), '0'));
+    for (const [value, label] of options) {
+        const selected = String(value) === current;
+        select.add(new Option(label, value, selected, selected));
+    }
+
+    select.addEventListener('change', async () => {
+        const {value} = select;
+        const label = select.selectedOptions[0].text;
+        select.disabled = true;
+        if (value === '0' || !await updateDB(table, column, value, id)) {
+            cell.textContent = previous;
+            return;
+        }
+        cell.dataset.current = value;
+        cell.textContent = includeId ? value + ' ' + label : label;
+        refreshTableCell(cell);
+    }, {once: true});
+    cell.replaceChildren(select);
+}
+
 export async function updateLinkedListSelection(target) {
     const myDiv = target.closest("div");
     const id = myDiv.dataset.id;

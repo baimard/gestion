@@ -1,3 +1,4 @@
+const checkLinkedRecords = require('./linked-records.cjs');
 const dismissAnnouncement = require('./dismiss-announcement.cjs');
 // Opt-in on a disposable instance. Creates a company, customer, product, quote and invoice.
 const { chromium } = require('playwright');
@@ -184,6 +185,7 @@ const fs = require('node:fs');
         await page.setViewportSize({ width: 390, height: 844 });
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
         assert.ok(await page.locator('.gestion-document-table-scroll').evaluate(element => element.scrollWidth > element.clientWidth));
+        await checkLinkedRecords(page, base);
         fs.writeFileSync(process.env.NEXTCLOUD_TEST_FIXTURE || '/tmp/gestion-e2e-fixture.json', JSON.stringify({ company, client, product, quote, line, invoice }));
         assert.deepEqual(errors, []);
         console.log('Document checks passed: centered confirmation on desktop and mobile, editable quote after sending/draft invoice, invoice-only finalization, sticky actions, wider designation, clickable lock states, immutable invoice/quote and downloadable PDFs, mobile scroll. No external delivery.');

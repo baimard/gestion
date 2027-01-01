@@ -1,7 +1,7 @@
-import { taxOptions } from '../modules/quebecTaxes.js';
+import { taxLabel, taxOptions } from '../modules/quebecTaxes.js';
 import { escapeHtml } from "../modules/text.js";
 import { showError } from "@nextcloud/dialogs";
-import { baseUrl, unitCurrency, LoadDT, showDone } from "../modules/mainFunction.js";
+import { baseUrl, unitCurrency, LoadDT, tableRow, showDone } from "../modules/mainFunction.js";
 import { setCsrfRequestHeader } from "../modules/csrf.js";
 import { translate as t } from '@nextcloud/l10n';
 
@@ -68,7 +68,13 @@ export class Produit {
     if (document.getElementById('custom-tax-picker') && !isHeader) {
       myrow[3] += `<button type="button" data-select-taxes="produit" data-id="${this.id}" data-taxes="${this.customTaxIds.join(',')}">${t('gestion', 'Custom taxes')} (${this.customTaxIds.length})</button>`;
     }
-    return myrow;
+    const vatLabel = VAT_CATEGORIES.find(([code]) => code === this.vat_category)?.[1] ?? VAT_CATEGORIES[0][1];
+    return tableRow(myrow, [
+      this.reference, this.description,
+      {sort: Number(this.prix_unitaire), filter: unitCurrency.format(this.prix_unitaire)},
+      mode === 'canada' ? taxLabel(this.quebecTax) ?? taxLabel('inherit') : this.vat + '%',
+      mode === 'canada' || mode === 'global' ? myrow[4] : vatLabel, Number(isHeader),
+    ]);
   }
 
   /**

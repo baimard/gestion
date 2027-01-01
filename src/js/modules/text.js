@@ -1,8 +1,8 @@
+import { decodeHTML } from 'entities/decode';
+
 /** Decode legacy entity storage without interpreting the value as document markup. */
 export function plainText(value) {
-    const textarea = document.createElement('textarea');
-    textarea.innerHTML = String(value ?? '');
-    return textarea.value.replace(/<br\b[^>]*>/gi, '\n');
+    return decodeHTML(String(value ?? '').replace(/\r\n?/g, '\n')).replace(/<br\b[^>]*>/gi, '\n');
 }
 
 /** Use only at an HTML/attribute boundary. Keep plain values for calculations and APIs. */

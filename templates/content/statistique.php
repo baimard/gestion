@@ -2,11 +2,17 @@
     <header class="gestion-page-heading">
         <div class="gestion-heading-title">
             <?php print_unescaped($this->inc('navigation/toggle')); ?>
-            <div><h1><?php p($l->t('Statistics')); ?></h1>
-            <p><?php p($l->t('Track monthly turnover and taxes by billing profile.')); ?></p></div>
+            <h1 id="statistics-title"><?php p($l->t('Statistics')); ?></h1>
         </div>
     </header>
-    <section class="gestion-card gestion-statistics-card" aria-labelledby="statistics-heading">
+    <div id="statistics-tabs" class="gestion-tabs" role="tablist" aria-labelledby="statistics-title">
+        <button type="button" role="tab" id="turnover-tab" aria-controls="turnover" aria-selected="true"><?php p($l->t('Turnover')); ?></button>
+        <button type="button" role="tab" id="monthly-taxes-tab" aria-controls="monthly-taxes" aria-selected="false" tabindex="-1"><?php p($l->t('Taxes collected')); ?></button>
+        <?php if ($_['qontoConfigured']): ?>
+            <button type="button" role="tab" id="invoice-comparison-tab" aria-controls="invoice-comparison" aria-selected="false" tabindex="-1"><?php p($l->t('Electronic invoices')); ?></button>
+        <?php endif; ?>
+    </div>
+    <section id="turnover" role="tabpanel" class="gestion-card gestion-statistics-card" aria-labelledby="turnover-tab" tabindex="0">
         <div class="gestion-card-heading"><span class="gestion-section-icon material-symbols-outlined" aria-hidden="true">bar_chart</span>
             <h2 id="statistics-heading"><?php p($l->t('Monthly turnover without VAT')); ?></h2>
         </div>
@@ -37,7 +43,7 @@
         </table>
         </div>
     </section>
-    <section class="gestion-card gestion-statistics-card" aria-labelledby="tax-heading">
+    <section id="monthly-taxes" role="tabpanel" class="gestion-card gestion-statistics-card" aria-labelledby="monthly-taxes-tab" tabindex="0" hidden>
         <div class="gestion-tax-header">
             <div class="gestion-card-heading">
                 <span class="gestion-section-icon material-symbols-outlined" aria-hidden="true">receipt_long</span>
@@ -72,4 +78,7 @@
             </div>
         </template>
     </section>
+    <?php if ($_['qontoConfigured']): ?>
+        <?php print_unescaped($this->inc('content/invoiceComparison')); ?>
+    <?php endif; ?>
 </div>

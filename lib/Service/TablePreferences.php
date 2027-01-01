@@ -7,7 +7,7 @@ namespace OCA\Gestion\Service;
 use OCP\IConfig;
 
 final class TablePreferences {
-    private const TABLES = ['client', 'devis', 'facture', 'produit', 'Statistical', 'shareUsersTable', 'suppliers', 'transactions', 'statements', 'invoiceLines', 'invoiceTaxTotals', 'quoteLines', 'quoteTaxTotals'];
+    private const TABLES = ['client', 'devis', 'facture', 'produit', 'Statistical', 'shareUsersTable', 'suppliers', 'issued', 'invoiceComparison', 'invoiceDifferences', 'transactions', 'statements', 'invoiceLines', 'invoiceTaxTotals', 'quoteLines', 'quoteTaxTotals'];
     public function __construct(private IConfig $config, private $UserId) {}
 
     private function prefix(int $company, string $mode): string {
@@ -41,8 +41,10 @@ final class TablePreferences {
             $clean['search'] = $state['search'];
         }
         if (in_array($state['length'] ?? null, [100, 300, 500, -1], true)) $clean['length'] = $state['length'];
-        if (in_array($name, ['transactions', 'statements'], true)) {
+        if (in_array($name, ['transactions', 'statements', 'invoiceComparison'], true)) {
             if (isset($state['month']) && is_string($state['month']) && ($state['month'] === 'current' || preg_match('/^\d{4}-(0[1-9]|1[0-2])$/D', $state['month']))) $clean['month'] = $state['month'];
+        }
+        if (in_array($name, ['transactions', 'statements'], true)) {
             if (isset($state['account']) && is_string($state['account']) && strlen($state['account']) <= 64) $clean['account'] = $state['account'];
         }
         if ($name === 'transactions' && in_array($state['status'] ?? null, ['all','completed','pending','declined','reversed'], true)) $clean['status'] = $state['status'];

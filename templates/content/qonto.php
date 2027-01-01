@@ -12,14 +12,7 @@ $title = $statements ? $l->t('Bank statements') : ($bank ? $l->t('Bank transacti
         <p><?php p(!$_['qontoConfigured'] ? $l->t('Configure Qonto for this company to continue.') : $l->t('Bank access disabled.')); ?></p>
         <a href="<?php p($_['url']['config']); ?>"><?php p($l->t('My company')); ?></a>
     <?php else: ?>
-        <?php if (!$bank): ?>
-            <section class="gestion-card">
-                <h2><?php p($l->t('Customer invoices')); ?></h2>
-                <p><?php p($l->t('Open a finalized invoice to send it via Qonto or refresh its delivery status.')); ?></p>
-                <a href="<?php p($_['url']['facture']); ?>"><?php p($l->t('Invoices')); ?></a>
-            </section>
-        <?php endif; ?>
-        <section class="gestion-card" id="qonto-page" data-company="<?php p($_['CurrentCompany']); ?>" data-action="<?php p($statements ? 'statements' : ($bank ? 'transactions' : 'suppliers')); ?>">
+        <section class="gestion-card" id="qonto-page" data-company="<?php p($_['CurrentCompany']); ?>" data-action="<?php p($statements ? 'statements' : ($bank ? 'transactions' : 'invoices')); ?>">
             <?php if ($bank): ?>
                 <form id="qonto-filters">
                     <label><?php p($l->t('Bank account')); ?> <select required name="account"></select></label>
@@ -37,7 +30,20 @@ $title = $statements ? $l->t('Bank statements') : ($bank ? $l->t('Bank transacti
                     <button type="submit"><?php p($statements ? $l->t('Show statements') : $l->t('Show transactions')); ?></button>
                 </form>
             <?php else: ?>
-                <h2><?php p($l->t('Supplier invoices')); ?></h2>
+                <div class="gestion-tabs" role="tablist" aria-label="<?php p($title); ?>">
+                    <button type="button" role="tab" id="qonto-received-tab" aria-controls="qonto-received" aria-selected="true"><?php p($l->t('Received invoices')); ?></button>
+                    <button type="button" role="tab" id="qonto-issued-tab" aria-controls="qonto-issued" aria-selected="false" tabindex="-1"><?php p($l->t('Issued invoices')); ?></button>
+                </div>
+                <div role="tabpanel" id="qonto-received" aria-labelledby="qonto-received-tab" data-action="suppliers" tabindex="0">
+                    <div data-results aria-live="polite"></div>
+                </div>
+                <div role="tabpanel" id="qonto-issued" aria-labelledby="qonto-issued-tab" data-action="issued" tabindex="0" hidden>
+                    <div class="qonto-issue-actions">
+                        <p class="gestion-hint"><?php p($l->t('Open a finalized invoice to send it via Qonto or refresh its delivery status.')); ?></p>
+                        <a class="gestion-card-link" href="<?php p($_['url']['facture']); ?>"><?php p($l->t('Invoices')); ?></a>
+                    </div>
+                    <div data-results aria-live="polite"></div>
+                </div>
             <?php endif; ?>
             <?php if ($bank && !$statements): ?>
                 <dialog class="gestion-bank-detail" aria-labelledby="gestion-movement-title">
@@ -46,7 +52,7 @@ $title = $statements ? $l->t('Bank statements') : ($bank ? $l->t('Bank transacti
                     <output aria-live="polite"></output>
                 </dialog>
             <?php endif; ?>
-            <div data-results aria-live="polite"></div>
+            <?php if ($bank): ?><div data-results aria-live="polite"></div><?php endif; ?>
         </section>
     <?php endif; ?>
 </main>

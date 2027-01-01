@@ -2,7 +2,7 @@
 namespace OCA\Gestion\Tests\Unit\Service;
 
 use OCA\Gestion\Db\Bdd;
-use OCA\Gestion\Service\{BankMatchSuggestions, DataService, ElectronicInvoiceProviderService, FacturXService, PdfService, QontoApi, QontoDelivery, QontoPaymentLinks};
+use OCA\Gestion\Service\{BankMatchSuggestions, DataService, ElectronicInvoiceProviderService, FacturXService, InvoiceComparison, PdfService, QontoApi, QontoDelivery, QontoPaymentLinks};
 use OCP\DB\IResult;
 use OCP\Http\Client\{IClient, IClientService, IResponse};
 use OCP\{IDBConnection, ISession};
@@ -354,6 +354,156 @@ class QontoTest extends TestCase {
         $page = $api->suppliers(self::CONFIG, 2);
         self::assertSame([false,true], array_column($page['items'], 'network'));
         self::assertSame(3, $page['next']);
+    }
+
+    private static function sale(int $id, string $number, int $cents, array $events = [201]): array {
+        return [
+            'id' => sprintf('00000000-0000-4000-8000-%012d', $id),
+            'number' => $number, 'status' => 'unpaid', 'issue_date' => '2024-02-29',
+            'client' => ['name' => 'Customer', 'email' => 'private@example.test'],
+            'total_amount_cents' => $cents, 'currency' => 'EUR', 'invoice_url' => 'private',
+            'einvoicing_lifecycle_events' => array_map(fn($code) => ['status_code' => $code], $events),
+        ];
+    }
+
+    private static function local(int $id, string $number, int $cents, ?string $remoteId = null): array {
+        return ['id' => $id, 'number' => $number, 'date' => '2024-02-29', 'currency' => 'EUR',
+            'customer' => 'Customer', 'amountCents' => $cents, 'remoteId' => $remoteId];
+    }
+
+    public function testIssuedIncludesImportsButOnlyEventsProveTransmission(): void {
+        $api = $this->api(function ($method, $path) {
+            self::assertSame('get', $method);
+            self::assertStringStartsWith('client_invoices?', $path);
+            parse_str(parse_url($path, PHP_URL_QUERY), $params);
+            self::assertSame('false', $params['exclude_imported']);
+            self::assertSame('unpaid,paid,canceled', $params['filter']['status']);
+            self::assertSame('25', $params['per_page']);
+            return [200, ['client_invoices' => [
+                self::sale(1, 'A', 335),
+                self::sale(2, 'B', 100, [200]),
+                self::sale(3, 'C', 200, [200, 201, 213]),
+                self::sale(4, 'D', 0, []) + ['einvoicing_status' => 'sent'],
+                array_replace(self::sale(5, 'E', 40), ['status' => 'draft']),
+            ], 'meta' => ['next_page' => 2]]];
+        });
+        $result = $api->issued(self::CONFIG, 1);
+        self::assertSame(2, $result['next']);
+        self::assertSame(['Transmitted', 'Accepted for processing', 'Rejected', ''], array_column($result['items'], 'delivery'));
+        self::assertSame([335, 100, 200, 0], array_column($result['items'], 'amountCents'));
+        self::assertStringNotContainsString('private', json_encode($result));
+    }
+
+    public function testExpensesUseBothPagesSignedCreditNotesAndSeparateNonNetworkCopies(): void {
+        $api = $this->api(function ($method, $path) {
+            self::assertSame('get', $method);
+            if (str_starts_with($path, 'client_invoices?')) return [200, ['client_invoices' => []]];
+            parse_str(parse_url($path, PHP_URL_QUERY), $params);
+            self::assertSame('100', $params['per_page']);
+            $invoice = static fn($id, $amount) => [
+                'id' => self::sale($id, '', 0)['id'], 'issue_date' => '2024-02-29',
+                'source_type' => 'e_invoicing', 'supplier_name' => 'Vendor', 'invoice_number' => 'S' . $id,
+                'supplier_id' => '00000000-0000-0000-0000-000000000000',
+                'status' => 'to_review', 'total_amount' => ['value' => $amount, 'currency' => 'EUR'],
+            ];
+            if ($params['page'] === '1') return [200, ['supplier_invoices' => [
+                $invoice(1, '15.60'),
+                $invoice(2, '0.1') + ['is_credit_note' => true, 'is_attachment_invoice' => false],
+                $invoice(3, '-0.20') + ['is_credit_note' => true],
+                $invoice(4, 'abc'), $invoice(5, null),
+                array_replace($invoice(6, '8.99'), ['issue_date' => null]),
+                array_replace($invoice(7, '9.99'), ['issue_date' => '2024-03-01']),
+            ], 'meta' => ['next_page' => 2]]];
+            return [200, ['supplier_invoices' => [
+                array_replace($invoice(8, '15.60'), ['source_type' => 'direct_upload', 'invoice_number' => 'S1', 'is_einvoice' => true]),
+                array_replace($invoice(9, '20'), ['status' => 'rejected']),
+                $invoice(10, '12') + ['attachment_category' => 'CARD_RECEIPT'],
+                $invoice(11, '10') + ['einvoicing_lifecycle_events' => [['status_code' => 210]]],
+                $invoice(13, '100') + ['is_attachment_invoice' => false],
+                array_replace($invoice(12, '0.30'), ['source_type' => 'email', 'invoice_number' => 'S1', 'supplier_name' => 'Other vendor']),
+            ]]];
+        });
+        $db = $this->createMock(Bdd::class);
+        $db->expects(self::once())->method('finalizedFranceInvoicesForComparison')->with(8, 'test-org', '2024-02')->willReturn([]);
+        $data = (new InvoiceComparison($api, $db))->forMonth(self::CONFIG, 8, '2024-02');
+        self::assertSame(1, $data['undated']);
+        self::assertSame(2, $data['incomplete']);
+        self::assertCount(1, $data['groups']);
+        $group = $data['groups'][0];
+        self::assertSame('received', $group['flow']);
+        self::assertSame(1530, $group['networkCents']);
+        self::assertSame(1590, $group['referenceCents']);
+        self::assertSame(-60, $group['differenceCents']);
+        self::assertSame(['match', 'referenceOnly', 'networkOnly', 'networkOnly'], array_column($group['rows'], 'reason'));
+    }
+
+    public function testSalesKeepOffsettingDifferencesMissingAndUnconfirmedInvoicesVisible(): void {
+        $api = $this->api(function ($method, $path) {
+            if (str_starts_with($path, 'supplier_invoices?')) return [200, ['supplier_invoices' => []]];
+            return [200, ['client_invoices' => [
+                self::sale(1, 'A', 101), self::sale(2, 'B', 99),
+                self::sale(3, 'C', 100, [200]), self::sale(4, 'D', 200, [201, 210]),
+                self::sale(5, 'Q', 300), self::sale(6, 'G', 75, []),
+                array_replace(self::sale(7, 'H', 25), ['status' => 'canceled']),
+                array_replace(self::sale(8, 'USD', 50), ['currency' => 'USD']),
+            ]]];
+        });
+        $db = $this->createMock(Bdd::class);
+        $db->method('finalizedFranceInvoicesForComparison')->willReturn([
+            self::local(1, 'A', 100, self::ID), self::local(2, 'B', 100),
+            self::local(3, 'C', 100), self::local(4, 'D', 200),
+            self::local(5, 'G', 75), self::local(6, 'H', 25),
+            self::local(7, 'I', 20), self::local(8, 'USD', 60),
+        ]);
+        $groups = (new InvoiceComparison($api, $db))->forMonth(self::CONFIG, 8, '2024-02')['groups'];
+        self::assertSame(['EUR', 'USD'], array_column($groups, 'currency'));
+        self::assertSame([500, 50], array_column($groups, 'networkCents'));
+        self::assertSame([680, 0], array_column($groups, 'referenceCents'));
+        self::assertSame([-180, 50], array_column($groups, 'differenceCents'));
+        self::assertSame(['amount', 'amount', 'Accepted for processing', 'Rejected', 'unconfirmed', 'canceled',
+            'referenceOnly', 'currency', 'networkOnly'], array_column($groups[0]['rows'], 'reason'));
+        self::assertSame([1, -1, -100, -200, -75, -25, -20, -60, 300], array_column($groups[0]['rows'], 'differenceCents'));
+    }
+
+    public function testTrackingWinsOverNumberAndDuplicatesCannotGiveFalseMatches(): void {
+        $api = $this->api(function ($method, $path) {
+            if (str_starts_with($path, 'supplier_invoices?')) return [200, ['supplier_invoices' => []]];
+            return [200, ['client_invoices' => [self::sale(1, 'A', 100), self::sale(2, 'B', 200), self::sale(3, 'B', 200)]]];
+        });
+        $db = $this->createMock(Bdd::class);
+        $db->method('finalizedFranceInvoicesForComparison')->willReturn([
+            self::local(1, 'A', 100), self::local(2, 'X', 100, self::ID), self::local(3, 'B', 200),
+        ]);
+        $group = (new InvoiceComparison($api, $db))->forMonth(self::CONFIG, 8, '2024-02')['groups'][0];
+        self::assertSame(500, $group['networkCents']);
+        self::assertSame(400, $group['referenceCents']);
+        $rows = array_column($group['rows'], 'reason', 'invoice');
+        self::assertSame('number', $rows[2]);
+        self::assertSame('referenceOnly', $rows[1]);
+        self::assertSame('duplicate', $rows[3]);
+    }
+
+    public function testComparisonRefusesPartialTotalsOnFailedOrInconsistentPagination(): void {
+        foreach (['rateLimit', 'repeated', 'broken', 'truncated', 'missingMeta'] as $problem) {
+            $api = $this->api(function ($method, $path) use ($problem) {
+                if (str_starts_with($path, 'supplier_invoices?')) return [200, ['supplier_invoices' => []]];
+                if (str_contains($path, 'page=1&')) return [200, ['client_invoices' => [self::sale(1, 'A', 30)], 'meta' => ['next_page' => 2]]];
+                if ($problem === 'rateLimit') return [429, ['message' => 'sensitive']];
+                if ($problem === 'missingMeta') {
+                    return [200, ['client_invoices' => array_map(fn($id) => self::sale($id, "F-$id", 100), range(2, 101))]];
+                }
+                if ($problem === 'truncated') return [200, ['client_invoices' => [], 'meta' => ['total_count' => 3]]];
+                if ($problem === 'broken') return [200, ['client_invoices' => [], 'meta' => ['next_page' => 2]]];
+                return [200, ['client_invoices' => [self::sale(1, 'A', 30)]]];
+            });
+            try {
+                (new InvoiceComparison($api, $this->createMock(Bdd::class)))->forMonth(self::CONFIG, 8, '2024-02');
+                self::fail('Expected comparison to fail.');
+            } catch (\RuntimeException $error) {
+                self::assertSame($problem === 'rateLimit' ? 429 : 0, $error->getCode());
+                self::assertStringNotContainsString('sensitive', $error->getMessage());
+            }
+        }
     }
 
     public function testOtherCompanyAndSharedUserCannotReadOrganizationCredentials(): void {

@@ -52,10 +52,24 @@ conserve la clé enregistrée. Pour une facture France finalisée, **Envoyer via
 ou le menu **Actions** de la liste des factures,
 importe le Factur-X natif. Actualisez le statut pour suivre la transmission.
 
-Dans **Banque → Facturation électronique**, consultez les factures fournisseurs
-et ouvrez les pièces disponibles. Les dépôts de PDF et les factures reçues
-sur le réseau sont distingués. Pour consulter les mouvements, activez la
-lecture bancaire dans les paramètres de l’entreprise puis ouvrez **Banque →
+Dans **Banque → Facturation électronique**, deux onglets affichent la date
+d’émission, le montant TTC, la devise et le statut des factures de Qonto.
+
+* **Factures reçues** distingue les factures fournisseurs reçues sur le réseau
+  des autres sources, dont les PDF déposés manuellement. Ouvrez la pièce
+  jointe lorsqu’elle est disponible. Les avoirs sont affichés en négatif.
+* **Factures émises** inclut les factures clients importées et les factures
+  créées dans Qonto, hors brouillons. Consultez séparément le statut de la
+  facture et sa transmission électronique. Une facture payée ou importée
+  peut ne pas avoir de transmission confirmée.
+
+Cliquez sur un en-tête pour trier toutes les pages. Le tri est mémorisé par
+onglet. Un tiret indique un montant ou une date indisponible. Pour comparer
+les montants, ouvrez **Statistiques → Factures électroniques**.
+
+Seul le propriétaire de l’entreprise peut consulter ces données. La lecture
+des opérations bancaires est indépendante. Pour consulter les mouvements,
+activez-la dans les paramètres de l’entreprise puis ouvrez **Banque →
 Opérations bancaires**. Choisissez le compte et le mois.
 
 En cas de réponse perdue après la demande de transmission, utilisez

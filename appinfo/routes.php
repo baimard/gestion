@@ -94,6 +94,8 @@ return [
         ['name' => 'qonto#paymentLink', 'url' => '/qonto/{company}/payment-link', 'verb' => 'GET'],
         ['name' => 'qonto#savePaymentLink', 'url' => '/qonto/{company}/payment-link', 'verb' => 'POST'],
         ['name' => 'qonto#suppliers', 'url' => '/qonto/{company}/suppliers', 'verb' => 'GET'],
+        ['name' => 'qonto#issued', 'url' => '/qonto/{company}/issued', 'verb' => 'GET'],
+        ['name' => 'qonto#comparison', 'url' => '/qonto/{company}/comparison', 'verb' => 'GET'],
         ['name' => 'qonto#attachment', 'url' => '/qonto/{company}/attachment', 'verb' => 'GET'],
         ['name' => 'view#bankStatements', 'url' => '/bank/statements', 'verb' => 'GET'],
         ['name' => 'qonto#invoiceChoices', 'url' => '/qonto/{company}/invoices', 'verb' => 'GET'],

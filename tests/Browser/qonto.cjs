@@ -106,6 +106,9 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
             body: JSON.stringify({company, mode:'france', name:'transactions', state:{order:[]}}),
         })).status, Number(company)), 403);
         assert.equal(await httpStatus((Number(company) + 1) + '/suppliers'), 403);
+        assert.equal(await httpStatus((Number(company) + 1) + '/issued'), 403);
+        assert.equal(await httpStatus((Number(company) + 1) + '/comparison?month=2024-02'), 403);
+        assert.equal(await httpStatus(company + '/comparison?month=2024-13'), 400);
         assert.equal(await httpStatus(company + '/status?invoice=' + invoice), 200);
 
         await page.locator('#qonto-bank').check();
@@ -145,8 +148,28 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
                 assert.equal(route.request().postDataJSON().url, paymentUrl);
                 paymentSaved = true;
             }
+            if (action === 'comparison' && url.searchParams.get('month') === '2024-03') {
+                return route.fulfill({ status:429, json:{message:'Qonto request failed.'} });
+            }
             const replies = {
-                suppliers: { items: [{ supplier: second ? 'Alpha' : 'Zulu', number: 'S1', status: 'paid', network: !second }], next: second ? null : 2 },
+                comparison: {incomplete:0, undated:1, groups:[
+                    {flow:'received', currency:'EUR', networkCents:1560, referenceCents:0, differenceCents:1560,
+                        rows:[{number:'A1',party:'Vendor',networkCents:1560,referenceCents:null,differenceCents:1560,reason:'networkOnly'}]},
+                    {flow:'issued',currency:'EUR',networkCents:6000,referenceCents:6000,differenceCents:0, rows:[
+                        {invoice,number:'F01',party:'<img src=x>',networkCents:1001,referenceCents:1000,differenceCents:1,reason:'amount'},
+                        {number:'F02',party:'Client',networkCents:1999,referenceCents:2000,differenceCents:-1,reason:'amount'},
+                        {number:'F03',party:'Client',networkCents:3000,referenceCents:3000,differenceCents:0,reason:'match'},
+                    ]},
+                ]},
+                suppliers: { items: [{
+                    supplier: second ? 'Alpha' : 'Zulu', number: second ? 'S2' : 'S1', status: 'paid', network: !second,
+                    date: '2024-02-29', amountCents: second ? -350 : 2210, currency: 'EUR', creditNote: second, attachment: !second,
+                }], next: second ? null : 2 },
+                issued: {items: [
+                    {customer: 'Issued A', number: 'C1', date: '2024-02-10', status: 'paid', delivery: 'Transmitted', amountCents: 10200, currency: 'EUR'},
+                    {customer: 'Issued B', number: 'C2', date: '2024-02-11', status: 'unpaid', delivery: '', amountCents: 850, currency: 'EUR'},
+                    {customer: 'Issued C', number: 'C3', date: null, status: 'canceled', delivery: 'Rejected', amountCents: null, currency: ''},
+                ], next: null},
                 accounts: [{ id: 'mock-account', name: 'Test account' }],
                 transactions: { items: [{ id:'mock-movement', invoice:linked, label: 'Mock transaction', side: 'credit', amount: '5.00', currency: 'EUR' }] },
                 'payment-link': {status:'manual',url:paymentSaved ? paymentUrl : null},
@@ -160,12 +183,38 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
             return route.fulfill({ json: replies[action] });
         });
         await page.locator('nav a[href$="/bank/electronic-invoices"]').click();
+        const received = page.getByRole('tab', {name:'Received invoices'});
+        const issued = page.getByRole('tab', {name:'Issued invoices'});
+        const activeInvoices = page.getByRole('tabpanel');
         await page.getByText(/Received via e-invoicing/).waitFor();
+        assert.equal(await received.getAttribute('aria-selected'), 'true');
+        assert.equal(calls.includes('issued'), false);
+        assert.match(await activeInvoices.innerText(), /22[.,]10/);
+        await activeInvoices.getByRole('button', {name:'Open attachment'}).waitFor();
         await page.locator('#qonto-page').getByRole('button', { name: 'Next' }).click();
         await page.getByText(/Other source/).waitFor();
+        assert.match(await activeInvoices.innerText(), /Credit note/);
+        assert.match(await activeInvoices.innerText(), /-.*3[.,]50/);
         await page.locator('#qonto-page thead th').first().getByRole('button').click();
         await page.waitForFunction(() => document.querySelector('#qonto-page tbody')?.rows.length === 2);
         assert.deepEqual(await page.locator('#qonto-page tbody td:first-child').allTextContents(), ['Alpha', 'Zulu']);
+        await received.press('ArrowRight');
+        assert.equal(await issued.getAttribute('aria-selected'), 'true');
+        await activeInvoices.getByText('Transmitted', {exact:true}).waitFor();
+        await activeInvoices.getByText('No confirmed transmission').waitFor();
+        await activeInvoices.getByText('Rejected', {exact:true}).waitFor();
+        assert.match(await activeInvoices.innerText(), /102[.,]00/);
+        assert.equal(await activeInvoices.locator('tbody tr:last-child td:last-child').textContent(), '—');
+        await activeInvoices.getByRole('button', {name:'Total including VAT'}).click();
+        await activeInvoices.locator('th[aria-sort="ascending"]').waitFor();
+        const sortedCustomers = await activeInvoices.locator('tbody td:first-child').allTextContents();
+        assert.ok(sortedCustomers.indexOf('Issued B') < sortedCustomers.indexOf('Issued A'));
+        await page.setViewportSize({width: 390, height: 844});
+        assert.ok(await activeInvoices.evaluate(panel => panel.querySelector('[data-results]').scrollWidth <= panel.clientWidth));
+        await received.click();
+        await activeInvoices.locator('th:first-child[aria-sort="ascending"]').waitFor();
+        assert.ok(await activeInvoices.evaluate(panel => panel.querySelector('[data-results]').scrollWidth <= panel.clientWidth));
+        await page.setViewportSize({width: 1280, height: 800});
         await page.locator('nav a[href$="/bank/bank-transactions"]').click();
         await page.getByText(/Mock transaction/).waitFor();
         const month = page.locator('input[type=month]');
@@ -184,6 +233,8 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         await page.getByText(/Mock transaction/).waitFor();
         assert.equal(await month.inputValue(), '2024-02');
         assert.equal((await state()).transactions.account, 'mock-account');
+        assert.deepEqual((await state()).issued.order, [[5, 'asc']]);
+        assert.deepEqual((await state()).suppliers.order, [[0, 'asc']]);
         await page.getByRole('button', { name: 'Current month' }).click();
         assert.equal(await month.inputValue(), current);
         await page.setViewportSize({width:390,height:844});
@@ -203,6 +254,51 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         await page.setViewportSize({width:1280,height:800});
         await page.goto(base + '/bank/statements');
         assert.equal(await page.getByRole('link',{name:'Download PDF'}).getAttribute('href'),'https://example.test/statement');
+        await page.goto(base + '/statistique');
+        const tabs = page.locator('#statistics-tabs');
+        assert.equal(await tabs.getByRole('tab').count(), 3);
+        const turnover = tabs.getByRole('tab', {name:'Turnover'});
+        assert.equal(await turnover.getAttribute('aria-selected'), 'true');
+        await turnover.press('End');
+        const comparison = page.locator('#invoice-comparison');
+        await comparison.waitFor();
+        assert.equal(await page.getByRole('tabpanel').count(), 1);
+        assert.equal(await page.locator('#Statistical').isVisible(), false);
+        const compareMonth = comparison.locator('input[type=month]');
+        await compareMonth.fill('2024-02');
+        assert.equal(calls.includes('comparison'), false);
+        await comparison.getByRole('button', {name:'Compare invoices'}).click();
+        const summary = comparison.locator('[data-summary]');
+        await summary.getByText('Expenses · EUR').waitFor();
+        assert.match(await summary.innerText(), /15[.,]60/);
+        assert.match(await comparison.locator('[role=status]').innerText(), /missing issue dates/);
+        await summary.getByRole('button', {name:/Sales.*To review/}).click();
+        const differences = comparison.locator('#invoice-differences');
+        await differences.getByText('Different amount').first().waitFor();
+        assert.equal(await differences.locator('tbody tr').count(), 2);
+        assert.equal(await differences.locator('tbody img').count(), 0);
+        const open = differences.getByRole('link', {name:'F01'});
+        assert.ok((await open.getAttribute('href')).endsWith('/facture/' + invoice + '/show'));
+        await differences.getByLabel('Show differences only').uncheck();
+        assert.equal(await differences.locator('tbody tr').count(), 3);
+        await differences.getByRole('button', {name:/^Difference/}).click();
+        assert.equal(await differences.locator('tbody tr:first-child td:nth-child(4)').getAttribute('data-sort-value'), '-1');
+        await tabs.getByRole('tab', {name:'Taxes collected'}).click();
+        await page.locator('#tax-groups .gestion-tax-group').first().waitFor();
+        assert.equal(await comparison.isVisible(), false);
+        await tabs.getByRole('tab', {name:'Electronic invoices'}).click();
+        assert.equal(await differences.locator('tbody tr').count(), 3);
+        assert.equal(calls.filter(action => action === 'comparison').length, 1);
+        await page.setViewportSize({width:390,height:844});
+        assert.ok(await comparison.evaluate(el => el.scrollWidth <= el.clientWidth &&
+            [...el.querySelectorAll('.gestion-statistics-scroll')].every(box => box.scrollWidth <= box.clientWidth)));
+        await page.setViewportSize({width:1280,height:800});
+        await page.reload();
+        assert.equal(await compareMonth.inputValue(), '2024-02');
+        await compareMonth.fill('2024-03');
+        await comparison.getByRole('button', {name:'Compare invoices'}).click();
+        await comparison.getByText(/HTTP 429/).waitFor();
+        assert.equal(await summary.isVisible(), false);
         await page.route('**/getFactures', async route => {
             const response = await route.fetch();
             const rows = JSON.parse(await response.json());
@@ -251,7 +347,7 @@ const dismissAnnouncement = require('./dismiss-announcement.cjs');
         await page.getByText('Delivery history (1)').click();
         await page.getByText(/Test event/).waitFor();
         assert.equal(calls.filter(action => action === 'send').length, 2);
-        console.log('Qonto settings, isolation, filters, mobile transaction details, assisted link/unlink, statements, payment links and invoice history passed.');
+        console.log('Qonto invoice tabs, mobile layouts, statistics, comparison, permissions, transactions and delivery checks passed.');
     } finally {
         await browser.close();
     }

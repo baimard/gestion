@@ -484,11 +484,14 @@ class QontoTest extends TestCase {
     }
 
     public function testComparisonRefusesPartialTotalsOnFailedOrInconsistentPagination(): void {
-        foreach (['rateLimit', 'repeated', 'broken', 'truncated'] as $problem) {
+        foreach (['rateLimit', 'repeated', 'broken', 'truncated', 'missingMeta'] as $problem) {
             $api = $this->api(function ($method, $path) use ($problem) {
                 if (str_starts_with($path, 'supplier_invoices?')) return [200, ['supplier_invoices' => []]];
                 if (str_contains($path, 'page=1&')) return [200, ['client_invoices' => [self::sale(1, 'A', 30)], 'meta' => ['next_page' => 2]]];
                 if ($problem === 'rateLimit') return [429, ['message' => 'sensitive']];
+                if ($problem === 'missingMeta') {
+                    return [200, ['client_invoices' => array_map(fn($id) => self::sale($id, "F-$id", 100), range(2, 101))]];
+                }
                 if ($problem === 'truncated') return [200, ['client_invoices' => [], 'meta' => ['total_count' => 3]]];
                 if ($problem === 'broken') return [200, ['client_invoices' => [], 'meta' => ['next_page' => 2]]];
                 return [200, ['client_invoices' => [self::sale(1, 'A', 30)]]];

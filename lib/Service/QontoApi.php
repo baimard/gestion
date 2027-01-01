@@ -79,6 +79,8 @@ final class QontoApi {
         $data = $this->request($config, $resource, $query);
         $next = $data['meta']['next_page'] ?? null;
         if (!is_array($data[$resource] ?? null)
+            || (count($data[$resource]) >= $size && !array_key_exists('next_page', $data['meta'] ?? [])
+                && !isset($data['meta']['total_pages']) && !isset($data['meta']['total_count']))
             || ($data['meta']['current_page'] ?? $query['page']) !== $query['page']
             || ($next !== null && ($next !== $query['page'] + 1 || !$data[$resource]))
             || ($next === null && ($data['meta']['total_pages'] ?? 0) > $query['page'])) {

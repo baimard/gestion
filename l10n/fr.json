@@ -1069,6 +1069,10 @@
     "Monthly taxes collected" : "Taxes collectées par mois",
     "Finalized invoices by month of issue. These figures exclude deductible taxes and do not track actual payments." : "Factures finalisées, regroupées par mois d’émission. Les montants sont calculés avant déduction et ne tiennent pas compte des encaissements réels.",
     "Tax base" : "Base HT",
+    "A coffee for Gestion?" : "Un café pour Gestion ?",
+    "Coffee break?" : "Une pause café ?",
+    "Your support helps keep Gestion going." : "Votre soutien aide à faire vivre Gestion.",
+    "Do not show again" : "Ne plus afficher",
     "Manual tax" : "Taxe manuelle"
 },"pluralForm" :"nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;"
 }

@@ -410,6 +410,7 @@
     "INFORMATION" : "INFORMACIÓN",
     "Bank" : "Banco",
     "About" : "Sobre",
-    "Back" : "Atrás"
+    "Back" : "Atrás",
+    "End tour" : "Rematar a visita guiada"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

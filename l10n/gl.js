@@ -412,6 +412,7 @@ OC.L10N.register(
     "INFORMATION" : "INFORMACIÓN",
     "Bank" : "Banco",
     "About" : "Sobre",
-    "Back" : "Atrás"
+    "Back" : "Atrás",
+    "End tour" : "Rematar a visita guiada"
 },
 "nplurals=2; plural=(n != 1);");
